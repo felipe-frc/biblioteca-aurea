@@ -63,6 +63,42 @@ public class DatabaseConnectionResolverTests
         Assert.Equal(connectionString, result.ConnectionString);
     }
 
+    [Fact]
+    public void Resolve_ComValorExemploNosSecretsEmDevelopment_DeveUsarSqliteLocal()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:DefaultConnection"] = "SUA_CONNECTION_STRING"
+            })
+            .Build();
+
+        var environment = new HostEnvironmentFake(Environments.Development);
+
+        var result = DatabaseConnectionResolver.Resolve(configuration, environment);
+
+        Assert.True(result.UseSqlite);
+        Assert.Contains("biblioteca-dev.db", result.ConnectionString);
+    }
+
+    [Fact]
+    public void Resolve_ComConnectionStringInvalidaEmDevelopment_DeveUsarSqliteLocal()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:DefaultConnection"] = "Server"
+            })
+            .Build();
+
+        var environment = new HostEnvironmentFake(Environments.Development);
+
+        var result = DatabaseConnectionResolver.Resolve(configuration, environment);
+
+        Assert.True(result.UseSqlite);
+        Assert.Contains("biblioteca-dev.db", result.ConnectionString);
+    }
+
     private sealed class HostEnvironmentFake : IHostEnvironment
     {
         public HostEnvironmentFake(string environmentName)
