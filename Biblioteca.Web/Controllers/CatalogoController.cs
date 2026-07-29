@@ -1,4 +1,5 @@
 using Biblioteca.Web.Data;
+using Biblioteca.Web.Services;
 using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -14,11 +15,11 @@ namespace Biblioteca.Web.Controllers
     public class CatalogoController : Controller
     {
         private const int PageSize = 6;
-        private const string CacheKeyPrefix = "catalogo-publico";
 
         private readonly BibliotecaDbContext _context;
         private readonly ILogger<CatalogoController> _logger;
         private readonly IMemoryCache _cache;
+        private readonly ICatalogoCacheVersionService _cacheVersionService;
 
         /// <summary>
         /// Inicializa uma nova instância do controller de catálogo público.
@@ -26,11 +27,13 @@ namespace Biblioteca.Web.Controllers
         public CatalogoController(
             BibliotecaDbContext context,
             ILogger<CatalogoController> logger,
-            IMemoryCache cache)
+            IMemoryCache cache,
+            ICatalogoCacheVersionService cacheVersionService)
         {
             _context = context;
             _logger = logger;
             _cache = cache;
+            _cacheVersionService = cacheVersionService;
         }
 
         /// <summary>
@@ -47,7 +50,11 @@ namespace Biblioteca.Web.Controllers
             if (page < 1)
                 page = 1;
 
-            var cacheKey = CriarChaveCache(busca, disponibilidade, page);
+            var cacheKey = CriarChaveCache(
+                busca,
+                disponibilidade,
+                page,
+                _cacheVersionService.GetCurrentVersion());
 
             if (_cache.TryGetValue(cacheKey, out CatalogoIndexViewModel? modelCache) && modelCache is not null)
             {
@@ -125,13 +132,17 @@ namespace Biblioteca.Web.Controllers
             return View(model);
         }
 
-        private static string CriarChaveCache(string? busca, string disponibilidade, int page)
+        private static string CriarChaveCache(
+            string? busca,
+            string disponibilidade,
+            int page,
+            long version)
         {
             var buscaNormalizada = string.IsNullOrWhiteSpace(busca)
                 ? "sem-busca"
                 : busca.Trim().ToLowerInvariant();
 
-            return $"{CacheKeyPrefix}:busca={buscaNormalizada}:disponibilidade={disponibilidade}:page={page}";
+            return $"catalogo-publico:v={version}:busca={buscaNormalizada}:disponibilidade={disponibilidade}:page={page}";
         }
     }
 }

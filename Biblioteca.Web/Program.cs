@@ -81,6 +81,7 @@ try
     builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
     builder.Services.AddSingleton<IAdminLoginProtectionService, AdminLoginProtectionService>();
+    builder.Services.AddSingleton<ICatalogoCacheVersionService, CatalogoCacheVersionService>();
     builder.Services.AddScoped<IEmprestimoAppService, EmprestimoAppService>();
 
     var app = builder.Build();

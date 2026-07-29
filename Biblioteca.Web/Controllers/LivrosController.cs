@@ -2,6 +2,7 @@ using Biblioteca.Domain.Entities;
 using Biblioteca.Web.Constants;
 using Biblioteca.Web.Data;
 using Biblioteca.Web.Helpers;
+using Biblioteca.Web.Services;
 using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,14 +17,19 @@ namespace Biblioteca.Web.Controllers
     public class LivrosController : Controller
     {
         private readonly BibliotecaDbContext _context;
+        private readonly ICatalogoCacheVersionService _catalogoCacheVersionService;
         private readonly ILogger<LivrosController> _logger;
 
         /// <summary>
         /// Inicializa uma nova instância do controller de livros.
         /// </summary>
-        public LivrosController(BibliotecaDbContext context, ILogger<LivrosController> logger)
+        public LivrosController(
+            BibliotecaDbContext context,
+            ICatalogoCacheVersionService catalogoCacheVersionService,
+            ILogger<LivrosController> logger)
         {
             _context = context;
+            _catalogoCacheVersionService = catalogoCacheVersionService;
             _logger = logger;
         }
 
@@ -139,6 +145,7 @@ namespace Biblioteca.Web.Controllers
 
                 _context.Livros.Add(livro);
                 _context.SaveChanges();
+                _catalogoCacheVersionService.Invalidate();
 
                 TempData["Sucesso"] = Messages.LivroAdicionado;
                 return RedirectToAction(nameof(Index));
@@ -220,6 +227,7 @@ namespace Biblioteca.Web.Controllers
                     model.NumeroPaginas!.Value);
 
                 _context.SaveChanges();
+                _catalogoCacheVersionService.Invalidate();
 
                 TempData["Sucesso"] = Messages.LivroAtualizado;
                 return RedirectToAction(nameof(Index));
@@ -305,6 +313,7 @@ namespace Biblioteca.Web.Controllers
 
                 _context.Livros.Remove(livro);
                 _context.SaveChanges();
+                _catalogoCacheVersionService.Invalidate();
 
                 TempData["Sucesso"] = Messages.LivroRemovido;
                 return RedirectToAction(nameof(Index));

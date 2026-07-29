@@ -2,6 +2,7 @@ using Biblioteca.Domain.Entities;
 using Biblioteca.Web.Constants;
 using Biblioteca.Web.Controllers;
 using Biblioteca.Web.Data;
+using Biblioteca.Web.Services;
 using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -25,8 +26,10 @@ public class LivrosControllerTests
 
     private static LivrosController CriarController(BibliotecaDbContext context)
     {
+        var cacheVersionService = new CatalogoCacheVersionServiceFake();
         var controller = new LivrosController(
             context,
+            cacheVersionService,
             NullLogger<LivrosController>.Instance);
 
         controller.TempData = new TempDataDictionary(
@@ -435,6 +438,19 @@ public class LivrosControllerTests
     }
 
     [Fact]
+    public void Create_Post_ComDadosValidos_DeveInvalidarCacheDoCatalogo()
+    {
+        using var context = CriarContexto();
+        var cacheVersionService = new CatalogoCacheVersionServiceFake();
+        var controller = CriarController(context, cacheVersionService);
+        var model = CriarLivroFormViewModel(titulo: "Clean Code");
+
+        controller.Create(model);
+
+        Assert.Equal(1, cacheVersionService.InvalidateCount);
+    }
+
+    [Fact]
     public void Create_Post_ComErroDeDominio_DeveAdicionarErroNoCampoCorreto()
     {
         using var context = CriarContexto();
@@ -556,6 +572,24 @@ public class LivrosControllerTests
         Assert.Equal(new DateTime(2018, 11, 19), livroAtualizado.DataPublicacao);
         Assert.Equal(448, livroAtualizado.NumeroPaginas);
         Assert.Equal(Messages.LivroAtualizado, controller.TempData["Sucesso"]);
+    }
+
+    [Fact]
+    public void Edit_Post_ComDadosValidos_DeveInvalidarCacheDoCatalogo()
+    {
+        using var context = CriarContexto();
+        var livro = CriarLivro(titulo: "Clean Code");
+        var cacheVersionService = new CatalogoCacheVersionServiceFake();
+
+        context.Livros.Add(livro);
+        context.SaveChanges();
+
+        var controller = CriarController(context, cacheVersionService);
+        var model = CriarLivroFormViewModel(id: livro.Id, titulo: "Refactoring");
+
+        controller.Edit(model);
+
+        Assert.Equal(1, cacheVersionService.InvalidateCount);
     }
 
     [Fact]
@@ -691,6 +725,39 @@ public class LivrosControllerTests
     }
 
     [Fact]
+    public void DeleteConfirmed_ComLivroSemEmprestimo_DeveInvalidarCacheDoCatalogo()
+    {
+        using var context = CriarContexto();
+        var livro = CriarLivro();
+        var cacheVersionService = new CatalogoCacheVersionServiceFake();
+
+        context.Livros.Add(livro);
+        context.SaveChanges();
+
+        var controller = CriarController(context, cacheVersionService);
+
+        controller.DeleteConfirmed(livro.Id);
+
+        Assert.Equal(1, cacheVersionService.InvalidateCount);
+    }
+
+    private static LivrosController CriarController(
+        BibliotecaDbContext context,
+        ICatalogoCacheVersionService cacheVersionService)
+    {
+        var controller = new LivrosController(
+            context,
+            cacheVersionService,
+            NullLogger<LivrosController>.Instance);
+
+        controller.TempData = new TempDataDictionary(
+            new DefaultHttpContext(),
+            new TempDataProviderFake());
+
+        return controller;
+    }
+
+    [Fact]
     public void DeleteConfirmed_ComLivroComEmprestimoRelacionado_DeveBloquearExclusao()
     {
         using var context = CriarContexto();
@@ -726,6 +793,21 @@ public class LivrosControllerTests
 
         public void SaveTempData(HttpContext context, IDictionary<string, object> values)
         {
+        }
+    }
+
+    private sealed class CatalogoCacheVersionServiceFake : ICatalogoCacheVersionService
+    {
+        public int InvalidateCount { get; private set; }
+
+        public long GetCurrentVersion()
+        {
+            return 1;
+        }
+
+        public void Invalidate()
+        {
+            InvalidateCount++;
         }
     }
 }

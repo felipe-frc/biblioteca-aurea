@@ -26,10 +26,12 @@ public class EmprestimosControllerTests
 
     private static EmprestimosController CriarController(
         BibliotecaDbContext context,
+        ICatalogoCacheVersionService? cacheVersionService = null,
         IEmprestimoAppService? service = null)
     {
         var controller = new EmprestimosController(
             context,
+            cacheVersionService ?? new CatalogoCacheVersionServiceFake(),
             NullLogger<EmprestimosController>.Instance,
             service ?? new EmprestimoAppServiceFake());
 
@@ -465,7 +467,7 @@ public class EmprestimosControllerTests
         context.SaveChanges();
 
         var service = new EmprestimoAppServiceFake();
-        var controller = CriarController(context, service);
+        var controller = CriarController(context, service: service);
 
         var model = CriarEmprestimoFormViewModel(
             usuarioId: usuario.Id,
@@ -481,6 +483,29 @@ public class EmprestimosControllerTests
         Assert.Equal(usuario.Id, service.UsuarioIdRecebido);
         Assert.Equal(DateTime.Today.AddDays(10), service.DataPrevistaRecebida);
         Assert.Equal(Messages.EmprestimoAdicionado, controller.TempData["Sucesso"]);
+    }
+
+    [Fact]
+    public void Create_Post_ComDadosValidos_DeveInvalidarCacheDoCatalogo()
+    {
+        using var context = CriarContexto();
+
+        var usuario = CriarUsuario();
+        var livro = CriarLivro();
+
+        context.Usuarios.Add(usuario);
+        context.Livros.Add(livro);
+        context.SaveChanges();
+
+        var service = new EmprestimoAppServiceFake();
+        var cacheVersionService = new CatalogoCacheVersionServiceFake();
+        var controller = CriarController(context, cacheVersionService, service);
+
+        var model = CriarEmprestimoFormViewModel(usuario.Id, livro.Id);
+
+        controller.Create(model);
+
+        Assert.Equal(1, cacheVersionService.InvalidateCount);
     }
 
     [Fact]
@@ -500,7 +525,7 @@ public class EmprestimosControllerTests
             ExcecaoRealizar = new InvalidOperationException(Messages.ErroUsuarioPossuiEmprestimoAtrasado)
         };
 
-        var controller = CriarController(context, service);
+        var controller = CriarController(context, service: service);
         var model = CriarEmprestimoFormViewModel(usuario.Id, livro.Id);
 
         var result = controller.Create(model);
@@ -531,7 +556,7 @@ public class EmprestimosControllerTests
             ExcecaoRealizar = new InvalidOperationException(Messages.ErroLivroNaoDisponivel)
         };
 
-        var controller = CriarController(context, service);
+        var controller = CriarController(context, service: service);
         var model = CriarEmprestimoFormViewModel(usuario.Id, livro.Id);
 
         var result = controller.Create(model);
@@ -564,7 +589,7 @@ public class EmprestimosControllerTests
                 "dataPrevistaDevolucao")
         };
 
-        var controller = CriarController(context, service);
+        var controller = CriarController(context, service: service);
         var model = CriarEmprestimoFormViewModel(
             usuario.Id,
             livro.Id,
@@ -598,7 +623,7 @@ public class EmprestimosControllerTests
             ExcecaoRealizar = new Exception("Erro inesperado.")
         };
 
-        var controller = CriarController(context, service);
+        var controller = CriarController(context, service: service);
         var model = CriarEmprestimoFormViewModel(usuario.Id, livro.Id);
 
         var result = controller.Create(model);
@@ -644,7 +669,7 @@ public class EmprestimosControllerTests
         context.SaveChanges();
 
         var service = new EmprestimoAppServiceFake();
-        var controller = CriarController(context, service);
+        var controller = CriarController(context, service: service);
 
         var result = controller.Devolver(emprestimo.Id);
 
@@ -653,6 +678,31 @@ public class EmprestimosControllerTests
         Assert.Equal(nameof(EmprestimosController.Index), redirectResult.ActionName);
         Assert.Equal(emprestimo.Id, service.EmprestimoIdDevolvido);
         Assert.Equal(Messages.EmprestimoDevolvidoComSucesso, controller.TempData["Sucesso"]);
+    }
+
+    [Fact]
+    public void Devolver_ComIdExistente_DeveInvalidarCacheDoCatalogo()
+    {
+        using var context = CriarContexto();
+
+        var usuario = CriarUsuario();
+        var livro = CriarLivro();
+
+        context.Usuarios.Add(usuario);
+        context.Livros.Add(livro);
+        context.SaveChanges();
+
+        var emprestimo = CriarEmprestimo(livro, usuario);
+        context.Emprestimos.Add(emprestimo);
+        context.SaveChanges();
+
+        var service = new EmprestimoAppServiceFake();
+        var cacheVersionService = new CatalogoCacheVersionServiceFake();
+        var controller = CriarController(context, cacheVersionService, service);
+
+        controller.Devolver(emprestimo.Id);
+
+        Assert.Equal(1, cacheVersionService.InvalidateCount);
     }
 
     [Fact]
@@ -676,7 +726,7 @@ public class EmprestimosControllerTests
             ExcecaoDevolver = new InvalidOperationException("Este empréstimo já foi devolvido.")
         };
 
-        var controller = CriarController(context, service);
+        var controller = CriarController(context, service: service);
 
         var result = controller.Devolver(emprestimo.Id);
 
@@ -707,7 +757,7 @@ public class EmprestimosControllerTests
             ExcecaoDevolver = new Exception("Erro inesperado.")
         };
 
-        var controller = CriarController(context, service);
+        var controller = CriarController(context, service: service);
 
         var result = controller.Devolver(emprestimo.Id);
 
@@ -771,6 +821,21 @@ public class EmprestimosControllerTests
 
         public void SaveTempData(HttpContext context, IDictionary<string, object> values)
         {
+        }
+    }
+
+    private sealed class CatalogoCacheVersionServiceFake : ICatalogoCacheVersionService
+    {
+        public int InvalidateCount { get; private set; }
+
+        public long GetCurrentVersion()
+        {
+            return 1;
+        }
+
+        public void Invalidate()
+        {
+            InvalidateCount++;
         }
     }
 }

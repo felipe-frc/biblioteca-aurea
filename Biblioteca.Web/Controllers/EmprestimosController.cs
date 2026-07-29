@@ -17,6 +17,7 @@ namespace Biblioteca.Web.Controllers
     public class EmprestimosController : Controller
     {
         private readonly BibliotecaDbContext _context;
+        private readonly ICatalogoCacheVersionService _catalogoCacheVersionService;
         private readonly ILogger<EmprestimosController> _logger;
         private readonly IEmprestimoAppService _emprestimoAppService;
 
@@ -25,10 +26,12 @@ namespace Biblioteca.Web.Controllers
         /// </summary>
         public EmprestimosController(
             BibliotecaDbContext context,
+            ICatalogoCacheVersionService catalogoCacheVersionService,
             ILogger<EmprestimosController> logger,
             IEmprestimoAppService emprestimoAppService)
         {
             _context = context;
+            _catalogoCacheVersionService = catalogoCacheVersionService;
             _logger = logger;
             _emprestimoAppService = emprestimoAppService;
         }
@@ -167,6 +170,7 @@ namespace Biblioteca.Web.Controllers
                     model.LivroId!.Value,
                     model.UsuarioId!.Value,
                     model.DataPrevistaDevolucao!.Value);
+                _catalogoCacheVersionService.Invalidate();
 
                 TempData["Sucesso"] = Messages.EmprestimoAdicionado;
                 return RedirectToAction(nameof(Index));
@@ -209,6 +213,7 @@ namespace Biblioteca.Web.Controllers
             try
             {
                 _emprestimoAppService.Devolver(id);
+                _catalogoCacheVersionService.Invalidate();
 
                 TempData["Sucesso"] = Messages.EmprestimoDevolvidoComSucesso;
             }

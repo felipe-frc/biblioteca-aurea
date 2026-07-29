@@ -1,6 +1,7 @@
 using Biblioteca.Domain.Entities;
 using Biblioteca.Web.Controllers;
 using Biblioteca.Web.Data;
+using Biblioteca.Web.Services;
 using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -24,11 +25,25 @@ public class CatalogoControllerTests
     private static CatalogoController CriarController(BibliotecaDbContext context)
     {
         var cache = new MemoryCache(new MemoryCacheOptions());
+        var cacheVersionService = new CatalogoCacheVersionService(cache);
 
         return new CatalogoController(
             context,
             NullLogger<CatalogoController>.Instance,
-            cache);
+            cache,
+            cacheVersionService);
+    }
+
+    private static CatalogoController CriarController(
+        BibliotecaDbContext context,
+        MemoryCache cache,
+        ICatalogoCacheVersionService cacheVersionService)
+    {
+        return new CatalogoController(
+            context,
+            NullLogger<CatalogoController>.Instance,
+            cache,
+            cacheVersionService);
     }
 
     private static Livro CriarLivro(
@@ -564,5 +579,31 @@ public class CatalogoControllerTests
         Assert.Equal(1, model.CurrentPage);
         Assert.False(model.HasLivros);
         Assert.True(model.HasFiltros);
+    }
+
+    [Fact]
+    public void Index_AposInvalidacaoDoCache_DeveRetornarDadosAtualizados()
+    {
+        using var context = CriarContexto();
+        var cache = new MemoryCache(new MemoryCacheOptions());
+        var cacheVersionService = new CatalogoCacheVersionService(cache);
+        var controller = CriarController(context, cache, cacheVersionService);
+
+        context.Livros.Add(CriarLivro("Clean Code"));
+        context.SaveChanges();
+
+        var primeiroResultado = controller.Index();
+        var primeiroModel = ObterIndexViewModel(primeiroResultado);
+
+        Assert.Single(primeiroModel.Livros);
+
+        context.Livros.Add(CriarLivro("Refactoring"));
+        context.SaveChanges();
+        cacheVersionService.Invalidate();
+
+        var segundoResultado = controller.Index();
+        var segundoModel = ObterIndexViewModel(segundoResultado);
+
+        Assert.Equal(2, segundoModel.TotalLivros);
     }
 }
