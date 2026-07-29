@@ -2,6 +2,7 @@ using Biblioteca.Domain.Entities;
 using Biblioteca.Web.Constants;
 using Biblioteca.Web.Controllers;
 using Biblioteca.Web.Data;
+using Biblioteca.Web.Data.UnitOfWork;
 using Biblioteca.Web.Services;
 using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Http;
@@ -27,9 +28,10 @@ public class LivrosControllerTests
     private static LivrosController CriarController(BibliotecaDbContext context)
     {
         var cacheVersionService = new CatalogoCacheVersionServiceFake();
+        var livroAppService = new LivroAppService(new UnitOfWork(context), cacheVersionService);
         var controller = new LivrosController(
             context,
-            cacheVersionService,
+            livroAppService,
             NullLogger<LivrosController>.Instance);
 
         controller.TempData = new TempDataDictionary(
@@ -745,9 +747,10 @@ public class LivrosControllerTests
         BibliotecaDbContext context,
         ICatalogoCacheVersionService cacheVersionService)
     {
+        var livroAppService = new LivroAppService(new UnitOfWork(context), cacheVersionService);
         var controller = new LivrosController(
             context,
-            cacheVersionService,
+            livroAppService,
             NullLogger<LivrosController>.Instance);
 
         controller.TempData = new TempDataDictionary(

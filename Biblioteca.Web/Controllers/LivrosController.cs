@@ -17,7 +17,7 @@ namespace Biblioteca.Web.Controllers
     public class LivrosController : Controller
     {
         private readonly BibliotecaDbContext _context;
-        private readonly ICatalogoCacheVersionService _catalogoCacheVersionService;
+        private readonly ILivroAppService _livroAppService;
         private readonly ILogger<LivrosController> _logger;
 
         /// <summary>
@@ -25,11 +25,11 @@ namespace Biblioteca.Web.Controllers
         /// </summary>
         public LivrosController(
             BibliotecaDbContext context,
-            ICatalogoCacheVersionService catalogoCacheVersionService,
+            ILivroAppService livroAppService,
             ILogger<LivrosController> logger)
         {
             _context = context;
-            _catalogoCacheVersionService = catalogoCacheVersionService;
+            _livroAppService = livroAppService;
             _logger = logger;
         }
 
@@ -135,17 +135,13 @@ namespace Biblioteca.Web.Controllers
 
             try
             {
-                var livro = new Livro(
+                _livroAppService.Criar(
                     model.Titulo,
                     model.Autor,
                     model.Editora,
                     model.Edicao,
                     model.DataPublicacao!.Value,
                     model.NumeroPaginas!.Value);
-
-                _context.Livros.Add(livro);
-                _context.SaveChanges();
-                _catalogoCacheVersionService.Invalidate();
 
                 TempData["Sucesso"] = Messages.LivroAdicionado;
                 return RedirectToAction(nameof(Index));
@@ -213,12 +209,8 @@ namespace Biblioteca.Web.Controllers
 
             try
             {
-                var livro = _context.Livros.FirstOrDefault(l => l.Id == model.Id);
-
-                if (livro is null)
-                    return NotFound();
-
-                livro.AtualizarDados(
+                _livroAppService.Atualizar(
+                    model.Id,
                     model.Titulo,
                     model.Autor,
                     model.Editora,
@@ -226,11 +218,12 @@ namespace Biblioteca.Web.Controllers
                     model.DataPublicacao!.Value,
                     model.NumeroPaginas!.Value);
 
-                _context.SaveChanges();
-                _catalogoCacheVersionService.Invalidate();
-
                 TempData["Sucesso"] = Messages.LivroAtualizado;
                 return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex) when (ex.Message == Messages.ErroLivroNaoEncontrado)
+            {
+                return NotFound();
             }
             catch (ArgumentException ex)
             {
@@ -298,24 +291,18 @@ namespace Biblioteca.Web.Controllers
         {
             try
             {
-                var livro = _context.Livros.FirstOrDefault(l => l.Id == id);
-
-                if (livro is null)
-                    return NotFound();
-
-                bool temEmprestimoRelacionado = _context.Emprestimos.Any(e => e.LivroId == id);
-
-                if (temEmprestimoRelacionado)
-                {
-                    TempData["Erro"] = Messages.ErroLivroComEmprestimo;
-                    return RedirectToAction(nameof(Index));
-                }
-
-                _context.Livros.Remove(livro);
-                _context.SaveChanges();
-                _catalogoCacheVersionService.Invalidate();
+                _livroAppService.Remover(id);
 
                 TempData["Sucesso"] = Messages.LivroRemovido;
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex) when (ex.Message == Messages.ErroLivroNaoEncontrado)
+            {
+                return NotFound();
+            }
+            catch (InvalidOperationException ex) when (ex.Message == Messages.ErroLivroComEmprestimo)
+            {
+                TempData["Erro"] = Messages.ErroLivroComEmprestimo;
                 return RedirectToAction(nameof(Index));
             }
             catch (DbUpdateException ex)
