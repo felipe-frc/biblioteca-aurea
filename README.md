@@ -53,7 +53,9 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 - Validações de regras de negócio no domínio.
 - Entity Framework Core com migrations.
 - Azure SQL Server como banco de dados em produção.
-- Configuração segura de credenciais fora do repositório.
+- Fallback seguro para SQLite em desenvolvimento local quando nenhuma conexão real é configurada.
+- Autenticação administrativa com senha em hash, proteção contra tentativas abusivas e bootstrap inicial sem credenciais fixas no código.
+- Headers de segurança e desabilitação de cache para rotas administrativas e respostas autenticadas.
 - Arquivo `appsettings.example.json` como template de configuração local.
 - Testes unitários, testes de services, ViewModels, controllers e integração.
 - Pipeline automatizado de build, testes, cobertura e deploy.
@@ -158,6 +160,7 @@ Essas credenciais são usadas apenas para criar o primeiro administrador. Depois
 - ASP.NET Core MVC
 - Entity Framework Core
 - Azure SQL Server
+- SQLite
 - Cookie Authentication
 - Razor Views
 - Bootstrap
@@ -188,7 +191,7 @@ O projeto utiliza uma organização em camadas para separar responsabilidades, f
 biblioteca-aurea/
 │
 ├── Biblioteca/                    # Domínio e regras de negócio
-│   ├── Domain/Entities/           # Livro, Usuario, Emprestimo
+│   ├── Domain/Entities/           # Livro, Usuario, Emprestimo, AdminAccount
 │   ├── Domain/Enums/              # StatusEmprestimo
 │   └── Services/                  # Serviços e validações de domínio
 │
@@ -196,19 +199,20 @@ biblioteca-aurea/
 │   ├── Controllers/               # Controllers MVC
 │   ├── Views/                     # Razor Views
 │   ├── ViewModels/                # Modelos usados pelas telas
-│   ├── Data/                      # DbContext, migrations, repositories e Unit of Work
-│   ├── Services/                  # Serviços de aplicação
+│   ├── Data/                      # DbContext, migrations, repositories, factory e Unit of Work
+│   ├── Services/                  # Serviços de aplicação e segurança
 │   ├── Constants/                 # Mensagens centralizadas
 │   ├── Helpers/                   # Helpers da aplicação
+│   ├── Models/                    # Modelos auxiliares da aplicação
+│   ├── Properties/                # Perfis de execução local
 │   ├── wwwroot/                   # Arquivos estáticos
 │   ├── appsettings.json           # Configuração base
 │   ├── appsettings.example.json   # Template sem credenciais reais
 │   └── Program.cs                 # Configuração da aplicação e DI
 │
 ├── Biblioteca.Tests/              # Testes automatizados
-│   ├── Controllers/               # Testes de controllers MVC
-│   ├── Services/                  # Testes de services
-│   ├── ViewModels/                # Testes de validação
+│   ├── Controllers/               # Testes de controllers MVC e ViewModels
+│   ├── Services/                  # Testes de services e middlewares
 │   ├── Integration/               # Testes de integração
 │   ├── EmprestimoTests.cs
 │   ├── LivroTests.cs
@@ -316,7 +320,7 @@ Com isso, as listagens, dashboards e telas de confirmação passam a ter contrat
 - [Visual Studio 2022+](https://visualstudio.microsoft.com/) ou [VS Code](https://code.visualstudio.com/) com extensão C#
 - [Git](https://git-scm.com/)
 - Entity Framework Core CLI
-- Banco SQL Server ou Azure SQL Server configurado
+- SQL Server/Azure SQL Server **ou** execução local com SQLite automático em `Development`
 
 Caso ainda não tenha o EF CLI instalado:
 
@@ -367,11 +371,15 @@ BootstrapAdmin__Password
 
 Por segurança, a connection string real não fica salva no `appsettings.json` nem no `appsettings.example.json`.
 
+Se quiser usar SQL Server ou Azure SQL Server localmente:
+
 ```bash
 cd Biblioteca.Web
 dotnet user-secrets init
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "SUA_CONNECTION_STRING_DO_SQL_SERVER"
 ```
+
+Se você **não** configurar `ConnectionStrings:DefaultConnection` em desenvolvimento, a aplicação usará automaticamente um banco SQLite local para facilitar a execução.
 
 ---
 
@@ -399,9 +407,13 @@ BootstrapAdmin__Password
 
 ### 6. Aplique as migrations
 
+Se estiver usando SQL Server ou Azure SQL Server:
+
 ```bash
 dotnet ef database update --project Biblioteca.Web --startup-project Biblioteca.Web
 ```
+
+Se estiver usando o fallback SQLite local em `Development`, a aplicação cria o banco automaticamente no startup e esse passo pode ser ignorado.
 
 ---
 
@@ -440,7 +452,7 @@ dotnet test Biblioteca.sln --collect:"XPlat Code Coverage" --results-directory .
 
 ## ✅ Qualidade e Testes
 
-O projeto possui testes automatizados cobrindo regras de domínio, validações, services, ViewModels, controllers e fluxos de integração.
+O projeto possui testes automatizados cobrindo regras de domínio, validações, services, ViewModels, controllers, middleware de segurança e fluxos de integração.
 
 A pipeline de CI executa:
 
@@ -502,24 +514,24 @@ O Bootstrap foi utilizado para acelerar a construção da interface e manter o f
 
 ## 🧾 Releases
 
-| Versão                                                                       | Destaque                                                                        |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [v3.7.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.7.0) | ViewModels tipados, remoção de ViewBag e refinamento arquitetural das telas MVC |
-| [v3.6.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.1) | Template de configuração e documentação de ambiente                             |
-| [v3.6.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.0) | Cobertura de testes, Codecov e qualidade da suíte automatizada                  |
-| [v3.5.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.5.0) | Paginação no catálogo, CI/CD refinado e padronização de mensagens               |
-| [v3.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.4.0) | Testes ampliados e melhoria no domínio de empréstimos                           |
-| [v3.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.3.0) | Expansão da cobertura de testes                                                 |
-| [v3.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.2.0) | Prazo previsto e empréstimos em atraso                                          |
-| [v3.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.1.0) | Dashboard administrativo                                                        |
-| [v3.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.0.0) | Catálogo público e área administrativa com login                                |
-| [v2.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.4.0) | Dados bibliográficos dos livros                                                 |
-| [v2.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.3.0) | Deploy no Azure App Service                                                     |
-| [v2.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.2.0) | Migração para Azure SQL Server                                                  |
-| [v2.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.1.0) | Arquitetura em camadas e documentação técnica                                   |
-| [v2.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.0.0) | CRUD MVC completo                                                               |
-| [v1.0.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.1) | Testes automatizados                                                            |
-| [v1.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.0) | Primeira versão console em memória                                              |
+| Versão                                                                       | Destaque                                                                          |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [v3.7.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.7.0) | ViewModels tipados, remoção de ViewBag e refinamento arquitetural das telas MVC   |
+| [v3.6.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.1) | Template de configuração e documentação de ambiente                               |
+| [v3.6.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.0) | Cobertura de testes, Codecov e qualidade da suíte automatizada                    |
+| [v3.5.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.5.0) | Paginação no catálogo, CI/CD refinado e padronização de mensagens                 |
+| [v3.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.4.0) | Testes ampliados e melhoria no domínio de empréstimos                             |
+| [v3.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.3.0) | Expansão da cobertura de testes                                                   |
+| [v3.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.2.0) | Prazo previsto e empréstimos em atraso                                            |
+| [v3.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.1.0) | Dashboard administrativo                                                          |
+| [v3.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.0.0) | Catálogo público e área administrativa com login                                  |
+| [v2.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.4.0) | Dados bibliográficos dos livros                                                   |
+| [v2.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.3.0) | Deploy no Azure App Service                                                       |
+| [v2.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.2.0) | Migração para Azure SQL Server                                                    |
+| [v2.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.1.0) | Arquitetura em camadas e documentação técnica                                     |
+| [v2.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.0.0) | CRUD MVC completo                                                                 |
+| [v1.0.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.1) | Testes automatizados                                                              |
+| [v1.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.0) | Primeira versão console em memória                                                |
 
 ---
 
