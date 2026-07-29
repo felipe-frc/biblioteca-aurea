@@ -17,11 +17,11 @@ public class AdminLoginProtectionServiceTests
     }
 
     [Fact]
-    public void RegisterFailedAttempt_DeveBloquearAposQuintaTentativa()
+    public void RegisterFailedAttempt_DeveBloquearAposTerceiraTentativa()
     {
         var service = CriarService();
 
-        for (var i = 0; i < 4; i++)
+        for (var i = 0; i < 2; i++)
         {
             service.RegisterFailedAttempt("127.0.0.1");
         }
@@ -38,7 +38,7 @@ public class AdminLoginProtectionServiceTests
     {
         var service = CriarService();
 
-        for (var i = 0; i < 5; i++)
+        for (var i = 0; i < 3; i++)
         {
             service.RegisterFailedAttempt("127.0.0.1");
         }

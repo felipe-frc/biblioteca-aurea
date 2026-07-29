@@ -4,7 +4,7 @@ namespace Biblioteca.Web.Services
 {
     public class AdminLoginProtectionService : IAdminLoginProtectionService
     {
-        private const int MaxTentativasFalhas = 5;
+        private const int MaxTentativasFalhas = 3;
         private static readonly TimeSpan JanelaBloqueio = TimeSpan.FromMinutes(15);
 
         private readonly IMemoryCache _cache;
