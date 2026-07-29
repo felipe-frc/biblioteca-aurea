@@ -13,6 +13,8 @@ namespace Biblioteca.Web.Constants
         public const string ErroCredenciaisAdminNaoConfiguradas = "Credenciais administrativas não configuradas.";
         public const string ErroCredenciaisInvalidas = "Usuário ou senha inválidos.";
 
+        public const string ErroMuitasTentativasLogin = "Muitas tentativas de login. Tente novamente em alguns minutos.";
+
         // ============================================
         // DASHBOARD - ERRO
         // ============================================

@@ -3,6 +3,7 @@ using Biblioteca.Web.Data.Repositories;
 using Biblioteca.Web.Data.UnitOfWork;
 using Biblioteca.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Serilog;
@@ -32,6 +33,11 @@ try
             options.LoginPath = "/admin/login";
             options.LogoutPath = "/admin/logout";
             options.AccessDeniedPath = "/admin/login";
+            options.Cookie.Name = "__Host-BibliotecaAurea.Auth";
+            options.Cookie.HttpOnly = true;
+            options.Cookie.SameSite = SameSiteMode.Lax;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            options.Cookie.IsEssential = true;
             options.ExpireTimeSpan = TimeSpan.FromHours(8);
             options.SlidingExpiration = true;
         });
@@ -74,6 +80,7 @@ try
 
     builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+    builder.Services.AddSingleton<IAdminLoginProtectionService, AdminLoginProtectionService>();
     builder.Services.AddScoped<IEmprestimoAppService, EmprestimoAppService>();
 
     var app = builder.Build();

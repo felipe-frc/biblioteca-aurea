@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Biblioteca.Web.Constants;
+using Biblioteca.Web.Services;
 using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -8,20 +9,25 @@ using Microsoft.AspNetCore.Mvc;
 namespace Biblioteca.Web.Controllers
 {
     /// <summary>
-    /// Controller responsável pela autenticação administrativa do sistema.
+    /// Controller responsavel pela autenticacao administrativa do sistema.
     /// </summary>
     [Route("admin")]
     public class AdminController : Controller
     {
         private readonly IConfiguration _configuration;
+        private readonly IAdminLoginProtectionService _loginProtectionService;
         private readonly ILogger<AdminController> _logger;
 
         /// <summary>
-        /// Inicializa uma nova instância do controller administrativo.
+        /// Inicializa uma nova instancia do controller administrativo.
         /// </summary>
-        public AdminController(IConfiguration configuration, ILogger<AdminController> logger)
+        public AdminController(
+            IConfiguration configuration,
+            IAdminLoginProtectionService loginProtectionService,
+            ILogger<AdminController> logger)
         {
             _configuration = configuration;
+            _loginProtectionService = loginProtectionService;
             _logger = logger;
         }
 
@@ -39,7 +45,7 @@ namespace Biblioteca.Web.Controllers
         }
 
         /// <summary>
-        /// Processa a autenticação do administrador.
+        /// Processa a autenticacao do administrador.
         /// </summary>
         [HttpPost("login")]
         [ValidateAntiForgeryToken]
@@ -50,12 +56,23 @@ namespace Biblioteca.Web.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
+            var identificadorOrigem = ObterIdentificadorOrigem();
+
+            if (_loginProtectionService.IsBlocked(identificadorOrigem))
+            {
+                _logger.LogWarning(
+                    "Login administrativo bloqueado temporariamente para a origem {Origem}.",
+                    identificadorOrigem);
+                ModelState.AddModelError(string.Empty, Messages.ErroMuitasTentativasLogin);
+                return View(model);
+            }
+
             var adminUser = _configuration["AdminCredentials:Username"];
             var adminPassword = _configuration["AdminCredentials:Password"];
 
             if (string.IsNullOrWhiteSpace(adminUser) || string.IsNullOrWhiteSpace(adminPassword))
             {
-                _logger.LogError("Credenciais administrativas não configuradas.");
+                _logger.LogError("Credenciais administrativas nao configuradas.");
                 ModelState.AddModelError(string.Empty, Messages.ErroCredenciaisAdminNaoConfiguradas);
                 return View(model);
             }
@@ -66,10 +83,13 @@ namespace Biblioteca.Web.Controllers
 
             if (!credenciaisValidas)
             {
-                _logger.LogWarning("Tentativa de login administrativo inválida para o usuário {Usuario}.", model.Usuario);
+                _loginProtectionService.RegisterFailedAttempt(identificadorOrigem);
+                _logger.LogWarning("Tentativa de login administrativo invalida para o usuario {Usuario}.", model.Usuario);
                 ModelState.AddModelError(string.Empty, Messages.ErroCredenciaisInvalidas);
                 return View(model);
             }
+
+            _loginProtectionService.Reset(identificadorOrigem);
 
             var claims = new List<Claim>
             {
@@ -91,7 +111,7 @@ namespace Biblioteca.Web.Controllers
                 principal,
                 propriedades);
 
-            _logger.LogInformation("Login administrativo realizado com sucesso para o usuário {Usuario}.", model.Usuario);
+            _logger.LogInformation("Login administrativo realizado com sucesso para o usuario {Usuario}.", model.Usuario);
 
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return Redirect(returnUrl);
@@ -110,6 +130,11 @@ namespace Biblioteca.Web.Controllers
 
             TempData["Sucesso"] = Messages.LogoutRealizado;
             return RedirectToAction(nameof(Login));
+        }
+
+        private string ObterIdentificadorOrigem()
+        {
+            return HttpContext.Connection.RemoteIpAddress?.ToString() ?? "desconhecido";
         }
     }
 }

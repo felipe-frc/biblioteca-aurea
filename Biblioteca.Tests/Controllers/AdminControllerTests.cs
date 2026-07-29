@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Biblioteca.Web.Constants;
 using Biblioteca.Web.Controllers;
+using Biblioteca.Web.Services;
 using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -20,9 +21,11 @@ public class AdminControllerTests
     private static AdminController CriarController(
         IConfiguration? configuration = null,
         AuthenticationServiceFake? authenticationService = null,
+        AdminLoginProtectionServiceFake? loginProtectionService = null,
         ClaimsPrincipal? user = null)
     {
         authenticationService ??= new AuthenticationServiceFake();
+        loginProtectionService ??= new AdminLoginProtectionServiceFake();
 
         var services = new ServiceCollection()
             .AddSingleton<IAuthenticationService>(authenticationService)
@@ -34,8 +37,11 @@ public class AdminControllerTests
             User = user ?? new ClaimsPrincipal(new ClaimsIdentity())
         };
 
+        httpContext.Connection.RemoteIpAddress = System.Net.IPAddress.Loopback;
+
         var controller = new AdminController(
             configuration ?? CriarConfiguracao("admin", "123456"),
+            loginProtectionService,
             NullLogger<AdminController>.Instance)
         {
             ControllerContext = new ControllerContext
@@ -81,10 +87,6 @@ public class AdminControllerTests
         };
     }
 
-    // =========================================================
-    // Login GET
-    // =========================================================
-
     [Fact]
     public void Login_Get_UsuarioNaoAutenticado_DeveRetornarViewComModel()
     {
@@ -120,17 +122,13 @@ public class AdminControllerTests
         Assert.Equal("Dashboard", redirectResult.ControllerName);
     }
 
-    // =========================================================
-    // Login POST
-    // =========================================================
-
     [Fact]
     public async Task Login_Post_ComModelStateInvalido_DeveRetornarViewComMesmoModel()
     {
         var controller = CriarController();
         var model = CriarLoginViewModel();
 
-        controller.ModelState.AddModelError(nameof(model.Usuario), "O usuário é obrigatório.");
+        controller.ModelState.AddModelError(nameof(model.Usuario), "O usuario e obrigatorio.");
 
         var result = await controller.Login(model, "/Dashboard");
 
@@ -194,9 +192,10 @@ public class AdminControllerTests
     }
 
     [Fact]
-    public async Task Login_Post_ComCredenciaisInvalidas_DeveAdicionarErroGeral()
+    public async Task Login_Post_ComCredenciaisInvalidas_DeveAdicionarErroGeralERegistrarFalha()
     {
-        var controller = CriarController();
+        var loginProtectionService = new AdminLoginProtectionServiceFake();
+        var controller = CriarController(loginProtectionService: loginProtectionService);
         var model = CriarLoginViewModel(usuario: "admin", senha: "senha-errada");
 
         var result = await controller.Login(model);
@@ -205,9 +204,37 @@ public class AdminControllerTests
 
         Assert.Same(model, viewResult.Model);
         Assert.True(controller.ModelState.ContainsKey(string.Empty));
+        Assert.Equal(1, loginProtectionService.FailedAttemptCount);
         Assert.Contains(
             controller.ModelState[string.Empty]!.Errors,
             error => error.ErrorMessage == Messages.ErroCredenciaisInvalidas);
+    }
+
+    [Fact]
+    public async Task Login_Post_ComOrigemBloqueada_DeveRetornarErroSemAutenticar()
+    {
+        var authenticationService = new AuthenticationServiceFake();
+        var loginProtectionService = new AdminLoginProtectionServiceFake
+        {
+            IsBlockedResult = true
+        };
+
+        var controller = CriarController(
+            authenticationService: authenticationService,
+            loginProtectionService: loginProtectionService);
+
+        var model = CriarLoginViewModel();
+
+        var result = await controller.Login(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.False(authenticationService.SignInChamado);
+        Assert.Equal(0, loginProtectionService.FailedAttemptCount);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            error => error.ErrorMessage == Messages.ErroMuitasTentativasLogin);
     }
 
     [Fact]
@@ -230,7 +257,10 @@ public class AdminControllerTests
     public async Task Login_Post_ComCredenciaisValidas_DeveAutenticarERedirecionarParaDashboard()
     {
         var authenticationService = new AuthenticationServiceFake();
-        var controller = CriarController(authenticationService: authenticationService);
+        var loginProtectionService = new AdminLoginProtectionServiceFake();
+        var controller = CriarController(
+            authenticationService: authenticationService,
+            loginProtectionService: loginProtectionService);
         var model = CriarLoginViewModel(usuario: "admin", senha: "123456", lembrarMe: true);
 
         var result = await controller.Login(model);
@@ -248,6 +278,7 @@ public class AdminControllerTests
         Assert.Equal("admin", authenticationService.SignInPrincipal!.Identity!.Name);
         Assert.True(authenticationService.SignInProperties!.IsPersistent);
         Assert.True(authenticationService.SignInProperties.ExpiresUtc > DateTimeOffset.UtcNow);
+        Assert.Equal(1, loginProtectionService.ResetCount);
 
         Assert.Contains(
             authenticationService.SignInPrincipal.Claims,
@@ -299,10 +330,6 @@ public class AdminControllerTests
         Assert.False(authenticationService.SignInProperties!.IsPersistent);
     }
 
-    // =========================================================
-    // Logout
-    // =========================================================
-
     [Fact]
     public async Task Logout_DeveDesautenticarUsuarioERedirecionarParaLogin()
     {
@@ -319,10 +346,6 @@ public class AdminControllerTests
         Assert.Equal(CookieAuthenticationDefaults.AuthenticationScheme, authenticationService.SignOutScheme);
         Assert.Equal(Messages.LogoutRealizado, controller.TempData["Sucesso"]);
     }
-
-    // =========================================================
-    // Fakes
-    // =========================================================
 
     private sealed class AuthenticationServiceFake : IAuthenticationService
     {
@@ -372,6 +395,28 @@ public class AdminControllerTests
             SignOutScheme = scheme;
 
             return Task.CompletedTask;
+        }
+    }
+
+    private sealed class AdminLoginProtectionServiceFake : IAdminLoginProtectionService
+    {
+        public bool IsBlockedResult { get; set; }
+        public int FailedAttemptCount { get; private set; }
+        public int ResetCount { get; private set; }
+
+        public bool IsBlocked(string identificadorOrigem)
+        {
+            return IsBlockedResult;
+        }
+
+        public void RegisterFailedAttempt(string identificadorOrigem)
+        {
+            FailedAttemptCount++;
+        }
+
+        public void Reset(string identificadorOrigem)
+        {
+            ResetCount++;
         }
     }
 
