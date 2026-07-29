@@ -1,5 +1,9 @@
+using Biblioteca.Web.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
 
 namespace Biblioteca.Web.Data
 {
@@ -8,15 +12,20 @@ namespace Biblioteca.Web.Data
         public BibliotecaDbContext CreateDbContext(string[] args)
         {
             var optionsBuilder = new DbContextOptionsBuilder<BibliotecaDbContext>();
-            var connectionString =
-                Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection") ??
-                "Server=(localdb)\\MSSQLLocalDB;Database=BibliotecaAureaDesignTime;Trusted_Connection=True;TrustServerCertificate=True;";
+            var contentRootPath = Directory.GetCurrentDirectory();
 
-            var usarSqlite =
-                connectionString.Contains(".db", StringComparison.OrdinalIgnoreCase) ||
-                connectionString.StartsWith("Data Source=", StringComparison.OrdinalIgnoreCase);
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(contentRootPath)
+                .AddJsonFile("appsettings.json", optional: true)
+                .AddJsonFile("appsettings.Development.json", optional: true)
+                .AddEnvironmentVariables()
+                .Build();
 
-            if (usarSqlite)
+            var environment = new DesignTimeHostEnvironment(contentRootPath);
+            var databaseConnection = DatabaseConnectionResolver.Resolve(configuration, environment);
+            var connectionString = databaseConnection.ConnectionString;
+
+            if (databaseConnection.UseSqlite)
             {
                 optionsBuilder.UseSqlite(connectionString);
             }
@@ -26,6 +35,25 @@ namespace Biblioteca.Web.Data
             }
 
             return new BibliotecaDbContext(optionsBuilder.Options);
+        }
+
+        private sealed class DesignTimeHostEnvironment : IHostEnvironment
+        {
+            public DesignTimeHostEnvironment(string contentRootPath)
+            {
+                EnvironmentName = Environments.Development;
+                ApplicationName = typeof(BibliotecaDbContextFactory).Assembly.GetName().Name ?? "Biblioteca.Web";
+                ContentRootPath = contentRootPath;
+                ContentRootFileProvider = new PhysicalFileProvider(contentRootPath);
+            }
+
+            public string EnvironmentName { get; set; }
+
+            public string ApplicationName { get; set; }
+
+            public string ContentRootPath { get; set; }
+
+            public IFileProvider ContentRootFileProvider { get; set; }
         }
     }
 }

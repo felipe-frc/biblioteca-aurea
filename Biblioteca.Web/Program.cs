@@ -3,8 +3,8 @@ using Biblioteca.Web.Data.Repositories;
 using Biblioteca.Web.Data.UnitOfWork;
 using Biblioteca.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Serilog;
@@ -25,7 +25,6 @@ try
         .Enrich.FromLogContext());
 
     builder.Services.AddControllersWithViews();
-
     builder.Services.AddMemoryCache();
 
     builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -37,7 +36,9 @@ try
             options.Cookie.Name = "__Host-BibliotecaAurea.Auth";
             options.Cookie.HttpOnly = true;
             options.Cookie.SameSite = SameSiteMode.Lax;
-            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+                ? CookieSecurePolicy.SameAsRequest
+                : CookieSecurePolicy.Always;
             options.Cookie.IsEssential = true;
             options.ExpireTimeSpan = TimeSpan.FromHours(8);
             options.SlidingExpiration = true;
@@ -45,17 +46,16 @@ try
 
     builder.Services.AddAuthorization();
 
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    var databaseConnection = DatabaseConnectionResolver.Resolve(builder.Configuration, builder.Environment);
+    var connectionString = databaseConnection.ConnectionString;
+    var usarSqlite = databaseConnection.UseSqlite;
 
-    if (string.IsNullOrWhiteSpace(connectionString))
+    if (builder.Environment.IsDevelopment() && usarSqlite)
     {
-        throw new InvalidOperationException(
-            "A connection string 'DefaultConnection' não foi encontrada. Configure em appsettings.json, appsettings.Development.json ou User Secrets.");
+        Log.Warning(
+            "Connection string real não configurada. Usando SQLite local em {DatabasePath} apenas para desenvolvimento.",
+            connectionString.Replace("Data Source=", string.Empty, StringComparison.OrdinalIgnoreCase));
     }
-
-    var usarSqlite =
-        connectionString.Contains(".db", StringComparison.OrdinalIgnoreCase) ||
-        connectionString.StartsWith("Data Source=", StringComparison.OrdinalIgnoreCase);
 
     builder.Services.AddDbContext<BibliotecaDbContext>(options =>
     {
@@ -95,7 +95,6 @@ try
     {
         using var scope = app.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<BibliotecaDbContext>();
-
         context.Database.EnsureCreated();
     }
 
@@ -118,9 +117,7 @@ try
     });
 
     app.UseStaticFiles();
-
     app.UseRouting();
-
     app.UseAuthentication();
     app.UseAuthorization();
 
@@ -132,7 +129,6 @@ try
 }
 catch (HostAbortedException)
 {
-    
 }
 catch (Exception ex)
 {
