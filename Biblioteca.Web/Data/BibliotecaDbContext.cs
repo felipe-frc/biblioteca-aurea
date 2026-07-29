@@ -13,6 +13,7 @@ namespace Biblioteca.Web.Data
         public DbSet<Livro> Livros => Set<Livro>();
         public DbSet<Usuario> Usuarios => Set<Usuario>();
         public DbSet<Emprestimo> Emprestimos => Set<Emprestimo>();
+        public DbSet<AdminAccount> AdminAccounts => Set<AdminAccount>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -21,6 +22,7 @@ namespace Biblioteca.Web.Data
             ConfigurarLivro(modelBuilder);
             ConfigurarUsuario(modelBuilder);
             ConfigurarEmprestimo(modelBuilder);
+            ConfigurarAdminAccount(modelBuilder);
         }
 
         private static void ConfigurarLivro(ModelBuilder modelBuilder)
@@ -165,6 +167,49 @@ namespace Biblioteca.Web.Data
 
                 entity.HasIndex(e => e.DataPrevistaDevolucao)
                     .HasDatabaseName("IX_Emprestimos_DataPrevistaDevolucao");
+            });
+        }
+
+        private static void ConfigurarAdminAccount(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<AdminAccount>(entity =>
+            {
+                entity.ToTable("AdminAccounts");
+
+                entity.HasKey(a => a.Id);
+
+                entity.Property(a => a.Id)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(a => a.Username)
+                    .IsRequired()
+                    .HasColumnType("nvarchar(64)")
+                    .HasMaxLength(AdminAccount.UsernameMaxLength);
+
+                entity.Property(a => a.NormalizedUsername)
+                    .IsRequired()
+                    .HasColumnType("nvarchar(64)")
+                    .HasMaxLength(AdminAccount.UsernameMaxLength);
+
+                entity.Property(a => a.PasswordHash)
+                    .IsRequired()
+                    .HasColumnType("nvarchar(512)")
+                    .HasMaxLength(AdminAccount.PasswordHashMaxLength);
+
+                entity.Property(a => a.IsActive)
+                    .IsRequired()
+                    .HasColumnType("bit");
+
+                entity.Property(a => a.CreatedAtUtc)
+                    .IsRequired()
+                    .HasColumnType("datetime2");
+
+                entity.Property(a => a.LastLoginAtUtc)
+                    .HasColumnType("datetime2");
+
+                entity.HasIndex(a => a.NormalizedUsername)
+                    .IsUnique()
+                    .HasDatabaseName("IX_AdminAccounts_NormalizedUsername");
             });
         }
     }

@@ -14,7 +14,7 @@ namespace Biblioteca.Web.Controllers
     [Route("admin")]
     public class AdminController : Controller
     {
-        private readonly IConfiguration _configuration;
+        private readonly IAdminAuthService _adminAuthService;
         private readonly IAdminLoginProtectionService _loginProtectionService;
         private readonly ILogger<AdminController> _logger;
 
@@ -22,11 +22,11 @@ namespace Biblioteca.Web.Controllers
         /// Inicializa uma nova instancia do controller administrativo.
         /// </summary>
         public AdminController(
-            IConfiguration configuration,
+            IAdminAuthService adminAuthService,
             IAdminLoginProtectionService loginProtectionService,
             ILogger<AdminController> logger)
         {
-            _configuration = configuration;
+            _adminAuthService = adminAuthService;
             _loginProtectionService = loginProtectionService;
             _logger = logger;
         }
@@ -67,33 +67,31 @@ namespace Biblioteca.Web.Controllers
                 return View(model);
             }
 
-            var adminUser = _configuration["AdminCredentials:Username"];
-            var adminPassword = _configuration["AdminCredentials:Password"];
+            var authenticationResult = _adminAuthService.Authenticate(model.Usuario, model.Senha);
 
-            if (string.IsNullOrWhiteSpace(adminUser) || string.IsNullOrWhiteSpace(adminPassword))
+            if (authenticationResult.Status == AdminAuthenticationStatus.NotProvisioned)
             {
-                _logger.LogError("Credenciais administrativas nao configuradas.");
+                _logger.LogError("Nenhuma conta administrativa foi provisionada.");
                 ModelState.AddModelError(string.Empty, Messages.ErroCredenciaisAdminNaoConfiguradas);
                 return View(model);
             }
 
-            bool credenciaisValidas =
-                string.Equals(model.Usuario, adminUser, StringComparison.Ordinal) &&
-                string.Equals(model.Senha, adminPassword, StringComparison.Ordinal);
-
-            if (!credenciaisValidas)
+            if (!authenticationResult.Succeeded)
             {
                 _loginProtectionService.RegisterFailedAttempt(identificadorOrigem);
-                _logger.LogWarning("Tentativa de login administrativo invalida para o usuario {Usuario}.", model.Usuario);
+                _logger.LogWarning(
+                    "Tentativa de login administrativo invalida para a origem {Origem}.",
+                    identificadorOrigem);
                 ModelState.AddModelError(string.Empty, Messages.ErroCredenciaisInvalidas);
                 return View(model);
             }
 
             _loginProtectionService.Reset(identificadorOrigem);
+            var adminAccount = authenticationResult.Account!;
 
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Name, model.Usuario),
+                new Claim(ClaimTypes.Name, adminAccount.Username),
                 new Claim(ClaimTypes.Role, "Administrador")
             };
 
@@ -111,7 +109,9 @@ namespace Biblioteca.Web.Controllers
                 principal,
                 propriedades);
 
-            _logger.LogInformation("Login administrativo realizado com sucesso para o usuario {Usuario}.", model.Usuario);
+            _logger.LogInformation(
+                "Login administrativo realizado com sucesso para a conta {Username}.",
+                adminAccount.Username);
 
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return Redirect(returnUrl);

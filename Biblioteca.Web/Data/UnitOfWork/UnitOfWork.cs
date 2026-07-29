@@ -13,6 +13,7 @@ namespace Biblioteca.Web.Data.UnitOfWork
             Livros = new Repository<Livro>(_context);
             Usuarios = new Repository<Usuario>(_context);
             Emprestimos = new Repository<Emprestimo>(_context);
+            AdminAccounts = new Repository<AdminAccount>(_context);
         }
 
         public IRepository<Livro> Livros { get; }
@@ -20,6 +21,8 @@ namespace Biblioteca.Web.Data.UnitOfWork
         public IRepository<Usuario> Usuarios { get; }
 
         public IRepository<Emprestimo> Emprestimos { get; }
+
+        public IRepository<AdminAccount> AdminAccounts { get; }
 
         public int SaveChanges()
         {

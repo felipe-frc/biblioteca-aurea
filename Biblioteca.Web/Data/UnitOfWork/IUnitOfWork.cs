@@ -11,6 +11,8 @@ namespace Biblioteca.Web.Data.UnitOfWork
 
         IRepository<Emprestimo> Emprestimos { get; }
 
+        IRepository<AdminAccount> AdminAccounts { get; }
+
         int SaveChanges();
     }
 }

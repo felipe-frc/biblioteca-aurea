@@ -3,6 +3,7 @@ using Biblioteca.Web.Data.Repositories;
 using Biblioteca.Web.Data.UnitOfWork;
 using Biblioteca.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
@@ -80,8 +81,11 @@ try
 
     builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+    builder.Services.AddScoped<IPasswordHasher<Biblioteca.Domain.Entities.AdminAccount>, PasswordHasher<Biblioteca.Domain.Entities.AdminAccount>>();
     builder.Services.AddSingleton<IAdminLoginProtectionService, AdminLoginProtectionService>();
     builder.Services.AddSingleton<ICatalogoCacheVersionService, CatalogoCacheVersionService>();
+    builder.Services.AddScoped<IAdminAuthService, AdminAuthService>();
+    builder.Services.AddScoped<IAdminBootstrapService, AdminBootstrapService>();
     builder.Services.AddScoped<ILivroAppService, LivroAppService>();
     builder.Services.AddScoped<IEmprestimoAppService, EmprestimoAppService>();
 
@@ -93,6 +97,12 @@ try
         var context = scope.ServiceProvider.GetRequiredService<BibliotecaDbContext>();
 
         context.Database.EnsureCreated();
+    }
+
+    using (var scope = app.Services.CreateScope())
+    {
+        var adminBootstrapService = scope.ServiceProvider.GetRequiredService<IAdminBootstrapService>();
+        adminBootstrapService.EnsureSeeded();
     }
 
     if (!app.Environment.IsDevelopment())

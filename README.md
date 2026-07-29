@@ -131,19 +131,21 @@ Por segurança, as credenciais reais do ambiente publicado no Azure **não são 
 
 Para avaliação técnica, o projeto pode ser executado localmente com credenciais configuradas por **User Secrets**, conforme a seção [Como Executar](#️-como-executar).
 
-As chaves utilizadas são:
+As chaves utilizadas para o bootstrap do primeiro administrador são:
 
 ```txt
-AdminCredentials:Username
-AdminCredentials:Password
+BootstrapAdmin:Username
+BootstrapAdmin:Password
 ```
 
-No Azure App Service, as mesmas credenciais devem ser configuradas como variáveis de ambiente:
+No Azure App Service, as mesmas chaves devem ser configuradas como variáveis de ambiente:
 
 ```txt
-AdminCredentials__Username
-AdminCredentials__Password
+BootstrapAdmin__Username
+BootstrapAdmin__Password
 ```
+
+Essas credenciais são usadas apenas para criar o primeiro administrador. Depois do provisionamento inicial, a conta passa a ficar persistida no banco com senha protegida por hash.
 
 ---
 
@@ -355,8 +357,8 @@ Ele indica quais chaves precisam existir para a aplicação funcionar localmente
 
 ```txt
 ConnectionStrings__DefaultConnection
-AdminCredentials__Username
-AdminCredentials__Password
+BootstrapAdmin__Username
+BootstrapAdmin__Password
 ```
 
 ---
@@ -373,20 +375,24 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "SUA_CONNECTION_ST
 
 ---
 
-### 5. Configure as credenciais administrativas com User Secrets
+### 5. Configure o bootstrap do primeiro administrador com User Secrets
 
-As credenciais do administrador também não ficam no repositório. O arquivo `appsettings.example.json` usa a mesma seção `AdminCredentials` que a aplicação lê em tempo de execução, mas com valores de exemplo.
+As credenciais do bootstrap também não ficam no repositório. O arquivo `appsettings.example.json` usa a seção `BootstrapAdmin` apenas como referência e a aplicação só a utiliza quando ainda não existe nenhuma conta administrativa no banco.
 
 ```bash
-dotnet user-secrets set "AdminCredentials:Username" "admin"
-dotnet user-secrets set "AdminCredentials:Password" "SUA_SENHA_ADMINISTRATIVA"
+dotnet user-secrets set "BootstrapAdmin:Username" "admin"
+dotnet user-secrets set "BootstrapAdmin:Password" "UmaSenhaForte@123"
 ```
 
-No Azure App Service, configure as credenciais nas variáveis de ambiente usando:
+Use uma senha forte com pelo menos 12 caracteres, letra maiúscula, letra minúscula, número e caractere especial.
+
+Depois do primeiro login administrativo, recomenda-se remover essas chaves do ambiente para reduzir a superfície de exposição.
+
+No Azure App Service, configure as chaves nas variáveis de ambiente usando:
 
 ```txt
-AdminCredentials__Username
-AdminCredentials__Password
+BootstrapAdmin__Username
+BootstrapAdmin__Password
 ```
 
 ---
@@ -468,7 +474,7 @@ Visitantes podem consultar o acervo sem login, enquanto operações de gerenciam
 
 ### Autenticação por cookie
 
-A autenticação por cookie foi escolhida por ser adequada para aplicações MVC tradicionais. As credenciais administrativas são configuradas fora do repositório por User Secrets no ambiente local e por variáveis de ambiente no Azure.
+A autenticação por cookie foi escolhida por ser adequada para aplicações MVC tradicionais. A conta administrativa inicial é provisionada fora do repositório por User Secrets no ambiente local e por variáveis de ambiente no Azure. Depois disso, a senha passa a ser armazenada no banco apenas em formato de hash.
 
 ### Regras de empréstimo no domínio
 
