@@ -363,7 +363,7 @@ AdminCredentials__Password
 
 ### 4. Configure a connection string com User Secrets
 
-Por segurança, a connection string real não fica salva no `appsettings.json`.
+Por segurança, a connection string real não fica salva no `appsettings.json` nem no `appsettings.example.json`.
 
 ```bash
 cd Biblioteca.Web
@@ -375,7 +375,7 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "SUA_CONNECTION_ST
 
 ### 5. Configure as credenciais administrativas com User Secrets
 
-As credenciais do administrador também não ficam no repositório.
+As credenciais do administrador também não ficam no repositório. O arquivo `appsettings.example.json` usa a mesma seção `AdminCredentials` que a aplicação lê em tempo de execução, mas com valores de exemplo.
 
 ```bash
 dotnet user-secrets set "AdminCredentials:Username" "admin"
