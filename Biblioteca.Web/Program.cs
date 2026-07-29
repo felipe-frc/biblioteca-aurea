@@ -19,6 +19,11 @@ try
 
     var builder = WebApplication.CreateBuilder(args);
 
+    builder.WebHost.ConfigureKestrel(options =>
+    {
+        options.AddServerHeader = false;
+    });
+
     builder.Host.UseSerilog((context, services, loggerConfiguration) => loggerConfiguration
         .ReadFrom.Configuration(context.Configuration)
         .ReadFrom.Services(services)
@@ -116,6 +121,7 @@ try
         options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} respondeu {StatusCode} em {Elapsed:0.0000} ms";
     });
 
+    app.UseMiddleware<SecurityHeadersMiddleware>();
     app.UseStaticFiles();
     app.UseRouting();
     app.UseAuthentication();
