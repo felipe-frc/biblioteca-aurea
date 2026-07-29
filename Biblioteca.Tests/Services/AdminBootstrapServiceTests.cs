@@ -117,4 +117,40 @@ public class AdminBootstrapServiceTests
         Assert.Contains("BootstrapAdmin:Password", exception.Message);
         Assert.Empty(context.AdminAccounts);
     }
+
+    [Fact]
+    public void EnsureSeeded_ComResetExistingPassword_DeveAtualizarHashDoAdminExistente()
+    {
+        using var context = CriarContexto();
+        var hasher = new PasswordHasher<AdminAccount>();
+        var admin = new AdminAccount("admin", "placeholder");
+        admin.AtualizarSenhaHash(hasher.HashPassword(admin, "Admin@123456"));
+        var hashAntigo = admin.PasswordHash;
+
+        context.AdminAccounts.Add(admin);
+        context.SaveChanges();
+
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["BootstrapAdmin:Username"] = "admin",
+                ["BootstrapAdmin:Password"] = "Admin@20102021",
+                ["BootstrapAdmin:ResetExistingPassword"] = "true"
+            })
+            .Build();
+
+        var service = new AdminBootstrapService(
+            configuration,
+            new UnitOfWork(context),
+            hasher,
+            NullLogger<AdminBootstrapService>.Instance);
+
+        service.EnsureSeeded();
+
+        var adminAtualizado = Assert.Single(context.AdminAccounts);
+        Assert.NotEqual(hashAntigo, adminAtualizado.PasswordHash);
+        Assert.Equal(
+            PasswordVerificationResult.Success,
+            hasher.VerifyHashedPassword(adminAtualizado, adminAtualizado.PasswordHash, "Admin@20102021"));
+    }
 }

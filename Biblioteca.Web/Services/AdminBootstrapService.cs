@@ -27,11 +27,18 @@ namespace Biblioteca.Web.Services
 
         public void EnsureSeeded()
         {
-            if (_unitOfWork.AdminAccounts.Query().Any())
-                return;
-
             var username = _configuration["BootstrapAdmin:Username"];
             var password = _configuration["BootstrapAdmin:Password"];
+            var resetExistingPassword = _configuration.GetValue<bool>("BootstrapAdmin:ResetExistingPassword");
+
+            if (_unitOfWork.AdminAccounts.Query().Any())
+            {
+                if (!resetExistingPassword)
+                    return;
+
+                RotateExistingPassword(username, password);
+                return;
+            }
 
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
@@ -52,6 +59,39 @@ namespace Biblioteca.Web.Services
             _unitOfWork.SaveChanges();
 
             _logger.LogInformation("Conta administrativa inicial provisionada com sucesso.");
+        }
+
+        private void RotateExistingPassword(string? username, string? password)
+        {
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            {
+                _logger.LogWarning(
+                    "Rotacao de senha administrativa ignorada. Configure BootstrapAdmin:Username e BootstrapAdmin:Password para redefinir a senha.");
+                return;
+            }
+
+            EnsureBootstrapPasswordIsStrong(password);
+
+            var normalizedUsername = username.Trim().ToUpperInvariant();
+            var account = _unitOfWork.AdminAccounts
+                .Query()
+                .FirstOrDefault(a => a.NormalizedUsername == normalizedUsername);
+
+            if (account is null)
+            {
+                _logger.LogWarning(
+                    "Rotacao de senha administrativa ignorada. Nenhuma conta foi encontrada para o usuario {Username}.",
+                    username);
+                return;
+            }
+
+            account.AtualizarSenhaHash(_passwordHasher.HashPassword(account, password));
+            _unitOfWork.AdminAccounts.Update(account);
+            _unitOfWork.SaveChanges();
+
+            _logger.LogInformation(
+                "Senha da conta administrativa {Username} redefinida com sucesso por configuracao segura de bootstrap.",
+                account.Username);
         }
 
         private static void EnsureBootstrapPasswordIsStrong(string password)

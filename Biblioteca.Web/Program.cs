@@ -38,7 +38,9 @@ try
             options.LoginPath = "/admin/login";
             options.LogoutPath = "/admin/logout";
             options.AccessDeniedPath = "/admin/login";
-            options.Cookie.Name = "__Host-BibliotecaAurea.Auth";
+            options.Cookie.Name = builder.Environment.IsDevelopment()
+                ? "BibliotecaAurea.Auth"
+                : "__Host-BibliotecaAurea.Auth";
             options.Cookie.HttpOnly = true;
             options.Cookie.SameSite = SameSiteMode.Lax;
             options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
