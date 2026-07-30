@@ -1198,6 +1198,7 @@ button {
     flex-direction: column;
     justify-content: center;
     position: relative;
+    overflow: hidden;
     transition: all var(--transition-normal);
 }
 
@@ -1236,10 +1237,18 @@ button {
 
 .crud-stat-value {
     font-family: var(--font-family-serif);
-    font-size: 3.2rem;
-    line-height: 1;
+    font-size: clamp(2.4rem, 2vw + 1.4rem, 2.9rem);
+    line-height: 0.95;
     color: var(--primary-dark);
     font-weight: var(--font-weight-bold);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.crud-stat-value-compact {
+    font-size: clamp(2rem, 1.4vw + 1.2rem, 2.5rem);
+    line-height: 1.05;
 }
 
 /* ============================================
