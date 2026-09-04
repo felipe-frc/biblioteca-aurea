@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
+using Microsoft.OpenApi;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
@@ -31,6 +32,28 @@ try
         .Enrich.FromLogContext());
 
     builder.Services.AddControllersWithViews();
+
+    builder.Services.AddEndpointsApiExplorer();
+
+    builder.Services.AddSwaggerGen(options =>
+    {
+        options.SwaggerDoc(
+            "v1",
+            new OpenApiInfo
+            {
+                Title = "Biblioteca Áurea API",
+                Version = "v1",
+                Description =
+                    "API REST para consulta e gerenciamento do catálogo de livros da Biblioteca Áurea."
+            });
+
+        options.DocInclusionPredicate(
+            (documentName, apiDescription) =>
+                apiDescription.RelativePath?.StartsWith(
+                    "api/",
+                    StringComparison.OrdinalIgnoreCase) == true);
+    });
+
     builder.Services.AddMemoryCache();
 
     builder.Services
@@ -212,6 +235,18 @@ try
         app.UseHsts();
         app.UseHttpsRedirection();
     }
+
+    app.UseSwagger();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/swagger/v1/swagger.json",
+            "Biblioteca Áurea API v1");
+
+        options.RoutePrefix = "swagger";
+        options.DocumentTitle = "Biblioteca Áurea API";
+    });
 
     app.UseSerilogRequestLogging(options =>
     {
