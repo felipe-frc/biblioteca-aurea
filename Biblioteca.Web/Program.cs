@@ -5,6 +5,7 @@ using Biblioteca.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Serilog;
@@ -32,28 +33,88 @@ try
     builder.Services.AddControllersWithViews();
     builder.Services.AddMemoryCache();
 
-    builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    builder.Services
+        .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
         .AddCookie(options =>
         {
             options.LoginPath = "/admin/login";
             options.LogoutPath = "/admin/logout";
             options.AccessDeniedPath = "/admin/login";
+
             options.Cookie.Name = builder.Environment.IsDevelopment()
                 ? "BibliotecaAurea.Auth"
                 : "__Host-BibliotecaAurea.Auth";
+
             options.Cookie.HttpOnly = true;
             options.Cookie.SameSite = SameSiteMode.Lax;
+
             options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
                 ? CookieSecurePolicy.SameAsRequest
                 : CookieSecurePolicy.Always;
+
             options.Cookie.IsEssential = true;
             options.ExpireTimeSpan = TimeSpan.FromHours(8);
             options.SlidingExpiration = true;
+
+            options.Events.OnRedirectToLogin = async context =>
+            {
+                if (context.Request.Path.StartsWithSegments("/api"))
+                {
+                    context.Response.StatusCode =
+                        StatusCodes.Status401Unauthorized;
+
+                    context.Response.ContentType =
+                        "application/problem+json";
+
+                    await context.Response.WriteAsJsonAsync(
+                        new ProblemDetails
+                        {
+                            Title = "Não autenticado.",
+                            Detail =
+                                "É necessário autenticar-se para acessar este recurso.",
+                            Status =
+                                StatusCodes.Status401Unauthorized
+                        });
+
+                    return;
+                }
+
+                context.Response.Redirect(context.RedirectUri);
+            };
+
+            options.Events.OnRedirectToAccessDenied = async context =>
+            {
+                if (context.Request.Path.StartsWithSegments("/api"))
+                {
+                    context.Response.StatusCode =
+                        StatusCodes.Status403Forbidden;
+
+                    context.Response.ContentType =
+                        "application/problem+json";
+
+                    await context.Response.WriteAsJsonAsync(
+                        new ProblemDetails
+                        {
+                            Title = "Acesso negado.",
+                            Detail =
+                                "Você não possui permissão para acessar este recurso.",
+                            Status =
+                                StatusCodes.Status403Forbidden
+                        });
+
+                    return;
+                }
+
+                context.Response.Redirect(context.RedirectUri);
+            };
         });
 
     builder.Services.AddAuthorization();
 
-    var databaseConnection = DatabaseConnectionResolver.Resolve(builder.Configuration, builder.Environment);
+    var databaseConnection = DatabaseConnectionResolver.Resolve(
+        builder.Configuration,
+        builder.Environment);
+
     var connectionString = databaseConnection.ConnectionString;
     var usarSqlite = databaseConnection.UseSqlite;
 
@@ -61,7 +122,10 @@ try
     {
         Log.Warning(
             "Connection string real não configurada. Usando SQLite local em {DatabasePath} apenas para desenvolvimento.",
-            connectionString.Replace("Data Source=", string.Empty, StringComparison.OrdinalIgnoreCase));
+            connectionString.Replace(
+                "Data Source=",
+                string.Empty,
+                StringComparison.OrdinalIgnoreCase));
     }
 
     builder.Services.AddDbContext<BibliotecaDbContext>(options =>
@@ -86,21 +150,46 @@ try
         }
     });
 
-    builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+    builder.Services.AddScoped(
+        typeof(IRepository<>),
+        typeof(Repository<>));
+
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-    builder.Services.AddScoped<IPasswordHasher<Biblioteca.Domain.Entities.AdminAccount>, PasswordHasher<Biblioteca.Domain.Entities.AdminAccount>>();
-    builder.Services.AddSingleton<IAdminLoginProtectionService, AdminLoginProtectionService>();
-    builder.Services.AddSingleton<ICatalogoCacheVersionService, CatalogoCacheVersionService>();
-    builder.Services.AddScoped<IAdminAuthService, AdminAuthService>();
-    builder.Services.AddScoped<IAdminBootstrapService, AdminBootstrapService>();
-    builder.Services.AddScoped<ILivroAppService, LivroAppService>();
-    builder.Services.AddScoped<IEmprestimoAppService, EmprestimoAppService>();
+
+    builder.Services.AddScoped<
+        IPasswordHasher<Biblioteca.Domain.Entities.AdminAccount>,
+        PasswordHasher<Biblioteca.Domain.Entities.AdminAccount>>();
+
+    builder.Services.AddSingleton<
+        IAdminLoginProtectionService,
+        AdminLoginProtectionService>();
+
+    builder.Services.AddSingleton<
+        ICatalogoCacheVersionService,
+        CatalogoCacheVersionService>();
+
+    builder.Services.AddScoped<
+        IAdminAuthService,
+        AdminAuthService>();
+
+    builder.Services.AddScoped<
+        IAdminBootstrapService,
+        AdminBootstrapService>();
+
+    builder.Services.AddScoped<
+        ILivroAppService,
+        LivroAppService>();
+
+    builder.Services.AddScoped<
+        IEmprestimoAppService,
+        EmprestimoAppService>();
 
     var app = builder.Build();
 
     using (var scope = app.Services.CreateScope())
     {
-        var context = scope.ServiceProvider.GetRequiredService<BibliotecaDbContext>();
+        var context = scope.ServiceProvider
+            .GetRequiredService<BibliotecaDbContext>();
 
         if (usarSqlite)
         {
@@ -111,7 +200,9 @@ try
             context.Database.Migrate();
         }
 
-        var adminBootstrapService = scope.ServiceProvider.GetRequiredService<IAdminBootstrapService>();
+        var adminBootstrapService = scope.ServiceProvider
+            .GetRequiredService<IAdminBootstrapService>();
+
         adminBootstrapService.EnsureSeeded();
     }
 
@@ -124,14 +215,20 @@ try
 
     app.UseSerilogRequestLogging(options =>
     {
-        options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} respondeu {StatusCode} em {Elapsed:0.0000} ms";
+        options.MessageTemplate =
+            "HTTP {RequestMethod} {RequestPath} respondeu {StatusCode} em {Elapsed:0.0000} ms";
     });
 
     app.UseMiddleware<SecurityHeadersMiddleware>();
+
     app.UseStaticFiles();
+
     app.UseRouting();
+
     app.UseAuthentication();
     app.UseAuthorization();
+
+    app.MapControllers();
 
     app.MapControllerRoute(
         name: "default",
@@ -144,7 +241,9 @@ catch (HostAbortedException)
 }
 catch (Exception ex)
 {
-    Log.Fatal(ex, "A aplicação Biblioteca Áurea foi encerrada inesperadamente");
+    Log.Fatal(
+        ex,
+        "A aplicação Biblioteca Áurea foi encerrada inesperadamente");
 }
 finally
 {
