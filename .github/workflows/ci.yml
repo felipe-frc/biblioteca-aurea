@@ -43,12 +43,14 @@ jobs:
           --results-directory ./TestResults
 
       - name: Upload coverage artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report
           path: ./TestResults/**/coverage.cobertura.xml
 
       - name: Upload coverage to Codecov
+        if: always()
         uses: codecov/codecov-action@v6
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -56,3 +58,34 @@ jobs:
           flags: dotnet
           name: biblioteca-aurea-coverage
           fail_ci_if_error: false
+
+      - name: Enforce minimum line coverage
+        shell: pwsh
+        run: |
+          $coverageFile = Get-ChildItem -Path ./TestResults -Recurse -Filter coverage.cobertura.xml |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+
+          if (-not $coverageFile) {
+            Write-Error "Coverage report not found."
+            exit 1
+          }
+
+          [xml]$coverage = Get-Content $coverageFile.FullName
+
+          $lineCoverage = [double]$coverage.coverage.'line-rate' * 100
+          $minimumCoverage = 80
+
+          Write-Host ("Line coverage: {0:N2}%" -f $lineCoverage)
+          Write-Host ("Minimum required: {0:N2}%" -f $minimumCoverage)
+
+          if ($lineCoverage -lt $minimumCoverage) {
+            Write-Error (
+              "Coverage {0:N2}% is below the required minimum of {1:N2}%." -f
+              $lineCoverage,
+              $minimumCoverage
+            )
+            exit 1
+          }
+
+          Write-Host "Coverage threshold satisfied."
