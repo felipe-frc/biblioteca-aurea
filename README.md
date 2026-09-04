@@ -1,10 +1,11 @@
-[![CI (.NET)](https://github.com/felipe-frc/biblioteca-aurea/actions/workflows/main_biblioteca-aurea.yml/badge.svg)](https://github.com/felipe-frc/biblioteca-aurea/actions)
+[![CI (.NET)](https://github.com/felipe-frc/biblioteca-aurea/actions/workflows/ci.yml/badge.svg)](https://github.com/felipe-frc/biblioteca-aurea/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/github/felipe-frc/biblioteca-aurea/graph/badge.svg?token=2L8U69ZZ33)](https://codecov.io/github/felipe-frc/biblioteca-aurea)
+![Coverage Gate](https://img.shields.io/badge/coverage%20gate-80%25-brightgreen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
 
 # 📚 Biblioteca Áurea
 
-Sistema web de gerenciamento de biblioteca desenvolvido com **ASP.NET Core MVC**, **Entity Framework Core** e **Azure SQL Server**, com foco em arquitetura em camadas, regras de negócio, autenticação administrativa, ViewModels tipados, testes automatizados, cobertura de testes, CI/CD e deploy em nuvem.
+Sistema web de gerenciamento de biblioteca desenvolvido com **ASP.NET Core MVC**, **Entity Framework Core** e **Azure SQL Server**, com foco em arquitetura em camadas, regras de negócio, autenticação administrativa, ViewModels tipados, testes automatizados, cobertura de código com quality gate, CI/CD e deploy em nuvem.
 
 O projeto simula um sistema real para controle de biblioteca, com **catálogo público para visitantes**, **área administrativa protegida por login**, **dashboard com indicadores**, cadastro de livros e usuários, controle de empréstimos, devoluções, atrasos e histórico de movimentações.
 
@@ -35,6 +36,8 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 - uso de **ViewModels tipados** para reduzir acoplamento entre controllers e views;
 - testes automatizados com **xUnit**;
 - cobertura de testes com **Coverlet** e **Codecov**;
+- medição de cobertura configurada por `coverlet.runsettings`, excluindo migrations e código gerado;
+- **quality gate de 80% de cobertura de linhas** no CI;
 - CI/CD com **GitHub Actions**;
 - deploy no **Azure App Service**;
 - configuração segura com **User Secrets**, variáveis de ambiente e arquivo de exemplo sem credenciais reais.
@@ -57,7 +60,10 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 - Autenticação administrativa com senha em hash, proteção contra tentativas abusivas e bootstrap inicial sem credenciais fixas no código.
 - Headers de segurança e desabilitação de cache para rotas administrativas e respostas autenticadas.
 - Arquivo `appsettings.example.json` como template de configuração local.
-- Testes unitários, testes de services, ViewModels, controllers e integração.
+- **316 testes automatizados** cobrindo domínio, services, ViewModels, controllers, segurança e integração.
+- **82,54% de cobertura de linhas** na medição atual com `coverlet.runsettings`.
+- Quality gate no CI: o workflow falha se a cobertura de linhas ficar abaixo de **80%**.
+- Relatório de cobertura publicado como artifact e enviado ao Codecov.
 - Pipeline automatizado de build, testes, cobertura e deploy.
 - README estruturado para apresentação técnica e avaliação de portfólio.
 
@@ -169,9 +175,11 @@ Essas credenciais são usadas apenas para criar o primeiro administrador. Depois
 
 - xUnit
 - EF Core InMemory
-- Coverlet
+- Coverlet / XPlat Code Coverage
+- `coverlet.runsettings`
 - Codecov
 - GitHub Actions
+- Quality gate de cobertura de linhas: **80%**
 
 ### Deploy e Infraestrutura
 
@@ -214,6 +222,7 @@ biblioteca-aurea/
 │   ├── Controllers/               # Testes de controllers MVC e ViewModels
 │   ├── Services/                  # Testes de services e middlewares
 │   ├── Integration/               # Testes de integração
+│   ├── Helpers/                   # Testes de helpers da aplicação
 │   ├── EmprestimoTests.cs
 │   ├── LivroTests.cs
 │   └── UsuarioTests.cs
@@ -225,6 +234,7 @@ biblioteca-aurea/
 │   └── main_biblioteca-aurea.yml  # Build, testes, publish e deploy no Azure
 │
 ├── Biblioteca.sln                 # Solution do projeto
+├── coverlet.runsettings           # Regras de coleta e exclusões de cobertura
 ├── README.md
 ├── LICENSE.txt
 └── .gitignore
@@ -445,26 +455,55 @@ dotnet test Biblioteca.sln
 ### 9. Execute os testes com cobertura
 
 ```bash
-dotnet test Biblioteca.sln --collect:"XPlat Code Coverage" --results-directory ./TestResults
+dotnet test Biblioteca.sln --collect:"XPlat Code Coverage" --settings coverlet.runsettings --results-directory ./TestResults
 ```
 
 ---
 
 ## ✅ Qualidade e Testes
 
-O projeto possui testes automatizados cobrindo regras de domínio, validações, services, ViewModels, controllers, middleware de segurança e fluxos de integração.
+O projeto possui uma suíte automatizada cobrindo regras de domínio, validações, services, ViewModels, controllers, middleware de segurança e fluxos de integração.
+
+### Estado atual
+
+| Métrica              |  Resultado |
+| -------------------- | ---------: |
+| Testes automatizados |    **316** |
+| Testes com falha     |      **0** |
+| Cobertura de linhas  | **82,54%** |
+| Quality gate do CI   |    **80%** |
+
+A cobertura é coletada com **Coverlet / XPlat Code Coverage** e configurada pelo arquivo `coverlet.runsettings`.
+
+A medição exclui **migrations do Entity Framework e código gerado pelo compilador/framework**, evitando que arquivos automáticos distorçam a métrica. Código de aplicação como domínio, controllers, services, persistência e configuração continua sendo considerado na cobertura.
+
+Entre os pontos cuja cobertura foi ampliada estão:
+
+- construtores, validações e overloads da entidade `Livro`;
+- fluxos de sucesso, validação e exceção do `LivrosController`;
+- fluxos de sucesso, validação e exceção do `UsuariosController`;
+- helper de limpeza de mensagens de exceção;
+- cenários de erro de banco e falhas inesperadas em operações administrativas.
+
+### Pipeline de CI
 
 A pipeline de CI executa:
 
 ```txt
 dotnet restore
-dotnet build
-dotnet test
-coleta de cobertura
-upload de cobertura para o Codecov
+dotnet build --configuration Release
+dotnet test com XPlat Code Coverage
+aplicação do coverlet.runsettings
+upload do coverage.cobertura.xml como artifact
+upload da cobertura para o Codecov
+validação do quality gate de 80%
 ```
 
-A pipeline principal também executa build, testes, publish e deploy para o Azure App Service.
+Se a cobertura de linhas ficar abaixo de **80%**, o workflow falha e impede que uma regressão de qualidade passe silenciosamente.
+
+O relatório `coverage.cobertura.xml` também é publicado como artifact do GitHub Actions para permitir inspeção da execução.
+
+A pipeline principal continua responsável por build, testes, publish e deploy para o **Azure App Service**.
 
 ---
 
@@ -502,9 +541,21 @@ O projeto utiliza EF Core com Azure SQL Server para aproximar a aplicação de u
 
 Nenhum dado sensível deve ser armazenado no repositório. O arquivo `Biblioteca.Web/appsettings.example.json` serve como template para orientar a configuração local sem expor valores reais.
 
+### Cobertura orientada a código relevante
+
+A cobertura é configurada por `coverlet.runsettings`. Migrations do Entity Framework e arquivos gerados automaticamente são excluídos da medição porque não representam regras de negócio ou código mantido diretamente pela aplicação.
+
+Essa decisão mantém a métrica focada no código relevante sem remover controllers, services, entidades, persistência ou configuração da aplicação apenas para elevar artificialmente o percentual.
+
+### Quality gate de 80%
+
+O workflow de CI lê o relatório `coverage.cobertura.xml` e valida a cobertura de linhas após a execução dos testes.
+
+A cobertura atual está em **82,54%**, e o pipeline falha automaticamente caso o valor fique abaixo de **80%**. Dessa forma, o percentual deixa de ser apenas informativo e passa a funcionar como uma regra automática contra regressões.
+
 ### CI/CD com GitHub Actions
 
-O projeto possui pipeline automatizado para build, testes, cobertura e deploy. Isso reduz risco de regressão e demonstra uma rotina mais próxima de desenvolvimento profissional.
+O projeto possui pipeline automatizado para restore, build, testes, cobertura, validação do quality gate e deploy. Isso reduz risco de regressão e demonstra uma rotina mais próxima de desenvolvimento profissional.
 
 ### Bootstrap + Razor Views
 
@@ -514,24 +565,24 @@ O Bootstrap foi utilizado para acelerar a construção da interface e manter o f
 
 ## 🧾 Releases
 
-| Versão                                                                       | Destaque                                                                          |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [v3.7.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.7.0) | ViewModels tipados, remoção de ViewBag e refinamento arquitetural das telas MVC   |
-| [v3.6.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.1) | Template de configuração e documentação de ambiente                               |
-| [v3.6.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.0) | Cobertura de testes, Codecov e qualidade da suíte automatizada                    |
-| [v3.5.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.5.0) | Paginação no catálogo, CI/CD refinado e padronização de mensagens                 |
-| [v3.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.4.0) | Testes ampliados e melhoria no domínio de empréstimos                             |
-| [v3.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.3.0) | Expansão da cobertura de testes                                                   |
-| [v3.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.2.0) | Prazo previsto e empréstimos em atraso                                            |
-| [v3.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.1.0) | Dashboard administrativo                                                          |
-| [v3.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.0.0) | Catálogo público e área administrativa com login                                  |
-| [v2.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.4.0) | Dados bibliográficos dos livros                                                   |
-| [v2.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.3.0) | Deploy no Azure App Service                                                       |
-| [v2.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.2.0) | Migração para Azure SQL Server                                                    |
-| [v2.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.1.0) | Arquitetura em camadas e documentação técnica                                     |
-| [v2.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.0.0) | CRUD MVC completo                                                                 |
-| [v1.0.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.1) | Testes automatizados                                                              |
-| [v1.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.0) | Primeira versão console em memória                                                |
+| Versão                                                                       | Destaque                                                                        |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [v3.7.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.7.0) | ViewModels tipados, remoção de ViewBag e refinamento arquitetural das telas MVC |
+| [v3.6.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.1) | Template de configuração e documentação de ambiente                             |
+| [v3.6.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.0) | Cobertura de testes, Codecov e qualidade da suíte automatizada                  |
+| [v3.5.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.5.0) | Paginação no catálogo, CI/CD refinado e padronização de mensagens               |
+| [v3.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.4.0) | Testes ampliados e melhoria no domínio de empréstimos                           |
+| [v3.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.3.0) | Expansão da cobertura de testes                                                 |
+| [v3.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.2.0) | Prazo previsto e empréstimos em atraso                                          |
+| [v3.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.1.0) | Dashboard administrativo                                                        |
+| [v3.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.0.0) | Catálogo público e área administrativa com login                                |
+| [v2.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.4.0) | Dados bibliográficos dos livros                                                 |
+| [v2.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.3.0) | Deploy no Azure App Service                                                     |
+| [v2.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.2.0) | Migração para Azure SQL Server                                                  |
+| [v2.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.1.0) | Arquitetura em camadas e documentação técnica                                   |
+| [v2.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.0.0) | CRUD MVC completo                                                               |
+| [v1.0.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.1) | Testes automatizados                                                            |
+| [v1.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.0) | Primeira versão console em memória                                              |
 
 ---
 
@@ -539,7 +590,7 @@ O Bootstrap foi utilizado para acelerar a construção da interface e manter o f
 
 - Criar API REST para consumo por aplicações externas;
 - Adicionar Docker para facilitar execução local;
-- Evoluir cobertura de testes acima de 60%;
+- Ampliar cobertura de branches e cenários de infraestrutura mantendo o quality gate mínimo de 80%;
 - Criar testes E2E para os principais fluxos administrativos;
 - Melhorar acessibilidade e responsividade;
 - Adicionar cadastro de categorias de livros;
