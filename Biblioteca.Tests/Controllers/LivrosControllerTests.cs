@@ -380,6 +380,24 @@ public class LivrosControllerTests
         Assert.Equal("15/05/2020", model.PublicacaoMaisRecente);
     }
 
+
+    [Fact]
+    public void Index_QuandoContextoFalha_DeveRegistrarErroERedirecionarParaPrimeiraPagina()
+    {
+        var context = CriarContexto();
+        var controller = CriarController(context);
+
+        context.Dispose();
+
+        var result = controller.Index(page: 3);
+
+        var redirectResult = Assert.IsType<RedirectToActionResult>(result);
+
+        Assert.Equal(nameof(LivrosController.Index), redirectResult.ActionName);
+        Assert.Equal(1, Convert.ToInt32(redirectResult.RouteValues!["page"]));
+        Assert.Equal(Messages.ErroCarregarLivros, controller.TempData["Erro"]);
+    }
+
     // =========================================================
     // Create
     // =========================================================
@@ -468,6 +486,99 @@ public class LivrosControllerTests
         Assert.Empty(context.Livros);
     }
 
+
+    [Theory]
+    [InlineData("autor", nameof(LivroFormViewModel.Autor))]
+    [InlineData("editora", nameof(LivroFormViewModel.Editora))]
+    [InlineData("edicao", nameof(LivroFormViewModel.Edicao))]
+    [InlineData("dataPublicacao", nameof(LivroFormViewModel.DataPublicacao))]
+    [InlineData("numeroPaginas", nameof(LivroFormViewModel.NumeroPaginas))]
+    public void Create_Post_ComErroDeDominio_DeveMapearParametroParaCampoCorreto(
+        string parametro,
+        string campoEsperado)
+    {
+        using var context = CriarContexto();
+        var livroAppService = new LivroAppServiceFake
+        {
+            CriarException = new ArgumentException("Erro de validação.", parametro)
+        };
+        var controller = CriarController(context, livroAppService);
+        var model = CriarLivroFormViewModel();
+
+        var result = controller.Create(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.True(controller.ModelState.ContainsKey(campoEsperado));
+        Assert.Equal(
+            "Erro de validação.",
+            controller.ModelState[campoEsperado]!.Errors.Single().ErrorMessage);
+    }
+
+    [Fact]
+    public void Create_Post_ComErroDeDominioSemCampoConhecido_DeveAdicionarErroGlobal()
+    {
+        using var context = CriarContexto();
+        var livroAppService = new LivroAppServiceFake
+        {
+            CriarException = new ArgumentException("Erro de validação.", "campoDesconhecido")
+        };
+        var controller = CriarController(context, livroAppService);
+        var model = CriarLivroFormViewModel();
+
+        var result = controller.Create(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            erro => erro.ErrorMessage == Messages.ErroValidacao);
+    }
+
+    [Fact]
+    public void Create_Post_ComDbUpdateException_DeveAdicionarErroGlobal()
+    {
+        using var context = CriarContexto();
+        var livroAppService = new LivroAppServiceFake
+        {
+            CriarException = new DbUpdateException("Falha de banco simulada.")
+        };
+        var controller = CriarController(context, livroAppService);
+        var model = CriarLivroFormViewModel();
+
+        var result = controller.Create(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            erro => erro.ErrorMessage == Messages.ErroSalvarLivroDadosInvalidos);
+    }
+
+    [Fact]
+    public void Create_Post_ComErroInesperado_DeveAdicionarErroGlobal()
+    {
+        using var context = CriarContexto();
+        var livroAppService = new LivroAppServiceFake
+        {
+            CriarException = new Exception("Falha inesperada simulada.")
+        };
+        var controller = CriarController(context, livroAppService);
+        var model = CriarLivroFormViewModel();
+
+        var result = controller.Create(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            erro => erro.ErrorMessage == Messages.ErroSalvarLivroInesperado);
+    }
+
     // =========================================================
     // Edit GET
     // =========================================================
@@ -504,6 +615,20 @@ public class LivrosControllerTests
         var controller = CriarController(context);
 
         var result = controller.Edit(999);
+
+        Assert.IsType<NotFoundResult>(result);
+    }
+
+
+    [Fact]
+    public void Edit_Get_QuandoContextoFalha_DeveRetornarNotFound()
+    {
+        var context = CriarContexto();
+        var controller = CriarController(context);
+
+        context.Dispose();
+
+        var result = controller.Edit(1);
 
         Assert.IsType<NotFoundResult>(result);
     }
@@ -622,6 +747,49 @@ public class LivrosControllerTests
         Assert.True(controller.ModelState.ContainsKey(nameof(model.DataPublicacao)));
     }
 
+
+    [Fact]
+    public void Edit_Post_ComDbUpdateException_DeveAdicionarErroGlobal()
+    {
+        using var context = CriarContexto();
+        var livroAppService = new LivroAppServiceFake
+        {
+            AtualizarException = new DbUpdateException("Falha de banco simulada.")
+        };
+        var controller = CriarController(context, livroAppService);
+        var model = CriarLivroFormViewModel(id: 1);
+
+        var result = controller.Edit(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            erro => erro.ErrorMessage == Messages.ErroAtualizarLivro);
+    }
+
+    [Fact]
+    public void Edit_Post_ComErroInesperado_DeveAdicionarErroGlobal()
+    {
+        using var context = CriarContexto();
+        var livroAppService = new LivroAppServiceFake
+        {
+            AtualizarException = new Exception("Falha inesperada simulada.")
+        };
+        var controller = CriarController(context, livroAppService);
+        var model = CriarLivroFormViewModel(id: 1);
+
+        var result = controller.Edit(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            erro => erro.ErrorMessage == Messages.ErroAtualizarLivroInesperado);
+    }
+
     // =========================================================
     // Delete GET
     // =========================================================
@@ -691,6 +859,20 @@ public class LivrosControllerTests
         Assert.False(model.PodeExcluir);
     }
 
+
+    [Fact]
+    public void Delete_Get_QuandoContextoFalha_DeveRetornarNotFound()
+    {
+        var context = CriarContexto();
+        var controller = CriarController(context);
+
+        context.Dispose();
+
+        var result = controller.Delete(1);
+
+        Assert.IsType<NotFoundResult>(result);
+    }
+
     // =========================================================
     // DeleteConfirmed POST
     // =========================================================
@@ -743,11 +925,65 @@ public class LivrosControllerTests
         Assert.Equal(1, cacheVersionService.InvalidateCount);
     }
 
+
+    [Fact]
+    public void DeleteConfirmed_ComDbUpdateException_DeveRegistrarErroERedirecionarParaIndex()
+    {
+        using var context = CriarContexto();
+        var livroAppService = new LivroAppServiceFake
+        {
+            RemoverException = new DbUpdateException("Falha de banco simulada.")
+        };
+        var controller = CriarController(context, livroAppService);
+
+        var result = controller.DeleteConfirmed(1);
+
+        var redirectResult = Assert.IsType<RedirectToActionResult>(result);
+
+        Assert.Equal(nameof(LivrosController.Index), redirectResult.ActionName);
+        Assert.Equal(Messages.ErroExcluirLivro, controller.TempData["Erro"]);
+    }
+
+    [Fact]
+    public void DeleteConfirmed_ComErroInesperado_DeveRegistrarErroERedirecionarParaIndex()
+    {
+        using var context = CriarContexto();
+        var livroAppService = new LivroAppServiceFake
+        {
+            RemoverException = new Exception("Falha inesperada simulada.")
+        };
+        var controller = CriarController(context, livroAppService);
+
+        var result = controller.DeleteConfirmed(1);
+
+        var redirectResult = Assert.IsType<RedirectToActionResult>(result);
+
+        Assert.Equal(nameof(LivrosController.Index), redirectResult.ActionName);
+        Assert.Equal(Messages.ErroExcluirLivroInesperado, controller.TempData["Erro"]);
+    }
+
     private static LivrosController CriarController(
         BibliotecaDbContext context,
         ICatalogoCacheVersionService cacheVersionService)
     {
         var livroAppService = new LivroAppService(new UnitOfWork(context), cacheVersionService);
+        var controller = new LivrosController(
+            context,
+            livroAppService,
+            NullLogger<LivrosController>.Instance);
+
+        controller.TempData = new TempDataDictionary(
+            new DefaultHttpContext(),
+            new TempDataProviderFake());
+
+        return controller;
+    }
+
+
+    private static LivrosController CriarController(
+        BibliotecaDbContext context,
+        ILivroAppService livroAppService)
+    {
         var controller = new LivrosController(
             context,
             livroAppService,
@@ -785,6 +1021,64 @@ public class LivrosControllerTests
         Assert.Equal(nameof(LivrosController.Index), redirectResult.ActionName);
         Assert.Single(context.Livros);
         Assert.Equal(Messages.ErroLivroComEmprestimo, controller.TempData["Erro"]);
+    }
+
+
+    private sealed class LivroAppServiceFake : ILivroAppService
+    {
+        public Exception? CriarException { get; init; }
+
+        public Exception? AtualizarException { get; init; }
+
+        public Exception? RemoverException { get; init; }
+
+        public Livro Criar(
+            string titulo,
+            string autor,
+            string editora,
+            string edicao,
+            DateTime dataPublicacao,
+            int numeroPaginas)
+        {
+            if (CriarException is not null)
+                throw CriarException;
+
+            return new Livro(
+                titulo,
+                autor,
+                editora,
+                edicao,
+                dataPublicacao,
+                numeroPaginas);
+        }
+
+        public Livro Atualizar(
+            int id,
+            string titulo,
+            string autor,
+            string editora,
+            string edicao,
+            DateTime dataPublicacao,
+            int numeroPaginas)
+        {
+            if (AtualizarException is not null)
+                throw AtualizarException;
+
+            return new Livro(
+                id,
+                titulo,
+                autor,
+                editora,
+                edicao,
+                dataPublicacao,
+                numeroPaginas);
+        }
+
+        public void Remover(int id)
+        {
+            if (RemoverException is not null)
+                throw RemoverException;
+        }
     }
 
     private sealed class TempDataProviderFake : ITempDataProvider
