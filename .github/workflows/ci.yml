@@ -39,6 +39,7 @@ jobs:
           --configuration Release
           --verbosity normal
           --collect:"XPlat Code Coverage"
+          --settings coverlet.runsettings
           --results-directory ./TestResults
 
       - name: Upload coverage artifact
