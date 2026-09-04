@@ -1,19 +1,24 @@
 [![CI (.NET)](https://github.com/felipe-frc/biblioteca-aurea/actions/workflows/ci.yml/badge.svg)](https://github.com/felipe-frc/biblioteca-aurea/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/github/felipe-frc/biblioteca-aurea/graph/badge.svg?token=2L8U69ZZ33)](https://codecov.io/github/felipe-frc/biblioteca-aurea)
 ![Coverage Gate](https://img.shields.io/badge/coverage%20gate-80%25-brightgreen)
+![REST API](https://img.shields.io/badge/REST%20API-v1-0A66C2)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-6BA539?logo=openapiinitiative&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
 
 # 📚 Biblioteca Áurea
 
-Sistema web de gerenciamento de biblioteca desenvolvido com **ASP.NET Core MVC**, **Entity Framework Core** e **Azure SQL Server**, com foco em arquitetura em camadas, regras de negócio, autenticação administrativa, ViewModels tipados, testes automatizados, cobertura de código com quality gate, CI/CD e deploy em nuvem.
+Sistema completo de gerenciamento de biblioteca desenvolvido com **ASP.NET Core MVC**, **API REST versionada**, **Entity Framework Core** e **Azure SQL Server**, com foco em arquitetura em camadas, regras de negócio, autenticação administrativa, contratos HTTP com DTOs, testes automatizados, cobertura de código com quality gate, CI/CD e deploy em nuvem.
 
-O projeto simula um sistema real para controle de biblioteca, com **catálogo público para visitantes**, **área administrativa protegida por login**, **dashboard com indicadores**, cadastro de livros e usuários, controle de empréstimos, devoluções, atrasos e histórico de movimentações.
+O projeto combina uma aplicação web MVC/Razor com uma **API REST `/api/v1` documentada por OpenAPI/Swagger**, permitindo demonstrar tanto desenvolvimento web tradicional com .NET quanto construção de back-end para consumo por aplicações externas.
+
+A aplicação possui **catálogo público para visitantes**, **área administrativa protegida por login**, **dashboard com indicadores**, cadastro de livros e usuários, controle de empréstimos, devoluções, atrasos e histórico de movimentações.
 
 ---
 
 ## 🔗 Links Rápidos
 
 - 🌐 **Deploy:** [Biblioteca Áurea no Azure](https://biblioteca-aurea-gec0a3cnafddecgz.brazilsouth-01.azurewebsites.net/)
+- 📘 **Swagger / API:** [Biblioteca Áurea API](https://biblioteca-aurea-gec0a3cnafddecgz.brazilsouth-01.azurewebsites.net/swagger)
 - 📂 **Repositório:** [github.com/felipe-frc/biblioteca-aurea](https://github.com/felipe-frc/biblioteca-aurea)
 - 🧪 **Actions:** [GitHub Actions](https://github.com/felipe-frc/biblioteca-aurea/actions)
 - 📊 **Cobertura:** [Codecov](https://codecov.io/github/felipe-frc/biblioteca-aurea)
@@ -24,19 +29,26 @@ O projeto simula um sistema real para controle de biblioteca, com **catálogo p�
 
 ## 📌 Objetivo do Projeto
 
-A **Biblioteca Áurea** foi criada para demonstrar, em um projeto completo de portfólio, conhecimentos práticos em desenvolvimento web com .NET.
+A **Biblioteca Áurea** foi criada para demonstrar, em um projeto completo de portfólio, conhecimentos práticos em desenvolvimento back-end e web com .NET.
 
 O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 
-- desenvolvimento web com **ASP.NET Core MVC**;
+- desenvolvimento web com **ASP.NET Core MVC e Razor Views**;
+- construção de **API REST versionada**;
+- endpoints HTTP seguindo semântica REST;
+- contratos de entrada e saída utilizando **DTOs**;
+- documentação da API com **OpenAPI 3.0 e Swagger UI**;
+- respostas padronizadas de erro com **ProblemDetails**;
 - persistência com **Entity Framework Core** e **Azure SQL Server**;
 - autenticação por cookie para proteção da área administrativa;
+- proteção dos endpoints de escrita da API;
+- respostas `401 Unauthorized` e `403 Forbidden` apropriadas para `/api`;
 - separação entre área pública e área administrativa;
 - regras de negócio para livros, usuários, empréstimos e devoluções;
-- uso de **ViewModels tipados** para reduzir acoplamento entre controllers e views;
+- uso de **ViewModels tipados** no MVC;
 - testes automatizados com **xUnit**;
 - cobertura de testes com **Coverlet** e **Codecov**;
-- medição de cobertura configurada por `coverlet.runsettings`, excluindo migrations e código gerado;
+- medição configurada por `coverlet.runsettings`;
 - **quality gate de 80% de cobertura de linhas** no CI;
 - CI/CD com **GitHub Actions**;
 - deploy no **Azure App Service**;
@@ -47,25 +59,34 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 ## ⭐ Destaques Técnicos
 
 - Arquitetura organizada em projetos separados para domínio, aplicação web e testes.
+- Aplicação **MVC/Razor e REST API coexistindo no mesmo back-end ASP.NET Core**.
+- API versionada em `/api/v1`.
+- CRUD REST de livros com `GET`, `POST`, `PUT` e `DELETE`.
+- DTOs independentes das entidades de domínio.
+- Respostas HTTP utilizando `200`, `201`, `204`, `400`, `401`, `404` e `409`.
+- Erros de API padronizados com `ProblemDetails`.
+- Swagger/OpenAPI expondo somente endpoints `/api`.
 - Catálogo público acessível sem login.
 - Área administrativa protegida por autenticação.
+- Endpoints `GET` da API públicos e operações de escrita protegidas.
 - Dashboard com indicadores de acervo, usuários e empréstimos.
-- Controllers usando ViewModels tipados para listagens, dashboards e telas de exclusão.
+- Controllers MVC usando ViewModels tipados.
 - Redução de dependência de `ViewBag` nas telas principais.
 - Controle de empréstimos ativos, atrasados, devolvidos e devolvidos com atraso.
 - Validações de regras de negócio no domínio.
+- Services reutilizados pelo MVC e pela API para evitar duplicação de regras.
 - Entity Framework Core com migrations.
 - Azure SQL Server como banco de dados em produção.
-- Fallback seguro para SQLite em desenvolvimento local quando nenhuma conexão real é configurada.
-- Autenticação administrativa com senha em hash, proteção contra tentativas abusivas e bootstrap inicial sem credenciais fixas no código.
-- Headers de segurança e desabilitação de cache para rotas administrativas e respostas autenticadas.
-- Arquivo `appsettings.example.json` como template de configuração local.
-- **316 testes automatizados** cobrindo domínio, services, ViewModels, controllers, segurança e integração.
-- **82,54% de cobertura de linhas** na medição atual com `coverlet.runsettings`.
-- Quality gate no CI: o workflow falha se a cobertura de linhas ficar abaixo de **80%**.
+- Fallback seguro para SQLite em desenvolvimento local.
+- Autenticação administrativa com senha em hash e bootstrap sem credenciais fixas no código.
+- Headers de segurança e desabilitação de cache para rotas administrativas.
+- Arquivo `appsettings.example.json` como template de configuração.
+- **328 testes automatizados**.
+- **12 testes específicos da REST API de livros**.
+- **83,58% de cobertura de linhas**.
+- Quality gate no CI: o workflow falha abaixo de **80%**.
 - Relatório de cobertura publicado como artifact e enviado ao Codecov.
 - Pipeline automatizado de build, testes, cobertura e deploy.
-- README estruturado para apresentação técnica e avaliação de portfólio.
 
 ---
 
@@ -83,11 +104,154 @@ A área pública permite que visitantes consultem o acervo sem autenticação.
 - Exibição de informações bibliográficas;
 - Layout responsivo.
 
-### 🔐 Área Administrativa
+### 🔌 API REST v1
+
+A aplicação também expõe uma API REST para consulta e gerenciamento do catálogo de livros.
+
+Base da API:
+
+```txt
+/api/v1
+```
+
+#### Endpoints
+
+| Método   | Endpoint              | Autenticação  | Descrição                 |
+| -------- | --------------------- | ------------- | ------------------------- |
+| `GET`    | `/api/v1/livros`      | Pública       | Lista todos os livros     |
+| `GET`    | `/api/v1/livros/{id}` | Pública       | Consulta um livro pelo ID |
+| `POST`   | `/api/v1/livros`      | Administrador | Cadastra um novo livro    |
+| `PUT`    | `/api/v1/livros/{id}` | Administrador | Atualiza um livro         |
+| `DELETE` | `/api/v1/livros/{id}` | Administrador | Remove um livro           |
+
+#### Códigos HTTP utilizados
+
+```txt
+200 OK
+201 Created
+204 No Content
+400 Bad Request
+401 Unauthorized
+403 Forbidden
+404 Not Found
+409 Conflict
+```
+
+A API utiliza `ProblemDetails` para padronizar respostas de erro.
+
+Exemplo:
+
+```json
+{
+  "title": "Livro não encontrado.",
+  "status": 404,
+  "detail": "Livro não encontrado."
+}
+```
+
+#### Exemplo de criação
+
+```json
+{
+  "titulo": "Clean Code",
+  "autor": "Robert C. Martin",
+  "editora": "Alta Books",
+  "edicao": "1ª edição",
+  "dataPublicacao": "2008-08-01",
+  "numeroPaginas": 425
+}
+```
+
+#### Contratos da API
+
+A API não expõe diretamente as entidades de domínio.
+
+São utilizados DTOs específicos:
+
+```txt
+LivroRequestDto
+LivroResponseDto
+```
+
+O fluxo é:
+
+```txt
+JSON
+  ↓
+LivroRequestDto
+  ↓
+Controller REST
+  ↓
+LivroAppService
+  ↓
+Entidade Livro
+  ↓
+Regras de domínio
+  ↓
+Persistência
+```
+
+Na resposta:
+
+```txt
+Entidade Livro
+  ↓
+LivroResponseDto
+  ↓
+JSON
+```
+
+Isso reduz o acoplamento entre o modelo interno da aplicação e o contrato HTTP externo.
+
+---
+
+## 📘 OpenAPI / Swagger
+
+A REST API possui documentação interativa gerada com **Swagger/OpenAPI**.
+
+Durante a execução local:
+
+```txt
+http://localhost:5026/swagger
+```
+
+Documento OpenAPI:
+
+```txt
+http://localhost:5026/swagger/v1/swagger.json
+```
+
+No ambiente publicado:
+
+```txt
+https://biblioteca-aurea-gec0a3cnafddecgz.brazilsouth-01.azurewebsites.net/swagger
+```
+
+O Swagger foi configurado para documentar apenas endpoints que começam com:
+
+```txt
+/api/
+```
+
+Dessa forma, controllers MVC como login, dashboard e telas administrativas não aparecem na documentação da API.
+
+A documentação apresenta:
+
+- endpoints disponíveis;
+- métodos HTTP;
+- parâmetros;
+- request body;
+- schemas dos DTOs;
+- possíveis códigos de resposta;
+- `ProblemDetails`.
+
+---
+
+## 🔐 Área Administrativa
 
 A área administrativa é protegida por login e concentra as operações de gerenciamento.
 
-#### 📊 Dashboard
+### 📊 Dashboard
 
 - Total de livros;
 - Livros disponíveis;
@@ -100,44 +264,42 @@ A área administrativa é protegida por login e concentra as operações de gere
 - Últimos empréstimos realizados;
 - Atalhos rápidos para cadastros e consultas.
 
-#### 📚 Livros
+### 📚 Livros
 
 - Cadastro de livros;
 - Edição de livros;
-- Exclusão com regra de proteção quando houver empréstimos vinculados;
+- Exclusão com proteção quando houver empréstimos vinculados;
 - Listagem administrativa paginada;
 - Busca por título, autor ou editora;
 - Filtro por disponibilidade;
 - Controle de disponibilidade;
-- Dados bibliográficos como título, autor, editora, edição, data de publicação e número de páginas.
+- Dados bibliográficos completos.
 
-#### 👥 Usuários
+### 👥 Usuários
 
 - Cadastro de usuários;
 - Edição de usuários;
-- Exclusão com bloqueios quando houver empréstimos ativos ou histórico de empréstimos;
+- Exclusão com bloqueios quando houver empréstimos ativos ou histórico;
 - Listagem administrativa paginada;
 - Indicador de usuários inadimplentes.
 
-#### 🔄 Empréstimos
+### 🔄 Empréstimos
 
 - Registro de novos empréstimos;
 - Devolução de livros;
 - Cálculo de prazo previsto de devolução;
 - Identificação de empréstimos em atraso;
-- Filtro por status do empréstimo;
-- Diferenciação entre empréstimos ativos, atrasados e devolvidos;
+- Filtro por status;
+- Diferenciação entre ativos, atrasados e devolvidos;
 - Histórico de movimentações.
 
 ---
 
-## 🔐 Acesso Administrativo
+## 🔐 Autenticação e Segurança
 
-A aplicação possui uma área administrativa protegida para demonstrar autenticação, autorização de acesso e separação entre operações públicas e operações internas.
+A aplicação possui uma área administrativa protegida para demonstrar autenticação, autorização e separação entre operações públicas e internas.
 
 Por segurança, as credenciais reais do ambiente publicado no Azure **não são armazenadas no repositório** e **não são expostas no README**.
-
-Para avaliação técnica, o projeto pode ser executado localmente com credenciais configuradas por **User Secrets**, conforme a seção [Como Executar](#️-como-executar).
 
 As chaves utilizadas para o bootstrap do primeiro administrador são:
 
@@ -146,14 +308,55 @@ BootstrapAdmin:Username
 BootstrapAdmin:Password
 ```
 
-No Azure App Service, as mesmas chaves devem ser configuradas como variáveis de ambiente:
+No Azure App Service:
 
 ```txt
 BootstrapAdmin__Username
 BootstrapAdmin__Password
 ```
 
-Essas credenciais são usadas apenas para criar o primeiro administrador. Depois do provisionamento inicial, a conta passa a ficar persistida no banco com senha protegida por hash.
+Essas credenciais são utilizadas apenas para provisionar a primeira conta administrativa.
+
+Depois disso, a conta fica persistida no banco com senha protegida por hash.
+
+### Segurança da API
+
+Os endpoints de consulta:
+
+```txt
+GET /api/v1/livros
+GET /api/v1/livros/{id}
+```
+
+podem ser acessados anonimamente.
+
+Operações que alteram estado:
+
+```txt
+POST
+PUT
+DELETE
+```
+
+exigem autenticação.
+
+Como a aplicação MVC utiliza autenticação por cookie, o comportamento foi adaptado especificamente para rotas `/api`.
+
+Uma requisição não autenticada para a API recebe:
+
+```txt
+401 Unauthorized
+```
+
+em vez de ser redirecionada para uma página HTML de login.
+
+Quando o usuário está autenticado mas não possui autorização suficiente, a API pode responder:
+
+```txt
+403 Forbidden
+```
+
+O comportamento tradicional de redirecionamento continua preservado para o MVC.
 
 ---
 
@@ -164,12 +367,23 @@ Essas credenciais são usadas apenas para criar o primeiro administrador. Depois
 - C#
 - .NET 8
 - ASP.NET Core MVC
+- ASP.NET Core Web API
+- REST
 - Entity Framework Core
 - Azure SQL Server
 - SQLite
 - Cookie Authentication
 - Razor Views
 - Bootstrap
+
+### API e Documentação
+
+- REST API v1
+- DTOs
+- ProblemDetails
+- OpenAPI 3.0
+- Swagger UI
+- Swashbuckle.AspNetCore
 
 ### Testes e Qualidade
 
@@ -193,64 +407,76 @@ Essas credenciais são usadas apenas para criar o primeiro administrador. Depois
 
 ## 🏗️ Arquitetura
 
-O projeto utiliza uma organização em camadas para separar responsabilidades, facilitar manutenção e permitir evolução gradual.
+O projeto utiliza uma organização em camadas para separar responsabilidades e permitir que diferentes interfaces — MVC e REST — reutilizem as mesmas regras de negócio.
 
 ```txt
 biblioteca-aurea/
 │
-├── Biblioteca/                    # Domínio e regras de negócio
-│   ├── Domain/Entities/           # Livro, Usuario, Emprestimo, AdminAccount
-│   ├── Domain/Enums/              # StatusEmprestimo
-│   └── Services/                  # Serviços e validações de domínio
+├── Biblioteca/                         # Domínio e regras de negócio
+│   ├── Domain/Entities/                # Livro, Usuario, Emprestimo, AdminAccount
+│   ├── Domain/Enums/                   # StatusEmprestimo
+│   └── Services/                       # Serviços e validações de domínio
 │
-├── Biblioteca.Web/                # Aplicação web ASP.NET Core MVC
-│   ├── Controllers/               # Controllers MVC
-│   ├── Views/                     # Razor Views
-│   ├── ViewModels/                # Modelos usados pelas telas
-│   ├── Data/                      # DbContext, migrations, repositories, factory e Unit of Work
-│   ├── Services/                  # Serviços de aplicação e segurança
-│   ├── Constants/                 # Mensagens centralizadas
-│   ├── Helpers/                   # Helpers da aplicação
-│   ├── Models/                    # Modelos auxiliares da aplicação
-│   ├── Properties/                # Perfis de execução local
-│   ├── wwwroot/                   # Arquivos estáticos
-│   ├── appsettings.json           # Configuração base
-│   ├── appsettings.example.json   # Template sem credenciais reais
-│   └── Program.cs                 # Configuração da aplicação e DI
+├── Biblioteca.Web/                     # Aplicação ASP.NET Core
+│   ├── Controllers/
+│   │   ├── Api/
+│   │   │   └── LivrosApiController.cs  # REST API v1
+│   │   └── ...                         # Controllers MVC
+│   │
+│   ├── Dtos/
+│   │   └── Livros/
+│   │       ├── LivroRequestDto.cs       # Entrada da API
+│   │       └── LivroResponseDto.cs      # Saída da API
+│   │
+│   ├── Views/                          # Razor Views
+│   ├── ViewModels/                     # Contratos das telas MVC
+│   ├── Data/                           # DbContext, migrations, repositories e Unit of Work
+│   ├── Services/                       # Serviços de aplicação e segurança
+│   ├── Constants/                      # Mensagens centralizadas
+│   ├── Helpers/                        # Helpers
+│   ├── Models/                         # Modelos auxiliares
+│   ├── Properties/                     # Perfis de execução
+│   ├── wwwroot/                        # Arquivos estáticos
+│   ├── appsettings.json
+│   ├── appsettings.example.json
+│   └── Program.cs                      # DI, autenticação, MVC, API e Swagger
 │
-├── Biblioteca.Tests/              # Testes automatizados
-│   ├── Controllers/               # Testes de controllers MVC e ViewModels
-│   ├── Services/                  # Testes de services e middlewares
-│   ├── Integration/               # Testes de integração
-│   ├── Helpers/                   # Testes de helpers da aplicação
+├── Biblioteca.Tests/
+│   ├── Controllers/
+│   │   ├── Api/
+│   │   │   └── LivrosApiControllerTests.cs
+│   │   └── ...                         # Testes dos controllers MVC
+│   ├── Services/
+│   ├── Integration/
+│   ├── Helpers/
 │   ├── EmprestimoTests.cs
 │   ├── LivroTests.cs
 │   └── UsuarioTests.cs
 │
-├── docs/images/                   # Imagens utilizadas na documentação
+├── docs/images/
 │
-├── .github/workflows/             # Pipelines de CI/CD
-│   ├── ci.yml                     # Build, testes e cobertura
-│   └── main_biblioteca-aurea.yml  # Build, testes, publish e deploy no Azure
+├── .github/workflows/
+│   ├── ci.yml                          # Build, testes, cobertura e quality gate
+│   └── main_biblioteca-aurea.yml       # Publish e deploy no Azure
 │
-├── Biblioteca.sln                 # Solution do projeto
-├── coverlet.runsettings           # Regras de coleta e exclusões de cobertura
+├── Biblioteca.sln
+├── coverlet.runsettings
 ├── README.md
 ├── LICENSE.txt
 └── .gitignore
 ```
 
-> Observação: o projeto começou como uma versão console em memória nas primeiras releases. A estrutura atual foi evoluída para uma aplicação web ASP.NET Core MVC com domínio, aplicação web, ViewModels tipados, testes automatizados, CI/CD e deploy no Azure.
+> O projeto começou como uma aplicação console em memória e evoluiu para uma aplicação ASP.NET Core completa com MVC/Razor, API REST, persistência, autenticação, testes, CI/CD e deploy em nuvem.
 
 ---
 
-## 🧩 ViewModels e Organização das Telas
+## 🧩 ViewModels e DTOs
 
-As telas principais utilizam **ViewModels tipados** para transportar dados da camada de controller para as Razor Views.
+### ViewModels
 
-Essa decisão reduz dependência de dados dinâmicos, melhora a previsibilidade das views e facilita a criação de testes automatizados.
+As telas MVC utilizam **ViewModels tipados** para transportar dados entre controllers e Razor Views.
 
-Principais ViewModels utilizados:
+Principais ViewModels:
 
 ```txt
 LivrosIndexViewModel
@@ -266,7 +492,16 @@ EmprestimoFormViewModel
 LoginViewModel
 ```
 
-Com isso, as listagens, dashboards e telas de confirmação passam a ter contratos explícitos entre controller e view.
+### DTOs
+
+A API utiliza contratos próprios para não expor diretamente as entidades de domínio:
+
+```txt
+LivroRequestDto
+LivroResponseDto
+```
+
+Essa separação permite que MVC e REST possuam contratos diferentes enquanto reutilizam as mesmas regras de negócio.
 
 ---
 
@@ -359,15 +594,13 @@ dotnet restore Biblioteca.sln
 
 ### 3. Consulte o template de configuração
 
-O projeto possui um arquivo de exemplo com os campos necessários para configuração local:
-
 ```txt
 Biblioteca.Web/appsettings.example.json
 ```
 
-Esse arquivo serve apenas como referência e **não contém credenciais reais**.
+O arquivo serve como referência e **não contém credenciais reais**.
 
-Ele indica quais chaves precisam existir para a aplicação funcionar localmente ou em produção:
+Principais chaves:
 
 ```txt
 ConnectionStrings__DefaultConnection
@@ -377,11 +610,7 @@ BootstrapAdmin__Password
 
 ---
 
-### 4. Configure a connection string com User Secrets
-
-Por segurança, a connection string real não fica salva no `appsettings.json` nem no `appsettings.example.json`.
-
-Se quiser usar SQL Server ou Azure SQL Server localmente:
+### 4. Configure a connection string
 
 ```bash
 cd Biblioteca.Web
@@ -389,24 +618,18 @@ dotnet user-secrets init
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "SUA_CONNECTION_STRING_DO_SQL_SERVER"
 ```
 
-Se você **não** configurar `ConnectionStrings:DefaultConnection` em desenvolvimento, a aplicação usará automaticamente um banco SQLite local para facilitar a execução.
+Sem `ConnectionStrings:DefaultConnection` em desenvolvimento, a aplicação utiliza automaticamente SQLite local.
 
 ---
 
-### 5. Configure o bootstrap do primeiro administrador com User Secrets
-
-As credenciais do bootstrap também não ficam no repositório. O arquivo `appsettings.example.json` usa a seção `BootstrapAdmin` apenas como referência e a aplicação só a utiliza quando ainda não existe nenhuma conta administrativa no banco.
+### 5. Configure o primeiro administrador
 
 ```bash
 dotnet user-secrets set "BootstrapAdmin:Username" "admin"
 dotnet user-secrets set "BootstrapAdmin:Password" "UmaSenhaForte@123"
 ```
 
-Use uma senha forte com pelo menos 12 caracteres, letra maiúscula, letra minúscula, número e caractere especial.
-
-Depois do primeiro login administrativo, recomenda-se remover essas chaves do ambiente para reduzir a superfície de exposição.
-
-No Azure App Service, configure as chaves nas variáveis de ambiente usando:
+No Azure:
 
 ```txt
 BootstrapAdmin__Username
@@ -417,34 +640,60 @@ BootstrapAdmin__Password
 
 ### 6. Aplique as migrations
 
-Se estiver usando SQL Server ou Azure SQL Server:
+Para SQL Server/Azure SQL:
 
 ```bash
 dotnet ef database update --project Biblioteca.Web --startup-project Biblioteca.Web
 ```
 
-Se estiver usando o fallback SQLite local em `Development`, a aplicação cria o banco automaticamente no startup e esse passo pode ser ignorado.
+Com SQLite local em `Development`, o banco é criado automaticamente.
 
 ---
 
 ### 7. Execute a aplicação
-
-Volte para a raiz do projeto e execute:
 
 ```bash
 cd ..
 dotnet run --project Biblioteca.Web
 ```
 
-Acesse no navegador:
+Aplicação MVC:
 
 ```txt
 http://localhost:5026
 ```
 
+Swagger:
+
+```txt
+http://localhost:5026/swagger
+```
+
+REST API:
+
+```txt
+http://localhost:5026/api/v1/livros
+```
+
 ---
 
-### 8. Execute os testes
+### 8. Teste a API
+
+Listar livros:
+
+```bash
+curl http://localhost:5026/api/v1/livros
+```
+
+Consultar um livro:
+
+```bash
+curl http://localhost:5026/api/v1/livros/1
+```
+
+---
+
+### 9. Execute os testes
 
 ```bash
 dotnet test Biblioteca.sln
@@ -452,7 +701,7 @@ dotnet test Biblioteca.sln
 
 ---
 
-### 9. Execute os testes com cobertura
+### 10. Execute os testes com cobertura
 
 ```bash
 dotnet test Biblioteca.sln --collect:"XPlat Code Coverage" --settings coverlet.runsettings --results-directory ./TestResults
@@ -462,135 +711,182 @@ dotnet test Biblioteca.sln --collect:"XPlat Code Coverage" --settings coverlet.r
 
 ## ✅ Qualidade e Testes
 
-O projeto possui uma suíte automatizada cobrindo regras de domínio, validações, services, ViewModels, controllers, middleware de segurança e fluxos de integração.
+O projeto possui uma suíte automatizada cobrindo regras de domínio, validações, services, ViewModels, controllers MVC, REST API, segurança e fluxos de integração.
 
 ### Estado atual
 
-| Métrica              |  Resultado |
-| -------------------- | ---------: |
-| Testes automatizados |    **316** |
-| Testes com falha     |      **0** |
-| Cobertura de linhas  | **82,54%** |
-| Quality gate do CI   |    **80%** |
+| Métrica                      |  Resultado |
+| ---------------------------- | ---------: |
+| Testes automatizados         |    **328** |
+| Testes com falha             |      **0** |
+| Testes da REST API de livros |     **12** |
+| Cobertura de linhas          | **83,58%** |
+| Quality gate do CI           |    **80%** |
 
 A cobertura é coletada com **Coverlet / XPlat Code Coverage** e configurada pelo arquivo `coverlet.runsettings`.
 
-A medição exclui **migrations do Entity Framework e código gerado pelo compilador/framework**, evitando que arquivos automáticos distorçam a métrica. Código de aplicação como domínio, controllers, services, persistência e configuração continua sendo considerado na cobertura.
+A medição exclui migrations do Entity Framework e código gerado pelo compilador/framework, evitando que arquivos automáticos distorçam a métrica.
+
+Código de aplicação como domínio, controllers, REST API, services, persistência e configuração continua sendo considerado.
 
 Entre os pontos cuja cobertura foi ampliada estão:
 
 - construtores, validações e overloads da entidade `Livro`;
-- fluxos de sucesso, validação e exceção do `LivrosController`;
-- fluxos de sucesso, validação e exceção do `UsuariosController`;
+- fluxos do `LivrosController`;
+- fluxos do `UsuariosController`;
 - helper de limpeza de mensagens de exceção;
-- cenários de erro de banco e falhas inesperadas em operações administrativas.
+- cenários de erro de banco;
+- falhas inesperadas em operações administrativas;
+- `GET` da REST API;
+- criação via REST;
+- atualização via REST;
+- exclusão via REST;
+- respostas `400`, `404` e `409`;
+- mapeamento entre entidade e `LivroResponseDto`.
 
 ### Pipeline de CI
 
-A pipeline de CI executa:
+A pipeline executa:
 
 ```txt
 dotnet restore
 dotnet build --configuration Release
 dotnet test com XPlat Code Coverage
 aplicação do coverlet.runsettings
-upload do coverage.cobertura.xml como artifact
-upload da cobertura para o Codecov
+upload do coverage.cobertura.xml
+upload para Codecov
 validação do quality gate de 80%
 ```
 
-Se a cobertura de linhas ficar abaixo de **80%**, o workflow falha e impede que uma regressão de qualidade passe silenciosamente.
-
-O relatório `coverage.cobertura.xml` também é publicado como artifact do GitHub Actions para permitir inspeção da execução.
-
-A pipeline principal continua responsável por build, testes, publish e deploy para o **Azure App Service**.
+Se a cobertura ficar abaixo de **80%**, o workflow falha.
 
 ---
 
 ## 🧠 Decisões de Desenvolvimento
 
+### MVC e REST no mesmo back-end
+
+A aplicação combina ASP.NET Core MVC e REST API no mesmo projeto web.
+
+O MVC é responsável pelas telas Razor enquanto `/api/v1` fornece uma interface HTTP própria para clientes externos.
+
+As duas interfaces reutilizam services e regras de domínio, evitando duplicação de lógica.
+
+### API versionada
+
+Os endpoints utilizam:
+
+```txt
+/api/v1
+```
+
+O versionamento explícito permite evolução futura do contrato sem obrigar clientes existentes a migrarem imediatamente para possíveis versões posteriores.
+
+### DTOs como contratos HTTP
+
+As entidades de domínio não são retornadas diretamente.
+
+`LivroRequestDto` e `LivroResponseDto` representam contratos específicos da API e evitam acoplamento direto entre modelo interno e consumidores externos.
+
+### Semântica HTTP
+
+A API utiliza códigos adequados para cada resultado:
+
+```txt
+200 OK
+201 Created
+204 No Content
+400 Bad Request
+401 Unauthorized
+403 Forbidden
+404 Not Found
+409 Conflict
+```
+
+### ProblemDetails
+
+Erros HTTP são representados com `ProblemDetails`, criando respostas previsíveis para os consumidores da API.
+
+### Autenticação diferente para MVC e API
+
+O MVC continua utilizando redirecionamento para a página de login.
+
+Rotas `/api`, por outro lado, retornam `401` ou `403` em vez de HTML quando a autenticação/autorização falha.
+
+Isso permite que clientes HTTP interpretem corretamente o resultado da operação.
+
+### OpenAPI e Swagger
+
+A API possui documentação OpenAPI 3.0 utilizando Swagger UI.
+
+O documento foi filtrado para incluir somente rotas iniciadas em `/api/`, mantendo a documentação REST separada dos controllers MVC.
+
 ### Arquitetura em camadas
 
-A separação entre `Biblioteca` para domínio, `Biblioteca.Web` para aplicação MVC e `Biblioteca.Tests` para testes mantém o projeto mais organizado, testável e preparado para evolução.
+A separação entre `Biblioteca`, `Biblioteca.Web` e `Biblioteca.Tests` mantém domínio, aplicação e testes organizados.
 
 ### Uso de ViewModels tipados
 
-As telas principais utilizam ViewModels específicos em vez de depender de dados dinâmicos em `ViewBag`.
-
-Essa abordagem cria contratos mais claros entre controllers e views, facilita a manutenção e torna os testes de controller mais objetivos.
-
-### Catálogo público separado da área administrativa
-
-Visitantes podem consultar o acervo sem login, enquanto operações de gerenciamento exigem autenticação. Essa separação aproxima o projeto de um cenário real: consulta pública de dados e controle interno protegido.
-
-### Autenticação por cookie
-
-A autenticação por cookie foi escolhida por ser adequada para aplicações MVC tradicionais. A conta administrativa inicial é provisionada fora do repositório por User Secrets no ambiente local e por variáveis de ambiente no Azure. Depois disso, a senha passa a ser armazenada no banco apenas em formato de hash.
+As telas MVC utilizam ViewModels específicos em vez de dados dinâmicos em `ViewBag`.
 
 ### Regras de empréstimo no domínio
 
-A entidade `Emprestimo` concentra comportamentos importantes, como atualização de status, verificação de atraso e diferenciação entre empréstimos ativos, atrasados, devolvidos e devolvidos com atraso.
-
-Essa modelagem evita que regras críticas fiquem espalhadas apenas em controllers ou views.
+A entidade `Emprestimo` concentra comportamentos como atualização de status e identificação de atrasos.
 
 ### Entity Framework Core com Azure SQL Server
 
-O projeto utiliza EF Core com Azure SQL Server para aproximar a aplicação de um ambiente real de produção. As migrations permitem controlar a evolução do banco de dados de forma versionada.
+EF Core e migrations controlam a evolução do banco de dados.
 
-### User Secrets, variáveis de ambiente e template de configuração
+### User Secrets e variáveis de ambiente
 
-Nenhum dado sensível deve ser armazenado no repositório. O arquivo `Biblioteca.Web/appsettings.example.json` serve como template para orientar a configuração local sem expor valores reais.
+Dados sensíveis não são armazenados no repositório.
 
 ### Cobertura orientada a código relevante
 
-A cobertura é configurada por `coverlet.runsettings`. Migrations do Entity Framework e arquivos gerados automaticamente são excluídos da medição porque não representam regras de negócio ou código mantido diretamente pela aplicação.
-
-Essa decisão mantém a métrica focada no código relevante sem remover controllers, services, entidades, persistência ou configuração da aplicação apenas para elevar artificialmente o percentual.
+`coverlet.runsettings` remove migrations e código gerado da medição, mantendo o foco no código mantido pela aplicação.
 
 ### Quality gate de 80%
 
-O workflow de CI lê o relatório `coverage.cobertura.xml` e valida a cobertura de linhas após a execução dos testes.
+A cobertura atual é **83,58%**.
 
-A cobertura atual está em **82,54%**, e o pipeline falha automaticamente caso o valor fique abaixo de **80%**. Dessa forma, o percentual deixa de ser apenas informativo e passa a funcionar como uma regra automática contra regressões.
+O CI falha automaticamente caso a cobertura de linhas fique abaixo de **80%**.
 
 ### CI/CD com GitHub Actions
 
-O projeto possui pipeline automatizado para restore, build, testes, cobertura, validação do quality gate e deploy. Isso reduz risco de regressão e demonstra uma rotina mais próxima de desenvolvimento profissional.
-
-### Bootstrap + Razor Views
-
-O Bootstrap foi utilizado para acelerar a construção da interface e manter o foco principal do projeto em arquitetura, regras de negócio, persistência, autenticação, testes e deploy.
+O projeto possui pipeline para restore, build, testes, cobertura, quality gate, publish e deploy.
 
 ---
 
 ## 🧾 Releases
 
-| Versão                                                                       | Destaque                                                                        |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [v3.7.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.7.0) | ViewModels tipados, remoção de ViewBag e refinamento arquitetural das telas MVC |
-| [v3.6.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.1) | Template de configuração e documentação de ambiente                             |
-| [v3.6.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.0) | Cobertura de testes, Codecov e qualidade da suíte automatizada                  |
-| [v3.5.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.5.0) | Paginação no catálogo, CI/CD refinado e padronização de mensagens               |
-| [v3.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.4.0) | Testes ampliados e melhoria no domínio de empréstimos                           |
-| [v3.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.3.0) | Expansão da cobertura de testes                                                 |
-| [v3.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.2.0) | Prazo previsto e empréstimos em atraso                                          |
-| [v3.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.1.0) | Dashboard administrativo                                                        |
-| [v3.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.0.0) | Catálogo público e área administrativa com login                                |
-| [v2.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.4.0) | Dados bibliográficos dos livros                                                 |
-| [v2.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.3.0) | Deploy no Azure App Service                                                     |
-| [v2.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.2.0) | Migração para Azure SQL Server                                                  |
-| [v2.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.1.0) | Arquitetura em camadas e documentação técnica                                   |
-| [v2.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.0.0) | CRUD MVC completo                                                               |
-| [v1.0.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.1) | Testes automatizados                                                            |
-| [v1.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.0) | Primeira versão console em memória                                              |
+| Versão                                                                       | Destaque                                                                                               |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --- |
+| [v3.8.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.8.0) | Segurança administrativa reforçada, autenticação persistente, proteção de runtime e estabilidade local |
+| [v3.7.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.7.0) | ViewModels tipados, remoção de ViewBag e refinamento arquitetural das telas MVC                        |
+| [v3.6.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.1) | Template de configuração e documentação de ambiente                                                    |
+| [v3.6.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.6.0) | Cobertura de testes, Codecov e qualidade da suíte automatizada                                         |
+| [v3.5.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.5.0) | Paginação no catálogo, CI/CD refinado e padronização de mensagens                                      |
+| [v3.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.4.0) | Testes ampliados e melhoria no domínio de empréstimos                                                  |
+| [v3.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.3.0) | Expansão da cobertura de testes                                                                        |
+| [v3.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.2.0) | Prazo previsto e empréstimos em atraso                                                                 |
+| [v3.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.1.0) | Dashboard administrativo                                                                               |
+| [v3.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v3.0.0) | Catálogo público e área administrativa com login                                                       |
+| [v2.4.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.4.0) | Dados bibliográficos dos livros                                                                        |
+| [v2.3.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.3.0) | Deploy no Azure App Service                                                                            |
+| [v2.2.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.2.0) | Migração para Azure SQL Server                                                                         |
+| [v2.1.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.1.0) | Arquitetura em camadas e documentação técnica                                                          |
+| [v2.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v2.0.0) | CRUD MVC completo                                                                                      |
+| [v1.0.1](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.1) | Testes automatizados                                                                                   |
+| [v1.0.0](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v1.0.0) | Primeira versão console em memória                                                                     |     |
 
 ---
 
 ## 📈 Melhorias Futuras
 
-- Criar API REST para consumo por aplicações externas;
+- Expandir a REST API para usuários e empréstimos;
+- Avaliar autenticação específica para clientes externos, como JWT/OAuth2;
 - Adicionar Docker para facilitar execução local;
-- Ampliar cobertura de branches e cenários de infraestrutura mantendo o quality gate mínimo de 80%;
+- Ampliar cobertura de branches e cenários de infraestrutura mantendo o quality gate de 80%;
 - Criar testes E2E para os principais fluxos administrativos;
 - Melhorar acessibilidade e responsividade;
 - Adicionar cadastro de categorias de livros;
