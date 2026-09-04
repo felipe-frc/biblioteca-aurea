@@ -719,8 +719,162 @@ public class UsuariosControllerTests
     }
 
     // =========================================================
+    // Tratamento de erros
+    // =========================================================
+
+    [Fact]
+    public void Create_Post_ComInvalidOperationException_DeveAdicionarErroGlobalLimpo()
+    {
+        using var context = CriarContextoComFalhaNoSaveChanges();
+        context.ExcecaoAoSalvar = new InvalidOperationException(
+            "Operação inválida ao salvar usuário. (Parameter 'usuario')");
+
+        var controller = CriarController(context);
+        var model = CriarUsuarioFormViewModel(
+            nome: "Marcos Felipe",
+            email: "marcos@email.com");
+
+        var result = controller.Create(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            error => error.ErrorMessage == "Operação inválida ao salvar usuário.");
+    }
+
+    [Fact]
+    public void Create_Post_ComErroInesperado_DeveAdicionarErroGlobalGenerico()
+    {
+        using var context = CriarContextoComFalhaNoSaveChanges();
+        context.ExcecaoAoSalvar = new Exception("Falha inesperada simulada.");
+
+        var controller = CriarController(context);
+        var model = CriarUsuarioFormViewModel(
+            nome: "Marcos Felipe",
+            email: "marcos@email.com");
+
+        var result = controller.Create(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            error => error.ErrorMessage == Messages.ErroSalvarUsuarioInesperado);
+    }
+
+    [Fact]
+    public void Edit_Post_ComInvalidOperationException_DeveAdicionarErroGlobalLimpo()
+    {
+        using var context = CriarContextoComFalhaNoSaveChanges();
+
+        var usuario = CriarUsuario();
+        context.Usuarios.Add(usuario);
+        context.SaveChanges();
+
+        context.ExcecaoAoSalvar = new InvalidOperationException(
+            "Operação inválida ao atualizar usuário. (Parameter 'usuario')");
+
+        var controller = CriarController(context);
+        var model = CriarUsuarioFormViewModel(
+            id: usuario.Id,
+            nome: "Marcos Felipe França",
+            email: "marcos@email.com");
+
+        var result = controller.Edit(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            error => error.ErrorMessage == "Operação inválida ao atualizar usuário.");
+    }
+
+    [Fact]
+    public void Edit_Post_ComErroInesperado_DeveAdicionarErroGlobalGenerico()
+    {
+        using var context = CriarContextoComFalhaNoSaveChanges();
+
+        var usuario = CriarUsuario();
+        context.Usuarios.Add(usuario);
+        context.SaveChanges();
+
+        context.ExcecaoAoSalvar = new Exception("Falha inesperada simulada.");
+
+        var controller = CriarController(context);
+        var model = CriarUsuarioFormViewModel(
+            id: usuario.Id,
+            nome: "Marcos Felipe França",
+            email: "marcos@email.com");
+
+        var result = controller.Edit(model);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+
+        Assert.Same(model, viewResult.Model);
+        Assert.Contains(
+            controller.ModelState[string.Empty]!.Errors,
+            error => error.ErrorMessage == Messages.ErroAtualizarUsuarioInesperado);
+    }
+
+    [Fact]
+    public void DeleteConfirmed_ComDbUpdateException_DeveAdicionarErroDeRelacionamento()
+    {
+        using var context = CriarContextoComFalhaNoSaveChanges();
+
+        var usuario = CriarUsuario();
+        context.Usuarios.Add(usuario);
+        context.SaveChanges();
+
+        context.ExcecaoAoSalvar = new DbUpdateException("Falha de banco simulada.");
+
+        var controller = CriarController(context);
+
+        var result = controller.DeleteConfirmed(usuario.Id);
+
+        var redirectResult = Assert.IsType<RedirectToActionResult>(result);
+
+        Assert.Equal(nameof(UsuariosController.Index), redirectResult.ActionName);
+        Assert.Equal(Messages.ErroUsuarioRelacionado, controller.TempData["Erro"]);
+    }
+
+    [Fact]
+    public void DeleteConfirmed_ComErroInesperado_DeveAdicionarErroGenerico()
+    {
+        using var context = CriarContextoComFalhaNoSaveChanges();
+
+        var usuario = CriarUsuario();
+        context.Usuarios.Add(usuario);
+        context.SaveChanges();
+
+        context.ExcecaoAoSalvar = new Exception("Falha inesperada simulada.");
+
+        var controller = CriarController(context);
+
+        var result = controller.DeleteConfirmed(usuario.Id);
+
+        var redirectResult = Assert.IsType<RedirectToActionResult>(result);
+
+        Assert.Equal(nameof(UsuariosController.Index), redirectResult.ActionName);
+        Assert.Equal(Messages.ErroExcluirUsuarioInesperado, controller.TempData["Erro"]);
+    }
+
+    // =========================================================
     // Helpers
     // =========================================================
+
+    private static BibliotecaDbContextComFalhaNoSaveChanges CriarContextoComFalhaNoSaveChanges()
+    {
+        var options = new DbContextOptionsBuilder<BibliotecaDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        return new BibliotecaDbContextComFalhaNoSaveChanges(options);
+    }
+
 
     private static void DefinirDataPrevistaDevolucao(Emprestimo emprestimo, DateTime dataPrevistaDevolucao)
     {
@@ -730,6 +884,25 @@ public class UsuariosControllerTests
             throw new InvalidOperationException("Propriedade DataPrevistaDevolucao não encontrada.");
 
         propriedade.SetValue(emprestimo, dataPrevistaDevolucao.Date);
+    }
+
+    private sealed class BibliotecaDbContextComFalhaNoSaveChanges : BibliotecaDbContext
+    {
+        public BibliotecaDbContextComFalhaNoSaveChanges(
+            DbContextOptions<BibliotecaDbContext> options)
+            : base(options)
+        {
+        }
+
+        public Exception? ExcecaoAoSalvar { get; set; }
+
+        public override int SaveChanges()
+        {
+            if (ExcecaoAoSalvar is not null)
+                throw ExcecaoAoSalvar;
+
+            return base.SaveChanges();
+        }
     }
 
     private sealed class TempDataProviderFake : ITempDataProvider
