@@ -143,13 +143,7 @@ public class HealthChecksTests
             .WithWebHostBuilder(builder =>
             {
                 builder.UseEnvironment("Development");
-                builder.ConfigureAppConfiguration((_, config) =>
-                {
-                    config.AddInMemoryCollection(new Dictionary<string, string?>
-                    {
-                        ["ConnectionStrings:DefaultConnection"] = $"Data Source={dbPath}"
-                    });
-                });
+                builder.UseSetting("ConnectionStrings:DefaultConnection", $"Data Source={dbPath}");
             });
     }
 

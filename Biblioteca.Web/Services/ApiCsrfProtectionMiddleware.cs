@@ -30,12 +30,15 @@ namespace Biblioteca.Web.Services
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
                 context.Response.ContentType = "application/problem+json";
 
-                await context.Response.WriteAsJsonAsync(new ProblemDetails
-                {
-                    Title = "Origem não autorizada.",
-                    Detail = "Requisições cross-site autenticadas por cookie não são permitidas nesta API.",
-                    Status = StatusCodes.Status403Forbidden
-                });
+                await context.Response.WriteAsJsonAsync(
+                    new ProblemDetails
+                    {
+                        Title = "Origem não autorizada.",
+                        Detail = "Requisições cross-site autenticadas por cookie não são permitidas nesta API.",
+                        Status = StatusCodes.Status403Forbidden
+                    },
+                    options: null,
+                    contentType: "application/problem+json");
 
                 return;
             }

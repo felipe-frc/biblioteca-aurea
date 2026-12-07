@@ -141,7 +141,9 @@ try
                                 "É necessário autenticar-se para acessar este recurso.",
                             Status =
                                 StatusCodes.Status401Unauthorized
-                        });
+                        },
+                        options: null,
+                        contentType: "application/problem+json");
 
                     return;
                 }
@@ -167,7 +169,9 @@ try
                                 "Você não possui permissão para acessar este recurso.",
                             Status =
                                 StatusCodes.Status403Forbidden
-                        });
+                        },
+                        options: null,
+                        contentType: "application/problem+json");
 
                     return;
                 }
