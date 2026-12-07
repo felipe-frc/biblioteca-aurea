@@ -10,7 +10,7 @@ namespace Biblioteca.Web.Controllers
     /// <summary>
     /// Controller responsável pelo dashboard administrativo da biblioteca.
     /// </summary>
-    [Authorize]
+    [Authorize(Roles = "Administrador")]
     public class DashboardController : Controller
     {
         private readonly BibliotecaDbContext _context;

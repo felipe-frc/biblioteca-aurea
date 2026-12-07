@@ -14,6 +14,13 @@ namespace Biblioteca.Web.Services
         public async Task InvokeAsync(HttpContext context)
         {
             ApplySecurityHeaders(context);
+
+            context.Response.OnStarting(() =>
+            {
+                ApplySecurityHeaders(context);
+                return Task.CompletedTask;
+            });
+
             await _next(context);
         }
 
@@ -26,7 +33,9 @@ namespace Biblioteca.Web.Services
             headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
             headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
             headers["Content-Security-Policy"] =
-                "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'";
+                context.Request.Path.StartsWithSegments("/swagger", StringComparison.OrdinalIgnoreCase)
+                    ? "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+                    : "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'";
 
             if (RequiresNoStore(context))
             {

@@ -63,6 +63,7 @@ namespace Biblioteca.Web.Controllers
                 _logger.LogWarning(
                     "Login administrativo bloqueado temporariamente para a origem {Origem}.",
                     identificadorOrigem);
+                Response.StatusCode = StatusCodes.Status429TooManyRequests;
                 ModelState.AddModelError(string.Empty, Messages.ErroMuitasTentativasLogin);
                 return View(model);
             }

@@ -3,7 +3,9 @@ using Biblioteca.Web.Data.Repositories;
 using Biblioteca.Web.Data.UnitOfWork;
 using Biblioteca.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -32,6 +34,44 @@ try
         .Enrich.FromLogContext());
 
     builder.Services.AddControllersWithViews();
+
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders =
+            ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    });
+
+    builder.Services.AddAntiforgery(options =>
+    {
+        options.HeaderName = "X-CSRF-TOKEN";
+        options.Cookie.Name = builder.Environment.IsDevelopment()
+            ? "BibliotecaAurea.Antiforgery"
+            : "__Host-BibliotecaAurea.Antiforgery";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Strict;
+        options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+            ? CookieSecurePolicy.SameAsRequest
+            : CookieSecurePolicy.Always;
+        options.Cookie.IsEssential = true;
+    });
+
+    builder.Services.AddHsts(options =>
+    {
+        options.MaxAge = TimeSpan.FromDays(365);
+        options.IncludeSubDomains = true;
+    });
+
+    var dataProtectionBuilder = builder.Services
+        .AddDataProtection()
+        .SetApplicationName("BibliotecaAurea");
+
+    var dataProtectionKeysDirectory = builder.Configuration["DataProtection:KeysDirectory"];
+    if (!string.IsNullOrWhiteSpace(dataProtectionKeysDirectory))
+    {
+        var keysDirectory = new DirectoryInfo(dataProtectionKeysDirectory);
+        keysDirectory.Create();
+        dataProtectionBuilder.PersistKeysToFileSystem(keysDirectory);
+    }
 
     builder.Services.AddEndpointsApiExplorer();
 
@@ -229,6 +269,8 @@ try
         adminBootstrapService.EnsureSeeded();
     }
 
+    app.UseForwardedHeaders();
+
     if (!app.Environment.IsDevelopment())
     {
         app.UseExceptionHandler("/Home/Error");
@@ -261,6 +303,7 @@ try
     app.UseRouting();
 
     app.UseAuthentication();
+    app.UseMiddleware<ApiCsrfProtectionMiddleware>();
     app.UseAuthorization();
 
     app.MapControllers();
@@ -283,4 +326,8 @@ catch (Exception ex)
 finally
 {
     Log.CloseAndFlush();
+}
+
+public partial class Program
+{
 }

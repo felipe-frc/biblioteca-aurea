@@ -185,6 +185,7 @@ public class AdminControllerTests
         var viewResult = Assert.IsType<ViewResult>(result);
 
         Assert.Same(model, viewResult.Model);
+        Assert.Equal(StatusCodes.Status429TooManyRequests, controller.HttpContext.Response.StatusCode);
         Assert.False(authenticationService.SignInChamado);
         Assert.Equal(0, loginProtectionService.FailedAttemptCount);
         Assert.Contains(
