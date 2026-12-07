@@ -14,6 +14,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi;
 using Serilog;
+using Serilog.Events;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
@@ -36,6 +37,7 @@ try
         .Enrich.FromLogContext());
 
     builder.Services.AddControllersWithViews();
+    builder.Services.AddProblemDetails();
 
     builder.Services.Configure<ForwardedHeadersOptions>(options =>
     {
@@ -291,12 +293,28 @@ try
     }
 
     app.UseForwardedHeaders();
+    app.UseMiddleware<RequestCorrelationMiddleware>();
 
     if (!app.Environment.IsDevelopment())
     {
-        app.UseExceptionHandler("/Home/Error");
+        app.UseExceptionHandler(errorApp =>
+        {
+            errorApp.Run(GlobalExceptionHandler.HandleAsync);
+        });
         app.UseHsts();
         app.UseHttpsRedirection();
+    }
+    else
+    {
+        app.UseWhen(
+            context => context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase),
+            apiBranch =>
+            {
+                apiBranch.UseExceptionHandler(errorApp =>
+                {
+                    errorApp.Run(GlobalExceptionHandler.HandleAsync);
+                });
+            });
     }
 
     app.UseSwagger();
@@ -315,6 +333,29 @@ try
     {
         options.MessageTemplate =
             "HTTP {RequestMethod} {RequestPath} respondeu {StatusCode} em {Elapsed:0.0000} ms";
+
+        options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
+        {
+            diagnosticContext.Set("CorrelationId", httpContext.TraceIdentifier);
+            diagnosticContext.Set("RequestScheme", httpContext.Request.Scheme);
+            diagnosticContext.Set("RequestHost", httpContext.Request.Host.Value ?? string.Empty);
+        };
+
+        options.GetLevel = (httpContext, elapsed, ex) =>
+        {
+            if (ex is not null || httpContext.Response.StatusCode >= 500)
+                return LogEventLevel.Error;
+
+            if (httpContext.Request.Path.StartsWithSegments("/health", StringComparison.OrdinalIgnoreCase) &&
+                httpContext.Response.StatusCode < 400)
+            {
+                return LogEventLevel.Verbose;
+            }
+
+            return httpContext.Response.StatusCode >= 400
+                ? LogEventLevel.Warning
+                : LogEventLevel.Information;
+        };
     });
 
     app.UseMiddleware<SecurityHeadersMiddleware>();
@@ -355,6 +396,7 @@ catch (Exception ex)
     Log.Fatal(
         ex,
         "A aplicação Biblioteca Áurea foi encerrada inesperadamente");
+    Environment.ExitCode = 1;
 }
 finally
 {
