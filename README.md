@@ -81,9 +81,9 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 - Autenticação administrativa com senha em hash e bootstrap sem credenciais fixas no código.
 - Headers de segurança e desabilitação de cache para rotas administrativas.
 - Arquivo `appsettings.example.json` como template de configuração.
-- **358 testes automatizados**.
+- **360 testes automatizados**.
 - **12 testes específicos da REST API de livros**.
-- **86,72% de cobertura de linhas**.
+- **86,60% de cobertura de linhas**.
 - Quality gate no CI: o workflow falha abaixo de **80%** (cobertura consolidada).
 - Relatório de cobertura publicado como artifact e enviado ao Codecov.
 - Health checks dedicados em `/health/live` e `/health/ready`.
@@ -660,6 +660,14 @@ dotnet run --project Biblioteca.Web -- --migrate-only
 ```
 
 > Em ambientes não-`Development` (como `Production`), migrations **não** são executadas automaticamente na inicialização por padrão (`Database:ApplyMigrationsOnStartup=false`). Em `Development` com SQLite local, o banco é criado automaticamente.
+>
+> No pipeline de deploy Azure (`.github/workflows/main_biblioteca-aurea.yml`), o job dedicado `migrate` executa `dotnet ./Biblioteca.Web.dll --migrate-only` antes do job `deploy` (incluindo verificação prévia de conflitos para o índice único `UX_Emprestimos_LivroId_Ativo`, sem alterar ou excluir registros existentes). Caso a migration falhe, a publicação é abortada.
+>
+> **Requisito de runtime no Azure App Service (Windows):** antes do primeiro deploy da versão `v4.0.0-alpha.1` em `.NET 10 LTS`, atualize o stack do Web App `biblioteca-aurea` de `v8.0` para `v10.0` (`dotnet|10`):
+>
+> ```bash
+> az webapp config set --resource-group biblioteca-central-rg --name biblioteca-aurea --net-framework-version v10.0
+> ```
 
 ---
 
@@ -755,10 +763,10 @@ O projeto possui uma suíte automatizada cobrindo regras de domínio, validaçõ
 
 | Métrica                      |  Resultado |
 | ---------------------------- | ---------: |
-| Testes automatizados         |    **358** |
+| Testes automatizados         |    **360** |
 | Testes com falha             |      **0** |
 | Testes da REST API de livros |     **12** |
-| Cobertura de linhas          | **86,72%** |
+| Cobertura de linhas          | **86,60%** |
 | Quality gate do CI           |    **80%** |
 
 A cobertura é coletada com **Coverlet / XPlat Code Coverage** e configurada pelo arquivo `coverlet.runsettings`.
