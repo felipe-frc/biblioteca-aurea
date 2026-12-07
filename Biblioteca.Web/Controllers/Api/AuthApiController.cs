@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Biblioteca.Web.Controllers.Api;
 
 [ApiController]
+[AutoValidateAntiforgeryToken]
 [Route("api/v1/auth")]
 public sealed class AuthApiController : ControllerBase
 {

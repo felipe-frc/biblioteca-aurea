@@ -13,6 +13,7 @@ using Microsoft.Extensions.Options;
 namespace Biblioteca.Web.Controllers.Api;
 
 [ApiController]
+[AutoValidateAntiforgeryToken]
 [Route("api/v1/reservas")]
 [Authorize(Roles = "Administrador,Leitor")]
 public sealed class ReservasApiController : ControllerBase

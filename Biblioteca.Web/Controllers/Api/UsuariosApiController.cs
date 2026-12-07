@@ -13,6 +13,7 @@ using Microsoft.Extensions.Options;
 namespace Biblioteca.Web.Controllers.Api;
 
 [ApiController]
+[AutoValidateAntiforgeryToken]
 [Route("api/v1/usuarios")]
 [Authorize(Roles = "Administrador")]
 public sealed class UsuariosApiController : ControllerBase

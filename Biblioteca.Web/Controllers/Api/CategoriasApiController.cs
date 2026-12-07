@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Biblioteca.Web.Controllers.Api;
 
 [ApiController]
+[AutoValidateAntiforgeryToken]
 [Route("api/v1/categorias")]
 public sealed class CategoriasApiController : ControllerBase
 {
