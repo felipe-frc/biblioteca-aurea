@@ -99,6 +99,44 @@ public class DatabaseConnectionResolverTests
         Assert.Contains("biblioteca-dev.db", result.ConnectionString);
     }
 
+    [Fact]
+    public void Resolve_ComConnectionStringSqlServerUsandoDataSource_DeveIdentificarComoSqlServer()
+    {
+        const string connectionString = "Data Source=tcp:servidor.database.windows.net,1433;Initial Catalog=BibliotecaAurea;User Id=app_user;Password=PLACEHOLDER_ONLY;Encrypt=True;";
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:DefaultConnection"] = connectionString
+            })
+            .Build();
+
+        var environment = new HostEnvironmentFake("Production");
+
+        var result = DatabaseConnectionResolver.Resolve(configuration, environment);
+
+        Assert.False(result.UseSqlite);
+        Assert.Equal(connectionString, result.ConnectionString);
+    }
+
+    [Fact]
+    public void Resolve_ComConnectionStringSqliteEmMemoria_DeveIdentificarComoSqlite()
+    {
+        const string connectionString = "Data Source=:memory:";
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:DefaultConnection"] = connectionString
+            })
+            .Build();
+
+        var environment = new HostEnvironmentFake(Environments.Development);
+
+        var result = DatabaseConnectionResolver.Resolve(configuration, environment);
+
+        Assert.True(result.UseSqlite);
+        Assert.Equal(connectionString, result.ConnectionString);
+    }
+
     private sealed class HostEnvironmentFake : IHostEnvironment
     {
         public HostEnvironmentFake(string environmentName)

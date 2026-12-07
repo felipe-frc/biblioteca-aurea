@@ -36,8 +36,30 @@ namespace Biblioteca.Web.Services
 
         public static bool UseSqlite(string connectionString)
         {
+            if (string.IsNullOrWhiteSpace(connectionString))
+                return false;
+
+            if (ContainsSqlServerIndicators(connectionString))
+                return false;
+
             return connectionString.Contains(".db", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains(":memory:", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("Filename=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("Mode=Memory", StringComparison.OrdinalIgnoreCase) ||
                    connectionString.StartsWith("Data Source=", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool ContainsSqlServerIndicators(string connectionString)
+        {
+            return connectionString.Contains("Initial Catalog=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("Database=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("Server=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("User Id=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("User ID=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("Integrated Security=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("Trusted_Connection=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("TrustServerCertificate=", StringComparison.OrdinalIgnoreCase) ||
+                   connectionString.Contains("MultipleActiveResultSets=", StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool IsPlaceholderOrMissing(string? connectionString)
