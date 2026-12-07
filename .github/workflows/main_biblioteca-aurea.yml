@@ -11,6 +11,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: deploy-production-biblioteca-aurea
+  cancel-in-progress: false
+
 jobs:
   build-test-and-publish:
     runs-on: windows-latest
@@ -46,7 +50,7 @@ jobs:
           path: ${{ env.DOTNET_ROOT }}/myapp
 
   migrate:
-    name: Apply controlled database migrations
+    name: Verify runtime and apply controlled database migrations
     runs-on: windows-latest
     needs: build-test-and-publish
 
@@ -73,6 +77,51 @@ jobs:
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_AD46B32A9D6C48AEB77BA2C24DB70E9A }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_E4B5132998E64914B290A23E6AC72214 }}
 
+      - name: Verify Azure App Service .NET 10 runtime before migrations
+        shell: pwsh
+        run: |
+          $runtime = az webapp config show `
+            --resource-group "biblioteca-central-rg" `
+            --name "biblioteca-aurea" `
+            --query "netFrameworkVersion" `
+            -o tsv
+
+          Write-Host "Runtime configurado no Azure App Service: $runtime"
+          if ($runtime -notlike "v10*") {
+            Write-Error "Azure App Service 'biblioteca-aurea' esta configurado com '$runtime'. Atualize o runtime para .NET 10 (v10.0) antes de executar migrations e deploy."
+            exit 1
+          }
+
+      - name: Open temporary scoped Azure SQL firewall rule for runner
+        id: sql_fw
+        shell: pwsh
+        run: |
+          $ruleName = "gha-migrate-${{ github.run_id }}-${{ github.run_attempt }}"
+          $runnerIp = (Invoke-RestMethod -Uri "https://api.ipify.org" -TimeoutSec 15).Trim()
+
+          if (-not [System.Net.IPAddress]::TryParse($runnerIp, [ref]$null)) {
+            Write-Warning "Nao foi possivel determinar o IP publico do runner; prosseguindo com regras de rede existentes."
+            "created=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            exit 0
+          }
+
+          az sql server firewall-rule create `
+            --resource-group "biblioteca-central-rg" `
+            --server "biblioteca-central-server" `
+            --name $ruleName `
+            --start-ip-address $runnerIp `
+            --end-ip-address $runnerIp `
+            --output none 2>$null
+
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Regra temporaria de firewall '$ruleName' criada para o IP do runner."
+            "created=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "rule_name=$ruleName" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            Write-Host "Regra temporaria nao criada (permissao ou escopo OIDC); prosseguindo com a conectividade Azure configurada."
+            "created=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
       - name: Run controlled EF Core migrations (--migrate-only)
         shell: pwsh
         env:
@@ -97,12 +146,25 @@ jobs:
 
           $env:ASPNETCORE_ENVIRONMENT = "Production"
           $env:ConnectionStrings__DefaultConnection = $connectionString
+          $env:BootstrapAdmin__ResetExistingPassword = "false"
 
           dotnet ./published-app/Biblioteca.Web.dll --migrate-only
           if ($LASTEXITCODE -ne 0) {
             Write-Error "Falha na execucao controlada de migrations (--migrate-only). Deploy abortado."
             exit $LASTEXITCODE
           }
+
+      - name: Remove temporary Azure SQL firewall rule
+        if: always() && steps.sql_fw.outputs.created == 'true'
+        shell: pwsh
+        run: |
+          $ruleName = "${{ steps.sql_fw.outputs.rule_name }}"
+          az sql server firewall-rule delete `
+            --resource-group "biblioteca-central-rg" `
+            --server "biblioteca-central-server" `
+            --name $ruleName `
+            --output none
+          Write-Host "Regra temporaria de firewall '$ruleName' removida."
 
   deploy:
     runs-on: windows-latest
@@ -126,21 +188,6 @@ jobs:
           client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1C0FDBE0D66F470D8193FD41605C84AB }}
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_AD46B32A9D6C48AEB77BA2C24DB70E9A }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_E4B5132998E64914B290A23E6AC72214 }}
-
-      - name: Verify Azure App Service .NET 10 runtime compatibility
-        shell: pwsh
-        run: |
-          $runtime = az webapp config show `
-            --resource-group "biblioteca-central-rg" `
-            --name "biblioteca-aurea" `
-            --query "netFrameworkVersion" `
-            -o tsv
-
-          Write-Host "Runtime configurado no Azure App Service: $runtime"
-          if ($runtime -notlike "v10*") {
-            Write-Error "Azure App Service 'biblioteca-aurea' esta configurado com '$runtime'. Atualize o runtime para .NET 10 (v10.0) antes do deploy."
-            exit 1
-          }
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp

@@ -284,10 +284,13 @@ try
             applyMigrationsOnStartup,
             startupLogger);
 
-        var adminBootstrapService = scope.ServiceProvider
-            .GetRequiredService<IAdminBootstrapService>();
+        if (!migrateOnly)
+        {
+            var adminBootstrapService = scope.ServiceProvider
+                .GetRequiredService<IAdminBootstrapService>();
 
-        adminBootstrapService.EnsureSeeded();
+            adminBootstrapService.EnsureSeeded();
+        }
     }
 
     if (migrateOnly)
