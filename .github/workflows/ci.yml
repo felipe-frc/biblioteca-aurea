@@ -11,7 +11,7 @@ on:
 
 jobs:
   build-test-coverage:
-    name: Build, Test and Coverage
+    name: Build & Test (.NET)
     runs-on: ubuntu-latest
 
     permissions:
@@ -21,10 +21,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET 8
+      - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"
+          dotnet-version: "10.0.x"
 
       - name: Restore dependencies
         run: dotnet restore Biblioteca.sln
@@ -59,29 +59,42 @@ jobs:
           name: biblioteca-aurea-coverage
           fail_ci_if_error: false
 
-      - name: Enforce minimum line coverage
+      - name: Enforce minimum consolidated line coverage (>= 80%)
         shell: pwsh
         run: |
-          $coverageFile = Get-ChildItem -Path ./TestResults -Recurse -Filter coverage.cobertura.xml |
-            Sort-Object LastWriteTime -Descending |
-            Select-Object -First 1
+          $coverageFiles = Get-ChildItem -Path ./TestResults -Recurse -Filter coverage.cobertura.xml
 
-          if (-not $coverageFile) {
-            Write-Error "Coverage report not found."
+          if (-not $coverageFiles -or $coverageFiles.Count -eq 0) {
+            Write-Error "No coverage reports found."
             exit 1
           }
 
-          [xml]$coverage = Get-Content $coverageFile.FullName
+          $totalCovered = 0
+          $totalValid = 0
 
-          $lineCoverage = [double]$coverage.coverage.'line-rate' * 100
-          $minimumCoverage = 80
+          foreach ($file in $coverageFiles) {
+            [xml]$coverage = Get-Content $file.FullName
+            $covered = [int]$coverage.coverage.'lines-covered'
+            $valid = [int]$coverage.coverage.'lines-valid'
+            $totalCovered += $covered
+            $totalValid += $valid
+            Write-Host ("Report {0}: {1}/{2} lines" -f $file.FullName, $covered, $valid)
+          }
 
-          Write-Host ("Line coverage: {0:N2}%" -f $lineCoverage)
+          if ($totalValid -le 0) {
+            Write-Error "Consolidated coverage report contains zero valid lines."
+            exit 1
+          }
+
+          $lineCoverage = ($totalCovered / $totalValid) * 100
+          $minimumCoverage = 80.0
+
+          Write-Host ("Consolidated line coverage: {0:N2}% ({1}/{2})" -f $lineCoverage, $totalCovered, $totalValid)
           Write-Host ("Minimum required: {0:N2}%" -f $minimumCoverage)
 
           if ($lineCoverage -lt $minimumCoverage) {
             Write-Error (
-              "Coverage {0:N2}% is below the required minimum of {1:N2}%." -f
+              "Consolidated coverage {0:N2}% is below the required minimum of {1:N2}%." -f
               $lineCoverage,
               $minimumCoverage
             )
@@ -89,3 +102,99 @@ jobs:
           }
 
           Write-Host "Coverage threshold satisfied."
+
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: "Express"
+          MSSQL_SA_PASSWORD: "CiSqlServer!2026#Test"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'CiSqlServer!2026#Test' -C -Q 'SELECT 1' || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+          --health-start-period 20s
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore and build
+        run: |
+          dotnet restore Biblioteca.sln
+          dotnet build Biblioteca.sln --no-restore --configuration Release
+
+      - name: Validate controlled migrations CLI (--migrate-only)
+        env:
+          ASPNETCORE_ENVIRONMENT: "Production"
+          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=BibliotecaAureaMigrateTest;User Id=sa;Password=CiSqlServer!2026#Test;TrustServerCertificate=True;Encrypt=True;"
+          BootstrapAdmin__Username: "ci_admin"
+          BootstrapAdmin__Password: "CiAdmin@2026!Strong"
+        run: dotnet run --project Biblioteca.Web/Biblioteca.Web.csproj --no-build --configuration Release -- --migrate-only
+
+      - name: Run relational, concurrency, and security integration tests
+        env:
+          BIBLIOTECA_SQLSERVER_TEST_CONNECTION: "Server=localhost,1433;Database=master;User Id=sa;Password=CiSqlServer!2026#Test;TrustServerCertificate=True;Encrypt=True;"
+        run: >
+          dotnet test Biblioteca.sln
+          --no-build
+          --configuration Release
+          --verbosity normal
+          --filter "FullyQualifiedName~SqlServerRelationalIntegrationTests|FullyQualifiedName~EmprestimoConcurrencyIntegrationTests|FullyQualifiedName~WebSecurityIntegrationTests|FullyQualifiedName~HealthChecksTests"
+
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build container image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          load: true
+          tags: biblioteca-aurea:ci
+
+      - name: Verify container startup and health endpoint
+        run: |
+          docker run -d --name biblioteca-ci-test -p 18080:8080 \
+            -e ASPNETCORE_ENVIRONMENT=Development \
+            -e BootstrapAdmin__Username=ci_admin \
+            -e BootstrapAdmin__Password="CiAdmin@2026!Strong" \
+            biblioteca-aurea:ci
+          trap "docker rm -f biblioteca-ci-test || true" EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost:18080/health/live && curl -fsS http://localhost:18080/health/ready; then
+              echo "Container health checks passed."
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs biblioteca-ci-test
+          exit 1
