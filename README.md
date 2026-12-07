@@ -81,9 +81,8 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 - Autenticação administrativa com senha em hash e bootstrap sem credenciais fixas no código.
 - Headers de segurança e desabilitação de cache para rotas administrativas.
 - Arquivo `appsettings.example.json` como template de configuração.
-- **360 testes automatizados**.
-- **12 testes específicos da REST API de livros**.
-- **86,60% de cobertura de linhas**.
+- **381 testes automatizados**.
+- **89,37% de cobertura de linhas**.
 - Quality gate no CI: o workflow falha abaixo de **80%** (cobertura consolidada).
 - Relatório de cobertura publicado como artifact e enviado ao Codecov.
 - Health checks dedicados em `/health/live` e `/health/ready`.
@@ -118,13 +117,28 @@ Base da API:
 
 #### Endpoints
 
-| Método   | Endpoint              | Autenticação  | Descrição                 |
-| -------- | --------------------- | ------------- | ------------------------- |
-| `GET`    | `/api/v1/livros`      | Pública       | Lista todos os livros     |
-| `GET`    | `/api/v1/livros/{id}` | Pública       | Consulta um livro pelo ID |
-| `POST`   | `/api/v1/livros`      | Administrador | Cadastra um novo livro    |
-| `PUT`    | `/api/v1/livros/{id}` | Administrador | Atualiza um livro         |
-| `DELETE` | `/api/v1/livros/{id}` | Administrador | Remove um livro           |
+| Método   | Endpoint                  | Autenticação          | Descrição                                                    |
+| -------- | ------------------------- | --------------------- | ------------------------------------------------------------ |
+| `POST`   | `/api/v1/auth/login`      | Pública               | Autenticação segura por cookie (`Administrador` ou `Leitor`) |
+| `POST`   | `/api/v1/auth/logout`     | Autenticada           | Encerra sessão                                               |
+| `GET`    | `/api/v1/auth/session`    | Pública               | Consulta sessão autenticada                                  |
+| `POST`   | `/api/v1/auth/change-password` | Autenticada      | Alteração segura de senha                                    |
+| `GET`    | `/api/v1/auth/antiforgery-token` | Pública        | Obtém token CSRF (`X-CSRF-TOKEN`)                            |
+| `GET`    | `/api/v1/livros`          | Pública               | Lista livros (contrato legado)                               |
+| `GET`    | `/api/v1/livros/paginado` | Pública               | Busca paginada por título/autor/editora/ISBN e filtros       |
+| `GET`    | `/api/v1/livros/{id}`     | Pública               | Consulta obra com metadados, categorias e exemplares         |
+| `POST`   | `/api/v1/livros`          | Administrador         | Cadastra obra (com ISBN-10/13, sinopse, capa HTTPS, categorias) |
+| `PUT`    | `/api/v1/livros/{id}`     | Administrador         | Atualiza obra e metadados                                    |
+| `DELETE` | `/api/v1/livros/{id}`     | Administrador         | Remove obra sem empréstimos/reservas vinculados              |
+| `GET/POST/PUT/PATCH` | `/api/v1/exemplares` | Administrador | Gestão de exemplares físicos e status operacional            |
+| `GET/POST/PUT/DELETE` | `/api/v1/categorias` | Pública (`GET`) / Admin | Categorias literárias                                        |
+| `GET/POST/PUT/DELETE` | `/api/v1/usuarios` | Administrador | Leitores e provisionamento seguro de acesso (`/{id}/acesso`) |
+| `GET/POST` | `/api/v1/emprestimos`   | Administrador         | Empréstimos por exemplar, devoluções e renovações            |
+| `GET/POST` | `/api/v1/reservas`      | Admin / Leitor        | Fila FIFO de reservas, cancelamento, atendimento e expiração |
+| `GET/POST` | `/api/v1/me/*`          | Leitor                | Área pessoal isolada (perfil, empréstimos, histórico, reservas, renovação) |
+| `GET`    | `/api/v1/dashboard`       | Administrador         | Indicadores consolidados, movimentações e vencimentos        |
+| `GET`    | `/api/v1/relatorios/*`    | Administrador         | Empréstimos, devoluções, obras mais emprestadas, categorias, disponibilidade, reservas, atrasos e utilização |
+| `GET`    | `/api/v1/auditoria`       | Administrador         | Histórico auditável de operações administrativas             |
 
 #### Códigos HTTP utilizados
 
@@ -763,10 +777,9 @@ O projeto possui uma suíte automatizada cobrindo regras de domínio, validaçõ
 
 | Métrica                      |  Resultado |
 | ---------------------------- | ---------: |
-| Testes automatizados         |    **360** |
+| Testes automatizados         |    **381** |
 | Testes com falha             |      **0** |
-| Testes da REST API de livros |     **12** |
-| Cobertura de linhas          | **86,60%** |
+| Cobertura de linhas          | **89,37%** |
 | Quality gate do CI           |    **80%** |
 
 A cobertura é coletada com **Coverlet / XPlat Code Coverage** e configurada pelo arquivo `coverlet.runsettings`.
