@@ -45,9 +45,70 @@ jobs:
           name: .net-app
           path: ${{ env.DOTNET_ROOT }}/myapp
 
-  deploy:
+  migrate:
+    name: Apply controlled database migrations
     runs-on: windows-latest
     needs: build-test-and-publish
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Download published app artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: .net-app
+          path: ./published-app
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1C0FDBE0D66F470D8193FD41605C84AB }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_AD46B32A9D6C48AEB77BA2C24DB70E9A }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_E4B5132998E64914B290A23E6AC72214 }}
+
+      - name: Run controlled EF Core migrations (--migrate-only)
+        shell: pwsh
+        env:
+          AZURE_SQL_MIGRATION_CONNECTION: ${{ secrets.AZURE_SQL_MIGRATION_CONNECTION }}
+        run: |
+          $connectionString = $env:AZURE_SQL_MIGRATION_CONNECTION
+
+          if ([string]::IsNullOrWhiteSpace($connectionString)) {
+            $connectionString = az webapp config connection-string list `
+              --resource-group "biblioteca-central-rg" `
+              --name "biblioteca-aurea" `
+              --query "[?name=='DefaultConnection'].value | [0]" `
+              -o tsv
+          }
+
+          if ([string]::IsNullOrWhiteSpace($connectionString)) {
+            Write-Error "Connection string de migracao nao disponivel. Configure AZURE_SQL_MIGRATION_CONNECTION ou DefaultConnection no Azure App Service."
+            exit 1
+          }
+
+          Write-Host "::add-mask::$connectionString"
+
+          $env:ASPNETCORE_ENVIRONMENT = "Production"
+          $env:ConnectionStrings__DefaultConnection = $connectionString
+
+          dotnet ./published-app/Biblioteca.Web.dll --migrate-only
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "Falha na execucao controlada de migrations (--migrate-only). Deploy abortado."
+            exit $LASTEXITCODE
+          }
+
+  deploy:
+    runs-on: windows-latest
+    needs:
+      - build-test-and-publish
+      - migrate
 
     permissions:
       id-token: write
@@ -65,6 +126,21 @@ jobs:
           client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1C0FDBE0D66F470D8193FD41605C84AB }}
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_AD46B32A9D6C48AEB77BA2C24DB70E9A }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_E4B5132998E64914B290A23E6AC72214 }}
+
+      - name: Verify Azure App Service .NET 10 runtime compatibility
+        shell: pwsh
+        run: |
+          $runtime = az webapp config show `
+            --resource-group "biblioteca-central-rg" `
+            --name "biblioteca-aurea" `
+            --query "netFrameworkVersion" `
+            -o tsv
+
+          Write-Host "Runtime configurado no Azure App Service: $runtime"
+          if ($runtime -notlike "v10*") {
+            Write-Error "Azure App Service 'biblioteca-aurea' esta configurado com '$runtime'. Atualize o runtime para .NET 10 (v10.0) antes do deploy."
+            exit 1
+          }
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
