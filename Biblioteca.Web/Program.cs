@@ -1,3 +1,4 @@
+using Biblioteca.Web.Configuration;
 using Biblioteca.Web.Data;
 using Biblioteca.Web.Data.Repositories;
 using Biblioteca.Web.Data.UnitOfWork;
@@ -36,8 +37,15 @@ try
         .ReadFrom.Services(services)
         .Enrich.FromLogContext());
 
-    builder.Services.AddControllersWithViews();
+    builder.Services.AddControllersWithViews(options =>
+    {
+        options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+    });
+    builder.Services.AddHttpContextAccessor();
     builder.Services.AddProblemDetails();
+
+    builder.Services.Configure<BibliotecaPoliciesOptions>(
+        builder.Configuration.GetSection(BibliotecaPoliciesOptions.SectionName));
 
     builder.Services.Configure<ForwardedHeadersOptions>(options =>
     {
@@ -235,6 +243,10 @@ try
         IPasswordHasher<Biblioteca.Domain.Entities.AdminAccount>,
         PasswordHasher<Biblioteca.Domain.Entities.AdminAccount>>();
 
+    builder.Services.AddScoped<
+        IPasswordHasher<Biblioteca.Domain.Entities.LeitorAccount>,
+        PasswordHasher<Biblioteca.Domain.Entities.LeitorAccount>>();
+
     builder.Services.AddSingleton<
         IAdminLoginProtectionService,
         AdminLoginProtectionService>();
@@ -243,9 +255,15 @@ try
         ICatalogoCacheVersionService,
         CatalogoCacheVersionService>();
 
+    builder.Services.AddScoped<IAuditService, AuditService>();
+
     builder.Services.AddScoped<
         IAdminAuthService,
         AdminAuthService>();
+
+    builder.Services.AddScoped<
+        ILeitorAuthService,
+        LeitorAuthService>();
 
     builder.Services.AddScoped<
         IAdminBootstrapService,
@@ -256,8 +274,20 @@ try
         LivroAppService>();
 
     builder.Services.AddScoped<
+        IExemplarAppService,
+        ExemplarAppService>();
+
+    builder.Services.AddScoped<
+        ICategoriaAppService,
+        CategoriaAppService>();
+
+    builder.Services.AddScoped<
         IEmprestimoAppService,
         EmprestimoAppService>();
+
+    builder.Services.AddScoped<
+        IReservaAppService,
+        ReservaAppService>();
 
     var app = builder.Build();
 

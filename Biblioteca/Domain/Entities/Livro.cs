@@ -1,18 +1,28 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations.Schema;
+using Biblioteca.Domain.Services;
 
 namespace Biblioteca.Domain.Entities
 {
     public class Livro
     {
         public const int TituloMaxLength = 150;
+        public const int SubtituloMaxLength = 150;
         public const int AutorMaxLength = 120;
         public const int EditoraMaxLength = 120;
         public const int EdicaoMaxLength = 50;
+        public const int Isbn10MaxLength = 10;
+        public const int Isbn13MaxLength = 13;
+        public const int SinopseMaxLength = 2000;
+        public const int IdiomaMaxLength = 50;
+        public const int CapaUrlMaxLength = 500;
+        public const string CapaPadraoUrl = "/images/colecao-livros.png";
 
         public int Id { get; private set; }
 
         public string Titulo { get; private set; } = string.Empty;
+
+        public string? Subtitulo { get; private set; }
 
         public string Autor { get; private set; } = string.Empty;
 
@@ -20,14 +30,33 @@ namespace Biblioteca.Domain.Entities
 
         public string Edicao { get; private set; } = string.Empty;
 
+        public string? Isbn10 { get; private set; }
+
+        public string? Isbn13 { get; private set; }
+
+        public string? Sinopse { get; private set; }
+
+        public string? Idioma { get; private set; }
+
+        public string? CapaUrl { get; private set; }
+
         public DateTime DataPublicacao { get; private set; }
 
         public int NumeroPaginas { get; private set; }
 
         public bool Disponivel { get; private set; }
 
+        public DateTime DataCadastroUtc { get; private set; }
+
+        public ICollection<Exemplar> Exemplares { get; private set; } = new List<Exemplar>();
+
+        public ICollection<LivroCategoria> LivroCategorias { get; private set; } = new List<LivroCategoria>();
+
         [NotMapped]
         public int AnoPublicacao => DataPublicacao.Year;
+
+        [NotMapped]
+        public string CapaUrlEfetiva => string.IsNullOrWhiteSpace(CapaUrl) ? CapaPadraoUrl : CapaUrl;
 
         protected Livro()
         {
@@ -50,6 +79,7 @@ namespace Biblioteca.Domain.Entities
             DataPublicacao = dataPublicacao.Date;
             NumeroPaginas = numeroPaginas;
             Disponivel = true;
+            DataCadastroUtc = DateTime.UtcNow;
         }
 
         public Livro(
@@ -115,6 +145,36 @@ namespace Biblioteca.Domain.Entities
                 string.IsNullOrWhiteSpace(Edicao) ? "1ª edição" : Edicao,
                 CriarDataPorAno(anoPublicacao),
                 NumeroPaginas <= 0 ? 1 : NumeroPaginas);
+        }
+
+        public void AtualizarMetadadosBibliograficos(
+            string? subtitulo,
+            string? isbn10,
+            string? isbn13,
+            string? sinopse,
+            string? idioma,
+            string? capaUrl)
+        {
+            Subtitulo = ValidarTextoOpcional(subtitulo, SubtituloMaxLength, nameof(subtitulo), "subtítulo");
+            Sinopse = ValidarTextoOpcional(sinopse, SinopseMaxLength, nameof(sinopse), "sinopse");
+            Idioma = ValidarTextoOpcional(idioma, IdiomaMaxLength, nameof(idioma), "idioma");
+
+            var isbn10Norm = IsbnValidator.Normalize(isbn10);
+            if (isbn10Norm is not null && !IsbnValidator.IsValidIsbn10(isbn10Norm))
+                throw new ArgumentException("ISBN-10 inválido. Verifique o formato e o dígito verificador.", nameof(isbn10));
+
+            var isbn13Norm = IsbnValidator.Normalize(isbn13);
+            if (isbn13Norm is not null && !IsbnValidator.IsValidIsbn13(isbn13Norm))
+                throw new ArgumentException("ISBN-13 inválido. Verifique o formato e o dígito verificador.", nameof(isbn13));
+
+            Isbn10 = isbn10Norm;
+            Isbn13 = isbn13Norm;
+            CapaUrl = ValidarCapaUrl(capaUrl);
+        }
+
+        public void SincronizarDisponibilidade(bool possuiExemplarDisponivel)
+        {
+            Disponivel = possuiExemplarDisponivel;
         }
 
         public void MarcarComoEmprestado()
@@ -209,6 +269,36 @@ namespace Biblioteca.Domain.Entities
         {
             if (numeroPaginas <= 0)
                 throw new ArgumentException("O número de páginas deve ser maior que zero.", nameof(numeroPaginas));
+        }
+
+        private static string? ValidarTextoOpcional(string? valor, int maxLength, string paramName, string label)
+        {
+            if (string.IsNullOrWhiteSpace(valor))
+                return null;
+
+            var trimmed = valor.Trim();
+            if (trimmed.Length > maxLength)
+                throw new ArgumentException($"O campo {label} deve ter no máximo {maxLength} caracteres.", paramName);
+
+            return trimmed;
+        }
+
+        private static string? ValidarCapaUrl(string? capaUrl)
+        {
+            if (string.IsNullOrWhiteSpace(capaUrl))
+                return null;
+
+            var trimmed = capaUrl.Trim();
+            if (trimmed.Length > CapaUrlMaxLength)
+                throw new ArgumentException($"A URL da capa deve ter no máximo {CapaUrlMaxLength} caracteres.", nameof(capaUrl));
+
+            if (!Uri.TryCreate(trimmed, UriKind.Absolute, out var uri) ||
+                !string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException("A URL da capa deve ser um endereço HTTPS válido.", nameof(capaUrl));
+            }
+
+            return uri.ToString();
         }
     }
 }

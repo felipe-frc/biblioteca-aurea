@@ -47,8 +47,9 @@ public class SqlServerRelationalIntegrationTests
                 Assert.Empty(pending);
             }
 
-            // 2. Valida constraints relacionais e concorrência de empréstimos
+            // 2. Valida constraints relacionais e concorrência de empréstimos por exemplar
             int livroId;
+            int exemplarId;
             List<int> usuarioIds;
 
             using (var setupContext = new BibliotecaDbContext(options))
@@ -68,7 +69,13 @@ public class SqlServerRelationalIntegrationTests
                 }
 
                 await setupContext.SaveChangesAsync();
+
+                var exemplar = new Exemplar(livro, "EX-SQL-01");
+                setupContext.Exemplares.Add(exemplar);
+                await setupContext.SaveChangesAsync();
+
                 livroId = livro.Id;
+                exemplarId = exemplar.Id;
                 usuarioIds = await setupContext.Usuarios.Select(u => u.Id).ToListAsync();
             }
 
@@ -88,7 +95,7 @@ public class SqlServerRelationalIntegrationTests
 
                 try
                 {
-                    var emp = service.Realizar(livroId, usuarioId, DateTime.Today.AddDays(7));
+                    var emp = service.RealizarPorExemplar(exemplarId, usuarioId, DateTime.Today.AddDays(7));
                     sucessos.Add(emp.Id);
                 }
                 catch (InvalidOperationException ex) when (ex.Message == Messages.ErroLivroNaoDisponivel)

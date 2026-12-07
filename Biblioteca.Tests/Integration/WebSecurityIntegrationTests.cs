@@ -136,13 +136,27 @@ public class WebSecurityIntegrationTests
             var crossSiteResponse = await client.SendAsync(crossSiteRequest);
             Assert.Equal(HttpStatusCode.Forbidden, crossSiteResponse.StatusCode);
 
-            // POST same-origin autenticado deve criar livro (201)
+            // Obtém token CSRF válido para o usuário autenticado
+            var csrf = await client.GetFromJsonAsync<Biblioteca.Web.Dtos.Auth.AntiforgeryTokenResponseDto>("/api/v1/auth/antiforgery-token");
+            Assert.NotNull(csrf);
+
+            // POST same-origin autenticado SEM token CSRF deve ser bloqueado com 400
+            using var missingCsrfRequest = new HttpRequestMessage(HttpMethod.Post, "/api/v1/livros")
+            {
+                Content = JsonContent.Create(CriarLivroDto())
+            };
+            missingCsrfRequest.Headers.Add("Origin", client.BaseAddress!.GetLeftPart(UriPartial.Authority));
+            missingCsrfRequest.Headers.Add("Sec-Fetch-Site", "same-origin");
+            Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(missingCsrfRequest)).StatusCode);
+
+            // POST same-origin autenticado COM token CSRF deve criar livro (201)
             using var sameOriginRequest = new HttpRequestMessage(HttpMethod.Post, "/api/v1/livros")
             {
                 Content = JsonContent.Create(CriarLivroDto())
             };
             sameOriginRequest.Headers.Add("Origin", client.BaseAddress!.GetLeftPart(UriPartial.Authority));
             sameOriginRequest.Headers.Add("Sec-Fetch-Site", "same-origin");
+            sameOriginRequest.Headers.Add(csrf!.HeaderName, csrf.RequestToken);
 
             var createResponse = await client.SendAsync(sameOriginRequest);
             Assert.Equal(HttpStatusCode.Created, createResponse.StatusCode);
@@ -151,8 +165,10 @@ public class WebSecurityIntegrationTests
             Assert.NotNull(created);
             Assert.True(created!.Id > 0);
 
-            // DELETE autenticado deve remover livro (204)
-            var deleteResponse = await client.DeleteAsync($"/api/v1/livros/{created.Id}");
+            // DELETE autenticado com token CSRF deve remover livro (204)
+            using var deleteRequest = new HttpRequestMessage(HttpMethod.Delete, $"/api/v1/livros/{created.Id}");
+            deleteRequest.Headers.Add(csrf.HeaderName, csrf.RequestToken);
+            var deleteResponse = await client.SendAsync(deleteRequest);
             Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
         }
         finally

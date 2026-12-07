@@ -36,4 +36,24 @@ public sealed class LivroRequestDto
         int.MaxValue,
         ErrorMessage = "O número de páginas deve ser maior que zero.")]
     public int NumeroPaginas { get; init; }
+
+    [StringLength(Livro.SubtituloMaxLength)]
+    public string? Subtitulo { get; init; }
+
+    [StringLength(20)]
+    public string? Isbn10 { get; init; }
+
+    [StringLength(20)]
+    public string? Isbn13 { get; init; }
+
+    [StringLength(Livro.SinopseMaxLength)]
+    public string? Sinopse { get; init; }
+
+    [StringLength(Livro.IdiomaMaxLength)]
+    public string? Idioma { get; init; }
+
+    [StringLength(Livro.CapaUrlMaxLength)]
+    public string? CapaUrl { get; init; }
+
+    public IReadOnlyCollection<int>? CategoriaIds { get; init; }
 }

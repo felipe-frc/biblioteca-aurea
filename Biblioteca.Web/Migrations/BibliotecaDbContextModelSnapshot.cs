@@ -63,6 +63,100 @@ namespace Biblioteca.Web.Migrations
                     b.ToTable("AdminAccounts", (string)null);
                 });
 
+            modelBuilder.Entity("Biblioteca.Domain.Entities.AuditLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ActorIdentifier")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ActorRole")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("CorrelationId")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("EntityId")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("EntityName")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<DateTime>("OccurredAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("OperationType")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Summary")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OccurredAtUtc")
+                        .HasDatabaseName("IX_AuditLogs_OccurredAtUtc");
+
+                    b.HasIndex("OperationType")
+                        .HasDatabaseName("IX_AuditLogs_OperationType");
+
+                    b.HasIndex("EntityName", "EntityId")
+                        .HasDatabaseName("IX_AuditLogs_Entity");
+
+                    b.ToTable("AuditLogs", (string)null);
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.Categoria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataCadastroUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Descricao")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("NomeNormalizado")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NomeNormalizado")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Categorias_NomeNormalizado");
+
+                    b.ToTable("Categorias", (string)null);
+                });
+
             modelBuilder.Entity("Biblioteca.Domain.Entities.Emprestimo", b =>
                 {
                     b.Property<int>("Id")
@@ -80,8 +174,16 @@ namespace Biblioteca.Web.Migrations
                     b.Property<DateTime>("DataPrevistaDevolucao")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("ExemplarId")
+                        .HasColumnType("int");
+
                     b.Property<int>("LivroId")
                         .HasColumnType("int");
+
+                    b.Property<int>("QuantidadeRenovacoes")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -100,13 +202,101 @@ namespace Biblioteca.Web.Migrations
                     b.HasIndex("UsuarioId")
                         .HasDatabaseName("IX_Emprestimos_UsuarioId");
 
+                    b.HasIndex(new[] { "ExemplarId" }, "IX_Emprestimos_ExemplarId");
+
                     b.HasIndex(new[] { "LivroId" }, "IX_Emprestimos_LivroId");
 
-                    b.HasIndex(new[] { "LivroId" }, "UX_Emprestimos_LivroId_Ativo")
+                    b.HasIndex(new[] { "ExemplarId" }, "UX_Emprestimos_ExemplarId_Ativo")
                         .IsUnique()
-                        .HasFilter("[DataDevolucao] IS NULL");
+                        .HasFilter("[DataDevolucao] IS NULL AND [ExemplarId] IS NOT NULL");
 
                     b.ToTable("Emprestimos", (string)null);
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.Exemplar", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CodigoPatrimonial")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime>("DataCadastroUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EstadoConservacao")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<int>("LivroId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Localizacao")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<int>("Status")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CodigoPatrimonial")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Exemplares_CodigoPatrimonial");
+
+                    b.HasIndex("LivroId", "Status")
+                        .HasDatabaseName("IX_Exemplares_LivroId_Status");
+
+                    b.ToTable("Exemplares", (string)null);
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.LeitorAccount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EmailNormalized")
+                        .IsRequired()
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastLoginAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("nvarchar(512)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmailNormalized")
+                        .IsUnique()
+                        .HasDatabaseName("UX_LeitorAccounts_EmailNormalized");
+
+                    b.HasIndex("UsuarioId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_LeitorAccounts_UsuarioId");
+
+                    b.ToTable("LeitorAccounts", (string)null);
                 });
 
             modelBuilder.Entity("Biblioteca.Domain.Entities.Livro", b =>
@@ -121,6 +311,15 @@ namespace Biblioteca.Web.Migrations
                         .IsRequired()
                         .HasMaxLength(120)
                         .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("CapaUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("DataCadastroUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
 
                     b.Property<DateTime>("DataPublicacao")
                         .HasColumnType("datetime2");
@@ -139,8 +338,28 @@ namespace Biblioteca.Web.Migrations
                         .HasMaxLength(120)
                         .HasColumnType("nvarchar(120)");
 
+                    b.Property<string>("Idioma")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Isbn10")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Isbn13")
+                        .HasMaxLength(13)
+                        .HasColumnType("nvarchar(13)");
+
                     b.Property<int>("NumeroPaginas")
                         .HasColumnType("int");
+
+                    b.Property<string>("Sinopse")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Subtitulo")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<string>("Titulo")
                         .IsRequired()
@@ -161,7 +380,115 @@ namespace Biblioteca.Web.Migrations
                     b.HasIndex("Titulo")
                         .HasDatabaseName("IX_Livros_Titulo");
 
+                    b.HasIndex(new[] { "Isbn10" }, "UX_Livros_Isbn10")
+                        .IsUnique()
+                        .HasFilter("[Isbn10] IS NOT NULL");
+
+                    b.HasIndex(new[] { "Isbn13" }, "UX_Livros_Isbn13")
+                        .IsUnique()
+                        .HasFilter("[Isbn13] IS NOT NULL");
+
                     b.ToTable("Livros", (string)null);
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.LivroCategoria", b =>
+                {
+                    b.Property<int>("LivroId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("LivroId", "CategoriaId");
+
+                    b.HasIndex("CategoriaId")
+                        .HasDatabaseName("IX_LivroCategorias_CategoriaId");
+
+                    b.ToTable("LivroCategorias", (string)null);
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.RenovacaoEmprestimo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataPrevistaAnterior")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataRenovacaoUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EmprestimoId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("NovaDataPrevista")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RealizadoPor")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmprestimoId")
+                        .HasDatabaseName("IX_RenovacoesEmprestimo_EmprestimoId");
+
+                    b.ToTable("RenovacoesEmprestimo", (string)null);
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.Reserva", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("DataConclusaoUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataCriacaoUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataDisponibilizacaoUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataExpiracaoRetiradaUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ExemplarId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LivroId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("LivroId", "Status", "DataCriacaoUtc", "Id")
+                        .HasDatabaseName("IX_Reservas_Fila");
+
+                    b.HasIndex(new[] { "ExemplarId" }, "UX_Reservas_Exemplar_Reservado")
+                        .IsUnique()
+                        .HasFilter("[ExemplarId] IS NOT NULL AND [Status] = 1");
+
+                    b.HasIndex(new[] { "LivroId", "UsuarioId" }, "UX_Reservas_Livro_Usuario_Ativa")
+                        .IsUnique()
+                        .HasFilter("[Status] IN (0, 1)");
+
+                    b.ToTable("Reservas", (string)null);
                 });
 
             modelBuilder.Entity("Biblioteca.Domain.Entities.Usuario", b =>
@@ -193,6 +520,11 @@ namespace Biblioteca.Web.Migrations
 
             modelBuilder.Entity("Biblioteca.Domain.Entities.Emprestimo", b =>
                 {
+                    b.HasOne("Biblioteca.Domain.Entities.Exemplar", "Exemplar")
+                        .WithMany()
+                        .HasForeignKey("ExemplarId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Biblioteca.Domain.Entities.Livro", "Livro")
                         .WithMany()
                         .HasForeignKey("LivroId")
@@ -205,9 +537,106 @@ namespace Biblioteca.Web.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.Navigation("Exemplar");
+
                     b.Navigation("Livro");
 
                     b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.Exemplar", b =>
+                {
+                    b.HasOne("Biblioteca.Domain.Entities.Livro", "Livro")
+                        .WithMany("Exemplares")
+                        .HasForeignKey("LivroId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Livro");
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.LeitorAccount", b =>
+                {
+                    b.HasOne("Biblioteca.Domain.Entities.Usuario", "Usuario")
+                        .WithOne()
+                        .HasForeignKey("Biblioteca.Domain.Entities.LeitorAccount", "UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.LivroCategoria", b =>
+                {
+                    b.HasOne("Biblioteca.Domain.Entities.Categoria", "Categoria")
+                        .WithMany("LivroCategorias")
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Biblioteca.Domain.Entities.Livro", "Livro")
+                        .WithMany("LivroCategorias")
+                        .HasForeignKey("LivroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+
+                    b.Navigation("Livro");
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.RenovacaoEmprestimo", b =>
+                {
+                    b.HasOne("Biblioteca.Domain.Entities.Emprestimo", "Emprestimo")
+                        .WithMany("Renovacoes")
+                        .HasForeignKey("EmprestimoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Emprestimo");
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.Reserva", b =>
+                {
+                    b.HasOne("Biblioteca.Domain.Entities.Exemplar", "Exemplar")
+                        .WithMany()
+                        .HasForeignKey("ExemplarId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Biblioteca.Domain.Entities.Livro", "Livro")
+                        .WithMany()
+                        .HasForeignKey("LivroId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Biblioteca.Domain.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Exemplar");
+
+                    b.Navigation("Livro");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.Categoria", b =>
+                {
+                    b.Navigation("LivroCategorias");
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.Emprestimo", b =>
+                {
+                    b.Navigation("Renovacoes");
+                });
+
+            modelBuilder.Entity("Biblioteca.Domain.Entities.Livro", b =>
+                {
+                    b.Navigation("Exemplares");
+
+                    b.Navigation("LivroCategorias");
                 });
 #pragma warning restore 612, 618
         }

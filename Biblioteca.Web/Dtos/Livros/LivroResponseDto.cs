@@ -17,4 +17,24 @@ public sealed class LivroResponseDto
     public int NumeroPaginas { get; init; }
 
     public bool Disponivel { get; init; }
+
+    public string? Subtitulo { get; init; }
+
+    public string? Isbn10 { get; init; }
+
+    public string? Isbn13 { get; init; }
+
+    public string? Sinopse { get; init; }
+
+    public string? Idioma { get; init; }
+
+    public string? CapaUrl { get; init; }
+
+    public DateTime DataCadastroUtc { get; init; }
+
+    public int TotalExemplares { get; init; }
+
+    public int ExemplaresDisponiveis { get; init; }
+
+    public IReadOnlyList<string> Categorias { get; init; } = Array.Empty<string>();
 }
