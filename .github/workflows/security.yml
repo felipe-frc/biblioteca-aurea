@@ -1,0 +1,128 @@
+name: Security Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  codeql:
+    name: CodeQL — C#
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: csharp
+
+      - name: Build for CodeQL analysis
+        run: |
+          dotnet restore Biblioteca.sln
+          dotnet build Biblioteca.sln --no-restore --configuration Release
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:csharp"
+
+  dependency-audit:
+    name: Dependency Audit
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore Biblioteca.sln
+
+      - name: Audit direct and transitive NuGet packages
+        shell: pwsh
+        run: |
+          $jsonOutput = dotnet list Biblioteca.sln package --vulnerable --include-transitive --format json | Out-String
+          Write-Host $jsonOutput
+          $report = $jsonOutput | ConvertFrom-Json
+          $vulnerabilities = @()
+
+          foreach ($project in $report.projects) {
+            foreach ($framework in $project.frameworks) {
+              foreach ($pkg in @($framework.topLevelPackages) + @($framework.transitivePackages)) {
+                if ($pkg -and $pkg.vulnerabilities) {
+                  foreach ($v in $pkg.vulnerabilities) {
+                    $vulnerabilities += [PSCustomObject]@{
+                      Project = $project.path
+                      Package = $pkg.id
+                      Version = $pkg.resolvedVersion
+                      Severity = $v.severity
+                      Advisory = $v.advisoryurl
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          if ($vulnerabilities.Count -gt 0) {
+            $vulnerabilities | Format-Table -AutoSize
+            Write-Error "Vulnerable NuGet packages detected ($($vulnerabilities.Count))."
+            exit 1
+          }
+
+          Write-Host "No vulnerable NuGet packages detected."
+
+  secret-scanning:
+    name: Secret Scanning
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Gitleaks
+        run: |
+          GITLEAKS_VERSION="8.24.2"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o gitleaks.tar.gz
+          tar -xzf gitleaks.tar.gz gitleaks
+          chmod +x gitleaks
+          sudo mv gitleaks /usr/local/bin/gitleaks
+          rm -f gitleaks.tar.gz
+
+      - name: Run Gitleaks secret scan
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            gitleaks detect --source . --log-opts="origin/${{ github.base_ref }}..HEAD" --redact --no-banner --verbose
+          else
+            gitleaks detect --source . --redact --no-banner --verbose
+          fi
