@@ -4,11 +4,13 @@ using Biblioteca.Web.Data.UnitOfWork;
 using Biblioteca.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi;
 using Serilog;
@@ -174,6 +176,10 @@ try
 
     builder.Services.AddAuthorization();
 
+    builder.Services.AddHealthChecks()
+        .AddCheck("self", () => HealthCheckResult.Healthy(), tags: new[] { "live" })
+        .AddCheck<DatabaseHealthCheck>("database", tags: new[] { "ready" });
+
     var databaseConnection = DatabaseConnectionResolver.Resolve(
         builder.Configuration,
         builder.Environment);
@@ -320,6 +326,18 @@ try
     app.UseAuthentication();
     app.UseMiddleware<ApiCsrfProtectionMiddleware>();
     app.UseAuthorization();
+
+    app.MapHealthChecks("/health/live", new HealthCheckOptions
+    {
+        Predicate = check => check.Tags.Contains("live"),
+        ResponseWriter = HealthCheckResponseWriter.WriteResponse
+    }).AllowAnonymous();
+
+    app.MapHealthChecks("/health/ready", new HealthCheckOptions
+    {
+        Predicate = check => check.Tags.Contains("ready"),
+        ResponseWriter = HealthCheckResponseWriter.WriteResponse
+    }).AllowAnonymous();
 
     app.MapControllers();
 
