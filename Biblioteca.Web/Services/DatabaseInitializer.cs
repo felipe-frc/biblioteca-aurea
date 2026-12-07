@@ -114,7 +114,7 @@ namespace Biblioteca.Web.Services
                 AddSqliteColumnIfMissing(connection, "Livros", "Sinopse", "TEXT NULL");
                 AddSqliteColumnIfMissing(connection, "Livros", "Idioma", "TEXT NULL");
                 AddSqliteColumnIfMissing(connection, "Livros", "CapaUrl", "TEXT NULL");
-                AddSqliteColumnIfMissing(connection, "Livros", "DataCadastroUtc", "TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP)");
+                AddSqliteColumnIfMissing(connection, "Livros", "DataCadastroUtc", "TEXT NOT NULL DEFAULT '2026-01-01 00:00:00'");
 
                 AddSqliteColumnIfMissing(connection, "Emprestimos", "ExemplarId", "INTEGER NULL");
                 AddSqliteColumnIfMissing(connection, "Emprestimos", "QuantidadeRenovacoes", "INTEGER NOT NULL DEFAULT 0");
