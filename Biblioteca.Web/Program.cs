@@ -3,17 +3,22 @@ using Biblioteca.Web.Data.Repositories;
 using Biblioteca.Web.Data.UnitOfWork;
 using Biblioteca.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi;
 using Serilog;
+using Serilog.Events;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
-    .CreateBootstrapLogger();
+    .CreateLogger();
 
 try
 {
@@ -32,6 +37,45 @@ try
         .Enrich.FromLogContext());
 
     builder.Services.AddControllersWithViews();
+    builder.Services.AddProblemDetails();
+
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders =
+            ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    });
+
+    builder.Services.AddAntiforgery(options =>
+    {
+        options.HeaderName = "X-CSRF-TOKEN";
+        options.Cookie.Name = builder.Environment.IsDevelopment()
+            ? "BibliotecaAurea.Antiforgery"
+            : "__Host-BibliotecaAurea.Antiforgery";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Strict;
+        options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+            ? CookieSecurePolicy.SameAsRequest
+            : CookieSecurePolicy.Always;
+        options.Cookie.IsEssential = true;
+    });
+
+    builder.Services.AddHsts(options =>
+    {
+        options.MaxAge = TimeSpan.FromDays(365);
+        options.IncludeSubDomains = true;
+    });
+
+    var dataProtectionBuilder = builder.Services
+        .AddDataProtection()
+        .SetApplicationName("BibliotecaAurea");
+
+    var dataProtectionKeysDirectory = builder.Configuration["DataProtection:KeysDirectory"];
+    if (!string.IsNullOrWhiteSpace(dataProtectionKeysDirectory))
+    {
+        var keysDirectory = new DirectoryInfo(dataProtectionKeysDirectory);
+        keysDirectory.Create();
+        dataProtectionBuilder.PersistKeysToFileSystem(keysDirectory);
+    }
 
     builder.Services.AddEndpointsApiExplorer();
 
@@ -97,7 +141,9 @@ try
                                 "É necessário autenticar-se para acessar este recurso.",
                             Status =
                                 StatusCodes.Status401Unauthorized
-                        });
+                        },
+                        options: null,
+                        contentType: "application/problem+json");
 
                     return;
                 }
@@ -123,7 +169,9 @@ try
                                 "Você não possui permissão para acessar este recurso.",
                             Status =
                                 StatusCodes.Status403Forbidden
-                        });
+                        },
+                        options: null,
+                        contentType: "application/problem+json");
 
                     return;
                 }
@@ -133,6 +181,10 @@ try
         });
 
     builder.Services.AddAuthorization();
+
+    builder.Services.AddHealthChecks()
+        .AddCheck("self", () => HealthCheckResult.Healthy(), tags: new[] { "live" })
+        .AddCheck<DatabaseHealthCheck>("database", tags: new[] { "ready" });
 
     var databaseConnection = DatabaseConnectionResolver.Resolve(
         builder.Configuration,
@@ -209,31 +261,67 @@ try
 
     var app = builder.Build();
 
+    var migrateOnly = args.Any(arg =>
+        string.Equals(arg, "--migrate-only", StringComparison.OrdinalIgnoreCase));
+
     using (var scope = app.Services.CreateScope())
     {
         var context = scope.ServiceProvider
             .GetRequiredService<BibliotecaDbContext>();
 
-        if (usarSqlite)
-        {
-            context.Database.EnsureCreated();
-        }
-        else
-        {
-            context.Database.Migrate();
-        }
+        var startupLogger = scope.ServiceProvider
+            .GetRequiredService<ILoggerFactory>()
+            .CreateLogger("DatabaseStartup");
 
-        var adminBootstrapService = scope.ServiceProvider
-            .GetRequiredService<IAdminBootstrapService>();
+        var applyMigrationsOnStartup = migrateOnly ||
+            DatabaseInitializer.ShouldApplyMigrationsOnStartup(
+                builder.Configuration,
+                builder.Environment);
 
-        adminBootstrapService.EnsureSeeded();
+        DatabaseInitializer.Initialize(
+            context,
+            usarSqlite,
+            applyMigrationsOnStartup,
+            startupLogger);
+
+        if (!migrateOnly)
+        {
+            var adminBootstrapService = scope.ServiceProvider
+                .GetRequiredService<IAdminBootstrapService>();
+
+            adminBootstrapService.EnsureSeeded();
+        }
     }
+
+    if (migrateOnly)
+    {
+        Log.Information("Execucao de migrations concluida com sucesso (--migrate-only).");
+        return;
+    }
+
+    app.UseForwardedHeaders();
+    app.UseMiddleware<RequestCorrelationMiddleware>();
 
     if (!app.Environment.IsDevelopment())
     {
-        app.UseExceptionHandler("/Home/Error");
+        app.UseExceptionHandler(errorApp =>
+        {
+            errorApp.Run(GlobalExceptionHandler.HandleAsync);
+        });
         app.UseHsts();
         app.UseHttpsRedirection();
+    }
+    else
+    {
+        app.UseWhen(
+            context => context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase),
+            apiBranch =>
+            {
+                apiBranch.UseExceptionHandler(errorApp =>
+                {
+                    errorApp.Run(GlobalExceptionHandler.HandleAsync);
+                });
+            });
     }
 
     app.UseSwagger();
@@ -252,6 +340,29 @@ try
     {
         options.MessageTemplate =
             "HTTP {RequestMethod} {RequestPath} respondeu {StatusCode} em {Elapsed:0.0000} ms";
+
+        options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
+        {
+            diagnosticContext.Set("CorrelationId", httpContext.TraceIdentifier);
+            diagnosticContext.Set("RequestScheme", httpContext.Request.Scheme);
+            diagnosticContext.Set("RequestHost", httpContext.Request.Host.Value ?? string.Empty);
+        };
+
+        options.GetLevel = (httpContext, elapsed, ex) =>
+        {
+            if (ex is not null || httpContext.Response.StatusCode >= 500)
+                return LogEventLevel.Error;
+
+            if (httpContext.Request.Path.StartsWithSegments("/health", StringComparison.OrdinalIgnoreCase) &&
+                httpContext.Response.StatusCode < 400)
+            {
+                return LogEventLevel.Verbose;
+            }
+
+            return httpContext.Response.StatusCode >= 400
+                ? LogEventLevel.Warning
+                : LogEventLevel.Information;
+        };
     });
 
     app.UseMiddleware<SecurityHeadersMiddleware>();
@@ -261,7 +372,20 @@ try
     app.UseRouting();
 
     app.UseAuthentication();
+    app.UseMiddleware<ApiCsrfProtectionMiddleware>();
     app.UseAuthorization();
+
+    app.MapHealthChecks("/health/live", new HealthCheckOptions
+    {
+        Predicate = check => check.Tags.Contains("live"),
+        ResponseWriter = HealthCheckResponseWriter.WriteResponse
+    }).AllowAnonymous();
+
+    app.MapHealthChecks("/health/ready", new HealthCheckOptions
+    {
+        Predicate = check => check.Tags.Contains("ready"),
+        ResponseWriter = HealthCheckResponseWriter.WriteResponse
+    }).AllowAnonymous();
 
     app.MapControllers();
 
@@ -279,8 +403,13 @@ catch (Exception ex)
     Log.Fatal(
         ex,
         "A aplicação Biblioteca Áurea foi encerrada inesperadamente");
+    Environment.ExitCode = 1;
 }
 finally
 {
     Log.CloseAndFlush();
+}
+
+public partial class Program
+{
 }

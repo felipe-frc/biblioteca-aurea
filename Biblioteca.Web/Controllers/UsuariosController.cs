@@ -12,7 +12,7 @@ namespace Biblioteca.Web.Controllers
     /// <summary>
     /// Controller responsável pelo gerenciamento de usuários da biblioteca.
     /// </summary>
-    [Authorize]
+    [Authorize(Roles = "Administrador")]
     public class UsuariosController : Controller
     {
         private readonly BibliotecaDbContext _context;

@@ -13,7 +13,7 @@ namespace Biblioteca.Web.Controllers
     /// <summary>
     /// Controller responsável pelo gerenciamento de empréstimos da biblioteca.
     /// </summary>
-    [Authorize]
+    [Authorize(Roles = "Administrador")]
     public class EmprestimosController : Controller
     {
         private readonly BibliotecaDbContext _context;

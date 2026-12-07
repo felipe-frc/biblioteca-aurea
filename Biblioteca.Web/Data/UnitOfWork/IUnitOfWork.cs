@@ -14,5 +14,9 @@ namespace Biblioteca.Web.Data.UnitOfWork
         IRepository<AdminAccount> AdminAccounts { get; }
 
         int SaveChanges();
+
+        TResult ExecuteInTransaction<TResult>(Func<TResult> operation);
+
+        void ExecuteInTransaction(Action operation);
     }
 }

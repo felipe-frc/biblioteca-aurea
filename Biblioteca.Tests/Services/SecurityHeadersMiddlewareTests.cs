@@ -55,4 +55,20 @@ public class SecurityHeadersMiddlewareTests
 
         Assert.Equal("no-store, no-cache, max-age=0, private", context.Response.Headers["Cache-Control"]);
     }
+
+    [Fact]
+    public async Task InvokeAsync_ComRotaSwagger_DevePermitirScriptsEstilosInlineNoCsp()
+    {
+        var context = new DefaultHttpContext();
+        context.Request.Path = "/swagger/index.html";
+
+        var middleware = new SecurityHeadersMiddleware(_ => Task.CompletedTask);
+
+        await middleware.InvokeAsync(context);
+        await context.Response.StartAsync();
+
+        var csp = context.Response.Headers["Content-Security-Policy"].ToString();
+        Assert.Contains("script-src 'self' 'unsafe-inline'", csp);
+        Assert.Contains("frame-ancestors 'none'", csp);
+    }
 }

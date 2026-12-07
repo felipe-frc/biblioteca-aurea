@@ -1,0 +1,263 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Biblioteca.Web.Dtos.Livros;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
+using Xunit;
+
+namespace Biblioteca.Tests.Integration;
+
+[Collection("WebApplicationFactory")]
+public class WebSecurityIntegrationTests
+{
+    private const string TestAdminUser = "admin_test";
+    private const string TestAdminPass = "Biblioteca@2026!Sec";
+
+    [Fact]
+    public async Task RotasPublicasESwagger_DevemResponderComHeadersDeSegurancaECorrelationId()
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                AllowAutoRedirect = false
+            });
+
+            var home = await client.GetAsync("/");
+            var catalogo = await client.GetAsync("/Catalogo");
+            var apiGet = await client.GetAsync("/api/v1/livros");
+            var swaggerJson = await client.GetAsync("/swagger/v1/swagger.json");
+
+            Assert.Equal(HttpStatusCode.OK, home.StatusCode);
+            Assert.Equal(HttpStatusCode.OK, catalogo.StatusCode);
+            Assert.Equal(HttpStatusCode.OK, apiGet.StatusCode);
+            Assert.Equal(HttpStatusCode.OK, swaggerJson.StatusCode);
+
+            Assert.Equal("nosniff", home.Headers.GetValues("X-Content-Type-Options").Single());
+            Assert.Equal("DENY", home.Headers.GetValues("X-Frame-Options").Single());
+            Assert.True(home.Headers.Contains("X-Correlation-ID"));
+
+            var swaggerContent = await swaggerJson.Content.ReadAsStringAsync();
+            Assert.Contains("/api/v1/livros", swaggerContent);
+            Assert.DoesNotContain("/admin/login", swaggerContent);
+        }
+        finally
+        {
+            LimparBancoTemporario(dbPath);
+        }
+    }
+
+    [Fact]
+    public async Task RotasProtegidasSemAutenticacao_DevemRetornar401NaApiERedirecionarNoMvc()
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                AllowAutoRedirect = false
+            });
+
+            var dashboard = await client.GetAsync("/Dashboard");
+            Assert.Equal(HttpStatusCode.Redirect, dashboard.StatusCode);
+            Assert.Contains("/admin/login", dashboard.Headers.Location?.ToString());
+
+            var apiPost = await client.PostAsJsonAsync("/api/v1/livros", CriarLivroDto());
+            Assert.Equal(HttpStatusCode.Unauthorized, apiPost.StatusCode);
+            Assert.StartsWith("application/problem+json", apiPost.Content.Headers.ContentType?.ToString());
+        }
+        finally
+        {
+            LimparBancoTemporario(dbPath);
+        }
+    }
+
+    [Fact]
+    public async Task LoginAdminSemTokenCsrf_DeveRetornar400()
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                AllowAutoRedirect = false
+            });
+
+            var form = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["Usuario"] = TestAdminUser,
+                ["Senha"] = TestAdminPass
+            });
+
+            var response = await client.PostAsync("/admin/login", form);
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+        finally
+        {
+            LimparBancoTemporario(dbPath);
+        }
+    }
+
+    [Fact]
+    public async Task FluxoAutenticado_DeveAplicarNoStoreBloquearCsrfCrossSiteEPermitirCrudApi()
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                AllowAutoRedirect = false,
+                HandleCookies = true
+            });
+
+            await AutenticarAdminAsync(client);
+
+            // Dashboard autenticado deve retornar 200 com Cache-Control: no-store
+            var dashboard = await client.GetAsync("/Dashboard");
+            Assert.Equal(HttpStatusCode.OK, dashboard.StatusCode);
+            Assert.Contains("no-store", dashboard.Headers.CacheControl?.ToString() ?? string.Empty);
+
+            // POST cross-site autenticado por cookie deve ser bloqueado com 403
+            using var crossSiteRequest = new HttpRequestMessage(HttpMethod.Post, "/api/v1/livros")
+            {
+                Content = JsonContent.Create(CriarLivroDto())
+            };
+            crossSiteRequest.Headers.Add("Origin", "https://atacante.example.com");
+            crossSiteRequest.Headers.Add("Sec-Fetch-Site", "cross-site");
+
+            var crossSiteResponse = await client.SendAsync(crossSiteRequest);
+            Assert.Equal(HttpStatusCode.Forbidden, crossSiteResponse.StatusCode);
+
+            // POST same-origin autenticado deve criar livro (201)
+            using var sameOriginRequest = new HttpRequestMessage(HttpMethod.Post, "/api/v1/livros")
+            {
+                Content = JsonContent.Create(CriarLivroDto())
+            };
+            sameOriginRequest.Headers.Add("Origin", client.BaseAddress!.GetLeftPart(UriPartial.Authority));
+            sameOriginRequest.Headers.Add("Sec-Fetch-Site", "same-origin");
+
+            var createResponse = await client.SendAsync(sameOriginRequest);
+            Assert.Equal(HttpStatusCode.Created, createResponse.StatusCode);
+
+            var created = await createResponse.Content.ReadFromJsonAsync<LivroResponseDto>();
+            Assert.NotNull(created);
+            Assert.True(created!.Id > 0);
+
+            // DELETE autenticado deve remover livro (204)
+            var deleteResponse = await client.DeleteAsync($"/api/v1/livros/{created.Id}");
+            Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
+        }
+        finally
+        {
+            LimparBancoTemporario(dbPath);
+        }
+    }
+
+    [Fact]
+    public async Task LoginAdmin_AposTresTentativasInvalidas_DeveBloquearCom429()
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                AllowAutoRedirect = false,
+                HandleCookies = true
+            });
+
+            var token = await ObterAntiForgeryTokenAsync(client, "/admin/login");
+
+            for (var i = 0; i < 3; i++)
+            {
+                var attempt = await client.PostAsync("/admin/login", new FormUrlEncodedContent(new Dictionary<string, string>
+                {
+                    ["__RequestVerificationToken"] = token,
+                    ["Usuario"] = TestAdminUser,
+                    ["Senha"] = "SenhaErrada@1234"
+                }));
+                Assert.Equal(HttpStatusCode.OK, attempt.StatusCode);
+            }
+
+            var blocked = await client.PostAsync("/admin/login", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = token,
+                ["Usuario"] = TestAdminUser,
+                ["Senha"] = TestAdminPass
+            }));
+
+            Assert.Equal(HttpStatusCode.TooManyRequests, blocked.StatusCode);
+        }
+        finally
+        {
+            LimparBancoTemporario(dbPath);
+        }
+    }
+
+    private static async Task AutenticarAdminAsync(HttpClient client)
+    {
+        var token = await ObterAntiForgeryTokenAsync(client, "/admin/login");
+
+        var loginResponse = await client.PostAsync("/admin/login", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = token,
+            ["Usuario"] = TestAdminUser,
+            ["Senha"] = TestAdminPass
+        }));
+
+        Assert.Equal(HttpStatusCode.Redirect, loginResponse.StatusCode);
+    }
+
+    private static async Task<string> ObterAntiForgeryTokenAsync(HttpClient client, string path)
+    {
+        var html = await client.GetStringAsync(path);
+        var match = Regex.Match(
+            html,
+            "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"",
+            RegexOptions.IgnoreCase);
+
+        Assert.True(match.Success, "Token antiforgery nao encontrado no formulario.");
+        return match.Groups[1].Value;
+    }
+
+    private static LivroRequestDto CriarLivroDto() => new()
+    {
+        Titulo = "Clean Code",
+        Autor = "Robert C. Martin",
+        Editora = "Alta Books",
+        Edicao = "1ª edição",
+        DataPublicacao = new DateTime(2008, 8, 1),
+        NumeroPaginas = 425
+    };
+
+    private static WebApplicationFactory<Program> CriarFactory(string dbPath)
+    {
+        return new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder =>
+            {
+                builder.UseEnvironment("Development");
+                builder.UseSetting("ConnectionStrings:DefaultConnection", $"Data Source={dbPath}");
+                builder.UseSetting("BootstrapAdmin:Username", TestAdminUser);
+                builder.UseSetting("BootstrapAdmin:Password", TestAdminPass);
+                builder.UseSetting("BootstrapAdmin:ResetExistingPassword", "false");
+            });
+    }
+
+    private static string CriarCaminhoBancoTemporario() =>
+        Path.Combine(Path.GetTempPath(), $"biblioteca-websec-{Guid.NewGuid():N}.db");
+
+    private static void LimparBancoTemporario(string dbPath)
+    {
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        if (File.Exists(dbPath))
+            File.Delete(dbPath);
+    }
+}

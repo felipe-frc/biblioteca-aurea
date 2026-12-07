@@ -62,7 +62,11 @@ publish/
 Generated/
 
 # =========================
-# Environment
+# Environment & Secrets
 # =========================
 .env
 .env.*
+docker-compose.override.yml
+*.pfx
+*.key
+DataProtection-Keys/

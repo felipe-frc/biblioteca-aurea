@@ -81,12 +81,14 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 - Autenticação administrativa com senha em hash e bootstrap sem credenciais fixas no código.
 - Headers de segurança e desabilitação de cache para rotas administrativas.
 - Arquivo `appsettings.example.json` como template de configuração.
-- **328 testes automatizados**.
+- **360 testes automatizados**.
 - **12 testes específicos da REST API de livros**.
-- **83,58% de cobertura de linhas**.
-- Quality gate no CI: o workflow falha abaixo de **80%**.
+- **86,60% de cobertura de linhas**.
+- Quality gate no CI: o workflow falha abaixo de **80%** (cobertura consolidada).
 - Relatório de cobertura publicado como artifact e enviado ao Codecov.
-- Pipeline automatizado de build, testes, cobertura e deploy.
+- Health checks dedicados em `/health/live` e `/health/ready`.
+- Ambiente reproduzível com **Docker** e **Docker Compose** (com SQL Server).
+- Pipeline automatizado de build, testes, cobertura, testes de integração com SQL Server, segurança (CodeQL, Secret Scanning, Dependency Audit), build Docker e deploy.
 
 ---
 
@@ -365,14 +367,16 @@ O comportamento tradicional de redirecionamento continua preservado para o MVC.
 ### Back-end
 
 - C#
-- .NET 8
+- .NET 10 LTS
 - ASP.NET Core MVC
 - ASP.NET Core Web API
 - REST
-- Entity Framework Core
+- Entity Framework Core 10
 - Azure SQL Server
 - SQLite
-- Cookie Authentication
+- Cookie Authentication (com proteção CSRF cross-site na API e Data Protection persistível)
+- Health Checks (`/health/live` e `/health/ready`)
+- Serilog com correlação de requisições (`X-Correlation-ID`)
 - Razor Views
 - Bootstrap
 
@@ -398,7 +402,8 @@ O comportamento tradicional de redirecionamento continua preservado para o MVC.
 ### Deploy e Infraestrutura
 
 - Azure App Service
-- GitHub Actions
+- Docker e Docker Compose
+- GitHub Actions (CI, Integration Tests, Docker Build, CodeQL, Secret Scanning, Dependency Audit)
 - User Secrets
 - Variáveis de ambiente
 - Git/GitHub
@@ -561,11 +566,11 @@ Essa separação permite que MVC e REST possuam contratos diferentes enquanto re
 
 ### Pré-requisitos
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [.NET 10 SDK (LTS)](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Visual Studio 2022+](https://visualstudio.microsoft.com/) ou [VS Code](https://code.visualstudio.com/) com extensão C#
 - [Git](https://git-scm.com/)
 - Entity Framework Core CLI
-- SQL Server/Azure SQL Server **ou** execução local com SQLite automático em `Development`
+- SQL Server/Azure SQL Server **ou** execução local com SQLite automático em `Development` **ou** [Docker / Docker Compose](https://www.docker.com/)
 
 Caso ainda não tenha o EF CLI instalado:
 
@@ -606,6 +611,8 @@ Principais chaves:
 ConnectionStrings__DefaultConnection
 BootstrapAdmin__Username
 BootstrapAdmin__Password
+Database__ApplyMigrationsOnStartup
+DataProtection__KeysDirectory
 ```
 
 ---
@@ -646,7 +653,46 @@ Para SQL Server/Azure SQL:
 dotnet ef database update --project Biblioteca.Web --startup-project Biblioteca.Web
 ```
 
-Com SQLite local em `Development`, o banco é criado automaticamente.
+Ou via execução controlada pelo próprio binário da aplicação (ideal para pipelines e deploy):
+
+```bash
+dotnet run --project Biblioteca.Web -- --migrate-only
+```
+
+> Em ambientes não-`Development` (como `Production`), migrations **não** são executadas automaticamente na inicialização por padrão (`Database:ApplyMigrationsOnStartup=false`). Em `Development` com SQLite local, o banco é criado automaticamente.
+>
+> No pipeline de deploy Azure (`.github/workflows/main_biblioteca-aurea.yml`), o job dedicado `migrate` executa `dotnet ./Biblioteca.Web.dll --migrate-only` antes do job `deploy` (incluindo verificação prévia de conflitos para o índice único `UX_Emprestimos_LivroId_Ativo`, sem alterar ou excluir registros existentes). Caso a migration falhe, a publicação é abortada.
+>
+> **Requisito de runtime no Azure App Service (Windows):** antes do primeiro deploy da versão `v4.0.0-alpha.1` em `.NET 10 LTS`, atualize o stack do Web App `biblioteca-aurea` de `v8.0` para `v10.0` (`dotnet|10`):
+>
+> ```bash
+> az webapp config set --resource-group biblioteca-central-rg --name biblioteca-aurea --net-framework-version v10.0
+> ```
+
+---
+
+### 6.1. Execução via Docker Compose (SQL Server + Aplicação)
+
+Crie um arquivo `.env` local (ignorado pelo Git) ou exporte as variáveis no shell:
+
+```bash
+MSSQL_SA_PASSWORD=SuaSenhaForteSqlServer!2026
+BOOTSTRAP_ADMIN_USERNAME=admin
+BOOTSTRAP_ADMIN_PASSWORD=SuaSenhaForteAdmin!2026
+```
+
+Inicie os containers:
+
+```bash
+docker compose up --build -d
+```
+
+Verifique os endpoints de saúde:
+
+```bash
+curl http://localhost:8080/health/live
+curl http://localhost:8080/health/ready
+```
 
 ---
 
@@ -717,10 +763,10 @@ O projeto possui uma suíte automatizada cobrindo regras de domínio, validaçõ
 
 | Métrica                      |  Resultado |
 | ---------------------------- | ---------: |
-| Testes automatizados         |    **328** |
+| Testes automatizados         |    **360** |
 | Testes com falha             |      **0** |
 | Testes da REST API de livros |     **12** |
-| Cobertura de linhas          | **83,58%** |
+| Cobertura de linhas          | **86,60%** |
 | Quality gate do CI           |    **80%** |
 
 A cobertura é coletada com **Coverlet / XPlat Code Coverage** e configurada pelo arquivo `coverlet.runsettings`.

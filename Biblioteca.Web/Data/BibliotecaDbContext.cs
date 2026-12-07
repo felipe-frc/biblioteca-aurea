@@ -68,7 +68,8 @@ namespace Biblioteca.Web.Data
 
                 entity.Property(l => l.Disponivel)
                     .IsRequired()
-                    .HasColumnType("bit");
+                    .HasColumnType("bit")
+                    .IsConcurrencyToken();
 
                 entity.HasIndex(l => l.Titulo)
                     .HasDatabaseName("IX_Livros_Titulo");
@@ -156,8 +157,11 @@ namespace Biblioteca.Web.Data
                     .HasForeignKey(e => e.UsuarioId)
                     .OnDelete(DeleteBehavior.Restrict);
 
-                entity.HasIndex(e => e.LivroId)
-                    .HasDatabaseName("IX_Emprestimos_LivroId");
+                entity.HasIndex(e => e.LivroId, "IX_Emprestimos_LivroId");
+
+                entity.HasIndex(e => e.LivroId, "UX_Emprestimos_LivroId_Ativo")
+                    .IsUnique()
+                    .HasFilter("[DataDevolucao] IS NULL");
 
                 entity.HasIndex(e => e.UsuarioId)
                     .HasDatabaseName("IX_Emprestimos_UsuarioId");
