@@ -17,7 +17,7 @@ namespace Biblioteca.Web.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.24")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -94,14 +94,17 @@ namespace Biblioteca.Web.Migrations
                     b.HasIndex("DataPrevistaDevolucao")
                         .HasDatabaseName("IX_Emprestimos_DataPrevistaDevolucao");
 
-                    b.HasIndex("LivroId")
-                        .HasDatabaseName("IX_Emprestimos_LivroId");
-
                     b.HasIndex("Status")
                         .HasDatabaseName("IX_Emprestimos_Status");
 
                     b.HasIndex("UsuarioId")
                         .HasDatabaseName("IX_Emprestimos_UsuarioId");
+
+                    b.HasIndex(new[] { "LivroId" }, "IX_Emprestimos_LivroId");
+
+                    b.HasIndex(new[] { "LivroId" }, "UX_Emprestimos_LivroId_Ativo")
+                        .IsUnique()
+                        .HasFilter("[DataDevolucao] IS NULL");
 
                     b.ToTable("Emprestimos", (string)null);
                 });
@@ -123,6 +126,7 @@ namespace Biblioteca.Web.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("Disponivel")
+                        .IsConcurrencyToken()
                         .HasColumnType("bit");
 
                     b.Property<string>("Edicao")

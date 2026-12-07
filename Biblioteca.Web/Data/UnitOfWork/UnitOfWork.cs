@@ -1,5 +1,6 @@
 using Biblioteca.Domain.Entities;
 using Biblioteca.Web.Data.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace Biblioteca.Web.Data.UnitOfWork
 {
@@ -27,6 +28,30 @@ namespace Biblioteca.Web.Data.UnitOfWork
         public int SaveChanges()
         {
             return _context.SaveChanges();
+        }
+
+        public TResult ExecuteInTransaction<TResult>(Func<TResult> operation)
+        {
+            if (!_context.Database.IsRelational() || _context.Database.CurrentTransaction is not null)
+                return operation();
+
+            var strategy = _context.Database.CreateExecutionStrategy();
+            return strategy.Execute(() =>
+            {
+                using var transaction = _context.Database.BeginTransaction();
+                var result = operation();
+                transaction.Commit();
+                return result;
+            });
+        }
+
+        public void ExecuteInTransaction(Action operation)
+        {
+            ExecuteInTransaction(() =>
+            {
+                operation();
+                return true;
+            });
         }
 
         public void Dispose()

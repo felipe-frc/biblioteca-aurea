@@ -249,24 +249,39 @@ try
 
     var app = builder.Build();
 
+    var migrateOnly = args.Any(arg =>
+        string.Equals(arg, "--migrate-only", StringComparison.OrdinalIgnoreCase));
+
     using (var scope = app.Services.CreateScope())
     {
         var context = scope.ServiceProvider
             .GetRequiredService<BibliotecaDbContext>();
 
-        if (usarSqlite)
-        {
-            context.Database.EnsureCreated();
-        }
-        else
-        {
-            context.Database.Migrate();
-        }
+        var startupLogger = scope.ServiceProvider
+            .GetRequiredService<ILoggerFactory>()
+            .CreateLogger("DatabaseStartup");
+
+        var applyMigrationsOnStartup = migrateOnly ||
+            DatabaseInitializer.ShouldApplyMigrationsOnStartup(
+                builder.Configuration,
+                builder.Environment);
+
+        DatabaseInitializer.Initialize(
+            context,
+            usarSqlite,
+            applyMigrationsOnStartup,
+            startupLogger);
 
         var adminBootstrapService = scope.ServiceProvider
             .GetRequiredService<IAdminBootstrapService>();
 
         adminBootstrapService.EnsureSeeded();
+    }
+
+    if (migrateOnly)
+    {
+        Log.Information("Execucao de migrations concluida com sucesso (--migrate-only).");
+        return;
     }
 
     app.UseForwardedHeaders();
