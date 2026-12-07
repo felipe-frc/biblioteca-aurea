@@ -120,6 +120,7 @@ jobs:
           } else {
             Write-Host "Regra temporaria nao criada (permissao ou escopo OIDC); prosseguindo com a conectividade Azure configurada."
             "created=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            exit 0
           }
 
       - name: Run controlled EF Core migrations (--migrate-only)
