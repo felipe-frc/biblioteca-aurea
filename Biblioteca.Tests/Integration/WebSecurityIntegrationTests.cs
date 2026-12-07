@@ -10,6 +10,7 @@ using Xunit;
 
 namespace Biblioteca.Tests.Integration;
 
+[Collection("WebApplicationFactory")]
 public class WebSecurityIntegrationTests
 {
     private const string TestAdminUser = "admin_test";

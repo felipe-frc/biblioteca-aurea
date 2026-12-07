@@ -14,6 +14,7 @@ using Xunit;
 
 namespace Biblioteca.Tests.Services;
 
+[Collection("WebApplicationFactory")]
 public class HealthChecksTests
 {
     [Fact]
