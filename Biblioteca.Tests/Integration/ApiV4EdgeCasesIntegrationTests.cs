@@ -41,10 +41,12 @@ public class ApiV4EdgeCasesIntegrationTests
             using var leitor = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, HandleCookies = true });
 
             // Login inválido retorna 401
+            await AtualizarCsrfAsync(admin);
             Assert.Equal(HttpStatusCode.Unauthorized, (await admin.PostAsJsonAsync("/api/v1/auth/login", new LoginRequestDto { Identificador = AdminUser, Senha = "errada" })).StatusCode);
 
             // Login Admin válido
             Assert.Equal(HttpStatusCode.OK, (await admin.PostAsJsonAsync("/api/v1/auth/login", new LoginRequestDto { Identificador = AdminUser, Senha = AdminPass })).StatusCode);
+            await AtualizarCsrfAsync(admin);
 
             // Alterar senha Admin (senha atual errada -> 400; senha fraca -> 400; válida -> 204)
             Assert.Equal(HttpStatusCode.BadRequest, (await admin.PostAsJsonAsync("/api/v1/auth/change-password", new ChangePasswordRequestDto { SenhaAtual = "Errada@123456", NovaSenha = "NovaSenha@2026!" })).StatusCode);
@@ -133,12 +135,14 @@ public class ApiV4EdgeCasesIntegrationTests
             Assert.Equal(HttpStatusCode.NoContent, (await admin.PostAsJsonAsync($"/api/v1/usuarios/{u1.Id}/acesso", new LeitorAcessoRequestDto { Senha = LeitorPass })).StatusCode);
 
             // Desativar acesso bloqueia login do leitor
+            await AtualizarCsrfAsync(leitor);
             Assert.Equal(HttpStatusCode.NoContent, (await admin.PatchAsJsonAsync($"/api/v1/usuarios/{u1.Id}/acesso", new LeitorAcessoStatusRequestDto { Ativo = false })).StatusCode);
             Assert.Equal(HttpStatusCode.Unauthorized, (await leitor.PostAsJsonAsync("/api/v1/auth/login", new LoginRequestDto { Identificador = "paul@arrakis.test", Senha = LeitorPass })).StatusCode);
 
             // Reativar acesso permite login
             Assert.Equal(HttpStatusCode.NoContent, (await admin.PatchAsJsonAsync($"/api/v1/usuarios/{u1.Id}/acesso", new LeitorAcessoStatusRequestDto { Ativo = true })).StatusCode);
             Assert.Equal(HttpStatusCode.OK, (await leitor.PostAsJsonAsync("/api/v1/auth/login", new LoginRequestDto { Identificador = "paul@arrakis.test", Senha = LeitorPass })).StatusCode);
+            await AtualizarCsrfAsync(leitor);
 
             // Leitor cria reserva via /api/v1/reservas, consulta /api/v1/me/reservas e /api/v1/reservas
             var resResp = await leitor.PostAsJsonAsync("/api/v1/reservas", new ReservaCreateRequestDto { LivroId = l1.Id });
@@ -186,5 +190,13 @@ public class ApiV4EdgeCasesIntegrationTests
             if (File.Exists(dbPath))
                 File.Delete(dbPath);
         }
+    }
+
+    private static async Task AtualizarCsrfAsync(HttpClient client)
+    {
+        var csrf = await client.GetFromJsonAsync<AntiforgeryTokenResponseDto>("/api/v1/auth/antiforgery-token");
+        Assert.NotNull(csrf);
+        client.DefaultRequestHeaders.Remove(csrf!.HeaderName);
+        client.DefaultRequestHeaders.Add(csrf.HeaderName, csrf.RequestToken);
     }
 }

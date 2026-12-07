@@ -37,7 +37,10 @@ try
         .ReadFrom.Services(services)
         .Enrich.FromLogContext());
 
-    builder.Services.AddControllersWithViews();
+    builder.Services.AddControllersWithViews(options =>
+    {
+        options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+    });
     builder.Services.AddHttpContextAccessor();
     builder.Services.AddProblemDetails();
 

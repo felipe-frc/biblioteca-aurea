@@ -44,14 +44,12 @@ public class ApiV4EndToEndIntegrationTests
             using var leitor2Client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, HandleCookies = true });
 
             // 1. Antiforgery token + sessão anônima
-            var tokenResp = await adminClient.GetFromJsonAsync<AntiforgeryTokenResponseDto>("/api/v1/auth/antiforgery-token");
-            Assert.NotNull(tokenResp);
-            Assert.False(string.IsNullOrWhiteSpace(tokenResp!.RequestToken));
+            await AtualizarCsrfAsync(adminClient);
 
             var anonSession = await adminClient.GetFromJsonAsync<SessionResponseDto>("/api/v1/auth/session");
             Assert.False(anonSession!.Autenticado);
 
-            // 2. Login Admin via /api/v1/auth/login
+            // 2. Login Admin via /api/v1/auth/login + renova token CSRF para sessão autenticada
             var loginAdminResp = await adminClient.PostAsJsonAsync("/api/v1/auth/login", new LoginRequestDto
             {
                 Identificador = AdminUser,
@@ -61,6 +59,7 @@ public class ApiV4EndToEndIntegrationTests
             var adminSession = await loginAdminResp.Content.ReadFromJsonAsync<SessionResponseDto>();
             Assert.True(adminSession!.Autenticado);
             Assert.Equal("Administrador", adminSession.Papel);
+            await AtualizarCsrfAsync(adminClient);
 
             // 3. Categoria CRUD
             var catCreateResp = await adminClient.PostAsJsonAsync("/api/v1/categorias", new CategoriaRequestDto
@@ -145,8 +144,10 @@ public class ApiV4EndToEndIntegrationTests
             var emp2 = await emp2Resp.Content.ReadFromJsonAsync<EmprestimoResponseDto>();
 
             // 9. Login do Leitor 1 e validação de isolamento (IDOR/BOLA)
+            await AtualizarCsrfAsync(leitor1Client);
             var loginL1 = await leitor1Client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequestDto { Identificador = "leitor1@v4.test", Senha = LeitorPass });
             Assert.Equal(HttpStatusCode.OK, loginL1.StatusCode);
+            await AtualizarCsrfAsync(leitor1Client);
 
             var perfilL1 = await leitor1Client.GetFromJsonAsync<LeitorPerfilResponseDto>("/api/v1/me/perfil");
             Assert.Equal(u1.Id, perfilL1!.UsuarioId);
@@ -177,6 +178,7 @@ public class ApiV4EndToEndIntegrationTests
             });
             Assert.Equal(HttpStatusCode.NoContent, chgPass.StatusCode);
             Assert.Equal(HttpStatusCode.NoContent, (await leitor1Client.PostAsync("/api/v1/auth/logout", null)).StatusCode);
+            await AtualizarCsrfAsync(leitor1Client);
             Assert.Equal(HttpStatusCode.OK, (await leitor1Client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequestDto { Identificador = "leitor1@v4.test", Senha = LeitorNewPass })).StatusCode);
 
             // 10. Dashboard, Relatórios e Auditoria (Admin)
@@ -235,5 +237,14 @@ public class ApiV4EndToEndIntegrationTests
             if (File.Exists(dbPath))
                 File.Delete(dbPath);
         }
+    }
+
+    private static async Task AtualizarCsrfAsync(HttpClient client)
+    {
+        var csrf = await client.GetFromJsonAsync<AntiforgeryTokenResponseDto>("/api/v1/auth/antiforgery-token");
+        Assert.NotNull(csrf);
+        Assert.False(string.IsNullOrWhiteSpace(csrf!.RequestToken));
+        client.DefaultRequestHeaders.Remove(csrf.HeaderName);
+        client.DefaultRequestHeaders.Add(csrf.HeaderName, csrf.RequestToken);
     }
 }
