@@ -51,5 +51,27 @@ namespace Biblioteca.Web.Services
 
             return AdminAuthenticationResult.Success(account);
         }
+
+        public void AlterarSenha(string username, string senhaAtual, string novaSenha)
+        {
+            if (string.IsNullOrWhiteSpace(username))
+                throw new InvalidOperationException("Conta administrativa não encontrada.");
+
+            var normalizedUsername = username.Trim().ToUpperInvariant();
+            var account = _unitOfWork.AdminAccounts
+                .Query()
+                .FirstOrDefault(a => a.NormalizedUsername == normalizedUsername && a.IsActive)
+                ?? throw new InvalidOperationException("Conta administrativa não encontrada ou inativa.");
+
+            var verification = _passwordHasher.VerifyHashedPassword(account, account.PasswordHash, senhaAtual ?? string.Empty);
+            if (verification == PasswordVerificationResult.Failed)
+                throw new InvalidOperationException("A senha atual informada está incorreta.");
+
+            LeitorAuthService.ValidarForcaSenha(novaSenha);
+
+            account.AtualizarSenhaHash(_passwordHasher.HashPassword(account, novaSenha));
+            _unitOfWork.AdminAccounts.Update(account);
+            _unitOfWork.SaveChanges();
+        }
     }
 }
