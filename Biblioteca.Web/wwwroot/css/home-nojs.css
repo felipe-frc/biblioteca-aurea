@@ -19,7 +19,10 @@
 }
 
 .about-chapter {
-    background: #F5F2EC url('/assets/home/hero-about/about-background.webp') center / cover no-repeat;
+    background:
+        radial-gradient(ellipse 85% 60% at 20% 25%, rgba(220, 203, 179, 0.34), transparent 70%),
+        radial-gradient(ellipse 75% 55% at 82% 78%, rgba(220, 203, 179, 0.42), transparent 68%),
+        #F5F2EC;
 }
 
 .about-sticky {
@@ -37,7 +40,7 @@
     clip: auto;
     white-space: normal;
     overflow: visible;
-    background: rgba(245, 242, 236, 0.94);
+    background: rgba(245, 242, 236, 0.96);
     border: 1px solid #DCCBB3;
     border-radius: 4px;
 }
@@ -55,7 +58,7 @@
 }
 
 .shelf-chapter {
-    background: #F5F2EC;
+    background: radial-gradient(ellipse 80% 60% at 50% 35%, #22344f 0%, #172335 72%, #101927 100%);
 }
 
 .category-list {

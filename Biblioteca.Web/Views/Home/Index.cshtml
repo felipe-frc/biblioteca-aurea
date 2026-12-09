@@ -28,13 +28,15 @@
             <div class="about-copy" data-about-copy>
                 <span class="eyebrow">[ 02 — Sobre a Biblioteca Áurea ]</span>
                 <h2 id="about-title">Sobre a Biblioteca Áurea</h2>
-                <p>A Biblioteca Áurea é uma plataforma literária online criada para conectar leitores a grandes histórias. Nosso catálogo reúne obras de diversos gêneros — do romance à fantasia, dos clássicos aos livros contemporâneos — organizadas para tornar a descoberta de novas leituras simples, envolvente e prazerosa.</p>
-                <p>Explore o acervo, navegue por categorias, descubra novos autores e encontre o próximo livro que vai acompanhar você.</p>
+                <p>A Biblioteca Áurea é uma biblioteca online criada para conectar leitores a histórias, gêneros e descobertas.</p>
+                <p>Aqui, cada obra convida à imaginação, à cultura e à exploração de novos mundos.</p>
+                <p>Navegue por categorias, descubra títulos e encontre leituras que combinam com você.</p>
+                <p class="about-closing"><em>Leitura, cultura e descoberta em um só lugar.</em></p>
                 <a class="text-link" asp-controller="Catalogo" asp-action="Index">Explorar o acervo <span aria-hidden="true">↗</span></a>
             </div>
             <div class="about-footer">
                 <span class="chapter-marker">[ 02 — Sobre a Biblioteca ]</span>
-                <a class="scroll-cue" href="#categorias">Explorar categorias <span aria-hidden="true">↓</span></a>
+                <a class="scroll-cue about-cue" href="#categorias">Explorar categorias <span aria-hidden="true">↓</span></a>
             </div>
         </div>
     </section>
@@ -42,7 +44,7 @@
     <section id="categorias" class="story-chapter shelf-chapter" aria-labelledby="shelf-title">
         <div class="chapter-sticky shelf-sticky">
             <div class="shelf-header">
-                <span class="eyebrow">[ 03 — Categorias Literárias ]</span>
+                <span class="eyebrow shelf-eyebrow">[ 03 — Categorias Literárias ]</span>
                 <h2 id="shelf-title">Escolha um universo <em>para explorar.</em></h2>
             </div>
 
@@ -54,9 +56,9 @@
                         <p class="shelf-active-desc" data-category-description>Vidas que se encontram. Histórias que ficam.</p>
                     </div>
                     <div class="shelf-actions">
-                        <a class="text-link category-visit" hidden>Explorar categoria <span aria-hidden="true">[↗]</span></a>
+                        <a class="text-link shelf-link category-visit" hidden>Explorar categoria <span aria-hidden="true">[↗]</span></a>
                         <span class="category-unavailable">Em breve no acervo</span>
-                        <a class="text-link shelf-all-link" asp-controller="Catalogo" asp-action="Index">Todo o acervo <span aria-hidden="true">[↗]</span></a>
+                        <a class="text-link shelf-link shelf-all-link" asp-controller="Catalogo" asp-action="Index">Todo o acervo <span aria-hidden="true">[↗]</span></a>
                     </div>
                 </div>
 
