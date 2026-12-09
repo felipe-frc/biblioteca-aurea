@@ -35,7 +35,12 @@ test('desktop: cena real, abertura, fechamento e rolagem reversa', async ({ page
         shelf: document.querySelector('#categorias').offsetTop
     }));
 
-    await scrollTo(page, Math.round(offsets.sobre + offsets.h * 0.45));
+    // Verify immediate scroll cue dismissal on first scroll movement
+    await scrollTo(page, Math.round(offsets.sobre * 0.05));
+    const cueOpacity = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hero-footer')).opacity));
+    expect(cueOpacity).toBeLessThan(0.05);
+
+    await scrollTo(page, Math.round(offsets.sobre + offsets.h * 0.35));
     await expect(page.locator('#about-title')).toHaveText('Sobre a Biblioteca Áurea');
     await page.screenshot({ path: `${out}/sobre.png` });
     const opened = await page.locator('.books-canvas').screenshot();
@@ -47,7 +52,16 @@ test('desktop: cena real, abertura, fechamento e rolagem reversa', async ({ page
     await scrollTo(page, Math.round(offsets.shelf + offsets.h * 0.28));
     await page.screenshot({ path: `${out}/estante.png` });
 
+    // Verify grab cursor on direct pointer over bookshelf
+    await page.mouse.move(720, 440);
+    await page.waitForTimeout(40);
+    const cursor = await page.evaluate(() => document.querySelector('.books-canvas').style.cursor);
+    expect(cursor).toBe('grab');
+    await page.mouse.move(10, 10);
+
     await scrollTo(page, 0);
+    const cueRestored = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hero-footer')).opacity));
+    expect(cueRestored).toBeGreaterThan(0.95);
     await page.screenshot({ path: `${out}/hero-reversa.png` });
     const reversed = await page.locator('.books-canvas').screenshot();
     const a = PNG.sync.read(initial);
