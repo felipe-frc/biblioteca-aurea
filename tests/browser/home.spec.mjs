@@ -18,6 +18,80 @@ async function scrollTo(page, y) {
 
 test.beforeAll(async () => mkdir(out, { recursive: true }));
 
+test('Hero: acabamento óptico independente do tone mapping e isolado da leitura', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    await page.addInitScript(() => {
+        window.__THREE_DEVTOOLS__ = new EventTarget();
+        window.__heroSurfaceProbe = {};
+        window.__THREE_DEVTOOLS__.addEventListener('observe', event => {
+            const renderer = event.detail;
+            if (!renderer.isWebGLRenderer) return;
+            const render = renderer.render;
+            renderer.render = function (scene, camera) {
+                const probe = window.__heroSurfaceProbe;
+                Object.assign(probe, { scene, camera, renderer });
+                if (probe.freeze) {
+                    for (const child of scene.children) {
+                        if (child.userData.book?.institutional) {
+                            probe.book = child.userData.book;
+                            child.position.y = -0.34;
+                            child.rotation.set(-0.035, probe.yaw ?? 0.30, -0.035);
+                        } else if (!child.isLight) child.visible = false;
+                    }
+                }
+                return render.call(this, scene, camera);
+            };
+        });
+    });
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveClass(/webgl-ready/);
+    await settle(page);
+    await page.evaluate(() => { window.__heroSurfaceProbe.freeze = true; });
+    await page.waitForTimeout(1000);
+    const state = await page.evaluate(() => {
+        const { book } = window.__heroSurfaceProbe;
+        return { hero: book.caseMesh.material[0] === book.heroCoverMaterial,
+            toneMapped: book.heroCoverMaterial.toneMapped,
+            atlas: [book.atlasCanvas.width, book.atlasCanvas.height],
+            depth: book.dims.thickness };
+    });
+    expect(state).toEqual({ hero: true, toneMapped: false, atlas: [2560, 1600], depth: 0.38 });
+    // Crop the book: the existing scroll cue below it has its own continuing animation.
+    const crop = { x: 480, y: 170, width: 500, height: 640 };
+    const authored = PNG.sync.read(await page.screenshot({ clip: crop }));
+    await page.evaluate(() => {
+        const p = window.__heroSurfaceProbe;
+        p.renderer.toneMapping = 4; // ACES Filmic; should not affect this authored-colour material.
+        p.renderer.toneMappingExposure = 3;
+    });
+    await page.waitForTimeout(250);
+    const exposed = PNG.sync.read(await page.screenshot({ clip: crop }));
+    expect(exposed.data.equals(authored.data)).toBe(true);
+    await page.screenshot({ path: `${out}/hero-optical-front.png` });
+    await page.evaluate(() => { window.__heroSurfaceProbe.yaw = 0.90; });
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: `${out}/hero-optical-spine.png` });
+    // Keep the book pose fixed: moving only the existing pointer light must change its reflection.
+    await page.mouse.move(300, 450);
+    await page.waitForTimeout(600);
+    const leftLight = PNG.sync.read(await page.screenshot({ clip: crop }));
+    await page.mouse.move(1150, 450);
+    await page.waitForTimeout(600);
+    const rightLight = PNG.sync.read(await page.screenshot({ clip: crop }));
+    expect(rightLight.data.equals(leftLight.data)).toBe(false);
+    await page.screenshot({ path: `${out}/hero-optical-raking-light.png` });
+    const reading = await page.evaluate(() => {
+        const { book } = window.__heroSurfaceProbe;
+        book.open(1, 1);
+        return book.caseMesh.material[0] === book.coverMaterial
+            && book.heroCoverMaterial.userData.uniforms.uHeroWeight.value === 0;
+    });
+    expect(reading).toBe(true);
+    expect(errors).toEqual([]);
+});
+
 test('desktop: hero imersiva, virada única, estante alinhada e rolagem reversa', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));

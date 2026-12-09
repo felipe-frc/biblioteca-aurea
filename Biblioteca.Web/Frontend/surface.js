@@ -261,6 +261,42 @@ gl_FragColor.rgb *= uExposure;
 #include <dithering_fragment>
 `;
 
+// Original Hero-only finish. Its output stays in the authored colour domain, just like
+// the reference book shader; neither the global renderer nor other books are modified.
+const HERO_PARS = /* glsl */ `
+uniform sampler2D tHeroSurface;
+uniform float uHeroWeight;
+float bHeroGlint = 0.0;
+vec3 bHeroFilm( vec3 n, vec3 viewDirection ) {
+    float nv = clamp( abs( dot( n, viewDirection ) ), 0.0, 1.0 );
+    // Optical path through a thin clear coating over the metallic stamp (nanometres).
+    float cosInside = sqrt( 1.0 - ( 1.0 - nv * nv ) / ( 1.48 * 1.48 ) );
+    vec3 phase = 4.0 * PI * 1.48 * 235.0 * cosInside / vec3( 650.0, 530.0, 460.0 );
+    return 0.64 + 0.36 * cos( phase );
+}
+`;
+
+const HERO_BUMP = /* glsl */ `
+{
+    vec2 uvStep = 1.0 / vec2( textureSize( tHeroSurface, 0 ) );
+    vec2 relief = vec2(
+        texture2D( tHeroSurface, vMapUv + vec2( uvStep.x, 0.0 ) ).g - texture2D( tHeroSurface, vMapUv - vec2( uvStep.x, 0.0 ) ).g,
+        texture2D( tHeroSurface, vMapUv + vec2( 0.0, uvStep.y ) ).g - texture2D( tHeroSurface, vMapUv - vec2( 0.0, uvStep.y ) ).g
+    ) / ( 2.0 * uvStep );
+    vec2 screenHeight = vec2( dot( relief, dFdx( vMapUv ) ), dot( relief, dFdy( vMapUv ) ) );
+    normal = bPerturb( -vViewPosition, normal, screenHeight * 0.006 * uHeroWeight, faceDirection );
+}
+`;
+
+const HERO_FINAL = /* glsl */ `
+// Only illuminated metal picks up the coating colour. The printed stock is never hue shifted.
+float stampLight = 1.0 - exp( -bHeroGlint * 1.8 );
+vec3 coating = bHeroFilm( normal, normalize( vViewPosition ) );
+gl_FragColor.rgb *= mix( vec3( 1.0 ), coating, bFoil * stampLight * 0.48 * uHeroWeight );
+gl_FragColor.rgb *= mix( uExposure, 1.0, uHeroWeight );
+#include <dithering_fragment>
+`;
+
 export function createCaseboundMaterial(options) {
     // Keep authored sRGB values directly (Casebound S-REN-3) for faithful artwork & bright paper
     if (options.map) options.map.colorSpace = THREE.NoColorSpace;
@@ -318,25 +354,53 @@ export function createCaseboundMaterial(options) {
     };
 
     mat.userData.uniforms = uniforms;
+    if (options.heroSurface) {
+        uniforms.tHeroSurface = { value: options.heroSurface };
+        uniforms.uHeroWeight = { value: 1 };
+    }
     mat.defines = { ...(mat.defines ?? {}) };
     if (options.joint) mat.defines.CASEBOUND_JOINT = '';
     if (options.finish) mat.defines.CASEBOUND_FINISH = '';
 
     mat.onBeforeCompile = shader => {
         Object.assign(shader.uniforms, uniforms);
+        let pars = PARS;
+        let albedo = ALBEDO;
+        let bump = BUMP;
+        let specular = SPECULAR;
+        if (options.heroSurface) {
+            pars = HERO_PARS + pars;
+            pars = pars.replace(
+                'reflectedLight.directDiffuse += ( irradiance + through )',
+                'reflectedLight.directDiffuse += mix( 1.0, 1.48, uHeroWeight ) * ( irradiance + through )'
+            ).replace(
+                'reflectedLight.indirectDiffuse += irradiance',
+                'reflectedLight.indirectDiffuse += mix( 1.0, 1.20, uHeroWeight ) * irradiance'
+            ).replace(
+                'float NoH = saturate( dot( geometryNormal, halfDir ) );',
+                `float NoH = saturate( dot( geometryNormal, halfDir ) );
+                bHeroGlint += pow( NoH, 12.0 ) * saturate( rawNL ) * dot( directLight.color, vec3( 0.2126, 0.7152, 0.0722 ) );`
+            );
+            albedo = albedo.replace('bCloth = 1.0 - bFoil;', `
+                bFoil = mix( bFoil, texture2D( tHeroSurface, vMapUv ).r * saturate( uFoilOpacity ), uHeroWeight );
+                bCloth = 1.0 - bFoil;`);
+            bump = bump.replace('    #ifdef CASEBOUND_FINISH', HERO_BUMP + '\n    #ifdef CASEBOUND_FINISH');
+            specular = specular.replace('bFoil * uFoilSpecular', 'bFoil * mix( uFoilSpecular, 0.12, uHeroWeight )');
+        }
         shader.fragmentShader = shader.fragmentShader
             .replace('#include <shadowmap_pars_fragment>', SOFT_SHADOWS)
-            .replace('#include <lights_phong_pars_fragment>', PARS)
-            .replace('#include <map_fragment>', ALBEDO)
-            .replace('#include <specularmap_fragment>', SPECULAR)
-            .replace('#include <normal_fragment_maps>', BUMP)
+            .replace('#include <lights_phong_pars_fragment>', pars)
+            .replace('#include <map_fragment>', albedo)
+            .replace('#include <specularmap_fragment>', specular)
+            .replace('#include <normal_fragment_maps>', bump)
             .replace('#include <opaque_fragment>', GUTTER)
             .replace('#include <colorspace_fragment>', '')
-            .replace('#include <dithering_fragment>', FINAL);
+            .replace('#include <dithering_fragment>', options.heroSurface ? HERO_FINAL : FINAL);
+        if (options.heroSurface) shader.fragmentShader = shader.fragmentShader.replace('#include <tonemapping_fragment>', '');
     };
 
     mat.customProgramCacheKey = () =>
-        `aurea-casebound-${options.joint ? 'j' : ''}${options.finish ? 'f' : ''}${options.gutter !== undefined ? 'g' : ''}`;
+        `aurea-casebound-${options.joint ? 'j' : ''}${options.finish ? 'f' : ''}${options.gutter !== undefined ? 'g' : ''}${options.heroSurface ? 'hero-optical' : ''}`;
 
     return mat;
 }

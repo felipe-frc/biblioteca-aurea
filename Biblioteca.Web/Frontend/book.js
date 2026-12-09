@@ -437,7 +437,7 @@ class CaseboundBook {
         this.finishCanvas = buildGoldFoilMask(this.atlasCanvas);
         this.finishTexture = resources.canvasTexture(this.finishCanvas, true);
 
-        this.coverMaterial = createCaseboundMaterial({
+        const coverOptions = {
             map: this.atlasTexture,
             grain: resources.buckramGrain,
             grainRepeat: [22, 14],
@@ -458,11 +458,22 @@ class CaseboundBook {
                 half: this.atlas.hinge,
                 length: this.atlas.total
             }
-        });
+        };
+        this.coverMaterial = createCaseboundMaterial(coverOptions);
         resources.materials.add(this.coverMaterial);
 
+        if (institutional) {
+            this.heroFinishCanvas = buildGoldFoilMask(this.atlasCanvas, true);
+            this.heroFinishTexture = resources.canvasTexture(this.heroFinishCanvas, true);
+            this.heroCoverMaterial = createCaseboundMaterial({
+                ...coverOptions,
+                heroSurface: this.heroFinishTexture
+            });
+            resources.materials.add(this.heroCoverMaterial);
+        }
+
         this.caseMesh = new THREE.Mesh(this.caseSurface.geometry, [
-            this.coverMaterial,
+            this.heroCoverMaterial || this.coverMaterial,
             resources.endpaperMaterial
         ]);
         this.caseMesh.castShadow = true;
@@ -532,6 +543,12 @@ class CaseboundBook {
             const mCtx = this.finishCanvas.getContext('2d');
             mCtx.drawImage(mask, 0, 0);
             this.finishTexture.needsUpdate = true;
+
+            if (this.heroFinishCanvas) {
+                const heroMask = buildGoldFoilMask(this.atlasCanvas, true);
+                this.heroFinishCanvas.getContext('2d').drawImage(heroMask, 0, 0);
+                this.heroFinishTexture.needsUpdate = true;
+            }
 
             r.onTextureReady();
         };
@@ -638,6 +655,7 @@ class CaseboundBook {
         const uHinge = this.coverMaterial.userData.uniforms?.uHinge;
         if (uHinge) {
             uHinge.value.set(Math.PI / 2 - backOpen, Math.PI / 2 - frontOpen);
+            this.heroCoverMaterial?.userData.uniforms.uHinge.value.copy(uHinge.value);
         }
     }
 
@@ -696,6 +714,13 @@ class CaseboundBook {
     open(coverAmount, leafTurn = 0) {
         const cover = THREE.MathUtils.clamp(coverAmount, 0, 1);
         const turn = THREE.MathUtils.clamp(leafTurn, 0, 1);
+
+        if (this.heroCoverMaterial) {
+            // Only the closed Hero uses this finish; the existing About/page material is unchanged.
+            const weight = 1 - THREE.MathUtils.smoothstep(cover, 0, 0.06);
+            this.heroCoverMaterial.userData.uniforms.uHeroWeight.value = weight;
+            this.caseMesh.material[0] = weight > 0 ? this.heroCoverMaterial : this.coverMaterial;
+        }
 
         const angle = (Math.PI / 2) * 0.99 * cover;
         if (Math.abs(angle - this.lastFrontAngle) > 0.0005) {

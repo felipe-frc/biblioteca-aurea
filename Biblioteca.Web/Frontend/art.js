@@ -201,7 +201,7 @@ export function spineArt(name, theme) {
 }
 
 // Extracts a selective metallic gold foil mask from an atlas canvas (warm gold hues get subtle metallic response)
-export function buildGoldFoilMask(atlasCanvas) {
+export function buildGoldFoilMask(atlasCanvas, heroSurface = false) {
     const w = 512;
     const h = 320;
     const c = canvas(w, h);
@@ -209,8 +209,24 @@ export function buildGoldFoilMask(atlasCanvas) {
     ctx.drawImage(atlasCanvas, 0, 0, w, h);
     const img = ctx.getImageData(0, 0, w, h);
     const d = img.data;
+    const ramp = (a, z, v) => {
+        const t = Math.max(0, Math.min(1, (v - a) / (z - a)));
+        return t * t * (3 - 2 * t);
+    };
     for (let i = 0; i < d.length; i += 4) {
         const r = d[i], g = d[i + 1], b = d[i + 2];
+        if (heroSurface) {
+            // R: selective gold coverage, G: shallow stamped relief. Colour artwork stays untouched.
+            // Include pale gold spine lettering; reject cream stock, blue leaves and burgundy ink.
+            const gold = ramp(28, 70, r - b) * ramp(12, 40, g - b)
+                * ramp(75, 145, g) * (1 - ramp(1.9, 2.5, r / Math.max(g, 1)));
+            const ink = (1 - ramp(55, 165, (r + g + b) / 3)) * 0.20;
+            d[i] = Math.round(gold * 255);
+            d[i + 1] = Math.round((gold * 0.75 + ink) * 255);
+            d[i + 2] = 0;
+            d[i + 3] = 255;
+            continue;
+        }
         // Detect warm metallic gold accents (R > G > B with strong warm chroma, excluding light cream paper)
         const isGold = r > 155 && g > 110 && g < 215 && b < 135 && (r - b) > 55 && (r - g) > 12 && (g - b) > 20;
         const v = isGold ? 215 : 0;
