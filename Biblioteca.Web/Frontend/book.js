@@ -1,67 +1,174 @@
+/**
+ * Physical 3D Casebound hardcover book geometry and single-leaf page turning for Biblioteca Áurea.
+ *
+ * Continuous case strip, hinge arc math, and page-belly cross-section adapted selectively from
+ * Casebound (https://github.com/OthmanAdi/casebound) — Copyright 2026 Ahmad Othman Ammar Adi (OthmanAdi),
+ * Licensed under Apache License 2.0.
+ */
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {
     HERO_ASSETS,
     categoryAssets,
     spineArt,
-    linenBump,
+    buckramGrainTile,
+    paperGrainTile,
+    paintCaseAtlas,
+    buildGoldFoilMask,
     aboutLeftPageArt,
     aboutRightPageArt,
     turningLeafRectoArt
 } from './art.js';
+import { CLOTH, createCaseboundMaterial, createCaseboundEdgeMaterial } from './surface.js';
 
 export const BOOK = {
     width: 2.58,
     height: 3.60,
-    depth: 0.34
+    depth: 0.38,
+    shelfDepth: 0.50
 };
 
-function createCurvedPageGeometry(isLeft) {
-    const pageW = BOOK.width - 0.16;
-    const pageH = BOOK.height - 0.14;
-    const geo = new THREE.PlaneGeometry(pageW, pageH, 48, 6);
-    const pos = geo.attributes.position;
-    const colors = new Float32Array(pos.count * 3);
+// Casebound profile belly curve: 0 at gutter and fore-edge, peak 1 at u = 1/3 (exact bound hardcover spread shape)
+const BELLY_PEAK = Math.pow(1 / 3, 1.5) * Math.pow(2 / 3, 3);
+function bellyAt(u) {
+    if (u <= 0 || u >= 1) return 0;
+    return (Math.pow(u, 1.5) * Math.pow(1 - u, 3)) / BELLY_PEAK;
+}
 
-    for (let i = 0; i < pos.count; i++) {
-        const rawX = pos.getX(i);
-        const u = THREE.MathUtils.clamp(
-            isLeft ? (pageW / 2 - rawX) / pageW : (rawX + pageW / 2) / pageW,
-            0,
-            1
-        );
+function makeBookDims(thickness) {
+    const coverW = BOOK.width;
+    const coverH = BOOK.height;
+    const board = 0.044;
+    const square = 0.068;
+    const hinge = 0.056;
+    return {
+        coverW,
+        coverH,
+        thickness,
+        board,
+        square,
+        hinge,
+        pageW: coverW - square - hinge - board / 2,
+        pageH: coverH - square * 2,
+        blockT: thickness - board * 2
+    };
+}
 
-        // Realistic open-book paper arch rising smoothly from the binding spine
-        const arch = 0.13 * Math.sin(u * Math.PI) * Math.pow(u, 0.42) - 0.020 * Math.exp(-u * 12);
-        pos.setZ(i, arch);
+function atlasOf(d) {
+    const spineHalf = Math.max(0.01, (d.thickness - d.board) / 2 - d.hinge);
+    const arc = (d.hinge * Math.PI) / 2;
+    const boardLen = d.coverW - d.hinge - d.board / 2;
+    const total = 2 * (spineHalf + arc + boardLen);
+    const boardShare = (boardLen + arc / 2) / total;
+    return {
+        back: [0, boardShare],
+        spine: [boardShare, 1 - boardShare],
+        front: [1 - boardShare, 1],
+        hinge: arc / 2 / total,
+        total
+    };
+}
 
-        // Subtle binding-gutter shading concentrated strictly near the spine crease
-        const gutterShade = 0.85 + 0.15 * Math.min(1, Math.pow(u / 0.16, 0.65));
-        colors[i * 3] = gutterShade;
-        colors[i * 3 + 1] = gutterShade * 0.997;
-        colors[i * 3 + 2] = gutterShade * 0.992;
+// Dynamic indexed BufferGeometry builder (adapted from Casebound volume.ts Surface)
+class DynamicSurface {
+    constructor(maxVerts) {
+        this.pos = new Float32Array(maxVerts * 3);
+        this.nor = new Float32Array(maxVerts * 3);
+        this.uv = new Float32Array(maxVerts * 2);
+        this.geometry = new THREE.BufferGeometry();
+        this.geometry.setAttribute('position', new THREE.BufferAttribute(this.pos, 3));
+        this.geometry.setAttribute('normal', new THREE.BufferAttribute(this.nor, 3));
+        this.geometry.setAttribute('uv', new THREE.BufferAttribute(this.uv, 2));
+        this.n = 0;
+        this.quads = [];
+        this.indexed = false;
     }
 
-    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    begin() {
+        this.n = 0;
+        if (!this.indexed) this.quads = [];
+    }
+
+    vert(x, y, z, nx, ny, nz, u, v) {
+        const i = this.n++;
+        this.pos[i * 3] = x;
+        this.pos[i * 3 + 1] = y;
+        this.pos[i * 3 + 2] = z;
+        this.nor[i * 3] = nx;
+        this.nor[i * 3 + 1] = ny;
+        this.nor[i * 3 + 2] = nz;
+        this.uv[i * 2] = u;
+        this.uv[i * 2 + 1] = v;
+        return i;
+    }
+
+    quad(a, b, c, d, group) {
+        if (!this.indexed) this.quads.push([a, b, c, d, group]);
+    }
+
+    end() {
+        if (!this.indexed) {
+            const groups = new Map();
+            const p = this.pos;
+            const n = this.nor;
+            for (const [a, b, c, d, g] of this.quads) {
+                const ux = p[b * 3] - p[a * 3], uy = p[b * 3 + 1] - p[a * 3 + 1], uz = p[b * 3 + 2] - p[a * 3 + 2];
+                const vx = p[d * 3] - p[a * 3], vy = p[d * 3 + 1] - p[a * 3 + 1], vz = p[d * 3 + 2] - p[a * 3 + 2];
+                const fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
+                const dot = fx * (n[a * 3] + n[c * 3]) + fy * (n[a * 3 + 1] + n[c * 3 + 1]) + fz * (n[a * 3 + 2] + n[c * 3 + 2]);
+                let list = groups.get(g);
+                if (!list) { list = []; groups.set(g, list); }
+                if (dot >= 0) list.push(a, b, c, a, c, d);
+                else list.push(a, c, b, a, d, c);
+            }
+            const index = [];
+            for (const g of [...groups.keys()].sort((x, y) => x - y)) {
+                const list = groups.get(g);
+                this.geometry.addGroup(index.length, list.length, g);
+                index.push(...list);
+            }
+            this.geometry.setIndex(index);
+            this.indexed = true;
+            this.quads = [];
+        }
+        this.geometry.attributes.position.needsUpdate = true;
+        this.geometry.attributes.normal.needsUpdate = true;
+        this.geometry.attributes.uv.needsUpdate = true;
+    }
+
+    dispose() {
+        this.geometry.dispose();
+    }
+}
+
+const NS = 2;
+const NH = 5;
+const NB = 4;
+const SIDE = NS + NH + NB;
+const COLS = SIDE * 2 + 1;
+
+function createBellyPageGeometry(pageW, pageH) {
+    const geo = new THREE.PlaneGeometry(pageW, pageH, 48, 6);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+        const rx = pos.getX(i);
+        const u = THREE.MathUtils.clamp((rx + pageW / 2) / pageW, 0, 1);
+        // Casebound belly curve: peaks cleanly at u = 1/3, flat at gutter and fore-edge
+        pos.setZ(i, 0.16 * bellyAt(u));
+    }
     geo.computeVertexNormals();
     return geo;
 }
 
-// Single deformable 3D turning leaf:
-// Recto (front) = clean cotton half-title; Verso (back) = Left Institutional Page (aboutLeftPageArt)
-// Turning this ONE leaf from 0 -> 1 smoothly uncovers the Right Institutional Page and lands as the Left Page.
+// Single deformable 3D turning leaf with Casebound belly curve + cylindrical curl + diagonal corner lead
 class TurningLeaf {
-    constructor(resources, versoTexture) {
-        const pageW = BOOK.width - 0.16;
-        const pageH = BOOK.height - 0.14;
+    constructor(resources, pageW, pageH, versoTexture) {
         this.pageW = pageW;
         this.pageH = pageH;
 
         this.group = new THREE.Group();
-        this.frontGeo = new THREE.PlaneGeometry(pageW, pageH, 40, 14);
-        this.backGeo = new THREE.PlaneGeometry(pageW, pageH, 40, 14);
+        this.frontGeo = new THREE.PlaneGeometry(pageW, pageH, 44, 14);
+        this.backGeo = new THREE.PlaneGeometry(pageW, pageH, 44, 14);
 
-        // Mirror verso UVs horizontally so back face reads left-to-right when turned onto the left side
         const backUv = this.backGeo.attributes.uv;
         for (let i = 0; i < backUv.count; i++) {
             backUv.setX(i, 1 - backUv.getX(i));
@@ -81,34 +188,40 @@ class TurningLeaf {
             this.yCoords[i] = ry;
         }
 
-        const frontColors = new Float32Array(count * 3);
-        const backColors = new Float32Array(count * 3);
-        frontColors.fill(1);
-        backColors.fill(1);
-        this.frontGeo.setAttribute('color', new THREE.BufferAttribute(frontColors, 3));
-        this.backGeo.setAttribute('color', new THREE.BufferAttribute(backColors, 3));
-
-        const frontMat = resources.material({
-            map: resources.canvasTexture(turningLeafRectoArt(), true),
-            color: '#ffffff',
-            emissive: '#F5F2EC',
-            emissiveIntensity: 0.05,
-            vertexColors: true,
-            roughness: 0.72,
-            metalness: 0.0,
+        const frontMat = createCaseboundMaterial({
+            map: resources.canvasTexture(turningLeafRectoArt()),
+            grain: resources.paperGrain,
+            grainRepeat: [8, 11],
+            grainPerUnit: 3.1,
+            cloth: CLOTH.paper,
+            shininess: 14,
+            reflectiveness: 0.08,
+            bumpGrain: 0.004,
+            gutter: 0,
+            gutterShade: 0.85,
+            transmit: 0.35,
+            exposure: 1.52,
             side: THREE.FrontSide
         });
 
-        const backMat = resources.material({
+        const backMat = createCaseboundMaterial({
             map: versoTexture,
-            color: '#ffffff',
-            emissive: '#F5F2EC',
-            emissiveIntensity: 0.05,
-            vertexColors: true,
-            roughness: 0.72,
-            metalness: 0.0,
+            grain: resources.paperGrain,
+            grainRepeat: [8, 11],
+            grainPerUnit: 3.1,
+            cloth: CLOTH.paper,
+            shininess: 14,
+            reflectiveness: 0.08,
+            bumpGrain: 0.004,
+            gutter: 1,
+            gutterShade: 0.85,
+            transmit: 0.35,
+            exposure: 1.52,
             side: THREE.BackSide
         });
+
+        resources.materials.add(frontMat);
+        resources.materials.add(backMat);
 
         this.frontMesh = new THREE.Mesh(this.frontGeo, frontMat);
         this.backMesh = new THREE.Mesh(this.backGeo, backMat);
@@ -117,8 +230,7 @@ class TurningLeaf {
         this.backMesh.castShadow = true;
         this.backMesh.receiveShadow = true;
 
-        this.group.add(this.frontMesh);
-        this.group.add(this.backMesh);
+        this.group.add(this.frontMesh, this.backMesh);
         this.group.visible = false;
         this.lastTurn = -1;
     }
@@ -132,12 +244,9 @@ class TurningLeaf {
 
         const fPos = this.frontGeo.attributes.position;
         const bPos = this.backGeo.attributes.position;
-        const fCol = this.frontGeo.attributes.color;
-        const bCol = this.backGeo.attributes.color;
-
         const w = this.pageW;
         const sinMid = Math.sin(t * Math.PI);
-        const curlStrength = sinMid * 0.74;
+        const curlStrength = sinMid * 0.78;
         const count = fPos.count;
 
         for (let i = 0; i < count; i++) {
@@ -145,41 +254,30 @@ class TurningLeaf {
             const v = this.vCoords[i];
             const y = this.yCoords[i];
 
-            // Gentle upper-corner lead mimicking a hand turning a single paper sheet
-            const cornerLead = (v - 0.5) * 0.13 * u * sinMid;
+            const cornerLead = (v - 0.5) * 0.14 * u * sinMid;
             const localT = THREE.MathUtils.clamp(t + cornerLead, 0, 1);
 
             const baseAngle = localT * Math.PI;
-            const lag = curlStrength * Math.pow(u, 1.35) * (1 - 0.26 * localT);
+            const lag = curlStrength * Math.pow(u, 1.35) * (1 - 0.25 * localT);
             const theta = THREE.MathUtils.clamp(baseAngle - lag * Math.sin(baseAngle), 0, Math.PI);
 
             const r = u * w;
-            // Matches resting page arch at t=0 and t=1, with graceful mid-turn lift
-            const restArch = 0.13 * Math.sin(u * Math.PI) * Math.pow(u, 0.42) - 0.016 * Math.exp(-u * 12);
-            const lift = 0.30 * sinMid * Math.sin(u * Math.PI);
+            const restBelly = 0.16 * bellyAt(u);
+            const lift = 0.34 * sinMid * Math.sin(u * Math.PI);
 
             const x = Math.cos(theta) * r;
-            const z = Math.sin(theta) * r + restArch * (1 - sinMid) + lift + 0.022;
+            const z = Math.sin(theta) * r + restBelly * (1 - sinMid) + lift + 0.024;
 
             const nx = -Math.sin(theta);
             const nz = Math.cos(theta);
-            const halfThick = 0.003;
+            const halfThick = 0.0028;
 
             fPos.setXYZ(i, x + nx * halfThick, y, z + nz * halfThick);
             bPos.setXYZ(i, x - nx * halfThick, y, z - nz * halfThick);
-
-            const gutter = 0.85 + 0.15 * Math.min(1, Math.pow(u / 0.16, 0.65));
-            const foldShade = 1.0 - 0.08 * sinMid * Math.sin(u * Math.PI);
-            const shade = gutter * foldShade;
-
-            fCol.setXYZ(i, shade, shade * 0.997, shade * 0.992);
-            bCol.setXYZ(i, shade, shade * 0.997, shade * 0.992);
         }
 
         fPos.needsUpdate = true;
         bPos.needsUpdate = true;
-        fCol.needsUpdate = true;
-        bCol.needsUpdate = true;
         this.frontGeo.computeVertexNormals();
         this.backGeo.computeVertexNormals();
     }
@@ -194,58 +292,71 @@ export class BookResources {
     constructor(renderer, onTextureReady = () => {}) {
         this.renderer = renderer;
         this.onTextureReady = onTextureReady;
-        this.loader = new THREE.TextureLoader();
         this.textures = new Set();
-        this.urlCache = new Map();
         this.materials = new Set();
+        this.imageCache = new Map();
 
-        // Inset cover width slightly from spine plane to eliminate coplanar Z-fighting at all angles
-        this.coverWidth = BOOK.width - 0.018;
-        this.coverGeometry = new RoundedBoxGeometry(this.coverWidth, BOOK.height, 0.046, 4, 0.016);
         this.boxGeometry = new THREE.BoxGeometry(1, 1, 1);
-        this.rightPageGeometry = createCurvedPageGeometry(false);
+        this.buckramGrain = this.canvasTexture(buckramGrainTile(), false);
+        this.buckramGrain.wrapS = THREE.RepeatWrapping;
+        this.buckramGrain.wrapT = THREE.RepeatWrapping;
 
-        this.linen = this.canvasTexture(linenBump(), false);
-        this.linen.wrapS = THREE.RepeatWrapping;
-        this.linen.wrapT = THREE.RepeatWrapping;
-        this.linen.repeat.set(10, 14);
+        this.paperGrain = this.canvasTexture(paperGrainTile(), false);
+        this.paperGrain.wrapS = THREE.RepeatWrapping;
+        this.paperGrain.wrapT = THREE.RepeatWrapping;
 
-        this.edgeTexture = this.imageTexture(HERO_ASSETS.pageTexture, true, tex => {
-            tex.wrapS = THREE.RepeatWrapping;
-            tex.wrapT = THREE.RepeatWrapping;
-            tex.repeat.set(1, 2);
+        const edgeTex = new THREE.TextureLoader().load(HERO_ASSETS.pageTexture, loaded => {
+            loaded.colorSpace = THREE.NoColorSpace;
+            loaded.wrapS = THREE.RepeatWrapping;
+            loaded.wrapT = THREE.RepeatWrapping;
+            loaded.repeat.set(1, 2);
+            loaded.anisotropy = this.maxAnisotropy();
+            loaded.needsUpdate = true;
+            this.onTextureReady();
         });
+        edgeTex.colorSpace = THREE.NoColorSpace;
+        edgeTex.wrapS = THREE.RepeatWrapping;
+        edgeTex.wrapT = THREE.RepeatWrapping;
+        edgeTex.repeat.set(1, 2);
+        this.textures.add(edgeTex);
 
-        this.edgeMaterial = this.material({
-            color: '#FAF7F1',
-            emissive: '#F5F2EC',
-            emissiveIntensity: 0.12,
-            map: this.edgeTexture,
-            roughness: 0.86,
-            metalness: 0.0
+        this.edgeMaterial = createCaseboundEdgeMaterial(edgeTex, '#f8f4ec');
+        this.materials.add(this.edgeMaterial);
+
+        const endpaperCanvas = document.createElement('canvas');
+        endpaperCanvas.width = 64;
+        endpaperCanvas.height = 64;
+        const eCtx = endpaperCanvas.getContext('2d');
+        eCtx.fillStyle = '#f2ede3';
+        eCtx.fillRect(0, 0, 64, 64);
+        this.endpaperMaterial = createCaseboundMaterial({
+            map: this.canvasTexture(endpaperCanvas),
+            grain: this.paperGrain,
+            grainRepeat: [12, 12],
+            grainPerUnit: 3.0,
+            cloth: CLOTH.paper,
+            shininess: 12,
+            reflectiveness: 0.06,
+            bumpGrain: 0.005,
+            exposure: 1.42
         });
+        this.materials.add(this.endpaperMaterial);
 
-        this.endpaperMaterial = this.material({
-            color: '#F5F1E9',
-            emissive: '#F5F2EC',
-            emissiveIntensity: 0.15,
-            roughness: 0.85,
-            metalness: 0.0
-        });
-
-        this.headbandMaterial = this.material({
+        this.headbandMaterial = new THREE.MeshPhongMaterial({
             color: '#702C3D',
-            roughness: 0.72,
-            metalness: 0.04
+            shininess: 16
         });
+        this.headbandMaterial.toneMapped = false;
+        this.materials.add(this.headbandMaterial);
     }
 
     maxAnisotropy() {
         return Math.min(16, this.renderer.capabilities.getMaxAnisotropy());
     }
 
-    configureTexture(tex, isColor, clamp = true) {
-        tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    canvasTexture(source, clamp = true) {
+        const tex = new THREE.CanvasTexture(source);
+        tex.colorSpace = THREE.NoColorSpace;
         tex.anisotropy = this.maxAnisotropy();
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
@@ -254,244 +365,360 @@ export class BookResources {
             tex.wrapS = THREE.ClampToEdgeWrapping;
             tex.wrapT = THREE.ClampToEdgeWrapping;
         }
-    }
-
-    canvasTexture(source, isColor = true) {
-        const tex = new THREE.CanvasTexture(source);
-        this.configureTexture(tex, isColor, true);
         this.textures.add(tex);
         return tex;
     }
 
-    imageTexture(url, isColor = true, configure = null) {
-        if (this.urlCache.has(url)) {
-            return this.urlCache.get(url);
+    loadImage(url, onLoad) {
+        if (this.imageCache.has(url)) {
+            const img = this.imageCache.get(url);
+            if (img.complete && img.naturalWidth > 0) onLoad(img);
+            else img.addEventListener('load', () => onLoad(img), { once: true });
+            return img;
         }
-        const tex = this.loader.load(url, loaded => {
-            this.configureTexture(loaded, isColor, !configure);
-            if (configure) configure(loaded);
-            loaded.needsUpdate = true;
-            this.onTextureReady();
-        });
-        this.configureTexture(tex, isColor, !configure);
-        if (configure) configure(tex);
-        this.urlCache.set(url, tex);
-        this.textures.add(tex);
-        return tex;
-    }
-
-    material(options) {
-        const mat = new THREE.MeshStandardMaterial(options);
-        this.materials.add(mat);
-        return mat;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+        img.addEventListener('load', () => onLoad(img), { once: true });
+        this.imageCache.set(url, img);
+        return img;
     }
 
     make(meta, institutional = false) {
-        return new PhysicalBook(this, meta, institutional);
+        return new CaseboundBook(this, meta, institutional);
     }
 
     dispose() {
-        for (const tex of this.textures) {
-            tex.dispose();
-        }
-        for (const mat of this.materials) {
-            mat.dispose();
-        }
-        this.coverGeometry.dispose();
+        for (const tex of this.textures) tex.dispose();
+        for (const mat of this.materials) mat.dispose();
         this.boxGeometry.dispose();
-        this.rightPageGeometry.dispose();
         this.textures.clear();
-        this.urlCache.clear();
         this.materials.clear();
+        this.imageCache.clear();
     }
 }
 
-class PhysicalBook {
+class CaseboundBook {
     constructor(resources, meta, institutional) {
         this.resources = resources;
         this.meta = meta;
         this.institutional = institutional;
+        this.dims = makeBookDims(institutional ? BOOK.depth : BOOK.shelfDepth);
+        this.atlas = atlasOf(this.dims);
+
         this.group = new THREE.Group();
         this.group.userData.book = this;
 
-        const { width: w, height: h, depth: d } = BOOK;
-        const cw = resources.coverWidth;
+        // Inner book pivot aligned to the familiar centered frame used by scene.js:
+        // Casebound builds the closed case pointing along +Z with spine at origin;
+        // rotating -PI/2 around Y maps the closed front cover to +Z and spine to -X!
+        this.pivot = new THREE.Group();
+        this.group.add(this.pivot);
 
-        let frontMap;
-        let spineMap;
-        let backMap = null;
-        let boardHex;
+        this.caseSurface = new DynamicSurface(COLS * 8 + 8);
+        this.cx = new Float32Array(COLS);
+        this.cz = new Float32Array(COLS);
+        this.nx = new Float32Array(COLS);
+        this.nz = new Float32Array(COLS);
+        this.cs = new Float32Array(COLS);
 
-        if (institutional) {
-            frontMap = resources.imageTexture(HERO_ASSETS.front, true);
-            spineMap = resources.imageTexture(HERO_ASSETS.spine, true);
-            backMap = resources.imageTexture(HERO_ASSETS.back, true);
-            boardHex = '#702C3D';
-        } else {
-            const assets = categoryAssets(meta.theme);
-            frontMap = resources.imageTexture(assets.cover, true);
-            spineMap = resources.canvasTexture(spineArt(meta.name, meta.theme), true);
-            boardHex = assets.board;
-        }
-
-        const board = resources.material({
-            color: boardHex,
-            roughness: 0.72,
-            metalness: 0.025,
-            bumpMap: resources.linen,
-            bumpScale: 0.0025
+        // Unified Casebound strip atlas texture + optional selective gold foil finish mask
+        const boardColor = institutional ? '#702C3D' : categoryAssets(meta.theme).board;
+        this.boardColor = boardColor;
+        this.spineCanvas = institutional ? null : spineArt(meta.name, meta.theme);
+        this.atlasCanvas = paintCaseAtlas(this.atlas, {
+            backImg: null,
+            spineSource: this.spineCanvas,
+            frontImg: null,
+            boardColor
         });
+        this.atlasTexture = resources.canvasTexture(this.atlasCanvas, true);
 
-        const frontMaterial = resources.material({
-            map: frontMap,
-            roughness: 0.58,
-            metalness: 0.02,
-            bumpMap: resources.linen,
-            bumpScale: 0.0022
-        });
+        this.finishCanvas = buildGoldFoilMask(this.atlasCanvas);
+        this.finishTexture = resources.canvasTexture(this.finishCanvas, true);
 
-        const backOutsideMaterial = backMap
-            ? resources.material({
-                  map: backMap,
-                  roughness: 0.60,
-                  metalness: 0.02,
-                  bumpMap: resources.linen,
-                  bumpScale: 0.0022
-              })
-            : board;
-
-        const spineMaterial = resources.material({
-            map: spineMap,
-            roughness: 0.64,
-            metalness: 0.025,
-            bumpMap: resources.linen,
-            bumpScale: 0.0025
-        });
-
-        // Articulated front cover cleanly separated from spine plane (zero Z-fighting)
-        this.frontHinge = new THREE.Group();
-        this.frontHinge.position.set(-w / 2, 0, d / 2);
-        this.frontCover = new THREE.Mesh(resources.coverGeometry, [
-            board, board, board, board, frontMaterial, resources.endpaperMaterial
-        ]);
-        this.frontCover.position.x = cw / 2 + 0.014;
-        this.frontHinge.add(this.frontCover);
-        this.group.add(this.frontHinge);
-
-        // Back cover cleanly separated from spine plane (zero Z-fighting)
-        this.backHinge = new THREE.Group();
-        this.backHinge.position.set(-w / 2, 0, -d / 2);
-        const backCover = new THREE.Mesh(resources.coverGeometry, [
-            board, board, board, board, resources.endpaperMaterial, backOutsideMaterial
-        ]);
-        backCover.position.x = cw / 2 + 0.014;
-        this.backHinge.add(backCover);
-        this.group.add(this.backHinge);
-
-        // Spine positioned cleanly outside the cover hinge line (zero coplanar intersection)
-        const spine = new THREE.Mesh(resources.boxGeometry, [
-            board, spineMaterial, board, board, board, board
-        ]);
-        spine.scale.set(0.044, h - 0.004, d + 0.044);
-        spine.position.set(-w / 2 - 0.012, 0, 0);
-        this.group.add(spine);
-
-        // Inner paper block
-        this.block = new THREE.Mesh(resources.boxGeometry, resources.edgeMaterial);
-        this.block.scale.set(w - 0.14, h - 0.14, d - 0.06);
-        this.block.position.set(0.02, 0, 0);
-        this.group.add(this.block);
-
-        // Bookbinding headbands on institutional volume
-        if (institutional) {
-            const topBand = new THREE.Mesh(resources.boxGeometry, resources.headbandMaterial);
-            topBand.scale.set(0.036, 0.028, d - 0.06);
-            topBand.position.set(-w / 2 + 0.04, h / 2 - 0.068, 0);
-            this.group.add(topBand);
-
-            const botBand = new THREE.Mesh(resources.boxGeometry, resources.headbandMaterial);
-            botBand.scale.set(0.036, 0.028, d - 0.06);
-            botBand.position.set(-w / 2 + 0.04, -h / 2 + 0.068, 0);
-            this.group.add(botBand);
-        }
-
-        // Left-side paper block visible when open (provides balanced physical page-stack thickness)
-        this.leftBlockHinge = new THREE.Group();
-        this.leftBlockHinge.position.set(-w / 2 + 0.02, 0, d / 2 - 0.026);
-        this.leftBlock = new THREE.Mesh(resources.boxGeometry, resources.edgeMaterial);
-        this.leftBlock.scale.set(w - 0.16, h - 0.14, 0.042);
-        this.leftBlock.position.set((w - 0.16) / 2 + 0.01, 0, 0.024);
-        this.leftBlock.visible = false;
-        this.leftBlockHinge.add(this.leftBlock);
-        this.group.add(this.leftBlockHinge);
-
-        this.group.traverse(obj => {
-            if (obj.isMesh) {
-                obj.castShadow = true;
-                obj.receiveShadow = true;
-                obj.userData.book = this;
+        this.coverMaterial = createCaseboundMaterial({
+            map: this.atlasTexture,
+            grain: resources.buckramGrain,
+            grainRepeat: [22, 14],
+            grainPerUnit: 3.4,
+            finish: this.finishTexture,
+            cloth: CLOTH.buckram,
+            shininess: 28,
+            reflectiveness: 0.24,
+            bumpGrain: 0.011,
+            foilColor: '#e2bd6c',
+            foilOpacity: institutional ? 0.92 : 0.72,
+            foilSpecular: 0.48,
+            foilDetail: 2.8,
+            exposure: 0.90,
+            joint: {
+                back: this.atlas.spine[0],
+                front: this.atlas.spine[1],
+                half: this.atlas.hinge,
+                length: this.atlas.total
             }
         });
+        resources.materials.add(this.coverMaterial);
+
+        this.caseMesh = new THREE.Mesh(this.caseSurface.geometry, [
+            this.coverMaterial,
+            resources.endpaperMaterial
+        ]);
+        this.caseMesh.castShadow = true;
+        this.caseMesh.receiveShadow = true;
+        this.caseMesh.frustumCulled = false;
+        this.pivot.add(this.caseMesh);
+
+        // Text block inside the case (Casebound open-book frame: spine at z=0, fore-edge at z=+coverW)
+        const d = this.dims;
+        this.block = new THREE.Mesh(resources.boxGeometry, resources.edgeMaterial);
+        this.block.scale.set(d.blockT - 0.016, d.pageH, d.pageW);
+        this.block.position.set(0, 0, d.pageW / 2 + d.board / 2 + 0.03);
+        this.block.castShadow = true;
+        this.block.receiveShadow = true;
+        this.pivot.add(this.block);
+
+        // Bookbinding headbands on institutional book
+        if (institutional) {
+            const topBand = new THREE.Mesh(resources.boxGeometry, resources.headbandMaterial);
+            topBand.scale.set(d.blockT - 0.02, 0.032, 0.04);
+            topBand.position.set(0, d.pageH / 2 - 0.012, d.board / 2 + 0.035);
+            this.pivot.add(topBand);
+
+            const botBand = new THREE.Mesh(resources.boxGeometry, resources.headbandMaterial);
+            botBand.scale.set(d.blockT - 0.02, 0.032, 0.04);
+            botBand.position.set(0, -d.pageH / 2 + 0.012, d.board / 2 + 0.035);
+            this.pivot.add(botBand);
+        }
+
+        // Open-spread left/right page stack visual bases (visible when opening)
+        this.leftStack = new THREE.Mesh(resources.boxGeometry, resources.edgeMaterial);
+        this.leftStack.scale.set(d.pageW, d.pageH, 0.055);
+        this.leftStack.position.set(-d.pageW / 2 - 0.04, 0, d.board / 2 + 0.03);
+        this.leftStack.visible = false;
+        this.pivot.add(this.leftStack);
+
+        this.rightStack = new THREE.Mesh(resources.boxGeometry, resources.edgeMaterial);
+        this.rightStack.scale.set(d.pageW, d.pageH, 0.095);
+        this.rightStack.position.set(d.pageW / 2 + 0.04, 0, d.board / 2 + 0.048);
+        this.rightStack.visible = false;
+        this.pivot.add(this.rightStack);
+
+        this.pivot.traverse(obj => {
+            if (obj.isMesh) obj.userData.book = this;
+        });
+
+        this.lastFrontAngle = -1;
+        this.buildCase(0, 0);
+        this.updatePivotOrientation(0);
+        this.loadCoverArtwork();
+    }
+
+    loadCoverArtwork() {
+        const r = this.resources;
+        const state = { backImg: null, spineSource: this.spineCanvas, frontImg: null };
+
+        const repaint = () => {
+            const fresh = paintCaseAtlas(this.atlas, {
+                ...state,
+                boardColor: this.boardColor
+            });
+            const ctx = this.atlasCanvas.getContext('2d');
+            ctx.drawImage(fresh, 0, 0);
+            this.atlasTexture.needsUpdate = true;
+
+            const mask = buildGoldFoilMask(this.atlasCanvas);
+            const mCtx = this.finishCanvas.getContext('2d');
+            mCtx.drawImage(mask, 0, 0);
+            this.finishTexture.needsUpdate = true;
+
+            r.onTextureReady();
+        };
+
+        if (this.institutional) {
+            r.loadImage(HERO_ASSETS.front, img => { state.frontImg = img; repaint(); });
+            r.loadImage(HERO_ASSETS.spine, img => { state.spineSource = img; repaint(); });
+            r.loadImage(HERO_ASSETS.back, img => { state.backImg = img; repaint(); });
+        } else {
+            const assets = categoryAssets(this.meta.theme);
+            r.loadImage(assets.cover, img => { state.frontImg = img; repaint(); });
+        }
+    }
+
+    // Continuous Casebound case mesh builder (adapted from Casebound volume.ts)
+    buildCase(frontOpen, backOpen) {
+        const d = this.dims;
+        const spineHalf = Math.max(0.01, (d.thickness - d.board) / 2 - d.hinge);
+        const arcSeg = (d.hinge * Math.PI) / 2 / NH;
+        const boardSeg = (d.coverW - d.hinge - d.board / 2) / NB;
+        const segLen = j => (j < NS ? spineHalf / NS : j < NS + NH ? arcSeg : boardSeg);
+
+        for (const side of [-1, 1]) {
+            const open = side < 0 ? frontOpen : backOpen;
+            const start = side < 0 ? Math.PI : 0;
+            const end = side < 0 ? Math.PI / 2 + open : Math.PI / 2 - open;
+            const heading = j => {
+                if (j < NS) return start;
+                if (j < NS + NH) return start + ((end - start) * (j - NS + 1)) / NH;
+                return end;
+            };
+            let x = 0;
+            let z = 0;
+            for (let j = 0; j <= SIDE; j++) {
+                const c = SIDE + side * j;
+                const before = heading(Math.max(0, j - 1));
+                const after = heading(Math.min(SIDE - 1, j));
+                const a = j === 0 ? start : (before + after) / 2;
+                this.cx[c] = x;
+                this.cz[c] = z;
+                this.nx[c] = side < 0 ? Math.sin(a) : -Math.sin(a);
+                this.nz[c] = side < 0 ? -Math.cos(a) : Math.cos(a);
+                if (j < SIDE) {
+                    const h = heading(j);
+                    x += Math.cos(h) * segLen(j);
+                    z += Math.sin(h) * segLen(j);
+                }
+            }
+        }
+
+        let length = 0;
+        this.cs[0] = 0;
+        for (let c = 1; c < COLS; c++) {
+            const j = c <= SIDE ? SIDE - c : c - SIDE - 1;
+            length += segLen(j);
+            this.cs[c] = length;
+        }
+
+        const s = this.caseSurface;
+        const hb = d.board / 2;
+        const y0 = -d.coverH / 2;
+        const y1 = d.coverH / 2;
+        s.begin();
+
+        const outer = [];
+        const inner = [];
+        const top = [];
+        const bottom = [];
+
+        for (let c = 0; c < COLS; c++) {
+            const x = this.cx[c], z = this.cz[c], nx = this.nx[c], nz = this.nz[c];
+            const u = 1 - this.cs[c] / length;
+            const ox = x - nx * hb, oz = z - nz * hb, ix = x + nx * hb, iz = z + nz * hb;
+            outer.push(s.vert(ox, y0, oz, -nx, 0, -nz, u, 0), s.vert(ox, y1, oz, -nx, 0, -nz, u, 1));
+            inner.push(s.vert(ix, y0, iz, nx, 0, nz, 1 - u, 0), s.vert(ix, y1, iz, nx, 0, nz, 1 - u, 1));
+            top.push(s.vert(ox, y1, oz, 0, 1, 0, u, 0.997), s.vert(ix, y1, iz, 0, 1, 0, u, 0.997));
+            bottom.push(s.vert(ox, y0, oz, 0, -1, 0, u, 0.003), s.vert(ix, y0, iz, 0, -1, 0, u, 0.003));
+        }
+
+        for (let c = 0; c < COLS - 1; c++) {
+            const a = c * 2, b = (c + 1) * 2;
+            s.quad(outer[a], outer[b], outer[b + 1], outer[a + 1], 0);
+            s.quad(inner[a], inner[b], inner[b + 1], inner[a + 1], 1);
+            s.quad(top[a], top[b], top[b + 1], top[a + 1], 0);
+            s.quad(bottom[a], bottom[b], bottom[b + 1], bottom[a + 1], 0);
+        }
+
+        // Fore-edge caps of both boards
+        for (const c of [0, COLS - 1]) {
+            const x = this.cx[c], z = this.cz[c], nx = this.nx[c], nz = this.nz[c];
+            const side = c === 0 ? -1 : 1;
+            const tx = side < 0 ? -nz : nz;
+            const tz = side < 0 ? nx : -nx;
+            const u = c === 0 ? 0.999 : 0.001;
+            const a = s.vert(x - nx * hb, y0, z - nz * hb, tx, 0, tz, u, 0);
+            const b = s.vert(x + nx * hb, y0, z + nz * hb, tx, 0, tz, u, 0);
+            const cc = s.vert(x + nx * hb, y1, z + nz * hb, tx, 0, tz, u, 1);
+            const dd = s.vert(x - nx * hb, y1, z - nz * hb, tx, 0, tz, u, 1);
+            s.quad(a, b, cc, dd, 0);
+        }
+        s.end();
+
+        // Update joint shader hinge-bend uniforms
+        const uHinge = this.coverMaterial.userData.uniforms?.uHinge;
+        if (uHinge) {
+            uHinge.value.set(Math.PI / 2 - backOpen, Math.PI / 2 - frontOpen);
+        }
+    }
+
+    // Smoothly transitions the book from closed pose (front cover facing +Z, spine on -X, centered at X=0)
+    // into open spread pose (spine at X=0, front board lying to -X, back board to +X, pages facing +Z)
+    updatePivotOrientation(openAmount) {
+        const d = this.dims;
+        const closedCenterZ = d.coverW / 2 - d.board / 2;
+        this.pivot.rotation.y = THREE.MathUtils.lerp(Math.PI / 2, 0, openAmount);
+        this.pivot.position.set(
+            THREE.MathUtils.lerp(-closedCenterZ, 0, openAmount),
+            0,
+            0
+        );
     }
 
     prepareInside() {
         if (this.pagesReady) return;
         this.pagesReady = true;
 
+        const d = this.dims;
         const r = this.resources;
         const leftTex = r.canvasTexture(aboutLeftPageArt(), true);
         const rightTex = r.canvasTexture(aboutRightPageArt(), true);
 
-        const rightMat = r.material({
+        const rightMat = createCaseboundMaterial({
             map: rightTex,
-            color: '#ffffff',
-            emissive: '#F5F2EC',
-            emissiveIntensity: 0.05,
-            vertexColors: true,
-            roughness: 0.72,
-            metalness: 0.0,
+            grain: r.paperGrain,
+            grainRepeat: [8, 11],
+            grainPerUnit: 3.1,
+            cloth: CLOTH.paper,
+            shininess: 14,
+            reflectiveness: 0.08,
+            bumpGrain: 0.004,
+            gutter: 0,
+            gutterShade: 0.88,
+            exposure: 1.52,
             side: THREE.FrontSide
         });
+        r.materials.add(rightMat);
 
-        const pageW = BOOK.width - 0.16;
-
-        // Right inner page resting over the right paper block
-        this.rightPage = new THREE.Mesh(r.rightPageGeometry, rightMat);
-        this.rightPage.position.set(-BOOK.width / 2 + 0.045 + pageW / 2, 0, BOOK.depth / 2 - 0.010);
+        this.rightPageGeo = createBellyPageGeometry(d.pageW, d.pageH);
+        this.rightPage = new THREE.Mesh(this.rightPageGeo, rightMat);
+        this.rightPage.position.set(d.pageW / 2 + 0.04, 0, d.board / 2 + 0.105);
         this.rightPage.castShadow = false;
         this.rightPage.receiveShadow = true;
         this.rightPage.visible = false;
-        this.group.add(this.rightPage);
+        this.pivot.add(this.rightPage);
 
         // Single deformable 3D turning leaf whose verso IS the Left Institutional Page
-        this.turningLeaf = new TurningLeaf(r, leftTex);
-        this.turningLeaf.group.position.set(-BOOK.width / 2 + 0.045, 0, BOOK.depth / 2 - 0.008);
-        this.group.add(this.turningLeaf.group);
+        this.turningLeaf = new TurningLeaf(r, d.pageW, d.pageH, leftTex);
+        this.turningLeaf.group.position.set(0.04, 0, d.board / 2 + 0.108);
+        this.pivot.add(this.turningLeaf.group);
     }
 
     open(coverAmount, leafTurn = 0) {
         const cover = THREE.MathUtils.clamp(coverAmount, 0, 1);
         const turn = THREE.MathUtils.clamp(leafTurn, 0, 1);
 
-        // Front cover articulates open to ~179 degrees
-        this.frontHinge.rotation.y = -Math.PI * 0.996 * cover;
-
-        if (this.leftBlock) {
-            this.leftBlockHinge.rotation.y = -Math.PI * 0.995 * cover;
-            this.leftBlock.visible = cover > 0.16;
+        const angle = (Math.PI / 2) * 0.99 * cover;
+        if (Math.abs(angle - this.lastFrontAngle) > 0.0005) {
+            this.lastFrontAngle = angle;
+            this.buildCase(angle, angle);
+            this.updatePivotOrientation(cover);
         }
 
+        // Closed text block transitions cleanly into open left/right stacks
+        this.block.visible = cover < 0.40;
+        this.rightStack.visible = cover >= 0.40;
+        this.leftStack.visible = cover >= 0.82;
+
         if (this.pagesReady) {
-            const showPages = cover > 0.08;
-            // Right institutional page stays hidden under the turning leaf until cover opens
+            const showPages = cover > 0.38;
             this.rightPage.visible = showPages;
-            // Single turning leaf sits flat on right (turn=0), curls through 3D space (0<turn<1),
-            // and rests flat on left (turn=1) displaying the Left Institutional Page on its verso!
             this.turningLeaf.update(turn, showPages);
         }
     }
 
     dispose() {
+        this.caseSurface.dispose();
+        this.rightPageGeo?.dispose();
         this.turningLeaf?.dispose();
     }
 }
