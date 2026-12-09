@@ -5,7 +5,9 @@ import {
     categoryAssets,
     drawAboutBackground,
     drawMidnightBackground,
-    drawCoverImage
+    drawCoverImage,
+    woodShelfTexture,
+    particleSprite
 } from './art.js';
 
 const clamp = THREE.MathUtils.clamp;
@@ -34,52 +36,41 @@ export class BookScene {
             powerPreference: 'high-performance'
         });
         this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-        // NeutralToneMapping preserves exact sRGB artwork vibrancy and deep photographic contrast
         this.renderer.toneMapping = THREE.NeutralToneMapping;
-        this.renderer.toneMappingExposure = 1.02;
+        this.renderer.toneMappingExposure = 1.04;
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
         this.scene = new THREE.Scene();
-        this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-        this.camera.position.set(0, 0, 10.6);
+        // Telephoto editorial FOV (26°) eliminates perspective distortion across the 8-book row
+        this.camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
+        this.camera.position.set(0, 0, 13.0);
 
-        // Calibrated 3-point editorial studio lighting (crisp contrast, faithful color)
-        this.scene.add(new THREE.HemisphereLight('#fffdf9', '#5a6370', 1.15));
+        // Calibrated studio lighting preserving crisp whites and rich cover contrast
+        this.scene.add(new THREE.HemisphereLight('#fffdf9', '#7a8390', 1.38));
 
-        const key = new THREE.DirectionalLight('#fffbf3', 1.95);
-        key.position.set(-2.4, 7.2, 6.8);
+        const key = new THREE.DirectionalLight('#fffcf6', 2.25);
+        key.position.set(-2.2, 7.6, 8.2);
         key.castShadow = true;
         key.shadow.mapSize.set(2048, 2048);
-        key.shadow.camera.left = -8.5;
-        key.shadow.camera.right = 8.5;
-        key.shadow.camera.top = 6.5;
-        key.shadow.camera.bottom = -6.5;
+        key.shadow.camera.left = -9;
+        key.shadow.camera.right = 9;
+        key.shadow.camera.top = 7;
+        key.shadow.camera.bottom = -7;
         key.shadow.camera.near = 1;
-        key.shadow.camera.far = 24;
-        key.shadow.normalBias = 0.02;
+        key.shadow.camera.far = 28;
+        key.shadow.normalBias = 0.018;
         key.shadow.bias = -0.0002;
-        key.shadow.radius = 5;
+        key.shadow.radius = 4;
         this.scene.add(key);
 
-        const fill = new THREE.DirectionalLight('#dce6f4', 0.58);
-        fill.position.set(5.8, 2.0, 3.6);
+        const fill = new THREE.DirectionalLight('#e3ebf6', 0.65);
+        fill.position.set(6.0, 2.2, 4.5);
         this.scene.add(fill);
 
-        const rim = new THREE.DirectionalLight('#f4e7d2', 0.35);
-        rim.position.set(0, 4.5, -5.0);
+        const rim = new THREE.DirectionalLight('#f4e5cc', 0.40);
+        rim.position.set(0, 4.5, -5.5);
         this.scene.add(rim);
-
-        // Subtle floor contact shadow beneath the bookshelf (replaces artificial giant backdrop shadow)
-        this.shadowFloor = new THREE.Mesh(
-            new THREE.PlaneGeometry(26, 12),
-            new THREE.ShadowMaterial({ opacity: 0.28 })
-        );
-        this.shadowFloor.rotation.x = -Math.PI / 2;
-        this.shadowFloor.position.set(0, -1.66, 0.2);
-        this.shadowFloor.receiveShadow = true;
-        this.shadowFloor.visible = false;
-        this.scene.add(this.shadowFloor);
 
         this.resources = new BookResources(this.renderer, () => {
             this.wake();
@@ -88,9 +79,50 @@ export class BookScene {
         this.institutional = this.resources.make({ name: 'Biblioteca Áurea', theme: 'aurea', index: 0 }, true);
         this.scene.add(this.institutional.group);
 
+        // Subtle atmospheric golden halo behind Hero book (never blooms over cover typography)
+        this.particleTex = this.resources.canvasTexture(particleSprite(), true);
+        this.heroHalo = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+                map: this.particleTex,
+                color: '#e5c687',
+                transparent: true,
+                opacity: 0.28,
+                depthWrite: false
+            })
+        );
+        this.heroHalo.scale.set(6.4, 7.4, 1);
+        this.heroHalo.position.set(0, -0.1, -1.2);
+        this.scene.add(this.heroHalo);
+
+        // Discreet slow-drifting golden dust particles in Hero atmosphere
+        this.initHeroParticles();
+
+        // Bookshelf group + physical 3D dark matte wood shelf surface
         this.shelf = new THREE.Group();
         this.scene.add(this.shelf);
         this.books = [];
+
+        const woodTex = this.resources.canvasTexture(woodShelfTexture(), true);
+        const woodMat = this.resources.material({
+            map: woodTex,
+            roughness: 0.76,
+            metalness: 0.05
+        });
+        this.woodShelf = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.14, 3.2), woodMat);
+        this.woodShelf.position.set(0, -BOOK.height / 2 - 0.075, -0.05);
+        this.woodShelf.receiveShadow = true;
+        this.woodShelf.castShadow = false;
+        this.shelf.add(this.woodShelf);
+
+        // Thin matte brass/sand front trim inlay on the wooden shelf
+        const trimMat = this.resources.material({
+            color: '#6b5a42',
+            roughness: 0.48,
+            metalness: 0.35
+        });
+        this.woodTrim = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.018, 0.03), trimMat);
+        this.woodTrim.position.set(0, -BOOK.height / 2 - 0.012, 1.56);
+        this.shelf.add(this.woodTrim);
 
         this.raycaster = new THREE.Raycaster();
         this.pointer = new THREE.Vector2(3, 3);
@@ -101,12 +133,13 @@ export class BookScene {
         this.hoveredIndex = -1;
         this.anticipationTimer = 0;
 
-        // Progressive full-resolution background cache + offscreen programmatic backdrops
         this.bgImages = new Map();
         this.activeBgKey = 'hero';
         this.oldBgKey = null;
         this.mixBg = 1;
+        this.bgZoom = 1;
         this.bgDirty = true;
+        this.lastNavTheme = 'hero';
 
         this.loadBgImage('hero', HERO_ASSETS.heroBg);
 
@@ -118,12 +151,12 @@ export class BookScene {
         this.signal = this.abort.signal;
         this.idleJobs = new Set();
 
-        // Profiling metrics
         this.frameSamples = [];
         this.firstFrameMs = 0;
 
         this.onScroll = () => {
             this.targetProgress = scrollY / Math.max(1, this.height);
+            this.canvas.dataset.motion = 'moving';
             this.wake();
         };
         this.onResize = () => {
@@ -149,6 +182,46 @@ export class BookScene {
         this.onClick = e => this.click(e);
     }
 
+    initHeroParticles() {
+        const count = 34;
+        const positions = new Float32Array(count * 3);
+        this.particleBase = new Float32Array(count * 3);
+        this.particlePhases = new Float32Array(count);
+
+        for (let i = 0; i < count; i++) {
+            // Deterministic golden-ratio distribution around the Hero book
+            const angle = i * 2.39996;
+            const radius = 1.65 + ((i * 37) % 100) / 100 * 2.7;
+            const x = Math.cos(angle) * radius * 1.25;
+            const y = Math.sin(angle) * radius * 0.82 - 0.1;
+            const z = -0.8 + ((i * 19) % 100) / 100 * 1.4;
+            positions[i * 3] = x;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = z;
+            this.particleBase[i * 3] = x;
+            this.particleBase[i * 3 + 1] = y;
+            this.particleBase[i * 3 + 2] = z;
+            this.particlePhases[i] = i * 0.61;
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const mat = new THREE.PointsMaterial({
+            map: this.particleTex,
+            color: '#f2d89f',
+            size: 0.11,
+            transparent: true,
+            opacity: 0.55,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        });
+
+        this.particlesGeo = geo;
+        this.particlesMat = mat;
+        this.particles = new THREE.Points(geo, mat);
+        this.scene.add(this.particles);
+    }
+
     loadBgImage(key, url) {
         if (this.bgImages.has(key)) {
             return this.bgImages.get(key);
@@ -170,18 +243,18 @@ export class BookScene {
         return Boolean(img && img.complete && img.naturalWidth > 0);
     }
 
-    drawBgLayer(ctx, key, w, h) {
+    drawBgLayer(ctx, key, w, h, zoom = 1) {
         if (key === 'about') {
             drawAboutBackground(ctx, w, h);
             return;
         }
         if (key === 'midnight') {
-            drawMidnightBackground(ctx, w, h);
+            drawMidnightBackground(ctx, w, h, this.bgImages.get('hero'));
             return;
         }
         const img = this.bgImages.get(key);
         if (img && img.complete && img.naturalWidth > 0) {
-            drawCoverImage(ctx, img, w, h);
+            drawCoverImage(ctx, img, w, h, zoom);
         }
     }
 
@@ -196,6 +269,7 @@ export class BookScene {
             this.loadBgImage(key, url);
         }
         this.mixBg = this.options.reduced ? 1 : 0;
+        this.bgZoom = 1;
         this.bgDirty = true;
     }
 
@@ -225,12 +299,12 @@ export class BookScene {
         this.onScroll();
         this.progress = this.targetProgress;
 
-        // Pre-warm institutional inner pages and shaders shortly after first frame to eliminate scroll hitches
+        // Pre-warm institutional spread and shaders before first scroll
         this.schedule(() => {
             if (this.disposed) return;
             this.institutional.prepareInside();
             this.renderer.compile(this.scene, this.camera);
-        }, 120);
+        }, 100);
 
         this.observer = new IntersectionObserver(entries => {
             for (const entry of entries) {
@@ -253,14 +327,12 @@ export class BookScene {
         this.width = innerWidth;
         this.height = innerHeight;
         this.mobile = this.width <= 760;
-        // Full physical pixel density up to 2x for crisp high-DPI rendering
         this.pixelRatio = Math.min(devicePixelRatio || 1, 2);
         this.renderer.setPixelRatio(this.pixelRatio);
         this.renderer.setSize(this.width, this.height, false);
         this.camera.aspect = this.width / Math.max(1, this.height);
         this.camera.updateProjectionMatrix();
 
-        // Full-resolution background buffer matching physical viewport pixels (up to 4K)
         const bgW = Math.max(1, Math.min(3840, Math.round(this.width * this.pixelRatio)));
         const bgH = Math.max(1, Math.min(2160, Math.round(this.height * this.pixelRatio)));
         if (this.background.width !== bgW || this.background.height !== bgH) {
@@ -270,8 +342,6 @@ export class BookScene {
 
         this.aboutStart = document.querySelector('#sobre').offsetTop / Math.max(1, this.height);
         this.shelfStart = document.querySelector('#categorias').offsetTop / Math.max(1, this.height);
-        this.headerH = this.mobile ? 86 : 58;
-        this.heroTop = this.mobile ? 192 : (this.width >= 1700 ? 180 : 170);
         this.bgDirty = true;
     }
 
@@ -310,6 +380,7 @@ export class BookScene {
             this.loadBgImage(theme, categoryAssets(theme).background);
         }
         this.selected = transient ? index : -1;
+        this.canvas.dataset.motion = 'moving';
         this.wake();
     }
 
@@ -317,6 +388,7 @@ export class BookScene {
         this.clearAnticipation();
         if (this.selected !== -1) {
             this.selected = -1;
+            this.canvas.dataset.motion = 'moving';
             this.wake();
         }
     }
@@ -331,19 +403,16 @@ export class BookScene {
 
         if (this.progress > this.shelfStart - 0.15 && this.books.length > 0) {
             this.raycaster.setFromCamera(this.pointer, this.camera);
-            const hit = this.raycaster.intersectObjects(this.shelf.children, true)[0];
+            const hit = this.raycaster.intersectObjects(this.books.map(b => b.group), true)[0];
             if (hit) {
                 const i = hit.object.userData.index;
-                // Immediately switch cursor to grab to convey physical book handling
                 this.canvas.style.cursor = 'grab';
                 if (i !== this.hoveredIndex && i !== this.selected) {
                     this.clearAnticipation();
                     this.hoveredIndex = i;
-                    // Preload target background during the 100ms anticipation window
                     const theme = this.categories[i]?.theme;
                     if (theme) this.loadBgImage(theme, categoryAssets(theme).background);
 
-                    // Short 100ms anticipation before pulling the book off the shelf
                     this.anticipationTimer = setTimeout(() => {
                         this.anticipationTimer = 0;
                         if (!this.disposed && this.hoveredIndex === i) {
@@ -366,11 +435,16 @@ export class BookScene {
         if (this.progress < this.shelfStart - 0.15 || this.books.length === 0) return;
         this.pointerMove(event);
         this.raycaster.setFromCamera(this.pointer, this.camera);
-        const hit = this.raycaster.intersectObjects(this.shelf.children, true)[0];
+        const hit = this.raycaster.intersectObjects(this.books.map(b => b.group), true)[0];
         if (hit) {
             const idx = hit.object.userData.index;
-            if (this.mobile && this.selected !== idx) {
-                this.options.onSelect(idx);
+            if (this.mobile) {
+                // First tap selects; tapping the same book again closes selection
+                if (this.selected === idx) {
+                    this.release();
+                } else {
+                    this.options.onSelect(idx);
+                }
             } else {
                 this.options.onVisit(idx);
             }
@@ -399,7 +473,9 @@ export class BookScene {
             textures: info.memory.textures,
             firstFrameMs: Math.round(this.firstFrameMs),
             avgFrameMs: Number(avg.toFixed(2)),
-            maxFrameMs: Number(max.toFixed(2))
+            maxFrameMs: Number(max.toFixed(2)),
+            shelfBookRotations: this.books.map(b => Number(b.group.rotation.y.toFixed(4))),
+            selected: this.selected
         };
     }
 
@@ -417,16 +493,14 @@ export class BookScene {
 
         this.progress = mix(this.progress, this.targetProgress, scrollLerp);
         this.startedAt ??= now;
-        this.intro = this.options.reduced ? 1 : clamp((now - this.startedAt) / 950, 0, 1);
+        this.intro = this.options.reduced ? 1 : clamp((now - this.startedAt) / 900, 0, 1);
 
-        // Normalized progress along Hero -> Sobre (0 = top Hero, 1 = settled Sobre)
         const heroToSobre = clamp(this.progress / Math.max(0.1, this.aboutStart), 0, 1);
 
         let heroOpacity;
         let cueOpacity;
         let aboutOpacity;
         let shelfOpacity;
-        let stageExpand;
         let coverOpen;
         let leafTurn;
         let closeExit;
@@ -440,40 +514,41 @@ export class BookScene {
             cueOpacity = y <= 0.01 ? 1 : 0;
             aboutOpacity = inAbout ? 1 : 0;
             shelfOpacity = inShelf ? 1 : 0;
-            stageExpand = (!inAbout && !inShelf) ? 0 : 1;
             coverOpen = inAbout ? 1 : 0;
             leafTurn = inAbout ? 1 : 0;
             closeExit = inShelf ? 1 : 0;
             shelf = inShelf ? 1 : 0;
         } else {
-            // Immediate scroll cue dismissal on first effective scroll movement (1-4%)
-            cueOpacity = 1 - smooth(0.004, 0.038, heroToSobre);
-            heroOpacity = 1 - smooth(0.03, 0.34, heroToSobre);
-            stageExpand = smooth(0.02, 0.32, heroToSobre);
+            // Immediate dismissal of scroll cue and smooth fade of Hero phrase
+            cueOpacity = 1 - smooth(0.004, 0.036, heroToSobre);
+            heroOpacity = 1 - smooth(0.02, 0.24, heroToSobre);
 
-            // Immediate book response:
-            // 1-5%: begins turning; 5-40%: cover opens ~180°; 35-78%: 3D page curl turns; 78-100%: settled Sobre
-            const openIn = smooth(0.04, 0.42, heroToSobre);
-            const turnIn = smooth(0.35, 0.80, heroToSobre);
+            // Exact choreography: cover opens (4-40%) -> single 3D leaf turns (38-82%) -> settled Sobre
+            const openIn = smooth(0.03, 0.42, heroToSobre);
+            const turnIn = smooth(0.40, 0.84, heroToSobre);
 
-            // Sobre -> Categorias closing & clean exit before Midnight shelf rises
-            const closeOut = 1 - smooth(this.shelfStart - 0.90, this.shelfStart - 0.44, this.progress);
-            const turnBack = 1 - smooth(this.shelfStart - 0.96, this.shelfStart - 0.62, this.progress);
+            // Sobre -> Categorias closing & exit before Midnight shelf rises
+            const closeOut = 1 - smooth(this.shelfStart - 0.84, this.shelfStart - 0.42, this.progress);
+            const turnBack = 1 - smooth(this.shelfStart - 0.90, this.shelfStart - 0.56, this.progress);
             coverOpen = openIn * closeOut;
             leafTurn = turnIn * turnBack;
 
-            closeExit = smooth(this.shelfStart - 0.46, this.shelfStart - 0.16, this.progress);
+            closeExit = smooth(this.shelfStart - 0.44, this.shelfStart - 0.14, this.progress);
             shelf = smooth(this.shelfStart - 0.16, this.shelfStart + 0.16, this.progress);
 
-            const aboutIn = smooth(0.72, 0.96, heroToSobre);
-            const aboutOut = smooth(this.shelfStart - 0.78, this.shelfStart - 0.34, this.progress);
+            const aboutIn = smooth(0.76, 0.98, heroToSobre);
+            const aboutOut = smooth(this.shelfStart - 0.76, this.shelfStart - 0.34, this.progress);
             aboutOpacity = aboutIn * (1 - aboutOut);
             shelfOpacity = shelf;
         }
 
-        // Update CSS custom properties cleanly
-        const stageTopPx = mix(this.heroTop, this.headerH, stageExpand);
-        this.root.style.setProperty('--stage-top', `${stageTopPx.toFixed(1)}px`);
+        // Update adaptive navbar theme cleanly
+        const navTheme = (shelf > 0.18 || closeExit > 0.52) ? 'midnight' : (heroToSobre > 0.34 ? 'sobre' : 'hero');
+        if (navTheme !== this.lastNavTheme) {
+            document.body.dataset.navTheme = navTheme;
+            this.lastNavTheme = navTheme;
+        }
+
         this.root.style.setProperty('--hero-opacity', heroOpacity.toFixed(3));
         this.root.style.setProperty('--cue-opacity', cueOpacity.toFixed(3));
         this.root.style.setProperty('--about-opacity', aboutOpacity.toFixed(3));
@@ -482,14 +557,18 @@ export class BookScene {
         if (coverOpen > 0.01 || heroToSobre > 0.02) {
             this.institutional.prepareInside();
         }
-        if (shelf > 0.001 || closeExit > 0.25) {
+        if (shelf > 0.001 || closeExit > 0.22) {
             this.prepareShelf();
         }
 
-        // ── Institutional 3D Book (Enlarged ~22% on Hero & Sobre, immediate response) ──
+        // Gentle camera approach during reading spread
+        const targetCamZ = mix(13.0, 11.7, coverOpen * (1 - closeExit));
+        this.camera.position.z = mix(this.camera.position.z, targetCamZ, scrollLerp);
+
+        // ── Institutional 3D Book (Hero float + halo + particles -> Single page turn -> Sobre) ──
         const book = this.institutional;
-        const heroScale = this.mobile ? 0.76 : 1.12;
-        const openScale = this.mobile ? 0.48 : 1.04;
+        const heroScale = this.mobile ? 0.78 : 1.06;
+        const openScale = this.mobile ? 0.48 : 0.98;
         const bookScale = mix(heroScale, openScale, coverOpen) * (1 - closeExit * 0.45);
 
         book.group.visible = closeExit < 0.98;
@@ -497,32 +576,57 @@ export class BookScene {
 
         const entrance = 1 - easeOutCubic(this.intro);
         const reactive = this.options.reduced ? 0 : 1;
-        const startTilt = smooth(0.008, 0.32, heroToSobre);
+        const heroRestFactor = (1 - smooth(0.003, 0.08, heroToSobre)) * reactive;
 
-        // Center two-page spread cleanly at X = 0 when opened
+        // Subtle ~8px float only at Hero rest, suspended progressively when scrolling begins
+        const floatY = heroRestFactor > 0.001 ? Math.sin(now * 0.0015) * 0.055 * heroRestFactor : 0;
+
+        // Atmospheric halo and slow golden dust particles active in Hero rest
+        this.heroHalo.visible = heroRestFactor > 0.01;
+        this.heroHalo.material.opacity = 0.26 * heroRestFactor;
+        this.heroHalo.position.y = -0.15 + floatY;
+
+        this.particles.visible = heroRestFactor > 0.01;
+        this.particlesMat.opacity = 0.52 * heroRestFactor;
+        if (this.particles.visible && !this.options.reduced) {
+            const pPos = this.particlesGeo.attributes.position;
+            const tSec = now * 0.00055;
+            for (let i = 0; i < pPos.count; i++) {
+                const ph = this.particlePhases[i];
+                pPos.setXYZ(
+                    i,
+                    this.particleBase[i * 3] + Math.sin(tSec + ph) * 0.14,
+                    this.particleBase[i * 3 + 1] + Math.cos(tSec * 0.8 + ph) * 0.12,
+                    this.particleBase[i * 3 + 2]
+                );
+            }
+            pPos.needsUpdate = true;
+        }
+
+        const startTilt = smooth(0.006, 0.34, heroToSobre);
         const openCenterOffset = coverOpen * (BOOK.width * 0.5) * bookScale;
-        const heroY = this.mobile ? -0.26 : -0.44;
-        const openY = this.mobile ? 0.72 : -0.14;
+        const heroY = this.mobile ? -0.14 : -0.16;
+        const openY = this.mobile ? 0.80 : -0.12;
 
         book.group.position.set(
             openCenterOffset,
-            mix(heroY, openY, coverOpen) + closeExit * 4.8 - entrance * 0.45,
+            mix(heroY, openY, coverOpen) + floatY + closeExit * 5.2 - entrance * 0.45,
             -entrance * 1.6 - closeExit * 1.6
         );
 
         book.group.rotation.set(
-            mix(-0.045, 0.03, coverOpen) + this.motionPointer.y * 0.020 * reactive * (1 - coverOpen * 0.75),
-            mix(0.34, 0, startTilt) + closeExit * 0.85 + this.motionPointer.x * 0.028 * reactive * (1 - coverOpen * 0.75),
-            mix(-0.05, 0, startTilt) + entrance * 0.10
+            mix(-0.04, 0.025, coverOpen) + this.motionPointer.y * 0.018 * reactive * (1 - coverOpen * 0.75),
+            mix(0.32, 0, startTilt) + closeExit * 0.85 + this.motionPointer.x * 0.026 * reactive * (1 - coverOpen * 0.75),
+            mix(-0.045, 0, startTilt) + entrance * 0.09
         );
         book.open(coverOpen, leafTurn);
 
-        // ── Enlarged 8-Book Midnight Interactive Bookshelf ──────────────────
+        // ── Aligned 8-Book Midnight Bookshelf + Physical Wood Shelf ─────────
         this.shelf.visible = shelf > 0.001;
         const n = this.books.length;
-        const shelfScale = this.mobile ? 0.54 : 0.84;
-        const spacing = this.mobile ? 0.44 : 0.68;
-        const shelfY = this.mobile ? 0.16 : -0.22;
+        const shelfScale = this.mobile ? 0.54 : 0.86;
+        const spacing = this.mobile ? 0.38 : 0.40;
+        const shelfY = this.mobile ? 0.18 : -0.24;
 
         this.shelf.position.set(0, shelfY, 0);
         this.shelf.scale.setScalar(shelfScale);
@@ -534,41 +638,42 @@ export class BookScene {
             const targetAmount = selected === i ? 1 : 0;
             b.amount = mix(b.amount || 0, targetAmount, bookLerp);
 
-            const insert = smooth(0, 0.82, shelf - i * 0.02);
+            const insert = smooth(0, 0.84, shelf - i * 0.018);
             let targetX = (i - (n - 1) / 2) * spacing;
             if (selected >= 0 && selected !== i) {
-                const spread = this.mobile ? 0.64 : 1.05;
+                const spread = this.mobile ? 0.72 : 1.15;
                 targetX += i < selected ? -spread : spread;
             }
             b.x = mix(b.x ?? targetX, targetX, bookLerp);
 
-            const subordinateZ = selected >= 0 && selected !== i ? -0.35 : 0;
-            const targetZ = mix(subordinateZ, 1.95, b.amount);
+            const subordinateZ = selected >= 0 && selected !== i ? -0.32 : 0;
+            const targetZ = mix(subordinateZ, 2.35, b.amount);
             b.z = mix(b.z ?? targetZ, targetZ, bookLerp);
 
-            const liftY = b.amount * 0.06;
+            const liftY = b.amount * 0.05;
             b.group.position.set(
                 b.x,
-                -(1 - insert) * (3.4 + i * 0.10) + liftY,
+                -(1 - insert) * (3.6 + i * 0.08) + liftY,
                 b.z
             );
 
-            // Upright aligned spines on shelf -> smooth 3D pull-out revealing full-res front cover
+            // STRICT FRONTAL SPINE ORIENTATION at rest (exact Math.PI / 2):
+            // Zero partially exposed covers, uniform alignment, shared baseline on wood shelf!
             b.group.rotation.set(
-                mix(0, -0.025, b.amount),
-                mix(Math.PI * 0.45, -0.10, b.amount),
+                mix(0, -0.02, b.amount),
+                mix(Math.PI / 2, -0.06, b.amount),
                 0
             );
-            b.group.scale.setScalar(mix(0.94, 1.08, b.amount));
+            b.group.scale.setScalar(mix(0.96, 1.06, b.amount));
 
             if (Math.abs(b.amount - targetAmount) > 0.001 || Math.abs(b.x - targetX) > 0.002) {
                 booksAnimating = true;
             }
         });
 
-        // ── Monotonic Full-Bleed Background Crossfade (Always opacity: 1.0!) ──
+        // ── Monotonic Full-Bleed Background Crossfade (~700ms) & Subtle Zoom ──
         let desiredBg = 'hero';
-        if (heroToSobre >= 0.28) {
+        if (heroToSobre >= 0.34) {
             if (shelf > 0.12 || closeExit > 0.45) {
                 desiredBg = selected >= 0
                     ? (this.categories[selected]?.theme || 'romance')
@@ -580,32 +685,44 @@ export class BookScene {
 
         this.changeBackground(desiredBg);
         const newBgReady = this.isBgReady(this.activeBgKey);
+        const isCategoryBg = this.activeBgKey !== 'hero' && this.activeBgKey !== 'about' && this.activeBgKey !== 'midnight';
         if (newBgReady) {
-            this.mixBg = this.options.reduced ? 1 : Math.min(1, this.mixBg + dt * 2.6);
+            // Smooth ~690ms crossfade for category universes
+            const fadeRate = isCategoryBg ? 1.45 : 2.3;
+            this.mixBg = this.options.reduced ? 1 : Math.min(1, this.mixBg + dt * fadeRate);
         }
 
-        if (this.mixBg < 1 || this.bgDirty || this.lastDrawnBg !== this.activeBgKey) {
+        const targetZoom = isCategoryBg && !this.options.reduced ? 1.032 : 1.0;
+        const prevZoom = this.bgZoom;
+        this.bgZoom = mix(this.bgZoom, targetZoom, this.options.reduced ? 1 : 1 - Math.exp(-dt * 1.4));
+        const zoomMoving = Math.abs(this.bgZoom - prevZoom) > 0.00015;
+
+        // Subtle atmospheric darkening on Hero landscape while cover opens (before crossfade to Sobre)
+        const heroDim = this.activeBgKey === 'hero' ? smooth(0.04, 0.34, heroToSobre) * 0.28 : 0;
+
+        if (this.mixBg < 1 || this.bgDirty || this.lastDrawnBg !== this.activeBgKey || zoomMoving || heroDim > 0.001) {
             const ctx = this.backgroundContext;
             const w = this.background.width;
             const h = this.background.height;
 
             if (this.mixBg < 1 && this.oldBgKey && this.isBgReady(this.oldBgKey)) {
                 ctx.globalAlpha = 1;
-                this.drawBgLayer(ctx, this.oldBgKey, w, h);
+                this.drawBgLayer(ctx, this.oldBgKey, w, h, 1);
             }
             if (newBgReady) {
                 ctx.globalAlpha = this.mixBg >= 1 ? 1 : smooth(0, 1, this.mixBg);
-                this.drawBgLayer(ctx, this.activeBgKey, w, h);
+                this.drawBgLayer(ctx, this.activeBgKey, w, h, this.bgZoom);
                 ctx.globalAlpha = 1;
+                if (heroDim > 0.001) {
+                    ctx.fillStyle = `rgba(17, 26, 40, ${heroDim.toFixed(3)})`;
+                    ctx.fillRect(0, 0, w, h);
+                }
                 if (this.mixBg >= 1) {
                     this.bgDirty = false;
                     this.lastDrawnBg = this.activeBgKey;
                 }
             }
         }
-
-        // Subtle grounded floor shadow in Midnight resting shelf
-        this.shadowFloor.visible = shelf > 0.4 && selected < 0;
 
         this.renderer.render(this.scene, this.camera);
 
@@ -615,7 +732,6 @@ export class BookScene {
             this.firstFrame = true;
         }
 
-        // Conservative adaptive DPR fallback only on severe sustained slowdowns (>55ms/frame)
         if (dt > 0.055 && this.intro === 1) {
             this.slowFrames = (this.slowFrames || 0) + 1;
         }
@@ -628,17 +744,19 @@ export class BookScene {
 
         const loading = this.preparing && this.books.length < this.categories.length;
         const bgPending = !newBgReady || this.mixBg < 1;
-        const animating =
+        const transitionMoving =
             loading ||
             bgPending ||
             booksAnimating ||
             Math.abs(this.progress - this.targetProgress) > 0.0003 ||
             this.intro < 1;
 
-        this.canvas.dataset.motion = animating ? 'moving' : 'settled';
+        this.canvas.dataset.motion = transitionMoving ? 'moving' : 'settled';
         this.publishMetrics();
 
-        if (animating) {
+        // Keep gentle Hero float/particles alive when settled at Hero rest (non-reduced motion)
+        const ambientHero = heroRestFactor > 0.01 && !this.options.reduced;
+        if (transitionMoving || zoomMoving || ambientHero) {
             this.wake();
         }
     }
@@ -654,8 +772,11 @@ export class BookScene {
         this.idleJobs.clear();
         this.institutional?.dispose();
         this.resources.dispose();
-        this.shadowFloor.geometry.dispose();
-        this.shadowFloor.material.dispose();
+        this.particlesGeo?.dispose();
+        this.particlesMat?.dispose();
+        this.heroHalo?.material?.dispose();
+        this.woodShelf?.geometry?.dispose();
+        this.woodTrim?.geometry?.dispose();
         this.scene.clear();
         this.renderer.renderLists.dispose();
         this.renderer.dispose();

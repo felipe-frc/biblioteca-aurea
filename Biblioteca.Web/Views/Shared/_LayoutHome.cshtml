@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Biblioteca Áurea — Descubra histórias, explore novos mundos e navegue por nossa plataforma literária online." />
-    <meta name="theme-color" content="#F5F2EC" />
-    <title>Biblioteca Áurea — Descubra histórias. Explore novos mundos.</title>
+    <meta name="description" content="Biblioteca Áurea — Cada página é uma porta. Plataforma literária online para descobrir histórias, explorar gêneros e encontrar sua próxima leitura." />
+    <meta name="theme-color" content="#172335" />
+    <title>Biblioteca Áurea — Cada página é uma porta</title>
     <link rel="icon" type="image/png" href="~/images/logo-biblioteca.png" />
     <link rel="preload" href="~/fonts/CormorantGaramond-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="~/fonts/CormorantGaramond-Italic.ttf" as="font" type="font/ttf" crossorigin />
@@ -13,18 +13,18 @@
     <link rel="stylesheet" href="~/css/home-v4.css" asp-append-version="true" />
     <noscript><link rel="stylesheet" href="~/css/home-nojs.css" asp-append-version="true" /></noscript>
 </head>
-<body class="aurea-home">
+<body class="aurea-home" data-nav-theme="hero">
     <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
     <header class="press-header">
         <div class="masthead">
             <a class="wordmark" href="@Url.Action("Index", "Home")" aria-label="Biblioteca Áurea, início">Biblioteca Áurea</a>
             <nav class="main-nav" aria-label="Navegação principal">
                 <a href="#inicio" aria-current="page">Início</a>
-                <a asp-controller="Catalogo" asp-action="Index">Acervo <span aria-hidden="true">↗</span></a>
+                <a asp-controller="Catalogo" asp-action="Index">Acervo</a>
                 <a href="#categorias">Categorias</a>
-                <a href="#sobre">Sobre a biblioteca</a>
+                <a href="#sobre">Sobre a Biblioteca</a>
             </nav>
-            <a class="library-link" href="@Url.Action("Login", "Admin")" data-open-access>Minha biblioteca <span aria-hidden="true">[↗]</span></a>
+            <a class="library-link" href="@Url.Action("Login", "Admin")" data-open-access>Minha biblioteca</a>
         </div>
     </header>
     <main id="conteudo">@RenderBody()</main>

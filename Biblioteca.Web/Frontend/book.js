@@ -7,7 +7,7 @@ import {
     linenBump,
     aboutLeftPageArt,
     aboutRightPageArt,
-    turningLeafArt
+    turningLeafRectoArt
 } from './art.js';
 
 export const BOOK = {
@@ -17,7 +17,7 @@ export const BOOK = {
 };
 
 function createCurvedPageGeometry(isLeft) {
-    const pageW = BOOK.width - 0.14;
+    const pageW = BOOK.width - 0.16;
     const pageH = BOOK.height - 0.14;
     const geo = new THREE.PlaneGeometry(pageW, pageH, 48, 6);
     const pos = geo.attributes.position;
@@ -25,22 +25,21 @@ function createCurvedPageGeometry(isLeft) {
 
     for (let i = 0; i < pos.count; i++) {
         const rawX = pos.getX(i);
-        // u = 0 at binding spine gutter, u = 1 at outer fore-edge
         const u = THREE.MathUtils.clamp(
             isLeft ? (pageW / 2 - rawX) / pageW : (rawX + pageW / 2) / pageW,
             0,
             1
         );
 
-        // Pronounced, realistic open-book paper arch rising from the binding gutter
-        const arch = 0.135 * Math.sin(u * Math.PI) * Math.pow(u, 0.42) - 0.024 * Math.exp(-u * 11);
+        // Realistic open-book paper arch rising smoothly from the binding spine
+        const arch = 0.13 * Math.sin(u * Math.PI) * Math.pow(u, 0.42) - 0.020 * Math.exp(-u * 12);
         pos.setZ(i, arch);
 
-        // Natural soft ambient occlusion in the inner binding gutter
-        const gutterShade = 0.74 + 0.26 * Math.min(1, Math.pow(u / 0.24, 0.62));
+        // Subtle binding-gutter shading concentrated strictly near the spine crease
+        const gutterShade = 0.85 + 0.15 * Math.min(1, Math.pow(u / 0.16, 0.65));
         colors[i * 3] = gutterShade;
-        colors[i * 3 + 1] = gutterShade * 0.996;
-        colors[i * 3 + 2] = gutterShade * 0.988;
+        colors[i * 3 + 1] = gutterShade * 0.997;
+        colors[i * 3 + 2] = gutterShade * 0.992;
     }
 
     geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
@@ -48,21 +47,21 @@ function createCurvedPageGeometry(isLeft) {
     return geo;
 }
 
-// Deformable 3D turning leaf with real-time vertex bending (cylindrical page curl + corner peel)
+// Single deformable 3D turning leaf:
+// Recto (front) = clean cotton half-title; Verso (back) = Left Institutional Page (aboutLeftPageArt)
+// Turning this ONE leaf from 0 -> 1 smoothly uncovers the Right Institutional Page and lands as the Left Page.
 class TurningLeaf {
-    constructor(resources) {
-        const pageW = BOOK.width - 0.14;
+    constructor(resources, versoTexture) {
+        const pageW = BOOK.width - 0.16;
         const pageH = BOOK.height - 0.14;
         this.pageW = pageW;
         this.pageH = pageH;
-        this.segX = 36;
-        this.segY = 14;
 
         this.group = new THREE.Group();
-        this.frontGeo = new THREE.PlaneGeometry(pageW, pageH, this.segX, this.segY);
-        this.backGeo = new THREE.PlaneGeometry(pageW, pageH, this.segX, this.segY);
+        this.frontGeo = new THREE.PlaneGeometry(pageW, pageH, 40, 14);
+        this.backGeo = new THREE.PlaneGeometry(pageW, pageH, 40, 14);
 
-        // Flip back face UVs horizontally so back face reads naturally when flipped over
+        // Mirror verso UVs horizontally so back face reads left-to-right when turned onto the left side
         const backUv = this.backGeo.attributes.uv;
         for (let i = 0; i < backUv.count; i++) {
             backUv.setX(i, 1 - backUv.getX(i));
@@ -77,9 +76,7 @@ class TurningLeaf {
         for (let i = 0; i < count; i++) {
             const rx = pos.getX(i);
             const ry = pos.getY(i);
-            // u = 0 at spine edge, u = 1 at outer fore-edge
             this.uCoords[i] = THREE.MathUtils.clamp((rx + pageW / 2) / pageW, 0, 1);
-            // v = 0 at bottom, v = 1 at top (allows subtle top-corner lead)
             this.vCoords[i] = THREE.MathUtils.clamp((ry + pageH / 2) / pageH, 0, 1);
             this.yCoords[i] = ry;
         }
@@ -92,17 +89,23 @@ class TurningLeaf {
         this.backGeo.setAttribute('color', new THREE.BufferAttribute(backColors, 3));
 
         const frontMat = resources.material({
-            map: resources.canvasTexture(turningLeafArt(false), true),
+            map: resources.canvasTexture(turningLeafRectoArt(), true),
+            color: '#ffffff',
+            emissive: '#F5F2EC',
+            emissiveIntensity: 0.05,
             vertexColors: true,
-            roughness: 0.86,
+            roughness: 0.72,
             metalness: 0.0,
             side: THREE.FrontSide
         });
 
         const backMat = resources.material({
-            map: resources.canvasTexture(turningLeafArt(true), true),
+            map: versoTexture,
+            color: '#ffffff',
+            emissive: '#F5F2EC',
+            emissiveIntensity: 0.05,
             vertexColors: true,
-            roughness: 0.86,
+            roughness: 0.72,
             metalness: 0.0,
             side: THREE.BackSide
         });
@@ -120,12 +123,11 @@ class TurningLeaf {
         this.lastTurn = -1;
     }
 
-    update(turn) {
+    update(turn, visible) {
+        this.group.visible = visible;
+        if (!visible) return;
         const t = THREE.MathUtils.clamp(turn, 0, 1);
-        const active = t > 0.005 && t < 0.995;
-        this.group.visible = active;
-        if (!active) return;
-        if (Math.abs(t - this.lastTurn) < 0.0004) return;
+        if (Math.abs(t - this.lastTurn) < 0.0003) return;
         this.lastTurn = t;
 
         const fPos = this.frontGeo.attributes.position;
@@ -135,7 +137,7 @@ class TurningLeaf {
 
         const w = this.pageW;
         const sinMid = Math.sin(t * Math.PI);
-        const curlStrength = sinMid * 0.78;
+        const curlStrength = sinMid * 0.74;
         const count = fPos.count;
 
         for (let i = 0; i < count; i++) {
@@ -143,38 +145,35 @@ class TurningLeaf {
             const v = this.vCoords[i];
             const y = this.yCoords[i];
 
-            // Subtle natural corner lead: upper outer corner turns slightly ahead of bottom
-            const cornerLead = (v - 0.5) * 0.14 * u * sinMid;
+            // Gentle upper-corner lead mimicking a hand turning a single paper sheet
+            const cornerLead = (v - 0.5) * 0.13 * u * sinMid;
             const localT = THREE.MathUtils.clamp(t + cornerLead, 0, 1);
 
-            // Spine edge (u=0) rotates cleanly while outer edge (u=1) lags behind with elastic paper curl
             const baseAngle = localT * Math.PI;
-            const lag = curlStrength * Math.pow(u, 1.35) * (1 - 0.28 * localT);
+            const lag = curlStrength * Math.pow(u, 1.35) * (1 - 0.26 * localT);
             const theta = THREE.MathUtils.clamp(baseAngle - lag * Math.sin(baseAngle), 0, Math.PI);
 
             const r = u * w;
-            // Rest arch blended with mid-turn lift so the paper clears the inner spread gracefully
-            const restArch = 0.125 * Math.sin(u * Math.PI) * Math.pow(u, 0.42);
-            const lift = 0.34 * sinMid * Math.sin(u * Math.PI);
+            // Matches resting page arch at t=0 and t=1, with graceful mid-turn lift
+            const restArch = 0.13 * Math.sin(u * Math.PI) * Math.pow(u, 0.42) - 0.016 * Math.exp(-u * 12);
+            const lift = 0.30 * sinMid * Math.sin(u * Math.PI);
 
             const x = Math.cos(theta) * r;
-            const z = Math.sin(theta) * r + restArch * (1 - sinMid) + lift;
+            const z = Math.sin(theta) * r + restArch * (1 - sinMid) + lift + 0.022;
 
-            // Paper thickness offset along approximate normal to prevent front/back Z-fighting
             const nx = -Math.sin(theta);
             const nz = Math.cos(theta);
-            const halfThick = 0.0025;
+            const halfThick = 0.003;
 
             fPos.setXYZ(i, x + nx * halfThick, y, z + nz * halfThick);
             bPos.setXYZ(i, x - nx * halfThick, y, z - nz * halfThick);
 
-            // Dynamic crease & fold shading as the paper curves through light
-            const gutter = 0.78 + 0.22 * Math.min(1, Math.pow(u / 0.22, 0.65));
-            const foldLight = 1.0 - 0.10 * sinMid * Math.sin(u * Math.PI);
-            const shade = gutter * foldLight;
+            const gutter = 0.85 + 0.15 * Math.min(1, Math.pow(u / 0.16, 0.65));
+            const foldShade = 1.0 - 0.08 * sinMid * Math.sin(u * Math.PI);
+            const shade = gutter * foldShade;
 
-            fCol.setXYZ(i, shade, shade * 0.996, shade * 0.988);
-            bCol.setXYZ(i, shade * 0.97, shade * 0.966, shade * 0.958);
+            fCol.setXYZ(i, shade, shade * 0.997, shade * 0.992);
+            bCol.setXYZ(i, shade, shade * 0.997, shade * 0.992);
         }
 
         fPos.needsUpdate = true;
@@ -200,9 +199,10 @@ export class BookResources {
         this.urlCache = new Map();
         this.materials = new Set();
 
-        this.coverGeometry = new RoundedBoxGeometry(BOOK.width, BOOK.height, 0.048, 4, 0.018);
+        // Inset cover width slightly from spine plane to eliminate coplanar Z-fighting at all angles
+        this.coverWidth = BOOK.width - 0.018;
+        this.coverGeometry = new RoundedBoxGeometry(this.coverWidth, BOOK.height, 0.046, 4, 0.016);
         this.boxGeometry = new THREE.BoxGeometry(1, 1, 1);
-        this.leftPageGeometry = createCurvedPageGeometry(true);
         this.rightPageGeometry = createCurvedPageGeometry(false);
 
         this.linen = this.canvasTexture(linenBump(), false);
@@ -217,21 +217,25 @@ export class BookResources {
         });
 
         this.edgeMaterial = this.material({
-            color: '#F5F2EC',
+            color: '#FAF7F1',
+            emissive: '#F5F2EC',
+            emissiveIntensity: 0.12,
             map: this.edgeTexture,
-            roughness: 0.90,
+            roughness: 0.86,
             metalness: 0.0
         });
 
         this.endpaperMaterial = this.material({
-            color: '#F0EBE1',
-            roughness: 0.92,
+            color: '#F5F1E9',
+            emissive: '#F5F2EC',
+            emissiveIntensity: 0.15,
+            roughness: 0.85,
             metalness: 0.0
         });
 
         this.headbandMaterial = this.material({
             color: '#702C3D',
-            roughness: 0.78,
+            roughness: 0.72,
             metalness: 0.04
         });
     }
@@ -240,17 +244,21 @@ export class BookResources {
         return Math.min(16, this.renderer.capabilities.getMaxAnisotropy());
     }
 
-    configureTexture(tex, isColor) {
+    configureTexture(tex, isColor, clamp = true) {
         tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
         tex.anisotropy = this.maxAnisotropy();
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
         tex.generateMipmaps = true;
+        if (clamp) {
+            tex.wrapS = THREE.ClampToEdgeWrapping;
+            tex.wrapT = THREE.ClampToEdgeWrapping;
+        }
     }
 
     canvasTexture(source, isColor = true) {
         const tex = new THREE.CanvasTexture(source);
-        this.configureTexture(tex, isColor);
+        this.configureTexture(tex, isColor, true);
         this.textures.add(tex);
         return tex;
     }
@@ -260,12 +268,12 @@ export class BookResources {
             return this.urlCache.get(url);
         }
         const tex = this.loader.load(url, loaded => {
-            this.configureTexture(loaded, isColor);
+            this.configureTexture(loaded, isColor, !configure);
             if (configure) configure(loaded);
             loaded.needsUpdate = true;
             this.onTextureReady();
         });
-        this.configureTexture(tex, isColor);
+        this.configureTexture(tex, isColor, !configure);
         if (configure) configure(tex);
         this.urlCache.set(url, tex);
         this.textures.add(tex);
@@ -291,7 +299,6 @@ export class BookResources {
         }
         this.coverGeometry.dispose();
         this.boxGeometry.dispose();
-        this.leftPageGeometry.dispose();
         this.rightPageGeometry.dispose();
         this.textures.clear();
         this.urlCache.clear();
@@ -308,6 +315,7 @@ class PhysicalBook {
         this.group.userData.book = this;
 
         const { width: w, height: h, depth: d } = BOOK;
+        const cw = resources.coverWidth;
 
         let frontMap;
         let spineMap;
@@ -331,88 +339,88 @@ class PhysicalBook {
             roughness: 0.72,
             metalness: 0.025,
             bumpMap: resources.linen,
-            bumpScale: 0.003
+            bumpScale: 0.0025
         });
 
         const frontMaterial = resources.material({
             map: frontMap,
-            roughness: 0.62,
+            roughness: 0.58,
             metalness: 0.02,
             bumpMap: resources.linen,
-            bumpScale: 0.0025
+            bumpScale: 0.0022
         });
 
         const backOutsideMaterial = backMap
             ? resources.material({
                   map: backMap,
-                  roughness: 0.64,
+                  roughness: 0.60,
                   metalness: 0.02,
                   bumpMap: resources.linen,
-                  bumpScale: 0.0025
+                  bumpScale: 0.0022
               })
             : board;
 
         const spineMaterial = resources.material({
             map: spineMap,
-            roughness: 0.66,
+            roughness: 0.64,
             metalness: 0.025,
             bumpMap: resources.linen,
-            bumpScale: 0.003
+            bumpScale: 0.0025
         });
 
-        // Articulated front hardcover board hinged along spine
+        // Articulated front cover cleanly separated from spine plane (zero Z-fighting)
         this.frontHinge = new THREE.Group();
         this.frontHinge.position.set(-w / 2, 0, d / 2);
         this.frontCover = new THREE.Mesh(resources.coverGeometry, [
             board, board, board, board, frontMaterial, resources.endpaperMaterial
         ]);
-        this.frontCover.position.x = w / 2;
+        this.frontCover.position.x = cw / 2 + 0.014;
         this.frontHinge.add(this.frontCover);
         this.group.add(this.frontHinge);
 
-        // Back hardcover board
+        // Back cover cleanly separated from spine plane (zero Z-fighting)
         this.backHinge = new THREE.Group();
         this.backHinge.position.set(-w / 2, 0, -d / 2);
         const backCover = new THREE.Mesh(resources.coverGeometry, [
             board, board, board, board, resources.endpaperMaterial, backOutsideMaterial
         ]);
-        backCover.position.x = w / 2;
+        backCover.position.x = cw / 2 + 0.014;
         this.backHinge.add(backCover);
         this.group.add(this.backHinge);
 
-        // Spine connecting front and back covers
+        // Spine positioned cleanly outside the cover hinge line (zero coplanar intersection)
         const spine = new THREE.Mesh(resources.boxGeometry, [
             board, spineMaterial, board, board, board, board
         ]);
-        spine.scale.set(0.072, h, d + 0.048);
-        spine.position.set(-w / 2 + 0.014, 0, 0);
+        spine.scale.set(0.044, h - 0.004, d + 0.044);
+        spine.position.set(-w / 2 - 0.012, 0, 0);
         this.group.add(spine);
 
-        // Inner paper block (realistic page edges)
+        // Inner paper block
         this.block = new THREE.Mesh(resources.boxGeometry, resources.edgeMaterial);
-        this.block.scale.set(w - 0.11, h - 0.12, d - 0.05);
-        this.block.position.set(0.014, 0, 0);
+        this.block.scale.set(w - 0.14, h - 0.14, d - 0.06);
+        this.block.position.set(0.02, 0, 0);
         this.group.add(this.block);
 
-        // Top & bottom bookbinding headbands at spine
+        // Bookbinding headbands on institutional volume
         if (institutional) {
             const topBand = new THREE.Mesh(resources.boxGeometry, resources.headbandMaterial);
-            topBand.scale.set(0.045, 0.032, d - 0.04);
-            topBand.position.set(-w / 2 + 0.06, h / 2 - 0.06, 0);
+            topBand.scale.set(0.036, 0.028, d - 0.06);
+            topBand.position.set(-w / 2 + 0.04, h / 2 - 0.068, 0);
             this.group.add(topBand);
 
             const botBand = new THREE.Mesh(resources.boxGeometry, resources.headbandMaterial);
-            botBand.scale.set(0.045, 0.032, d - 0.04);
-            botBand.position.set(-w / 2 + 0.06, -h / 2 + 0.06, 0);
+            botBand.scale.set(0.036, 0.028, d - 0.06);
+            botBand.position.set(-w / 2 + 0.04, -h / 2 + 0.068, 0);
             this.group.add(botBand);
         }
 
-        // Left-side paper block visible when open (provides balanced multi-sheet thickness on the left)
+        // Left-side paper block visible when open (provides balanced physical page-stack thickness)
         this.leftBlockHinge = new THREE.Group();
-        this.leftBlockHinge.position.set(-w / 2 + 0.036, 0, d / 2 - 0.024);
+        this.leftBlockHinge.position.set(-w / 2 + 0.02, 0, d / 2 - 0.026);
         this.leftBlock = new THREE.Mesh(resources.boxGeometry, resources.edgeMaterial);
-        this.leftBlock.scale.set(w - 0.14, h - 0.14, 0.052);
-        this.leftBlock.position.set((w - 0.14) / 2, 0, 0.030);
+        this.leftBlock.scale.set(w - 0.16, h - 0.14, 0.042);
+        this.leftBlock.position.set((w - 0.16) / 2 + 0.01, 0, 0.024);
         this.leftBlock.visible = false;
         this.leftBlockHinge.add(this.leftBlock);
         this.group.add(this.leftBlockHinge);
@@ -434,48 +442,30 @@ class PhysicalBook {
         const leftTex = r.canvasTexture(aboutLeftPageArt(), true);
         const rightTex = r.canvasTexture(aboutRightPageArt(), true);
 
-        const leftMat = r.material({
-            map: leftTex,
-            vertexColors: true,
-            roughness: 0.88,
-            metalness: 0.0,
-            side: THREE.FrontSide
-        });
-
         const rightMat = r.material({
             map: rightTex,
+            color: '#ffffff',
+            emissive: '#F5F2EC',
+            emissiveIntensity: 0.05,
             vertexColors: true,
-            roughness: 0.88,
+            roughness: 0.72,
             metalness: 0.0,
             side: THREE.FrontSide
         });
 
-        const pageW = BOOK.width - 0.14;
+        const pageW = BOOK.width - 0.16;
 
         // Right inner page resting over the right paper block
         this.rightPage = new THREE.Mesh(r.rightPageGeometry, rightMat);
-        this.rightPage.position.set(-BOOK.width / 2 + 0.045 + pageW / 2, 0, BOOK.depth / 2 - 0.012);
+        this.rightPage.position.set(-BOOK.width / 2 + 0.045 + pageW / 2, 0, BOOK.depth / 2 - 0.010);
         this.rightPage.castShadow = false;
         this.rightPage.receiveShadow = true;
         this.rightPage.visible = false;
         this.group.add(this.rightPage);
 
-        // Independent left inner page hinged at the spine (never glued to cover inner face)
-        this.leftPageHinge = new THREE.Group();
-        this.leftPageHinge.position.set(-BOOK.width / 2 + 0.045, 0, BOOK.depth / 2 + 0.056);
-
-        this.leftPage = new THREE.Mesh(r.leftPageGeometry, leftMat);
-        this.leftPage.position.set(-pageW / 2, 0, 0.046);
-        this.leftPage.castShadow = false;
-        this.leftPage.receiveShadow = true;
-        this.leftPage.visible = false;
-
-        this.leftPageHinge.add(this.leftPage);
-        this.group.add(this.leftPageHinge);
-
-        // Real deformable 3D turning leaf anchored at the spine
-        this.turningLeaf = new TurningLeaf(r);
-        this.turningLeaf.group.position.set(-BOOK.width / 2 + 0.048, 0, BOOK.depth / 2 + 0.025);
+        // Single deformable 3D turning leaf whose verso IS the Left Institutional Page
+        this.turningLeaf = new TurningLeaf(r, leftTex);
+        this.turningLeaf.group.position.set(-BOOK.width / 2 + 0.045, 0, BOOK.depth / 2 - 0.008);
         this.group.add(this.turningLeaf.group);
     }
 
@@ -492,15 +482,12 @@ class PhysicalBook {
         }
 
         if (this.pagesReady) {
-            this.rightPage.visible = cover > 0.10;
-            // Left institutional page reveals naturally as the turning leaf completes its arc
-            this.leftPage.visible = cover > 0.12 && turn > 0.04;
-            const leftUnfurl = THREE.MathUtils.smoothstep(Math.max(cover * 0.65, turn), 0.12, 0.96);
-            this.leftPageHinge.rotation.y = (1 - leftUnfurl) * Math.PI * 0.90;
-
-            if (this.turningLeaf) {
-                this.turningLeaf.update(turn);
-            }
+            const showPages = cover > 0.08;
+            // Right institutional page stays hidden under the turning leaf until cover opens
+            this.rightPage.visible = showPages;
+            // Single turning leaf sits flat on right (turn=0), curls through 3D space (0<turn<1),
+            // and rests flat on left (turn=1) displaying the Left Institutional Page on its verso!
+            this.turningLeaf.update(turn, showPages);
         }
     }
 

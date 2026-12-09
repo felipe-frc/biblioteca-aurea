@@ -11,14 +11,16 @@
     <section id="inicio" class="story-chapter hero-chapter" aria-labelledby="hero-title">
         <div class="chapter-sticky hero-sticky">
             <div class="hero-editorial">
-                <h1 id="hero-title">Bem-vindo à <em>Biblioteca Áurea.</em></h1>
-                <p class="hero-subtitle">Descubra histórias. Explore novos mundos.</p>
+                <h1 id="hero-title">Cada página é uma <em>porta.</em></h1>
             </div>
             <div class="hero-fallback" aria-hidden="true">
                 <img src="~/assets/home/hero-about/institutional-book-reference.png" alt="" width="270" height="360" />
             </div>
             <div class="hero-footer">
-                <a class="scroll-cue" href="#sobre">Role para abrir <span aria-hidden="true">↓</span></a>
+                <a class="scroll-cue" href="#sobre">
+                    <span>Role para abrir o livro</span>
+                    <span class="scroll-arrow" aria-hidden="true">↓</span>
+                </a>
             </div>
         </div>
     </section>
@@ -26,13 +28,15 @@
     <section id="sobre" class="story-chapter about-chapter" aria-labelledby="about-title">
         <div class="chapter-sticky about-sticky">
             <div class="about-copy" data-about-copy>
-                <span class="eyebrow">[ 02 — Sobre a Biblioteca Áurea ]</span>
-                <h2 id="about-title">Sobre a Biblioteca Áurea</h2>
-                <p>A Biblioteca Áurea é uma biblioteca online criada para conectar leitores a histórias, gêneros e descobertas.</p>
-                <p>Aqui, cada obra convida à imaginação, à cultura e à exploração de novos mundos.</p>
-                <p>Navegue por categorias, descubra títulos e encontre leituras que combinam com você.</p>
-                <p class="about-closing"><em>Leitura, cultura e descoberta em um só lugar.</em></p>
-                <a class="text-link" asp-controller="Catalogo" asp-action="Index">Explorar o acervo <span aria-hidden="true">↗</span></a>
+                <span class="eyebrow">[ 02 — Sobre a Biblioteca ]</span>
+                <h2 id="about-title">Sobre a Biblioteca <em>Áurea</em></h2>
+                <p>A Biblioteca Áurea é uma biblioteca online criada para conectar leitores a histórias, gêneros e novas descobertas.</p>
+                <p>Explore diferentes universos literários, descubra títulos e encontre sua próxima leitura.</p>
+                <ul class="about-facts">
+                    <li>Oito gêneros em destaque</li>
+                    <li>Plataforma exclusivamente online</li>
+                </ul>
+                <a class="text-link" asp-controller="Catalogo" asp-action="Index">Ver acervo <span aria-hidden="true">↗</span></a>
             </div>
             <div class="about-footer">
                 <span class="chapter-marker">[ 02 — Sobre a Biblioteca ]</span>
@@ -56,9 +60,8 @@
                         <p class="shelf-active-desc" data-category-description>Vidas que se encontram. Histórias que ficam.</p>
                     </div>
                     <div class="shelf-actions">
-                        <a class="text-link shelf-link category-visit" hidden>Explorar categoria <span aria-hidden="true">[↗]</span></a>
                         <span class="category-unavailable">Em breve no acervo</span>
-                        <a class="text-link shelf-link shelf-all-link" asp-controller="Catalogo" asp-action="Index">Todo o acervo <span aria-hidden="true">[↗]</span></a>
+                        <a class="shelf-cta category-visit" asp-controller="Catalogo" asp-action="Index" data-default-url="@Url.Action("Index", "Catalogo")">Ver acervo</a>
                     </div>
                 </div>
 
@@ -78,7 +81,6 @@
                                 <a class="category-control" href="@Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value })">
                                     <span class="cat-idx">@((i + 1).ToString("D2"))</span>
                                     <span class="cat-name">@categoria.Nome</span>
-                                    <span class="cat-arrow" aria-hidden="true">↗</span>
                                 </a>
                             }
                             else
@@ -86,7 +88,6 @@
                                 <button type="button" class="category-control" aria-label="@categoria.Nome — prévia, ainda não disponível no acervo">
                                     <span class="cat-idx">@((i + 1).ToString("D2"))</span>
                                     <span class="cat-name">@categoria.Nome</span>
-                                    <span class="cat-arrow" aria-hidden="true">+</span>
                                 </button>
                             }
                         </div>

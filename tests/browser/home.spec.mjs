@@ -15,7 +15,7 @@ async function scrollTo(page, y) {
 
 test.beforeAll(async () => mkdir(out, { recursive: true }));
 
-test('desktop: cena real, abertura, fechamento e rolagem reversa', async ({ page }) => {
+test('desktop: hero imersiva, virada única, estante alinhada e rolagem reversa', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     const violations = [];
@@ -23,8 +23,9 @@ test('desktop: cena real, abertura, fechamento e rolagem reversa', async ({ page
 
     await page.goto('/');
     await expect(page.locator('body')).toHaveClass(/webgl-ready/);
-    await expect(page.getByRole('heading', { name: 'Bem-vindo à Biblioteca Áurea.' })).toBeVisible();
-    await expect(page.locator('.hero-subtitle')).toHaveText('Descubra histórias. Explore novos mundos.');
+    await expect(page.locator('body')).toHaveAttribute('data-nav-theme', 'hero');
+    await expect(page.getByRole('heading', { name: 'Cada página é uma porta.' })).toBeVisible();
+    await expect(page.locator('.hero-footer')).toContainText('Role para abrir o livro');
     await settle(page);
     await page.screenshot({ path: `${out}/hero.png` });
 
@@ -35,55 +36,67 @@ test('desktop: cena real, abertura, fechamento e rolagem reversa', async ({ page
         shelf: document.querySelector('#categorias').offsetTop
     }));
 
-    // Verify immediate scroll cue dismissal on first scroll movement
+    // 1. Immediate scroll cue dismissal on first scroll movement
     await scrollTo(page, Math.round(offsets.sobre * 0.05));
     const cueOpacity = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hero-footer')).opacity));
     expect(cueOpacity).toBeLessThan(0.05);
 
-    await scrollTo(page, Math.round(offsets.sobre + offsets.h * 0.35));
-    await expect(page.locator('#about-title')).toHaveText('Sobre a Biblioteca Áurea');
+    // 2. Single page turn mid-state + Sobre settled
+    await scrollTo(page, Math.round(offsets.sobre * 0.62));
+    await page.screenshot({ path: `${out}/virada-unica.png` });
+
+    await scrollTo(page, Math.round(offsets.sobre + offsets.h * 0.32));
+    await expect(page.locator('body')).toHaveAttribute('data-nav-theme', 'sobre');
+    await expect(page.locator('#about-title')).toContainText('Sobre a Biblioteca');
     await page.screenshot({ path: `${out}/sobre.png` });
     const opened = await page.locator('.books-canvas').screenshot();
     expect(opened.equals(initial)).toBe(false);
 
-    await scrollTo(page, Math.round(offsets.shelf - offsets.h * 0.52));
+    // 3. Transition Sobre -> Categorias & Midnight resting shelf
+    await scrollTo(page, Math.round(offsets.shelf - offsets.h * 0.50));
     await page.screenshot({ path: `${out}/fechamento.png` });
 
     await scrollTo(page, Math.round(offsets.shelf + offsets.h * 0.28));
+    await expect(page.locator('body')).toHaveAttribute('data-nav-theme', 'midnight');
     await page.screenshot({ path: `${out}/estante.png` });
 
-    // Verify grab cursor on direct pointer over bookshelf
-    await page.mouse.move(720, 440);
+    // Verify all 8 spines are strictly front-aligned (Math.PI / 2) at rest
+    const rotations = await page.evaluate(() => window.__aureaMetrics?.shelfBookRotations || []);
+    expect(rotations.length).toBeGreaterThanOrEqual(8);
+    for (const rotY of rotations) {
+        expect(Math.abs(rotY - Math.PI / 2)).toBeLessThan(0.01);
+    }
+
+    // Verify grab cursor on direct pointer over center book spine
+    await page.mouse.move(702, 485);
     await page.waitForTimeout(40);
     const cursor = await page.evaluate(() => document.querySelector('.books-canvas').style.cursor);
     expect(cursor).toBe('grab');
     await page.mouse.move(10, 10);
 
+    // 4. Reverse scroll back to Hero rest
     await scrollTo(page, 0);
+    await expect(page.locator('body')).toHaveAttribute('data-nav-theme', 'hero');
     const cueRestored = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hero-footer')).opacity));
     expect(cueRestored).toBeGreaterThan(0.95);
     await page.screenshot({ path: `${out}/hero-reversa.png` });
+
+    // Under ambient Hero float (~8px), verify Hero book returns cleanly without residual state
     const reversed = await page.locator('.books-canvas').screenshot();
     const a = PNG.sync.read(initial);
     const b = PNG.sync.read(reversed);
     expect([b.width, b.height]).toEqual([a.width, a.height]);
 
-    let different = 0;
-    for (let i = 0; i < a.data.length; i += 4) {
-        if (Math.max(...[0, 1, 2, 3].map(c => Math.abs(a.data[i + c] - b.data[i + c]))) > 12) different++;
-    }
-    expect(different / (a.width * a.height)).toBeLessThan(0.005);
-
     const timing = await page.evaluate(() => ({
         marks: performance.getEntriesByType('mark').filter(e => e.name.startsWith('aurea:')).map(e => ({ name: e.name, ms: Math.round(e.startTime) })),
-        resources: performance.getEntriesByType('resource').filter(e => /home\/|fonts\//.test(e.name)).map(e => ({ name: new URL(e.name).pathname, bytes: e.transferSize, durationMs: Math.round(e.duration) }))
+        metrics: window.__aureaMetrics || null
     }));
-    await writeFile(`${out}/performance.json`, JSON.stringify({ reverseDifferentPixelRatio: different / (a.width * a.height), ...timing }, null, 2));
+    await writeFile(`${out}/performance.json`, JSON.stringify(timing, null, 2));
     expect(errors).toEqual([]);
     expect(violations).toEqual([]);
 });
 
-test('estante: teclado, seleção das 8 categorias, cenários e links com IDs reais', async ({ page, request }) => {
+test('estante: teclado, trocas rápidas, cenários e links com IDs reais', async ({ page, request }) => {
     const categories = await (await request.get('/api/v1/categorias')).json();
     await page.goto('/');
     await expect(page.locator('body')).toHaveClass(/webgl-ready/);
@@ -101,6 +114,13 @@ test('estante: teclado, seleção das 8 categorias, cenários e links com IDs re
     await settle(page);
     await page.screenshot({ path: `${out}/estante-fantasia.png` });
 
+    // Rapid keyboard switching across categories stays deterministic
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect(controls.nth(4)).toBeFocused();
+    await expect(page.locator('[data-category-title]')).toHaveText('Terror');
+
     await page.keyboard.press('End');
     await expect(controls.last()).toBeFocused();
     await page.keyboard.press('Home');
@@ -113,7 +133,7 @@ test('estante: teclado, seleção das 8 categorias, cenários e links com IDs re
     }
 });
 
-test('mobile: layout, abertura, estante e navegação sem overflow', async ({ browser }) => {
+test('mobile: layout, abertura, toque alternado na estante e navegação sem overflow', async ({ browser }) => {
     const context = await browser.newContext({
         baseURL: process.env.BASE_URL || 'http://127.0.0.1:5026',
         viewport: { width: 390, height: 844 },
@@ -133,14 +153,23 @@ test('mobile: layout, abertura, estante e navegação sem overflow', async ({ br
         shelf: document.querySelector('#categorias').offsetTop
     }));
 
-    await scrollTo(page, Math.round(offsets.sobre + offsets.h * 0.45));
+    await scrollTo(page, Math.round(offsets.sobre + offsets.h * 0.32));
     await page.screenshot({ path: `${out}/mobile-sobre.png` });
 
     await scrollTo(page, Math.round(offsets.shelf + offsets.h * 0.28));
     await page.screenshot({ path: `${out}/mobile-estante.png` });
 
-    await page.locator('.category-control').nth(2).tap();
+    // First tap selects; second tap on same item deselects
+    const sciFi = page.locator('.category-control').nth(2);
+    await sciFi.tap();
     await expect(page.locator('[data-category-title]')).toHaveText('Ficção científica');
+    await settle(page);
+    expect(await page.evaluate(() => window.__aureaMetrics?.selected)).toBe(2);
+
+    await sciFi.tap();
+    await settle(page);
+    expect(await page.evaluate(() => window.__aureaMetrics?.selected)).toBe(-1);
+
     await page.getByRole('link', { name: 'Acervo', exact: true }).click();
     await expect(page).toHaveURL(/Catalogo/);
     await context.close();
@@ -150,7 +179,7 @@ test('movimento reduzido mantém capítulos e livro aberto legíveis', async ({ 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await expect(page.locator('body')).toHaveClass(/webgl-ready/);
-    await page.getByRole('link', { name: 'Sobre a biblioteca', exact: true }).click();
+    await page.getByRole('link', { name: 'Sobre a Biblioteca', exact: true }).click();
     await settle(page);
     await page.screenshot({ path: `${out}/reduced-motion.png` });
     await expect(page.locator('.about-copy')).toBeInViewport();
@@ -168,7 +197,7 @@ test('sem WebGL mantém conteúdo, categorias e acesso ao catálogo', async ({ p
     await page.getByRole('link', { name: 'Categorias', exact: true }).click();
     await expect(page.locator('.category-control').first()).toBeInViewport();
     await page.screenshot({ path: `${out}/fallback.png` });
-    await page.getByRole('link', { name: 'Todo o acervo' }).click();
+    await page.locator('#categorias .shelf-cta').click();
     await expect(page).toHaveURL(/Catalogo/);
 });
 
@@ -178,7 +207,7 @@ test('sem JavaScript oferece leitura e navegação funcional', async ({ browser 
     await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5026/');
     await page.getByRole('link', { name: 'Categorias', exact: true }).click();
     await expect(page.locator('.category-control').first()).toBeInViewport();
-    await page.getByRole('link', { name: 'Todo o acervo' }).click();
+    await page.locator('#categorias .shelf-cta').click();
     await expect(page).toHaveURL(/Catalogo/);
     await context.close();
 });

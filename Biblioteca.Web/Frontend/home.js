@@ -62,6 +62,7 @@ form?.addEventListener('submit', async event => {
 
 const items = [...document.querySelectorAll('[data-category]')];
 let active = 0;
+let mobileSelected = -1;
 let scene;
 
 function select(index, transient = false) {
@@ -79,9 +80,7 @@ function select(index, transient = false) {
 
     const link = document.querySelector('.category-visit');
     if (link) {
-        link.hidden = !item.dataset.url;
-        if (item.dataset.url) link.href = item.dataset.url;
-        else link.removeAttribute('href');
+        link.href = item.dataset.url || link.dataset.defaultUrl || '/Catalogo';
     }
     const unavailable = document.querySelector('.category-unavailable');
     if (unavailable) unavailable.hidden = !!item.dataset.url;
@@ -90,13 +89,33 @@ function select(index, transient = false) {
 }
 
 items.forEach((item, i) => {
-    item.addEventListener('pointerenter', () => select(i, true));
-    item.addEventListener('pointerleave', () => scene?.release());
+    item.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return;
+        select(i, true);
+    });
+    item.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'touch') return;
+        scene?.release();
+    });
 
     const control = item.querySelector('.category-control');
     control?.addEventListener('focus', () => select(i, true));
     control?.addEventListener('blur', () => scene?.release());
-    control?.addEventListener('click', () => select(i, true));
+    control?.addEventListener('click', event => {
+        const isTouch = matchMedia('(pointer: coarse)').matches || innerWidth <= 760;
+        if (isTouch) {
+            if (control.tagName === 'A') event.preventDefault();
+            if (mobileSelected === i) {
+                mobileSelected = -1;
+                scene?.release();
+            } else {
+                mobileSelected = i;
+                select(i, true);
+            }
+        } else {
+            select(i, true);
+        }
+    });
     control?.addEventListener('keydown', event => {
         const direction = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
         if (direction) {
@@ -124,7 +143,10 @@ async function start() {
             items.map(e => ({ ...e.dataset })),
             {
                 reduced: reduced.matches,
-                onSelect: i => select(i, true),
+                onSelect: i => {
+                    mobileSelected = i;
+                    select(i, true);
+                },
                 onVisit: i => {
                     const url = items[i]?.dataset.url;
                     if (url) location.assign(url);
