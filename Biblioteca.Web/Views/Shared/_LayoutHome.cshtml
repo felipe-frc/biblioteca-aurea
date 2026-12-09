@@ -3,12 +3,13 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Biblioteca Áurea. Um convite para descobrir histórias, explorar o acervo e encontrar sua próxima leitura." />
-    <meta name="theme-color" content="#f3f1e9" />
-    <title>Biblioteca Áurea — Histórias para habitar</title>
+    <meta name="description" content="Biblioteca Áurea — Descubra histórias, explore novos mundos e navegue por nossa plataforma literária online." />
+    <meta name="theme-color" content="#F5F2EC" />
+    <title>Biblioteca Áurea — Descubra histórias. Explore novos mundos.</title>
     <link rel="icon" type="image/png" href="~/images/logo-biblioteca.png" />
-    <link rel="preload" href="~/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="~/fonts/DMMono-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="~/fonts/CormorantGaramond-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="~/fonts/CormorantGaramond-Italic.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="~/fonts/IBMPlexMono-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="~/css/home-v4.css" asp-append-version="true" />
     <noscript><link rel="stylesheet" href="~/css/home-nojs.css" asp-append-version="true" /></noscript>
 </head>
@@ -25,7 +26,6 @@
             </nav>
             <a class="library-link" href="@Url.Action("Login", "Admin")" data-open-access>Minha biblioteca <span aria-hidden="true">[↗]</span></a>
         </div>
-        <div class="edition-line"><span>[ Um universo entre páginas ]</span><span class="edition-right">Literatura, em todas as suas formas.</span></div>
     </header>
     <main id="conteudo">@RenderBody()</main>
     <dialog class="access-dialog" id="acesso" aria-labelledby="access-title">

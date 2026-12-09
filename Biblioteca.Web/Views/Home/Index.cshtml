@@ -6,49 +6,91 @@
     <div class="visual-stage" aria-hidden="true">
         <div class="scene-window"><canvas class="landscape-canvas"></canvas></div>
         <canvas class="books-canvas"></canvas>
-        <span class="scene-index">Á / 01</span>
     </div>
+
     <section id="inicio" class="story-chapter hero-chapter" aria-labelledby="hero-title">
-        <div class="chapter-sticky">
-            <div class="title-rail"><span aria-hidden="true">Uma página.</span><h1 id="hero-title">Histórias para habitar.</h1><span aria-hidden="true">Infinitos mundos.</span></div>
-            <div class="hero-fallback" aria-hidden="true"><div class="flat-cover"><span>BIBLIOTECA</span><strong>Áurea</strong><span>Um universo<br />entre páginas.</span><i>Á</i></div></div>
-            <div class="scene-caption"><span>[ 01 — Biblioteca Áurea ]</span><a class="open-book" href="#sobre">Abra uma nova perspectiva <span aria-hidden="true">[ + ]</span></a></div>
-            <div class="hero-bottom"><p>Todo livro abre um lugar.<br />Encontre o seu.</p><a asp-controller="Catalogo" asp-action="Index">Explorar o acervo <span aria-hidden="true">↗</span></a><a class="scroll-cue" href="#sobre">Role para descobrir <span aria-hidden="true">↓</span></a></div>
-        </div>
-    </section>
-    <section id="sobre" class="story-chapter about-chapter" aria-labelledby="about-title">
-        <div class="chapter-sticky">
-            <div class="chapter-heading"><span class="eyebrow">[ 02 — Sobre a biblioteca ]</span><h2 id="about-title">Um encontro.<br /><em>Muitas possibilidades.</em></h2></div>
-            <div class="about-copy">
-                <span class="eyebrow">[ Uma página em comum ]</span>
-                <p>A Biblioteca Áurea reúne livros e leitores em um mesmo lugar. Aqui, você pode explorar o catálogo, conhecer as obras e consultar sua disponibilidade.</p>
-                <p>Do primeiro encontro com uma história à descoberta de um novo gênero, cada leitura é uma possibilidade de ampliar o mundo.</p>
-                <a class="text-link" asp-controller="Catalogo" asp-action="Index">Conheça o acervo <span aria-hidden="true">↗</span></a>
+        <div class="chapter-sticky hero-sticky">
+            <div class="hero-editorial">
+                <h1 id="hero-title">Bem-vindo à <em>Biblioteca Áurea.</em></h1>
+                <p class="hero-subtitle">Descubra histórias. Explore novos mundos.</p>
             </div>
-            <div class="scene-caption about-caption"><span>Biblioteca Áurea / Uma página em comum</span><a href="#categorias">Continue explorando ↓</a></div>
+            <div class="hero-fallback" aria-hidden="true">
+                <img src="~/assets/home/hero-about/institutional-book-reference.png" alt="" width="270" height="360" />
+            </div>
+            <div class="hero-footer">
+                <a class="scroll-cue" href="#sobre">Role para abrir <span aria-hidden="true">↓</span></a>
+            </div>
         </div>
     </section>
+
+    <section id="sobre" class="story-chapter about-chapter" aria-labelledby="about-title">
+        <div class="chapter-sticky about-sticky">
+            <div class="about-copy" data-about-copy>
+                <span class="eyebrow">[ 02 — Sobre a Biblioteca Áurea ]</span>
+                <h2 id="about-title">Sobre a Biblioteca Áurea</h2>
+                <p>A Biblioteca Áurea é uma plataforma literária online criada para conectar leitores a grandes histórias. Nosso catálogo reúne obras de diversos gêneros — do romance à fantasia, dos clássicos aos livros contemporâneos — organizadas para tornar a descoberta de novas leituras simples, envolvente e prazerosa.</p>
+                <p>Explore o acervo, navegue por categorias, descubra novos autores e encontre o próximo livro que vai acompanhar você.</p>
+                <a class="text-link" asp-controller="Catalogo" asp-action="Index">Explorar o acervo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="about-footer">
+                <span class="chapter-marker">[ 02 — Sobre a Biblioteca ]</span>
+                <a class="scroll-cue" href="#categorias">Explorar categorias <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+    </section>
+
     <section id="categorias" class="story-chapter shelf-chapter" aria-labelledby="shelf-title">
-        <div class="chapter-sticky">
-            <div class="chapter-heading shelf-heading"><span class="eyebrow">[ 03 — A estante de possibilidades ]</span><h2 id="shelf-title">O que você quer<br /><em>descobrir hoje?</em></h2></div>
-            <div class="shelf-details" aria-live="polite" aria-atomic="true"><span class="eyebrow" data-category-number>01 / @Model.Categorias.Count.ToString("D2")</span><h3 data-category-title>Romance</h3><p data-category-description>Vidas que se encontram. Histórias que ficam.</p><a class="text-link category-visit" hidden>Explorar categoria ↗</a><span class="category-unavailable">Ainda não disponível no acervo.</span></div>
-            <nav class="category-list" aria-label="Categorias literárias">
-                @for (var i = 0; i < Model.Categorias.Count; i++)
-                {
-                    var categoria = Model.Categorias[i];
-                    <div class="category-item" data-category data-name="@categoria.Nome" data-theme="@categoria.Tema" data-description="@categoria.Frase" data-index="@i" data-url="@(categoria.Id.HasValue ? Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value }) : "")">
-                        @if (categoria.Id.HasValue)
-                        {
-                            <a class="category-control" href="@Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value })"><span>@((i + 1).ToString("D2"))</span> @categoria.Nome <span aria-hidden="true">↗</span></a>
-                        }
-                        else
-                        {
-                            <button type="button" class="category-control" aria-label="@categoria.Nome — prévia, ainda não disponível no acervo"><span>@((i + 1).ToString("D2"))</span> @categoria.Nome <span aria-hidden="true">+</span></button>
-                        }
+        <div class="chapter-sticky shelf-sticky">
+            <div class="shelf-header">
+                <span class="eyebrow">[ 03 — Categorias Literárias ]</span>
+                <h2 id="shelf-title">Escolha um universo <em>para explorar.</em></h2>
+            </div>
+
+            <div class="shelf-bottom">
+                <div class="shelf-status" aria-live="polite" aria-atomic="true">
+                    <div class="shelf-meta">
+                        <span class="shelf-counter" data-category-number>01 / @Model.Categorias.Count.ToString("D2")</span>
+                        <h3 class="shelf-active-title" data-category-title>Romance</h3>
+                        <p class="shelf-active-desc" data-category-description>Vidas que se encontram. Histórias que ficam.</p>
                     </div>
-                }
-            </nav>
-            <div class="scene-caption shelf-caption"><span>Uma coleção de caminhos. Escolha o seu.</span><a asp-controller="Catalogo" asp-action="Index">Todo o acervo <span aria-hidden="true">[ ↗ ]</span></a></div>
+                    <div class="shelf-actions">
+                        <a class="text-link category-visit" hidden>Explorar categoria <span aria-hidden="true">[↗]</span></a>
+                        <span class="category-unavailable">Em breve no acervo</span>
+                        <a class="text-link shelf-all-link" asp-controller="Catalogo" asp-action="Index">Todo o acervo <span aria-hidden="true">[↗]</span></a>
+                    </div>
+                </div>
+
+                <nav class="category-list" aria-label="Categorias literárias">
+                    @for (var i = 0; i < Model.Categorias.Count; i++)
+                    {
+                        var categoria = Model.Categorias[i];
+                        <div class="category-item"
+                             data-category
+                             data-name="@categoria.Nome"
+                             data-theme="@categoria.Tema"
+                             data-description="@categoria.Frase"
+                             data-index="@i"
+                             data-url="@(categoria.Id.HasValue ? Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value }) : "")">
+                            @if (categoria.Id.HasValue)
+                            {
+                                <a class="category-control" href="@Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value })">
+                                    <span class="cat-idx">@((i + 1).ToString("D2"))</span>
+                                    <span class="cat-name">@categoria.Nome</span>
+                                    <span class="cat-arrow" aria-hidden="true">↗</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <button type="button" class="category-control" aria-label="@categoria.Nome — prévia, ainda não disponível no acervo">
+                                    <span class="cat-idx">@((i + 1).ToString("D2"))</span>
+                                    <span class="cat-name">@categoria.Nome</span>
+                                    <span class="cat-arrow" aria-hidden="true">+</span>
+                                </button>
+                            }
+                        </div>
+                    }
+                </nav>
+            </div>
         </div>
     </section>
 </div>

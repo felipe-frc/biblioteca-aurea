@@ -1,3 +1,69 @@
 /* Functional editorial reading order when JavaScript is disabled. */
-.visual-stage{position:absolute;height:100svh}.books-canvas{display:none}.story-chapter{height:auto;min-height:100svh}.chapter-sticky{position:relative}.about-chapter{background:#e3e5d9}.about-copy{left:36px;top:40%;width:min(600px,calc(100% - 72px))}.shelf-chapter{background:#d8ddcf}.shelf-details{top:36%}.category-list{bottom:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.category-control{font-size:11px}
-@media(max-width:760px){.category-list{grid-template-columns:1fr 1fr;gap:0 16px;bottom:70px}.category-control{font-size:9px}.shelf-details{top:35%}.about-copy{left:20px;top:45%;width:calc(100% - 40px)}.about-copy p+p{display:block}}
+.visual-stage {
+    position: absolute;
+    height: 100svh;
+}
+
+.books-canvas {
+    display: none;
+}
+
+.story-chapter {
+    height: auto;
+    min-height: 100svh;
+}
+
+.chapter-sticky {
+    position: relative;
+    opacity: 1 !important;
+}
+
+.about-chapter {
+    background: #F5F2EC url('/assets/home/hero-about/about-background.webp') center / cover no-repeat;
+}
+
+.about-sticky {
+    justify-content: center;
+    padding-top: calc(var(--header-h) + 32px);
+    padding-bottom: 32px;
+}
+
+.about-copy {
+    position: static;
+    width: min(680px, 100%);
+    height: auto;
+    margin: 0 auto;
+    padding: 32px 36px;
+    clip: auto;
+    white-space: normal;
+    overflow: visible;
+    background: rgba(245, 242, 236, 0.94);
+    border: 1px solid #DCCBB3;
+    border-radius: 4px;
+}
+
+.about-copy h2 {
+    margin: 8px 0 16px;
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.about-copy p {
+    font-size: 19px;
+    line-height: 1.48;
+    margin: 0 0 12px;
+}
+
+.shelf-chapter {
+    background: #F5F2EC;
+}
+
+.category-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+    .category-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
