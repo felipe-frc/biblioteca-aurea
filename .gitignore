@@ -50,6 +50,9 @@ packages/
 # =========================
 TestResults/
 coverage/
+node_modules/
+test-results/
+playwright-report/
 
 # =========================
 # Publish

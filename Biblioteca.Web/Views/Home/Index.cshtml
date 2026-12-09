@@ -1,109 +1,54 @@
-﻿@{
-    ViewData["Title"] = "Home";
+@model Biblioteca.Web.ViewModels.HomeIndexViewModel
+@{
     Layout = "~/Views/Shared/_LayoutHome.cshtml";
 }
-
-<section class="hero-section">
-    <div class="container">
-        <div class="hero-content">
-            <span class="section-line"></span>
-            <h1 class="hero-title">Bem-vindo à Biblioteca Áurea</h1>
-            <p class="hero-text">
-                Descubra um espaço elegante para gerenciar sua coleção de livros, usuários e empréstimos com
-                sofisticação e eficiência.
-                Uma solução completa para bibliotecas modernas.
-            </p>
-
-            <div class="hero-actions">
-                <a asp-controller="Catalogo" asp-action="Index" class="btn-hero-primary">Explorar Livros</a>
-                <a href="#colecao" class="btn-hero-secondary">Saiba Mais</a>
-            </div>
-        </div>
+<div class="book-experience" data-book-experience>
+    <div class="visual-stage" aria-hidden="true">
+        <div class="scene-window"><canvas class="landscape-canvas"></canvas></div>
+        <canvas class="books-canvas"></canvas>
+        <span class="scene-index">Á / 01</span>
     </div>
-</section>
-
-<section id="funcionalidades" class="features-section">
-    <div class="container">
-        <div class="section-heading-center">
-            <h2 class="section-title-center">Recursos do Sistema</h2>
-            <span class="section-line-center"></span>
+    <section id="inicio" class="story-chapter hero-chapter" aria-labelledby="hero-title">
+        <div class="chapter-sticky">
+            <div class="title-rail"><span aria-hidden="true">Uma página.</span><h1 id="hero-title">Histórias para habitar.</h1><span aria-hidden="true">Infinitos mundos.</span></div>
+            <div class="hero-fallback" aria-hidden="true"><div class="flat-cover"><span>BIBLIOTECA</span><strong>Áurea</strong><span>Um universo<br />entre páginas.</span><i>Á</i></div></div>
+            <div class="scene-caption"><span>[ 01 — Biblioteca Áurea ]</span><a class="open-book" href="#sobre">Abra uma nova perspectiva <span aria-hidden="true">[ + ]</span></a></div>
+            <div class="hero-bottom"><p>Todo livro abre um lugar.<br />Encontre o seu.</p><a asp-controller="Catalogo" asp-action="Index">Explorar o acervo <span aria-hidden="true">↗</span></a><a class="scroll-cue" href="#sobre">Role para descobrir <span aria-hidden="true">↓</span></a></div>
         </div>
-
-        <div class="row g-4">
-            <div class="col-lg-4 col-md-6">
-                <article class="feature-card">
-                    <div class="feature-icon feature-icon-blue-gold">📚</div>
-                    <h3 class="feature-card-title">Gestão de Livros</h3>
-                    <p class="feature-card-text">
-                        Cadastre, edite e acompanhe a disponibilidade de cada obra com organização e praticidade.
-                    </p>
-                </article>
+    </section>
+    <section id="sobre" class="story-chapter about-chapter" aria-labelledby="about-title">
+        <div class="chapter-sticky">
+            <div class="chapter-heading"><span class="eyebrow">[ 02 — Sobre a biblioteca ]</span><h2 id="about-title">Um encontro.<br /><em>Muitas possibilidades.</em></h2></div>
+            <div class="about-copy">
+                <span class="eyebrow">[ Uma página em comum ]</span>
+                <p>A Biblioteca Áurea reúne livros e leitores em um mesmo lugar. Aqui, você pode explorar o catálogo, conhecer as obras e consultar sua disponibilidade.</p>
+                <p>Do primeiro encontro com uma história à descoberta de um novo gênero, cada leitura é uma possibilidade de ampliar o mundo.</p>
+                <a class="text-link" asp-controller="Catalogo" asp-action="Index">Conheça o acervo <span aria-hidden="true">↗</span></a>
             </div>
-
-            <div class="col-lg-4 col-md-6">
-                <article class="feature-card">
-                    <div class="feature-icon feature-icon-blue-gold">👥</div>
-                    <h3 class="feature-card-title">Controle de Usuários</h3>
-                    <p class="feature-card-text">
-                        Gerencie usuários com segurança, mantendo dados essenciais para o funcionamento da biblioteca.
-                    </p>
-                </article>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <article class="feature-card">
-                    <div class="feature-icon feature-icon-gold-red">🔄</div>
-                    <h3 class="feature-card-title">Empréstimos e Devoluções</h3>
-                    <p class="feature-card-text">
-                        Registre movimentações com clareza e acompanhe o histórico completo de empréstimos.
-                    </p>
-                </article>
-            </div>
+            <div class="scene-caption about-caption"><span>Biblioteca Áurea / Uma página em comum</span><a href="#categorias">Continue explorando ↓</a></div>
         </div>
-    </div>
-</section>
-
-<section id="colecao" class="collection-section">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-                <div class="collection-image-wrap">
-                    <img src="~/images/colecao-livros.png" asp-append-version="true"
-                         alt="Coleção de livros da Biblioteca Áurea" class="collection-image" />
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <h2 class="collection-title">Nossa Coleção Especial</h2>
-                <p class="collection-text">
-                    A Biblioteca Áurea oferece uma coleção cuidadosamente selecionada de livros em diversas categorias.
-                    Cada obra é catalogada com precisão para facilitar a busca e o gerenciamento.
-                </p>
-
-                <ul class="collection-list">
-                    <li>Catálogo completo e organizado</li>
-                    <li>Informações detalhadas de cada livro</li>
-                    <li>Controle de disponibilidade em tempo real</li>
-                    <li>Histórico de empréstimos e devoluções</li>
-                    <li>Busca por título, autor ou editora</li>
-                </ul>
-
-                <a asp-controller="Catalogo" asp-action="Index" class="btn-hero-primary mt-4">
-                    Explorar Coleção Completa
-                </a>
-            </div>
+    </section>
+    <section id="categorias" class="story-chapter shelf-chapter" aria-labelledby="shelf-title">
+        <div class="chapter-sticky">
+            <div class="chapter-heading shelf-heading"><span class="eyebrow">[ 03 — A estante de possibilidades ]</span><h2 id="shelf-title">O que você quer<br /><em>descobrir hoje?</em></h2></div>
+            <div class="shelf-details" aria-live="polite" aria-atomic="true"><span class="eyebrow" data-category-number>01 / @Model.Categorias.Count.ToString("D2")</span><h3 data-category-title>Romance</h3><p data-category-description>Vidas que se encontram. Histórias que ficam.</p><a class="text-link category-visit" hidden>Explorar categoria ↗</a><span class="category-unavailable">Ainda não disponível no acervo.</span></div>
+            <nav class="category-list" aria-label="Categorias literárias">
+                @for (var i = 0; i < Model.Categorias.Count; i++)
+                {
+                    var categoria = Model.Categorias[i];
+                    <div class="category-item" data-category data-name="@categoria.Nome" data-theme="@categoria.Tema" data-description="@categoria.Frase" data-index="@i" data-url="@(categoria.Id.HasValue ? Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value }) : "")">
+                        @if (categoria.Id.HasValue)
+                        {
+                            <a class="category-control" href="@Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value })"><span>@((i + 1).ToString("D2"))</span> @categoria.Nome <span aria-hidden="true">↗</span></a>
+                        }
+                        else
+                        {
+                            <button type="button" class="category-control" aria-label="@categoria.Nome — prévia, ainda não disponível no acervo"><span>@((i + 1).ToString("D2"))</span> @categoria.Nome <span aria-hidden="true">+</span></button>
+                        }
+                    </div>
+                }
+            </nav>
+            <div class="scene-caption shelf-caption"><span>Uma coleção de caminhos. Escolha o seu.</span><a asp-controller="Catalogo" asp-action="Index">Todo o acervo <span aria-hidden="true">[ ↗ ]</span></a></div>
         </div>
-    </div>
-</section>
-
-<section class="cta-section">
-    <div class="container">
-        <div class="cta-content">
-            <h2 class="cta-title">Pronto para começar?</h2>
-            <p class="cta-text">
-                Acesse agora o sistema da Biblioteca Áurea e organize sua coleção com elegância e eficiência.
-            </p>
-            <a asp-controller="Catalogo" asp-action="Index" class="btn-cta">Acessar Sistema</a>
-        </div>
-    </div>
-</section>
+    </section>
+</div>

@@ -6,6 +6,8 @@
 **/.idea
 **/bin
 **/obj
+**/node_modules
+**/DataProtection-Keys
 **/TestResults
 **/coverage
 **/publish
