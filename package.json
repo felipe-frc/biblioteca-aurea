@@ -1,0 +1,31 @@
+{
+  "name": "biblioteca-aurea-home",
+  "version": "4.0.0-alpha.2",
+  "private": true,
+  "description": "Assets locais e validação da Home editorial 3D em ASP.NET MVC.",
+  "scripts": {
+    "build": "node scripts/build-home.mjs",
+    "test": "playwright test",
+    "reference": "node scripts/inspect-reference.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/felipe-frc/biblioteca-aurea.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/felipe-frc/biblioteca-aurea/issues"
+  },
+  "homepage": "https://github.com/felipe-frc/biblioteca-aurea#readme",
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "esbuild": "0.28.2",
+    "pngjs": "7.0.0"
+  }
+}

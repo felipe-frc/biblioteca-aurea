@@ -1,197 +1,65 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <meta name="description" content="Biblioteca Áurea - Gerenciamento elegante de livros, usuários e empréstimos" />
-    <meta name="theme-color" content="#183d60" />
-
-    <title>Biblioteca Áurea - Gerenciamento de Biblioteca</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Biblioteca Áurea. Um convite para descobrir histórias, explorar o acervo e encontrar sua próxima leitura." />
+    <meta name="theme-color" content="#f3f1e9" />
+    <title>Biblioteca Áurea — Histórias para habitar</title>
     <link rel="icon" type="image/png" href="~/images/logo-biblioteca.png" />
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="~/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="~/fonts/DMMono-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="~/css/home-v4.css" asp-append-version="true" />
+    <noscript><link rel="stylesheet" href="~/css/home-nojs.css" asp-append-version="true" /></noscript>
 </head>
-<body>
-    @{
-        var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
-        var usuarioLogado = User.Identity?.IsAuthenticated == true;
-    }
-
-    <header>
-        <nav class="navbar navbar-expand-lg site-navbar fixed-top">
-            <div class="container site-navbar-container">
-                <a class="navbar-brand site-brand"
-                   href="@Url.Action("Index", "Home")"
-                   aria-label="Biblioteca Áurea - Página Inicial">
-                    <img src="~/images/logo-biblioteca-completa.png"
-                         alt="Logo Biblioteca Áurea"
-                         class="site-logo" />
-                </a>
-
-                <button class="navbar-toggler site-navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainMenu"
-                        aria-controls="mainMenu"
-                        aria-expanded="false"
-                        aria-label="Abrir menu de navegação">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="mainMenu">
-                    <ul class="navbar-nav ms-auto site-nav-list">
-                        @if (usuarioLogado)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link site-nav-link @(controllerAtual == "Dashboard" ? "active" : "")"
-                                   href="@Url.Action("Index", "Dashboard")"
-                                   aria-current="@(controllerAtual == "Dashboard" ? "page" : "false")">
-                                    Dashboard
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link site-nav-link @(controllerAtual == "Livros" ? "active" : "")"
-                                   href="@Url.Action("Index", "Livros")"
-                                   aria-current="@(controllerAtual == "Livros" ? "page" : "false")">
-                                    Livros
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link site-nav-link @(controllerAtual == "Usuarios" ? "active" : "")"
-                                   href="@Url.Action("Index", "Usuarios")"
-                                   aria-current="@(controllerAtual == "Usuarios" ? "page" : "false")">
-                                    Usuários
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link site-nav-link @(controllerAtual == "Emprestimos" ? "active" : "")"
-                                   href="@Url.Action("Index", "Emprestimos")"
-                                   aria-current="@(controllerAtual == "Emprestimos" ? "page" : "false")">
-                                    Empréstimos
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link site-nav-link @(controllerAtual == "Catalogo" ? "active" : "")"
-                                   href="@Url.Action("Index", "Catalogo")"
-                                   aria-current="@(controllerAtual == "Catalogo" ? "page" : "false")">
-                                    Catálogo
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <form asp-controller="Admin"
-                                      asp-action="Logout"
-                                      method="post"
-                                      class="d-inline">
-                                    @Html.AntiForgeryToken()
-                                    <button type="submit" class="nav-link site-nav-link border-0 bg-transparent">
-                                        Sair
-                                    </button>
-                                </form>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link site-nav-link @(controllerAtual == "Home" ? "active" : "")"
-                                   href="@Url.Action("Index", "Home")"
-                                   aria-current="@(controllerAtual == "Home" ? "page" : "false")">
-                                    Home
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link site-nav-link @(controllerAtual == "Catalogo" ? "active" : "")"
-                                   href="@Url.Action("Index", "Catalogo")"
-                                   aria-current="@(controllerAtual == "Catalogo" ? "page" : "false")">
-                                    Catálogo
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link site-nav-link @(controllerAtual == "Admin" ? "active" : "")"
-                                   href="@Url.Action("Login", "Admin")"
-                                   aria-current="@(controllerAtual == "Admin" ? "page" : "false")">
-                                    Login Administrativo
-                                </a>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <main class="site-main">
-        @RenderBody()
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="site-footer-top">
-                <div class="row justify-content-center text-center g-4">
-                    <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center text-center">
-                        <h4 class="site-footer-title">Navegação</h4>
-                        <ul class="site-footer-links">
-                            @if (usuarioLogado)
-                            {
-                                <li><a href="@Url.Action("Index", "Dashboard")">Dashboard</a></li>
-                                <li><a href="@Url.Action("Index", "Livros")">Livros</a></li>
-                                <li><a href="@Url.Action("Index", "Usuarios")">Usuários</a></li>
-                                <li><a href="@Url.Action("Index", "Emprestimos")">Empréstimos</a></li>
-                                <li><a href="@Url.Action("Index", "Catalogo")">Catálogo</a></li>
-                            }
-                            else
-                            {
-                                <li><a href="@Url.Action("Index", "Home")">Home</a></li>
-                                <li><a href="@Url.Action("Index", "Catalogo")">Catálogo</a></li>
-                                <li><a href="@Url.Action("Login", "Admin")">Login Administrativo</a></li>
-                            }
-                        </ul>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center text-center">
-                        <h4 class="site-footer-title">Sistema</h4>
-                        <ul class="site-footer-links">
-                            <li><a href="@Url.Action("Index", "Catalogo")">Catálogo Público</a></li>
-
-                            @if (usuarioLogado)
-                            {
-                                <li><a href="@Url.Action("Index", "Dashboard")">Área Administrativa</a></li>
-                            }
-                            else
-                            {
-                                <li><a href="@Url.Action("Login", "Admin")">Acesso Administrativo</a></li>
-                            }
-                        </ul>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center text-center">
-                        <h4 class="site-footer-title">Redes Sociais</h4>
-                        <ul class="site-footer-links">
-                            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                            <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-                            <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="site-footer-bottom text-center">
-                <p>&copy; 2026 Biblioteca Áurea. Todos os direitos reservados.</p>
-            </div>
+<body class="aurea-home">
+    <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
+    <header class="press-header">
+        <div class="masthead">
+            <a class="wordmark" href="@Url.Action("Index", "Home")" aria-label="Biblioteca Áurea, início">Biblioteca Áurea</a>
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="#inicio" aria-current="page">Início</a>
+                <a asp-controller="Catalogo" asp-action="Index">Acervo <span aria-hidden="true">↗</span></a>
+                <a href="#categorias">Categorias</a>
+                <a href="#sobre">Sobre a biblioteca</a>
+            </nav>
+            <a class="library-link" href="@Url.Action("Login", "Admin")" data-open-access>Minha biblioteca <span aria-hidden="true">[↗]</span></a>
         </div>
-    </footer>
-
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <div class="edition-line"><span>[ Um universo entre páginas ]</span><span class="edition-right">Literatura, em todas as suas formas.</span></div>
+    </header>
+    <main id="conteudo">@RenderBody()</main>
+    <dialog class="access-dialog" id="acesso" aria-labelledby="access-title">
+        <button class="dialog-close" type="button" aria-label="Fechar acesso">[ × ]</button>
+        <span class="eyebrow">[ Seu espaço de leitura ]</span>
+        <h2 id="access-title">Entre na sua biblioteca.</h2>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <p>Seu acesso está conectado. Explore os livros disponíveis no acervo.</p>
+            <a class="text-link" asp-controller="Catalogo" asp-action="Index">Explorar o acervo ↗</a>
+            @if (User.IsInRole("Administrador"))
+            {
+                <a class="text-link" asp-controller="Dashboard" asp-action="Index">Painel administrativo ↗</a>
+            }
+            <form asp-controller="Admin" asp-action="Logout" method="post">
+                @Html.AntiForgeryToken()
+                <button class="text-link" type="submit">Sair da conta ↗</button>
+            </form>
+        }
+        else
+        {
+            <form id="access-form">
+                <label for="access-id">E-mail do leitor ou usuário administrativo</label>
+                <input id="access-id" name="identificador" autocomplete="username" required maxlength="254" />
+                <label for="access-password">Senha</label>
+                <input id="access-password" name="senha" type="password" autocomplete="current-password" required maxlength="256" />
+                <button class="text-link" type="submit">Entrar <span aria-hidden="true">↗</span></button>
+                <p id="access-status" role="status"></p>
+            </form>
+            <p class="access-note">Use o acesso fornecido pela biblioteca.</p>
+            <a class="text-link small-link" asp-controller="Admin" asp-action="Login">Acesso administrativo ↗</a>
+        }
+    </dialog>
+    <script type="module" src="~/js/home/home.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
