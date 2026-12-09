@@ -1,4 +1,5 @@
-// Approved asset manifest, crisp programmatic editorial pages, spines, wood shelf, and atmospheric backdrops.
+// Approved asset manifest, Casebound-grade buckram/paper grains, wide high-DPI spines,
+// programmatic institutional pages, wood shelf grain, and atmospheric backdrops.
 
 export const HERO_ASSETS = {
     front: '/assets/home/hero-about/institutional-book-front.webp',
@@ -76,9 +77,58 @@ export function canvas(width, height) {
     return c;
 }
 
+// Procedural 256x256 buckram woven bookcloth height tile (Casebound-style micro-relief)
+export function buckramGrainTile() {
+    const size = 256;
+    const c = canvas(size, size);
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+    for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+            const warp = Math.sin((x / 4) * Math.PI * 2);
+            const weft = Math.sin((y / 4) * Math.PI * 2);
+            const weave = ((x >> 2) + (y >> 2)) & 1 ? warp * 0.65 + weft * 0.35 : weft * 0.65 + warp * 0.35;
+            const n = (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+            const v = Math.max(0, Math.min(255, Math.round(128 + weave * 54 + (n - 0.5) * 24)));
+            const idx = (y * size + x) * 4;
+            data[idx] = v;
+            data[idx + 1] = v;
+            data[idx + 2] = v;
+            data[idx + 3] = 255;
+        }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+}
+
+// Fine 256x256 cotton paper grain tile
+export function paperGrainTile() {
+    const size = 256;
+    const c = canvas(size, size);
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+    for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+            const n1 = Math.abs((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1);
+            const n2 = Math.abs((Math.sin((x + 31) * 4.12 + (y + 17) * 9.73) * 19432.11) % 1);
+            const v = Math.max(0, Math.min(255, Math.round(128 + (n1 - 0.5) * 28 + (n2 - 0.5) * 18)));
+            const idx = (y * size + x) * 4;
+            data[idx] = v;
+            data[idx + 1] = v;
+            data[idx + 2] = v;
+            data[idx + 3] = 255;
+        }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+}
+
+// Wide, ultra-crisp 512x2048 editorial spine (zero horizontal compression or blur)
 export function spineArt(name, theme) {
     const meta = CATEGORY_THEMES[theme] || CATEGORY_THEMES.classicos;
-    const w = 384;
+    const w = 512;
     const h = 2048;
     const c = canvas(w, h);
     const ctx = c.getContext('2d');
@@ -86,45 +136,41 @@ export function spineArt(name, theme) {
     ctx.fillStyle = meta.board;
     ctx.fillRect(0, 0, w, h);
 
+    // Subtle cylindrical cloth highlight
     const shade = ctx.createLinearGradient(0, 0, w, 0);
     if (meta.lightSpine) {
-        shade.addColorStop(0, 'rgba(23, 35, 53, 0.22)');
-        shade.addColorStop(0.16, 'rgba(255, 255, 255, 0.18)');
-        shade.addColorStop(0.55, 'rgba(255, 255, 255, 0.04)');
-        shade.addColorStop(0.86, 'rgba(23, 35, 53, 0.09)');
-        shade.addColorStop(1, 'rgba(23, 35, 53, 0.24)');
+        shade.addColorStop(0, 'rgba(23, 35, 53, 0.16)');
+        shade.addColorStop(0.18, 'rgba(255, 255, 255, 0.14)');
+        shade.addColorStop(0.52, 'rgba(255, 255, 255, 0.04)');
+        shade.addColorStop(0.84, 'rgba(23, 35, 53, 0.08)');
+        shade.addColorStop(1, 'rgba(23, 35, 53, 0.18)');
     } else {
-        shade.addColorStop(0, 'rgba(0, 0, 0, 0.34)');
-        shade.addColorStop(0.18, 'rgba(255, 255, 255, 0.09)');
-        shade.addColorStop(0.55, 'rgba(255, 255, 255, 0.02)');
-        shade.addColorStop(0.86, 'rgba(0, 0, 0, 0.14)');
-        shade.addColorStop(1, 'rgba(0, 0, 0, 0.36)');
+        shade.addColorStop(0, 'rgba(0, 0, 0, 0.28)');
+        shade.addColorStop(0.18, 'rgba(255, 255, 255, 0.08)');
+        shade.addColorStop(0.52, 'rgba(255, 255, 255, 0.02)');
+        shade.addColorStop(0.84, 'rgba(0, 0, 0, 0.12)');
+        shade.addColorStop(1, 'rgba(0, 0, 0, 0.30)');
     }
     ctx.fillStyle = shade;
     ctx.fillRect(0, 0, w, h);
 
-    // Top-right editorial ribbon tab
+    // Editorial top-right accent ribbon
     ctx.fillStyle = meta.ribbon;
-    ctx.fillRect(w - 78, 0, 78, 184);
+    ctx.fillRect(w - 96, 0, 96, 184);
 
-    // Bookbinding joint grooves
-    ctx.fillStyle = meta.lightSpine ? 'rgba(23, 35, 53, 0.16)' : 'rgba(0, 0, 0, 0.26)';
-    ctx.fillRect(20, 0, 4, h);
-    ctx.fillRect(w - 24, 0, 4, h);
-
-    // Top publisher imprint
+    // Publisher imprint at top
     ctx.fillStyle = meta.ink;
     ctx.textAlign = 'center';
-    ctx.font = '600 42px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Biblioteca', w / 2, 286);
-    ctx.fillText('Áurea', w / 2, 334);
-    ctx.fillStyle = meta.lightSpine ? 'rgba(23, 35, 53, 0.42)' : 'rgba(220, 203, 179, 0.62)';
-    ctx.fillRect(w / 2 - 38, 368, 76, 3);
+    ctx.font = '600 48px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('Biblioteca', w / 2, 290);
+    ctx.fillText('Áurea', w / 2, 344);
+    ctx.fillStyle = meta.lightSpine ? 'rgba(23, 35, 53, 0.42)' : 'rgba(220, 203, 179, 0.65)';
+    ctx.fillRect(w / 2 - 46, 382, 92, 3);
 
-    // Vertical serif title — dynamically sized so long titles never truncate or stretch
-    const fontSize = name.length > 20 ? 84 : name.length > 15 ? 94 : 112;
+    // Vertical serif genre title — spacious, crisp, never compressed
+    const fontSize = name.length > 20 ? 94 : name.length > 15 ? 106 : 128;
     ctx.save();
-    ctx.translate(w / 2 + fontSize * 0.31, 476);
+    ctx.translate(w / 2 + fontSize * 0.30, 488);
     ctx.rotate(Math.PI / 2);
     ctx.textAlign = 'left';
     ctx.fillStyle = meta.ink;
@@ -134,41 +180,94 @@ export function spineArt(name, theme) {
 
     // Sunburst colophon at base
     const cx = w / 2;
-    const cy = h - 182;
+    const cy = h - 180;
     ctx.strokeStyle = meta.ink;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 4.5;
     for (let i = 0; i < 16; i++) {
         const angle = (i / 16) * Math.PI * 2;
-        const inner = i % 2 === 0 ? 22 : 28;
-        const outer = i % 2 === 0 ? 58 : 44;
+        const inner = i % 2 === 0 ? 24 : 30;
+        const outer = i % 2 === 0 ? 64 : 48;
         ctx.beginPath();
         ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
         ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
         ctx.stroke();
     }
     ctx.beginPath();
-    ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 15, 0, Math.PI * 2);
     ctx.fillStyle = meta.ink;
     ctx.fill();
 
     return c;
 }
 
+// Extracts a selective metallic gold foil mask from an atlas canvas (warm gold hues get subtle metallic response)
+export function buildGoldFoilMask(atlasCanvas) {
+    const w = 512;
+    const h = 320;
+    const c = canvas(w, h);
+    const ctx = c.getContext('2d');
+    ctx.drawImage(atlasCanvas, 0, 0, w, h);
+    const img = ctx.getImageData(0, 0, w, h);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        // Detect warm metallic gold accents (R > G > B with strong warm chroma, excluding light cream paper)
+        const isGold = r > 155 && g > 110 && g < 215 && b < 135 && (r - b) > 55 && (r - g) > 12 && (g - b) > 20;
+        const v = isGold ? 215 : 0;
+        d[i] = v;
+        d[i + 1] = v;
+        d[i + 2] = v;
+        d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+}
+
+// Composites [back | spine | front] onto a unified high-res Casebound strip atlas (2560x1600)
+export function paintCaseAtlas(atlas, { backImg, spineSource, frontImg, boardColor }) {
+    const W = 2560;
+    const H = 1600;
+    const c = canvas(W, H);
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    ctx.fillStyle = boardColor || '#702C3D';
+    ctx.fillRect(0, 0, W, H);
+
+    const bx0 = Math.round(atlas.back[0] * W);
+    const bx1 = Math.round(atlas.back[1] * W);
+    const sx0 = Math.round(atlas.spine[0] * W);
+    const sx1 = Math.round(atlas.spine[1] * W);
+    const fx0 = Math.round(atlas.front[0] * W);
+    const fx1 = Math.round(atlas.front[1] * W);
+
+    if (backImg && (backImg.naturalWidth || backImg.width)) {
+        ctx.drawImage(backImg, bx0, 0, bx1 - bx0, H);
+    }
+    if (spineSource && (spineSource.naturalWidth || spineSource.width)) {
+        ctx.drawImage(spineSource, sx0, 0, sx1 - sx0, H);
+    }
+    if (frontImg && (frontImg.naturalWidth || frontImg.width)) {
+        ctx.drawImage(frontImg, fx0, 0, fx1 - fx0, H);
+    }
+
+    return c;
+}
+
 function paintBrightCottonPaper(ctx, w, h) {
     const base = ctx.createLinearGradient(0, 0, w, h);
-    base.addColorStop(0, '#FCFBF8');
+    base.addColorStop(0, '#FDFCF9');
     base.addColorStop(0.5, '#FAF8F3');
-    base.addColorStop(1, '#F5F1E9');
+    base.addColorStop(1, '#F6F2EA');
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, w, h);
 
-    // Clean editorial inner border
-    ctx.strokeStyle = 'rgba(220, 203, 179, 0.72)';
+    ctx.strokeStyle = 'rgba(216, 198, 172, 0.78)';
     ctx.lineWidth = 2;
     ctx.strokeRect(92, 92, w - 184, h - 184);
 }
 
-// Left institutional page: [ 02 — SOBRE A BIBLIOTECA ], "Sobre a Biblioteca Áurea" (Áurea Italic Burgundy), discreet solar emblem
 export function aboutLeftPageArt() {
     const w = 1536;
     const h = 2048;
@@ -178,38 +277,35 @@ export function aboutLeftPageArt() {
 
     const cx = w * 0.5;
 
-    // Label
-    ctx.fillStyle = '#53687B';
-    ctx.font = '400 24px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#4A5F72';
+    ctx.font = '500 24px "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('[ 02 — SOBRE A BIBLIOTECA ]', cx, 280);
 
-    // Title: Sobre a / Biblioteca Áurea (Áurea in Cormorant Garamond Italic & Burgundy)
-    ctx.fillStyle = '#172335';
-    ctx.font = '500 94px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#111B2B';
+    ctx.font = '600 96px "Cormorant Garamond", Georgia, serif';
     ctx.fillText('Sobre a', cx, 434);
 
     const part1 = 'Biblioteca ';
     const part2 = 'Áurea';
-    ctx.font = '500 98px "Cormorant Garamond", Georgia, serif';
+    ctx.font = '600 100px "Cormorant Garamond", Georgia, serif';
     const w1 = ctx.measureText(part1).width;
-    ctx.font = 'italic 600 104px "Cormorant Garamond", Georgia, serif';
+    ctx.font = 'italic 600 106px "Cormorant Garamond", Georgia, serif';
     const w2 = ctx.measureText(part2).width;
     const startX = cx - (w1 + w2) / 2;
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#172335';
-    ctx.font = '500 98px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#111B2B';
+    ctx.font = '600 100px "Cormorant Garamond", Georgia, serif';
     ctx.fillText(part1, startX, 542);
 
     ctx.fillStyle = '#702C3D';
-    ctx.font = 'italic 600 104px "Cormorant Garamond", Georgia, serif';
+    ctx.font = 'italic 600 106px "Cormorant Garamond", Georgia, serif';
     ctx.fillText(part2, startX + w1, 542);
 
-    // Subtle editorial orbital geometry & discreet solar emblem
     const cy = 1140;
     const aura = ctx.createRadialGradient(cx, cy, 8, cx, cy, 340);
-    aura.addColorStop(0, 'rgba(210, 175, 111, 0.24)');
+    aura.addColorStop(0, 'rgba(210, 175, 111, 0.22)');
     aura.addColorStop(0.6, 'rgba(220, 203, 179, 0.08)');
     aura.addColorStop(1, 'rgba(250, 248, 243, 0)');
     ctx.fillStyle = aura;
@@ -217,21 +313,20 @@ export function aboutLeftPageArt() {
     ctx.arc(cx, cy, 340, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = 'rgba(210, 175, 111, 0.45)';
-    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = 'rgba(196, 158, 92, 0.52)';
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.ellipse(cx, cy, 340, 140, -0.34, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(83, 104, 123, 0.24)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(83, 104, 123, 0.28)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.arc(cx, cy, 240, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Discreet solar emblem
     ctx.strokeStyle = '#702C3D';
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 2.6;
     for (let i = 0; i < 16; i++) {
         const a = (i / 16) * Math.PI * 2;
         const r1 = i % 2 === 0 ? 44 : 52;
@@ -245,12 +340,11 @@ export function aboutLeftPageArt() {
     ctx.arc(cx, cy, 30, 0, Math.PI * 2);
     ctx.fillStyle = '#FAF8F3';
     ctx.fill();
-    ctx.strokeStyle = '#172335';
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#111B2B';
+    ctx.lineWidth = 2.4;
     ctx.stroke();
 
-    // Folio
-    ctx.fillStyle = '#53687B';
+    ctx.fillStyle = '#4A5F72';
     ctx.font = '400 22px "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('01', cx, h - 148);
@@ -275,7 +369,6 @@ function wrapCanvasLines(ctx, text, maxWidth) {
     return lines;
 }
 
-// Right institutional page: two concise paragraphs + factual platform metadata rendered with real fonts
 export function aboutRightPageArt() {
     const w = 1536;
     const h = 2048;
@@ -283,18 +376,17 @@ export function aboutRightPageArt() {
     const ctx = c.getContext('2d');
     paintBrightCottonPaper(ctx, w, h);
 
-    const marginX = 208;
+    const marginX = 204;
     const maxW = w - marginX * 2;
     const cx = w * 0.5;
 
-    ctx.fillStyle = '#53687B';
-    ctx.font = '400 22px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#4A5F72';
+    ctx.font = '500 22px "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('BIBLIOTECA ÁUREA', cx, 280);
 
-    // Subtle top Sand rule
     ctx.strokeStyle = '#DCCBB3';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(cx - 120, 332);
     ctx.lineTo(cx + 120, 332);
@@ -305,12 +397,12 @@ export function aboutRightPageArt() {
         'Explore diferentes universos literários, descubra títulos e encontre sua próxima leitura.'
     ];
 
-    ctx.fillStyle = '#172335';
-    ctx.font = '500 58px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#111B2B';
+    ctx.font = '600 60px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = 'left';
 
-    let y = 520;
-    const lineHeight = 92;
+    let y = 524;
+    const lineHeight = 94;
     for (const para of paragraphs) {
         const lines = wrapCanvasLines(ctx, para, maxW);
         for (const line of lines) {
@@ -320,25 +412,23 @@ export function aboutRightPageArt() {
         y += 82;
     }
 
-    // Discreet factual metadata block (no invented stats)
-    const metaY = y + 90;
-    ctx.strokeStyle = 'rgba(220, 203, 179, 0.9)';
-    ctx.lineWidth = 2;
+    const metaY = y + 86;
+    ctx.strokeStyle = 'rgba(216, 198, 172, 0.95)';
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(marginX, metaY);
     ctx.lineTo(w - marginX, metaY);
     ctx.stroke();
 
     ctx.fillStyle = '#702C3D';
-    ctx.font = '500 24px "IBM Plex Mono", monospace';
+    ctx.font = '500 25px "IBM Plex Mono", monospace';
     ctx.fillText('08 GÊNEROS EM DESTAQUE', marginX, metaY + 76);
 
-    ctx.fillStyle = '#53687B';
-    ctx.font = '400 24px "IBM Plex Mono", monospace';
-    ctx.fillText('PLATAFORMA EXCLUSIVAMENTE ONLINE', marginX, metaY + 132);
+    ctx.fillStyle = '#4A5F72';
+    ctx.font = '500 25px "IBM Plex Mono", monospace';
+    ctx.fillText('PLATAFORMA EXCLUSIVAMENTE ONLINE', marginX, metaY + 134);
 
-    // Folio
-    ctx.fillStyle = '#53687B';
+    ctx.fillStyle = '#4A5F72';
     ctx.font = '400 22px "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('02', cx, h - 148);
@@ -346,7 +436,6 @@ export function aboutRightPageArt() {
     return c;
 }
 
-// Recto (front) of the single turning leaf before it turns to reveal the institutional spread
 export function turningLeafRectoArt() {
     const w = 1024;
     const h = 1365;
@@ -354,8 +443,8 @@ export function turningLeafRectoArt() {
     const ctx = c.getContext('2d');
     paintBrightCottonPaper(ctx, w, h);
 
-    ctx.fillStyle = '#172335';
-    ctx.font = 'italic 500 54px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#111B2B';
+    ctx.font = 'italic 500 56px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText('Biblioteca Áurea', w / 2, h * 0.48);
 
@@ -369,36 +458,21 @@ export function turningLeafRectoArt() {
     return c;
 }
 
-export function linenBump() {
-    const c = canvas(256, 256);
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#808080';
-    ctx.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 256; i += 2) {
-        ctx.fillStyle = i % 4 === 0 ? '#878787' : '#797979';
-        ctx.fillRect(i, 0, 1, 256);
-        ctx.fillRect(0, i, 256, 1);
-    }
-    return c;
-}
-
-// Dark matte walnut wood-grain texture harmonized with Midnight (#172335)
 export function woodShelfTexture() {
     const w = 1024;
     const h = 256;
     const c = canvas(w, h);
     const ctx = c.getContext('2d');
     const base = ctx.createLinearGradient(0, 0, 0, h);
-    base.addColorStop(0, '#232830');
-    base.addColorStop(0.45, '#1b1f26');
-    base.addColorStop(1, '#12161c');
+    base.addColorStop(0, '#171b22');
+    base.addColorStop(0.45, '#11141a');
+    base.addColorStop(1, '#0a0d12');
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, w, h);
 
-    // Organic fine wood grain fibers
     for (let i = 0; i < 140; i++) {
         const y = (i / 140) * h;
-        const alpha = (i % 5 === 0) ? 0.08 : 0.035;
+        const alpha = i % 5 === 0 ? 0.08 : 0.035;
         ctx.strokeStyle = i % 3 === 0 ? `rgba(220, 203, 179, ${alpha})` : `rgba(8, 10, 14, ${alpha * 2.2})`;
         ctx.lineWidth = 1 + (i % 3);
         ctx.beginPath();
@@ -409,7 +483,6 @@ export function woodShelfTexture() {
     return c;
 }
 
-// Soft golden radial particle sprite for Hero atmosphere
 export function particleSprite() {
     const c = canvas(64, 64);
     const ctx = c.getContext('2d');
@@ -423,7 +496,6 @@ export function particleSprite() {
     return c;
 }
 
-// Atmospheric Paper & Sand editorial light-field for Sobre (NO generic vector waves, NO flowers/leaves)
 export function drawAboutBackground(ctx, w, h) {
     const base = ctx.createLinearGradient(0, 0, 0, h);
     base.addColorStop(0, '#F7F4EE');
@@ -432,7 +504,6 @@ export function drawAboutBackground(ctx, w, h) {
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, w, h);
 
-    // Diffused warm central illumination behind the open book
     const keyLight = ctx.createRadialGradient(w * 0.5, h * 0.46, w * 0.04, w * 0.5, h * 0.48, w * 0.62);
     keyLight.addColorStop(0, 'rgba(255, 253, 248, 0.94)');
     keyLight.addColorStop(0.45, 'rgba(245, 242, 236, 0.42)');
@@ -441,14 +512,12 @@ export function drawAboutBackground(ctx, w, h) {
     ctx.fillStyle = keyLight;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle golden atmospheric light veil from upper-left (warm editorial depth)
     const goldenGlow = ctx.createRadialGradient(w * 0.24, h * 0.22, 0, w * 0.24, h * 0.22, w * 0.48);
     goldenGlow.addColorStop(0, 'rgba(224, 198, 154, 0.22)');
     goldenGlow.addColorStop(1, 'rgba(245, 242, 236, 0)');
     ctx.fillStyle = goldenGlow;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle cool-sand counterweight in lower-right for spatial depth
     const depthShade = ctx.createRadialGradient(w * 0.82, h * 0.86, 0, w * 0.82, h * 0.86, w * 0.46);
     depthShade.addColorStop(0, 'rgba(182, 166, 146, 0.20)');
     depthShade.addColorStop(1, 'rgba(245, 242, 236, 0)');
@@ -456,7 +525,6 @@ export function drawAboutBackground(ctx, w, h) {
     ctx.fillRect(0, 0, w, h);
 }
 
-// Atmospheric Midnight (#172335) literary night studio with very subtle Hero landscape echo
 export function drawMidnightBackground(ctx, w, h, heroImg = null) {
     const base = ctx.createLinearGradient(0, 0, 0, h);
     base.addColorStop(0, '#121c2c');
@@ -465,7 +533,6 @@ export function drawMidnightBackground(ctx, w, h, heroImg = null) {
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle narrative echo of Hero literary landscape in the night distance
     if (heroImg && heroImg.complete && heroImg.naturalWidth > 0) {
         ctx.save();
         ctx.globalAlpha = 0.13;
@@ -473,7 +540,6 @@ export function drawMidnightBackground(ctx, w, h, heroImg = null) {
         ctx.restore();
     }
 
-    // Warm overhead gallery light illuminating the bookshelf
     const warmSpot = ctx.createRadialGradient(w * 0.5, h * 0.18, w * 0.02, w * 0.5, h * 0.42, w * 0.58);
     warmSpot.addColorStop(0, 'rgba(220, 203, 179, 0.18)');
     warmSpot.addColorStop(0.42, 'rgba(54, 78, 110, 0.22)');
@@ -481,7 +547,6 @@ export function drawMidnightBackground(ctx, w, h, heroImg = null) {
     ctx.fillStyle = warmSpot;
     ctx.fillRect(0, 0, w, h);
 
-    // Deep vignette framing the collection
     const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.25, w * 0.5, h * 0.5, w * 0.72);
     vig.addColorStop(0, 'rgba(13, 21, 34, 0)');
     vig.addColorStop(1, 'rgba(10, 16, 26, 0.56)');
