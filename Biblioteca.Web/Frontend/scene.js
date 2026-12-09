@@ -36,41 +36,41 @@ export class BookScene {
             powerPreference: 'high-performance'
         });
         this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-        this.renderer.toneMapping = THREE.NeutralToneMapping;
-        this.renderer.toneMappingExposure = 1.04;
+        this.renderer.toneMapping = THREE.NoToneMapping;
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
         this.scene = new THREE.Scene();
         // Telephoto editorial FOV (26°) eliminates perspective distortion across the 8-book row
         this.camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
-        this.camera.position.set(0, 0, 13.0);
+        this.camera.position.set(0, 0, 13.4);
 
-        // Calibrated studio lighting preserving crisp whites and rich cover contrast
-        this.scene.add(new THREE.HemisphereLight('#fffdf9', '#7a8390', 1.38));
+        // Casebound-inspired 4-light editorial photography rig (calibrated for toneMapped:false sRGB)
+        this.ambientLight = new THREE.AmbientLight('#ffffff', 0.58);
+        this.scene.add(this.ambientLight);
 
-        const key = new THREE.DirectionalLight('#fffcf6', 2.25);
-        key.position.set(-2.2, 7.6, 8.2);
-        key.castShadow = true;
-        key.shadow.mapSize.set(2048, 2048);
-        key.shadow.camera.left = -9;
-        key.shadow.camera.right = 9;
-        key.shadow.camera.top = 7;
-        key.shadow.camera.bottom = -7;
-        key.shadow.camera.near = 1;
-        key.shadow.camera.far = 28;
-        key.shadow.normalBias = 0.018;
-        key.shadow.bias = -0.0002;
-        key.shadow.radius = 4;
-        this.scene.add(key);
+        this.keyLight = new THREE.DirectionalLight('#fff6ea', 1.12);
+        this.keyLight.position.set(-3.2, 6.2, 9.6);
+        this.keyLight.castShadow = true;
+        this.keyLight.shadow.mapSize.set(2048, 2048);
+        this.keyLight.shadow.camera.left = -9.5;
+        this.keyLight.shadow.camera.right = 9.5;
+        this.keyLight.shadow.camera.top = 7;
+        this.keyLight.shadow.camera.bottom = -7;
+        this.keyLight.shadow.camera.near = 1;
+        this.keyLight.shadow.camera.far = 30;
+        this.keyLight.shadow.normalBias = 0.016;
+        this.keyLight.shadow.bias = -0.00025;
+        this.keyLight.shadow.radius = 5;
+        this.scene.add(this.keyLight);
 
-        const fill = new THREE.DirectionalLight('#e3ebf6', 0.65);
-        fill.position.set(6.0, 2.2, 4.5);
-        this.scene.add(fill);
+        this.sunLight = new THREE.DirectionalLight('#e6eef8', 0.54);
+        this.sunLight.position.set(6.4, 5.2, 5.4);
+        this.scene.add(this.sunLight);
 
-        const rim = new THREE.DirectionalLight('#f4e5cc', 0.40);
-        rim.position.set(0, 4.5, -5.5);
-        this.scene.add(rim);
+        this.spotLight = new THREE.SpotLight('#fff6dc', 0.24, 0, 0.42, 0.92, 0);
+        this.spotLight.position.set(4.5, 2.2, 9.0);
+        this.scene.add(this.spotLight, this.spotLight.target);
 
         this.resources = new BookResources(this.renderer, () => {
             this.wake();
@@ -103,25 +103,30 @@ export class BookScene {
         this.books = [];
 
         const woodTex = this.resources.canvasTexture(woodShelfTexture(), true);
-        const woodMat = this.resources.material({
+        const woodMat = new THREE.MeshPhongMaterial({
             map: woodTex,
-            roughness: 0.76,
-            metalness: 0.05
+            specular: new THREE.Color(0.08, 0.08, 0.09),
+            shininess: 18
         });
-        this.woodShelf = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.14, 3.2), woodMat);
-        this.woodShelf.position.set(0, -BOOK.height / 2 - 0.075, -0.05);
+        woodMat.toneMapped = false;
+        this.resources.materials.add(woodMat);
+
+        this.woodShelf = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.15, 3.4), woodMat);
+        this.woodShelf.position.set(0, -BOOK.height / 2 - 0.078, -0.05);
         this.woodShelf.receiveShadow = true;
         this.woodShelf.castShadow = false;
         this.shelf.add(this.woodShelf);
 
         // Thin matte brass/sand front trim inlay on the wooden shelf
-        const trimMat = this.resources.material({
-            color: '#6b5a42',
-            roughness: 0.48,
-            metalness: 0.35
+        const trimMat = new THREE.MeshPhongMaterial({
+            color: '#7a6548',
+            specular: new THREE.Color(0.35, 0.30, 0.22),
+            shininess: 42
         });
-        this.woodTrim = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.018, 0.03), trimMat);
-        this.woodTrim.position.set(0, -BOOK.height / 2 - 0.012, 1.56);
+        trimMat.toneMapped = false;
+        this.resources.materials.add(trimMat);
+        this.woodTrim = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.02, 0.03), trimMat);
+        this.woodTrim.position.set(0, -BOOK.height / 2 - 0.012, 1.66);
         this.shelf.add(this.woodTrim);
 
         this.raycaster = new THREE.Raycaster();
@@ -561,13 +566,23 @@ export class BookScene {
             this.prepareShelf();
         }
 
-        // Gentle camera approach during reading spread
-        const targetCamZ = mix(13.0, 11.7, coverOpen * (1 - closeExit));
+        // Gentle camera approach during reading spread + Casebound pointer spot coupling
+        const targetCamZ = mix(13.4, 11.8, coverOpen * (1 - closeExit));
         this.camera.position.z = mix(this.camera.position.z, targetCamZ, scrollLerp);
 
-        // ── Institutional 3D Book (Hero float + halo + particles -> Single page turn -> Sobre) ──
+        // Subtle Casebound lighting adaptation: warmer/balanced on Hero & Shelf, bright airy on open Sobre
+        this.ambientLight.intensity = mix(0.96, 1.18, coverOpen * (1 - closeExit));
+        this.ambientLight.intensity = mix(0.58, 0.66, coverOpen * (1 - closeExit));
+        this.keyLight.intensity = mix(1.12, 0.86, coverOpen * (1 - closeExit));
+        this.sunLight.intensity = mix(0.54, 0.50, coverOpen * (1 - closeExit));
+        if (!this.options.reduced && !this.mobile) {
+            this.spotLight.position.x = mix(this.spotLight.position.x, 4.5 + this.motionPointer.x * 5.0, 0.08);
+            this.spotLight.position.y = mix(this.spotLight.position.y, 2.2 + this.motionPointer.y * 3.0, 0.08);
+        }
+
+        // ── Institutional 3D Book (Hero positioned cleanly between title and scroll cue) ──
         const book = this.institutional;
-        const heroScale = this.mobile ? 0.78 : 1.06;
+        const heroScale = this.mobile ? 0.78 : 1.05;
         const openScale = this.mobile ? 0.48 : 0.98;
         const bookScale = mix(heroScale, openScale, coverOpen) * (1 - closeExit * 0.45);
 
@@ -583,11 +598,11 @@ export class BookScene {
 
         // Atmospheric halo and slow golden dust particles active in Hero rest
         this.heroHalo.visible = heroRestFactor > 0.01;
-        this.heroHalo.material.opacity = 0.26 * heroRestFactor;
-        this.heroHalo.position.y = -0.15 + floatY;
+        this.heroHalo.material.opacity = 0.24 * heroRestFactor;
+        this.heroHalo.position.y = -0.34 + floatY;
 
         this.particles.visible = heroRestFactor > 0.01;
-        this.particlesMat.opacity = 0.52 * heroRestFactor;
+        this.particlesMat.opacity = 0.50 * heroRestFactor;
         if (this.particles.visible && !this.options.reduced) {
             const pPos = this.particlesGeo.attributes.position;
             const tSec = now * 0.00055;
@@ -604,28 +619,28 @@ export class BookScene {
         }
 
         const startTilt = smooth(0.006, 0.34, heroToSobre);
-        const openCenterOffset = coverOpen * (BOOK.width * 0.5) * bookScale;
-        const heroY = this.mobile ? -0.14 : -0.16;
-        const openY = this.mobile ? 0.80 : -0.12;
+        // Book positioned cleanly between "Cada página é uma porta." and "Role para abrir o livro"
+        const heroY = this.mobile ? -0.24 : -0.34;
+        const openY = this.mobile ? 0.80 : -0.10;
 
         book.group.position.set(
-            openCenterOffset,
+            0,
             mix(heroY, openY, coverOpen) + floatY + closeExit * 5.2 - entrance * 0.45,
             -entrance * 1.6 - closeExit * 1.6
         );
 
         book.group.rotation.set(
-            mix(-0.04, 0.025, coverOpen) + this.motionPointer.y * 0.018 * reactive * (1 - coverOpen * 0.75),
-            mix(0.32, 0, startTilt) + closeExit * 0.85 + this.motionPointer.x * 0.026 * reactive * (1 - coverOpen * 0.75),
-            mix(-0.045, 0, startTilt) + entrance * 0.09
+            mix(-0.035, 0.025, coverOpen) + this.motionPointer.y * 0.018 * reactive * (1 - coverOpen * 0.75),
+            mix(0.30, 0, startTilt) + closeExit * 0.85 + this.motionPointer.x * 0.026 * reactive * (1 - coverOpen * 0.75),
+            mix(-0.035, 0, startTilt) + entrance * 0.09
         );
         book.open(coverOpen, leafTurn);
 
-        // ── Aligned 8-Book Midnight Bookshelf + Physical Wood Shelf ─────────
+        // ── Aligned 8-Book Midnight Bookshelf (Wider spines, symmetrical distribution) ──
         this.shelf.visible = shelf > 0.001;
         const n = this.books.length;
-        const shelfScale = this.mobile ? 0.54 : 0.86;
-        const spacing = this.mobile ? 0.38 : 0.40;
+        const shelfScale = this.mobile ? 0.50 : 0.86;
+        const spacing = this.mobile ? 0.50 : 0.535;
         const shelfY = this.mobile ? 0.18 : -0.24;
 
         this.shelf.position.set(0, shelfY, 0);
@@ -641,12 +656,12 @@ export class BookScene {
             const insert = smooth(0, 0.84, shelf - i * 0.018);
             let targetX = (i - (n - 1) / 2) * spacing;
             if (selected >= 0 && selected !== i) {
-                const spread = this.mobile ? 0.72 : 1.15;
+                const spread = this.mobile ? 0.82 : 1.18;
                 targetX += i < selected ? -spread : spread;
             }
             b.x = mix(b.x ?? targetX, targetX, bookLerp);
 
-            const subordinateZ = selected >= 0 && selected !== i ? -0.32 : 0;
+            const subordinateZ = selected >= 0 && selected !== i ? -0.35 : 0;
             const targetZ = mix(subordinateZ, 2.35, b.amount);
             b.z = mix(b.z ?? targetZ, targetZ, bookLerp);
 
@@ -658,10 +673,10 @@ export class BookScene {
             );
 
             // STRICT FRONTAL SPINE ORIENTATION at rest (exact Math.PI / 2):
-            // Zero partially exposed covers, uniform alignment, shared baseline on wood shelf!
+            // Wider Casebound curved-hinge spines, uniform alignment, zero peeking covers!
             b.group.rotation.set(
                 mix(0, -0.02, b.amount),
-                mix(Math.PI / 2, -0.06, b.amount),
+                mix(Math.PI / 2, -0.05, b.amount),
                 0
             );
             b.group.scale.setScalar(mix(0.96, 1.06, b.amount));

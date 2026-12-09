@@ -9,7 +9,10 @@ async function settle(page) {
 }
 
 async function scrollTo(page, y) {
-    await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), y);
+    await page.evaluate(top => new Promise(resolve => {
+        window.scrollTo({ top, behavior: 'instant' });
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+    }), y);
     await settle(page);
 }
 
