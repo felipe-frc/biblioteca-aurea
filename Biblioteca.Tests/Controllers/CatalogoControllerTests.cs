@@ -13,6 +13,59 @@ namespace Biblioteca.Tests.Controllers;
 
 public class CatalogoControllerTests
 {
+    [Fact]
+    public void Index_CategoriaFiltraRelacaoRealEIsolaCacheDeOutrasCategorias()
+    {
+        using var context = CriarContexto();
+        var romance = new Categoria("Romance");
+        var fantasia = new Categoria("Fantasia");
+        context.Categorias.AddRange(romance, fantasia);
+        var livroRomance = CriarLivro("Romance de teste");
+        var livroFantasia = CriarLivro("Fantasia de teste");
+        context.Livros.AddRange(livroRomance, livroFantasia);
+        context.SaveChanges();
+        context.LivroCategorias.AddRange(new LivroCategoria(livroRomance.Id, romance.Id), new LivroCategoria(livroFantasia.Id, fantasia.Id));
+        context.SaveChanges();
+        var controller = CriarController(context);
+
+        var primeiro = ObterIndexViewModel(controller.Index(categoriaId: romance.Id));
+        var segundo = ObterIndexViewModel(controller.Index(categoriaId: fantasia.Id));
+        var todos = ObterIndexViewModel(controller.Index());
+        var inexistente = ObterIndexViewModel(controller.Index(categoriaId: int.MaxValue));
+
+        Assert.Equal(livroRomance.Id, Assert.Single(primeiro.Livros).Id);
+        Assert.Equal("Romance", primeiro.CategoriaNome);
+        Assert.True(primeiro.HasFiltros);
+        Assert.Equal(livroFantasia.Id, Assert.Single(segundo.Livros).Id);
+        Assert.Equal(2, todos.TotalLivros);
+        Assert.Empty(inexistente.Livros);
+        Assert.True(inexistente.HasFiltros);
+    }
+
+    [Fact]
+    public void Index_CategoriaMantemBuscaDisponibilidadeEPaginacao()
+    {
+        using var context = CriarContexto();
+        var categoria = new Categoria("Romance");
+        context.Categorias.Add(categoria);
+        context.SaveChanges();
+        for (var i = 0; i < 9; i++)
+        {
+            var livro = CriarLivro($"Leitura {i}", disponivel: i != 8);
+            context.Livros.Add(livro);
+            context.SaveChanges();
+            context.LivroCategorias.Add(new LivroCategoria(livro.Id, categoria.Id));
+        }
+        context.SaveChanges();
+
+        var model = ObterIndexViewModel(CriarController(context).Index(busca: "Leitura", disponibilidade: "disponiveis", page: 2, categoriaId: categoria.Id));
+        Assert.Equal(8, model.TotalLivros);
+        Assert.Equal(2, model.CurrentPage);
+        Assert.Equal(2, model.TotalPages);
+        Assert.Equal(2, model.Livros.Count);
+        Assert.Equal(categoria.Id, model.CategoriaId);
+    }
+
     private static BibliotecaDbContext CriarContexto()
     {
         var options = new DbContextOptionsBuilder<BibliotecaDbContext>()
