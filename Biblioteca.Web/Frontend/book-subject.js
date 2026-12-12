@@ -1,12 +1,6 @@
 export class BookSubject {
-    constructor({object,bindings,materials,dimensions,rig,release,metadata}) {
-        Object.assign(this,{object,bindings,surfaces:materials,dimensions,rig,release,metadata});
-    }
-    appearance(finish,rotation) {
-        for(const material of this.bindings) {
-            material.color.copy(finish.color);material.metalness=finish.metal;material.roughness=finish.roughness;
-        }
-        for(const material of this.surfaces) material.envMapRotation?.set(0,rotation,0);
+    constructor({object,materials,dimensions,rig,release,metadata}) {
+        Object.assign(this,{object,surfaces:materials,dimensions,rig,release,metadata});
     }
     articulate(state) {this.rig.update(state.cover,state.leaf);}
     pose({y,pitch,yaw,roll}) {

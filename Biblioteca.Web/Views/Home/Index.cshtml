@@ -3,32 +3,15 @@
     Layout = "~/Views/Shared/_LayoutHome.cshtml";
 }
 <div class="book-experience" data-book-experience>
-    <div class="visual-stage" aria-hidden="true"></div>
-    <canvas class="books-canvas" aria-hidden="true"></canvas>
-
-    <section id="inicio" class="story-chapter hero-chapter" data-hero-version="5" aria-labelledby="hero-title">
-        <div class="chapter-sticky hero-sticky">
-            <h1 id="hero-title">Áurea</h1>
-            <div class="hero-fallback" aria-hidden="true">
-                <svg viewBox="0 0 212 310" role="presentation">
-                    <path class="fallback-cloth" d="M3 0H209Q212 0 212 3V307Q212 310 209 310H3Q0 310 0 307V3Q0 0 3 0Z" />
-                    <path class="fallback-ivory" d="M0 120C55 175 150 202 212 241V310H0Z" />
-                    <path class="fallback-gold" d="M0 120C55 175 150 202 212 241M92 284H120" />
-                    <g class="fallback-print" text-anchor="middle"><text x="106" y="242" font-size="23">Biblioteca</text><text x="106" y="268" font-size="34">Áurea</text></g>
-                </svg>
-            </div>
-        </div>
+    <div class="institutional-scene" aria-hidden="true"><div class="institutional-sticky">
+        <div class="visual-stage"></div><canvas class="books-canvas"></canvas>
+    </div></div>
+    <section id="inicio" class="story-chapter hero-chapter" data-hero-version="ophelia" aria-labelledby="hero-title">
+        <div class="chapter-sticky hero-sticky"><div class="hero-fallback" aria-hidden="true"><img src="~/assets/home/institutional/ophelia/front-albedo.png" width="1024" height="1479" alt="" fetchpriority="high" /></div></div>
         <div class="hero-interface">
-            <p class="hero-note">Uma biblioteca virtual<br /><i>feita para você.</i></p>
-            <a class="hero-continue" href="#sobre">CONTINUE A LEITURA <span aria-hidden="true">↓</span></a>
-            <div class="hero-finishes" role="group" aria-label="Cor da encadernação">
-                <div class="finish-buttons">
-                    <button type="button" data-finish="midnight" aria-label="Midnight" aria-pressed="true" disabled><span></span></button>
-                    <button type="button" data-finish="vinho" aria-label="Vinho" aria-pressed="false" disabled><span></span></button>
-                    <button type="button" data-finish="dourado" aria-label="Dourado" aria-pressed="false" disabled><span></span></button>
-                </div>
-                <button type="button" class="finish-name" data-auto-colors aria-pressed="false" aria-label="Pausar alternância automática de cores" title="Pausar alternância automática de cores" disabled><span data-finish-name>MIDNIGHT</span><span class="auto-symbol" aria-hidden="true">Ⅱ</span></button>
-            </div>
+            <h1 id="hero-title" class="hero-note">Uma biblioteca virtual<br /><i>feita para você.</i></h1>
+            <a class="hero-catalog" asp-controller="Catalogo" asp-action="Index">Explorar o acervo <span aria-hidden="true">→</span></a>
+            <a class="hero-scroll" href="#sobre" aria-label="Continue a leitura, Sobre a Biblioteca Áurea"><span aria-hidden="true">↓</span></a>
         </div>
     </section>
 

@@ -3,12 +3,12 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mix,clamp} from './cinematics.js';
 
 export async function loadInstitutionalBook(renderer) {
-    const gltf=await new GLTFLoader().loadAsync(`/assets/home/institutional/aurea-v5.glb.bin?v=${__BOOK_VERSION__}`);
+    const gltf=await new GLTFLoader().loadAsync(`/assets/home/institutional/aurea-ophelia.glb.bin?v=${__BOOK_VERSION__}`);
     const model=gltf.scene.getObjectByName('InstitutionalBook') || gltf.scene;
     const object=gltf.scene;
     object.name='Áurea articulated book';
     const dimensions=model.userData.dimensions;
-    if(!dimensions || !object.getObjectByName('leaf-verso'))throw new Error('O GLB institucional não contém a estrutura articulada V5.');
+    if(!dimensions || !object.getObjectByName('leaf-verso'))throw new Error('O GLB institucional não contém a estrutura articulada Ofélia.');
     const materials=new Set(),textures=new Set(),geometries=new Set();
     object.traverse(node=>{
         if(!node.isMesh)return;
@@ -20,7 +20,7 @@ export async function loadInstitutionalBook(renderer) {
         }
     });
     const rig=new BookRig(object,dimensions);
-    return {object,rig,dimensions,materials:[...materials],bindings:[...materials].filter(material=>material.userData.chromatic),metadata:model.userData,
+    return {object,rig,dimensions,materials:[...materials],metadata:model.userData,
         release(){for(const geometry of geometries)geometry.dispose();for(const texture of textures)texture.dispose();for(const image of new Set([...textures].map(texture=>texture.source.data)))image?.close?.();for(const material of materials)material.dispose();}};
 }
 
@@ -60,21 +60,30 @@ export class BookRig {
         this.right.position.z=mix(.135,-.006,cover);
         for(let i=0;i<this.right.geometry.attributes.position.count;i++) {
             const rest=this.right.userData.rest,u=rest[i*3]/PW;
-            this.right.geometry.attributes.position.setZ(i,.033*cover*Math.sin(Math.PI*u)*Math.exp(-u*2.3));
+            this.right.geometry.attributes.position.setZ(i,.048*cover*Math.sin(Math.PI*u)*Math.exp(-u*2.3));
         }
         this.right.geometry.attributes.position.needsUpdate=true;this.right.geometry.computeVertexNormals();this.right.geometry.computeBoundingBox();
-        const sin=Math.sin(turn*Math.PI),baseZ=mix(.142,.001,cover);
+        const sin=Math.sin(turn*Math.PI),baseZ=mix(.142,.001,cover),segments=64;
         for(const [side,page] of [[1,this.recto],[-1,this.verso]]){
             const positions=page.geometry.attributes.position,rest=page.userData.rest;
             page.position.z=baseZ;
-            for(let i=0;i<positions.count;i++) {
-                const u=clamp(rest[i*3]/PW),v=rest[i*3+1]/PH+.5;
-                const local=clamp(turn+(v-.5)*.10*u*sin);
-                const angle=clamp(local*Math.PI*176/180-.50*sin*u**1.4*Math.sin(local*Math.PI),0,Math.PI*176/180);
-                const x=Math.cos(angle)*u*PW;
-                const belly=.033*cover*Math.sin(Math.PI*u)*Math.exp(-u*2.3);
-                const z=Math.sin(angle)*u*PW+belly*(1-sin)+.12*sin*Math.sin(Math.PI*u);
-                positions.setXYZ(i,x-Math.sin(angle)*side*.0011,rest[i*3+1],z+Math.cos(angle)*side*.0011);
+            const rows=new Map();
+            for(let i=0;i<positions.count;i++){
+                const u=clamp(rest[i*3]/PW),v=rest[i*3+1]/PH+.5,row=Math.round(v*24);
+                if(!rows.has(row)){
+                    const curve=[{x:0,z:0}];let x=0,z=0;
+                    for(let k=1;k<=segments;k++){
+                        const mid=(k-.5)/segments;
+                        const angle=turn*Math.PI*176/180-.62*sin*Math.sin(mid*Math.PI)+(v-.5)*.14*sin*mid;
+                        x+=Math.cos(angle)*PW/segments;z+=Math.sin(angle)*PW/segments;
+                        curve.push({x,z});
+                    }
+                    rows.set(row,curve);
+                }
+                const point=rows.get(row)[Math.round(u*segments)];
+                const angle=turn*Math.PI*176/180-.62*sin*Math.sin(u*Math.PI)+(v-.5)*.14*sin*u;
+                const belly=.048*cover*Math.sin(Math.PI*u)*Math.exp(-u*2.3)*(1-sin);
+                positions.setXYZ(i,point.x-Math.sin(angle)*side*.00065,rest[i*3+1],point.z+belly+Math.cos(angle)*side*.00065);
             }
             positions.needsUpdate=true;page.geometry.computeVertexNormals();page.geometry.computeBoundingSphere();page.geometry.computeBoundingBox();
         }

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 
 const out = process.env.EVIDENCE_DIR || 'TestResults/home-v4';
 
@@ -45,54 +46,61 @@ async function identity(page) {
         const textures=['leaf-recto','leaf-verso','page-right'].map(name=>model.getObjectByName(name).material.map.uuid);
         const materials=[];model.traverse(n=>{if(n.isMesh)for(const m of Array.isArray(n.material)?n.material:[n.material])materials.push(m);});
         return {renderer:window.__rendererCount,scene:scene.uuid,model:model.uuid,textures,
-            materials:materials.every(m=>m.isMeshStandardMaterial),
-            chromatic:[...new Set(materials.filter(m=>m.userData.chromatic))].length,
-            ivory:materials.find(m=>m.name==='ivory-linen').color.getHexString(),
-            gold:materials.find(m=>m.name==='gold-foil').color.getHexString(),
-            scale:model.parent.scale.toArray(),nodes:renderer.info.memory.geometries};
+            pbr:materials.every(m=>m.isMeshStandardMaterial),
+            artwork:[...new Set(materials.filter(m=>m.userData.fixedPigment))].map(m=>({name:m.name,color:m.color.getHexString(),map:m.map.uuid})),
+            scale:model.parent.scale.toArray(),dimensions:model.userData.dimensions,geometries:renderer.info.memory.geometries};
+    });
+}
+async function actualBounds(page){
+    return page.evaluate(()=>{
+        const {scene,camera}=window.__studio,book=scene.getObjectByName('InstitutionalBook'),rect=document.querySelector('.books-canvas').getBoundingClientRect();
+        scene.updateMatrixWorld(true);let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+        const vector=camera.position.clone();
+        book.traverse(node=>{if(!node.isMesh)return;const p=node.geometry.attributes.position;
+            for(let i=0;i<p.count;i++){vector.set(p.getX(i),p.getY(i),p.getZ(i)).applyMatrix4(node.matrixWorld).project(camera);const x=rect.left+(vector.x+1)*rect.width/2,y=rect.top+(1-vector.y)*rect.height/2;left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}
+        });return {left,right,top,bottom,navHeight:document.querySelector('.press-header').getBoundingClientRect().height};
     });
 }
 
-test('Hero V5: GLB PBR, Aurora automática/manual e pigmentação seletiva',async({page})=>{
-    const errors=[],httpErrors=[];page.on('pageerror',e=>errors.push(e.message));
-    page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource:'))errors.push(m.text());});
-    page.on('response',r=>{if(r.status()>=400)httpErrors.push({status:r.status(),path:new URL(r.url()).pathname});});
-    await captureStudio(page);const response=await page.goto('/');
-    const currentRazor=(await response.text()).includes('data-hero-version="5"');await expect(page.locator('body')).toHaveClass(/webgl-ready/);await settle(page);
-    const initial=await identity(page);expect(initial.materials).toBe(true);expect(initial.chromatic).toBe(2);
-    expect(initial.renderer).toBe(1);expect(initial.scale).toEqual([1,1,1]);
-    await page.screenshot({path:`${out}/hero-midnight.png`});
-    await expect(page.locator('button[data-finish="vinho"]')).toHaveAttribute('aria-pressed','true',{timeout:10000});await settle(page);
-    await page.screenshot({path:`${out}/hero-vinho.png`});
-    await expect(page.locator('button[data-finish="dourado"]')).toHaveAttribute('aria-pressed','true',{timeout:10000});await settle(page);
-    await page.screenshot({path:`${out}/hero-dourado.png`});
-    await page.locator('[data-auto-colors]').click();await expect(page.locator('[data-auto-colors]')).toHaveAttribute('aria-pressed','true');
-    await page.locator('button[data-finish="midnight"]').click();await settle(page);
-    const final=await identity(page);expect(final).toEqual(initial);
-    await page.waitForTimeout(6200);await expect(page.locator('button[data-finish="midnight"]')).toHaveAttribute('aria-pressed','true');
-    await page.locator('[data-auto-colors]').click();
-    const legacy=httpErrors.filter(r=>!currentRazor&&r.status===404&&r.path==='/assets/home/hero-about/celestial/front.png');
-    expect(httpErrors.filter(r=>!legacy.includes(r))).toEqual([]);
-    if(!currentRazor)test.info().annotations.push({type:'runtime-limitation',description:'O processo ativo serve Razor anterior; o JS aplica V5. Fallback V5 sem JS validado separadamente do source, sem reiniciar o servidor.'});
-    await writeFile(`${out}/runtime-state.json`,JSON.stringify({currentRazor,legacyRequests:legacy},null,2));
-    expect(errors).toEqual([]);
+test('Ofélia: arte fixa, PBR seletivo, UV e microinteração na superfície',async({page,request})=>{
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+    await captureStudio(page);const response=await page.goto('/');expect(await response.text()).toContain('data-hero-version="ophelia"');
+    await expect(page.locator('body')).toHaveClass(/webgl-ready/);await settle(page);
+    await expect(page.locator('[data-finish],[data-auto-colors]')).toHaveCount(0);
+    await expect(page.getByRole('heading',{name:'Uma biblioteca virtual feita para você.'})).toBeVisible();
+    await expect(page.getByRole('link',{name:'Explorar o acervo',exact:true})).toHaveAttribute('href','/Catalogo');
+    const initial=await identity(page);expect(initial.pbr).toBe(true);expect(initial.renderer).toBe(1);expect(initial.artwork).toHaveLength(3);expect(initial.scale).toEqual([1,1,1]);
+    const structure=await page.evaluate(()=>{
+        const book=window.__studio.scene.getObjectByName('InstitutionalBook'),spine=book.getObjectByName('rounded-spine'),p=spine.geometry.attributes.position,n=spine.geometry.attributes.normal;
+        const samples=[];for(let i=0;i<p.count;i+=99)samples.push(p.getX(i)*n.getX(i)+p.getZ(i)*n.getZ(i));
+        const front=book.getObjectByName('front-surface'),mat=front.material;
+        return {outward:samples.every(v=>v>0),fixed:mat.userData.fixedPigment,normal:!!mat.normalMap,roughness:!!mat.roughnessMap,metal:!!mat.metalnessMap,ao:!!mat.aoMap,uvTop:front.geometry.attributes.uv.getY(0),relief:Math.max(...front.geometry.attributes.position.array.filter((_,i)=>i%3===2))};
+    });
+    expect(structure).toMatchObject({outward:true,fixed:true,normal:true,roughness:true,metal:true,ao:true,uvTop:0});expect(structure.relief).toBeGreaterThan(.001);
+    await page.mouse.move(650,350);await page.waitForTimeout(450);const before=await page.evaluate(()=>{const u=window.__studio.scene.getObjectByName('front-surface').material.userData.artUniforms;return {time:u.uArtTime.value,cursor:u.uArtCursor.value.toArray()};});
+    await page.mouse.move(820,460);await page.waitForTimeout(600);const after=await page.evaluate(()=>{const u=window.__studio.scene.getObjectByName('front-surface').material.userData.artUniforms;return {time:u.uArtTime.value,cursor:u.uArtCursor.value.toArray(),strength:u.uArtStrength.value};});
+    expect(after.time).toBeGreaterThan(before.time);expect(after.cursor).not.toEqual(before.cursor);expect(after.strength).toBeGreaterThan(0);expect(await identity(page)).toEqual(initial);
+    const manifest=await (await request.get('/assets/home/institutional/ophelia/artwork.json')).json();expect(manifest.sources).toHaveLength(10);
+    const bg=await (await request.get('/assets/home/institutional/ophelia/background-hero.png')).body();expect(createHash('sha256').update(bg).digest('hex')).toBe(manifest.sources.find(s=>s.name==='background-hero.png').sha256);
+    const background=await page.locator('.visual-stage').evaluate(e=>({image:getComputedStyle(e).backgroundImage,filter:getComputedStyle(e).filter,pseudo:getComputedStyle(e,'::before').content}));expect(background.image).toContain('ophelia/background-hero.png');expect(background.filter).toBe('none');expect(background.pseudo).toBe('none');
+    await page.screenshot({path:`${out}/hero.png`});expect(errors).toEqual([]);
 });
 
-test('V5: uma folha com faces permanentes, câmera reversível e enquadramento integral',async({page})=>{
-    const errors=[];page.on('pageerror',e=>errors.push(e.message));await captureStudio(page);await page.goto('/');
-    await expect(page.locator('body')).toHaveClass(/webgl-ready/);await settle(page);await page.locator('[data-auto-colors]').click();
+test('Ofélia: uma folha flexível, faces permanentes e limite estrutural antes das Categorias',async({page})=>{
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));await captureStudio(page);await page.goto('/');await expect(page.locator('body')).toHaveClass(/webgl-ready/);await settle(page);
     const initial=await identity(page),samples=[];
-    for(const p of [0,.09,.27,.36,.43,.52,.60,.70,.80,.88,.95,1,.80,.52,.27,0]){
+    for(const p of [0,.09,.27,.36,.43,.54,.565,.60,.70,.80,.88,.95,1,.80,.54,.27,0]){
         await atStory(page,p);const result=await page.evaluate(()=>({p:+document.querySelector('.books-canvas').dataset.progress,cover:+document.querySelector('.books-canvas').dataset.cover,leaf:+document.querySelector('.books-canvas').dataset.leaf,...window.__aureaMetrics}));samples.push(result);
-        if(p<=.88){expect(result.bounds.top).toBeGreaterThan(result.navHeight+10);expect(result.bounds.bottom).toBeLessThan(900-15);expect(result.bounds.left).toBeGreaterThan(20);expect(result.bounds.right).toBeLessThan(1440-20);}
-        if([.36,.52,.60,.80,1].includes(p))await page.screenshot({path:`${out}/story-${p}.png`});
+        if(p<=.88){const bounds=await actualBounds(page);expect(bounds.top).toBeGreaterThan(bounds.navHeight+8);expect(bounds.bottom).toBeLessThan(900-14);expect(bounds.left).toBeGreaterThan(16);expect(bounds.right).toBeLessThan(1440-16);}
+        const boundary=await page.evaluate(()=>{const wrapper=document.querySelector('.institutional-scene'),a=wrapper.getBoundingClientRect(),b=document.querySelector('#categorias').getBoundingClientRect();return {delta:a.bottom-b.top,overflow:getComputedStyle(wrapper).overflowY};});expect(Math.abs(boundary.delta)).toBeLessThan(1);expect(boundary.overflow).toBe('clip');
+        if(p===.565){const leaf=await page.evaluate(()=>{const book=window.__studio.scene.getObjectByName('InstitutionalBook'),page=book.getObjectByName('leaf-recto'),p=page.geometry.attributes.position,n=page.geometry.attributes.normal;let length=0;for(let i=12*65+1;i<13*65;i++)length+=Math.hypot(p.getX(i)-p.getX(i-1),p.getY(i)-p.getY(i-1),p.getZ(i)-p.getZ(i-1));return {length,width:book.userData.dimensions.pageWidth,normalDelta:Math.abs(n.getX(12*65)-n.getX(12*65+32)),depth:book.getObjectByName('right-stack').scale.z};});expect(Math.abs(leaf.length-leaf.width)).toBeLessThan(.012);expect(leaf.normalDelta).toBeGreaterThan(.04);expect(leaf.depth).toBe(.135);}
+        if([.36,.54,.60,.80,.95,1].includes(p))await page.screenshot({path:`${out}/story-${p}.png`});
     }
     expect(await identity(page)).toEqual(initial);expect(samples.find(x=>x.p>.94).cover).toBe(1);expect(samples.find(x=>x.p>.94).leaf).toBe(1);
-    expect(samples[11].editorial.letterEnd).toBeLessThan(.92);expect(samples[11].editorial.guideEnd).toBeLessThan(.92);
-    await expect(page.locator('[data-paper="letter"]')).toContainText('Que cada página seja o início de uma nova descoberta.');
-    await expect(page.locator('.reading-steps li')).toHaveCount(4);
-    await page.locator('#categorias').scrollIntoViewIfNeeded();await expect(page.locator('.category-hit')).toHaveCount(7);
-    expect(await page.locator('.books-canvas').evaluate(e=>getComputedStyle(e).clipPath)).toContain('900px');
+    expect(samples[10].editorial.letterEnd).toBeLessThan(.92);expect(samples[10].editorial.guideEnd).toBeLessThan(.92);
+    await expect(page.locator('[data-paper="letter"]')).toContainText('Que cada página seja o início de uma nova descoberta.');await expect(page.locator('.reading-steps li')).toHaveCount(4);
+    await page.locator('#categorias').scrollIntoViewIfNeeded();await expect(page.locator('.category-hit')).toHaveCount(7);await settle(page);
+    const outside=await page.evaluate(()=>({bottom:document.querySelector('.institutional-scene').getBoundingClientRect().bottom,visible:window.__studio.scene.getObjectByName('InstitutionalBook').parent.visible,drawCalls:window.__aureaMetrics.drawCalls}));expect(outside.bottom).toBeLessThan(1);expect(outside.visible).toBe(false);expect(outside.drawCalls).toBe(0);
     await writeFile(`${out}/framing.json`,JSON.stringify(samples,null,2));expect(errors).toEqual([]);
 });
 
@@ -243,29 +251,23 @@ test('mobile: layout, livro articulado, toque alternado na estante e navegação
     await context.close();
 });
 
-test('V5: enquadramento desktop, mobile e paisagem durante toda a abertura',async({page})=>{
-    await page.goto('/');await expect(page.locator('body')).toHaveClass(/webgl-ready/);await page.locator('[data-auto-colors]').click();
-    const records=[];
-    for(const [width,height] of [[1280,720],[390,844],[320,640],[844,390]]){
-        await page.setViewportSize({width,height});await page.waitForTimeout(150);
-        for(const p of [0,.27,.36,.43,.52,.60,.70,.80,.88]){
-            await atStory(page,p);const metrics=await page.evaluate(()=>window.__aureaMetrics);records.push({width,height,p,...metrics});
-            expect(metrics.bounds.top).toBeGreaterThan(metrics.navHeight+9);expect(metrics.bounds.bottom).toBeLessThan(height-10);
-            expect(metrics.bounds.left).toBeGreaterThan(10);expect(metrics.bounds.right).toBeLessThan(width-10);
+test('Ofélia: enquadramento integral nas quatro resoluções solicitadas',async({page})=>{
+    await captureStudio(page);await page.goto('/');await expect(page.locator('body')).toHaveClass(/webgl-ready/);const records=[];
+    for(const [width,height] of [[1920,1080],[1440,900],[1366,768],[390,844]]){
+        await page.setViewportSize({width,height});await page.waitForTimeout(180);
+        for(const p of [0,.27,.36,.43,.54,.60,.70,.80,.88]){
+            await atStory(page,p);const bounds=await actualBounds(page);records.push({width,height,p,...bounds});
+            expect(bounds.top).toBeGreaterThan(bounds.navHeight+8);expect(bounds.bottom).toBeLessThan(height-10);expect(bounds.left).toBeGreaterThan(10);expect(bounds.right).toBeLessThan(width-10);
             expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-            if(p===0||p===.52||p===.80)await page.screenshot({path:`${out}/${width}x${height}-${p}.png`});
+            if(p===0||p===.54||p===.80)await page.screenshot({path:`${out}/${width}x${height}-${p}.png`});
         }
-    }
-    await writeFile(`${out}/responsive-framing.json`,JSON.stringify(records,null,2));
+    }await writeFile(`${out}/responsive-framing.json`,JSON.stringify(records,null,2));
 });
 
-test('movimento reduzido: sem Aurora automática, mesma abertura e texto acessível',async({page})=>{
-    await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await expect(page.locator('body')).toHaveClass(/webgl-ready/);
-    await page.waitForTimeout(6500);await expect(page.locator('button[data-finish="midnight"]')).toHaveAttribute('aria-pressed','true');
-    await page.getByRole('link',{name:'Sobre',exact:true}).click();await settle(page);
-    await expect(page.locator('.books-canvas')).toHaveAttribute('data-phase','reading');
-    await expect(page.getByRole('heading',{name:'Caro leitor,'})).toHaveCount(1);
-    await page.screenshot({path:`${out}/reduced-motion.png`});
+test('movimento reduzido: arte fixa e interações localizadas suspensas',async({page})=>{
+    await page.emulateMedia({reducedMotion:'reduce'});await captureStudio(page);await page.goto('/');await expect(page.locator('body')).toHaveClass(/webgl-ready/);
+    await page.mouse.move(750,400);await page.waitForTimeout(300);expect(await page.evaluate(()=>window.__studio.scene.getObjectByName('front-surface').material.userData.artUniforms.uArtStrength.value)).toBe(0);
+    await page.getByRole('link',{name:'Sobre',exact:true}).click();await settle(page);await expect(page.locator('.books-canvas')).toHaveAttribute('data-phase','reading');await expect(page.getByRole('heading',{name:'Caro leitor,'})).toHaveCount(1);await page.screenshot({path:`${out}/reduced-motion.png`});
 });
 
 test('sem WebGL mantém conteúdo, categorias e acesso ao catálogo', async ({ page }) => {
@@ -299,7 +301,7 @@ test('sem JavaScript oferece sete lombadas e acesso ao acervo no Razor atualizad
     } finally { await context.close(); }
 });
 
-test('Razor V5 sem JavaScript: carta integral e guia sem cortes no fallback canônico',async({browser})=>{
+test('Razor Ofélia sem JavaScript: carta integral e guia sem cortes no fallback canônico',async({browser})=>{
     const source=await readFile('Biblioteca.Web/Views/Home/Index.cshtml','utf8');
     const html=source.slice(source.indexOf('<div class="book-experience"')).replaceAll('~/','/');
     const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});

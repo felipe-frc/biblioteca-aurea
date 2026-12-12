@@ -1,7 +1,7 @@
 const root = document.querySelector('[data-book-experience]');
 // Canonical markup is injected at build time from Index.cshtml. This branch only
 // enhances an older running MVC view; the current Razor needs no reconstruction.
-if (root && root.querySelector('#inicio')?.dataset.heroVersion !== '5') {
+if (root && root.querySelector('#inicio')?.dataset.heroVersion !== 'ophelia') {
     const template = document.createElement('template');
     template.innerHTML = __HERO_MARKUP__;
     const oldHero = root.querySelector('#inicio');
@@ -10,7 +10,8 @@ if (root && root.querySelector('#inicio')?.dataset.heroVersion !== '5') {
     oldHero.remove(); oldAbout?.remove();
     const stage = root.querySelector('.visual-stage');
     const canvas = root.querySelector('.books-canvas');
-    stage.after(canvas); canvas.setAttribute('aria-hidden', 'true'); stage.replaceChildren();
+    const boundary=document.createElement('div');boundary.className='institutional-scene';boundary.setAttribute('aria-hidden','true');
+    const sticky=document.createElement('div');sticky.className='institutional-sticky';boundary.append(sticky);root.prepend(boundary);sticky.append(stage,canvas);stage.replaceChildren();
 }
 document.querySelector('.main-nav a[href="#sobre"]')?.replaceChildren(document.createTextNode('Sobre'));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

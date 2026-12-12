@@ -6,15 +6,17 @@ import path from 'node:path';
 
 // GLB bytes, served as octet-stream by the existing ASP.NET static middleware.
 // The .bin suffix avoids a backend MIME change/restart and a duplicate model.
-const output='Biblioteca.Web/wwwroot/assets/home/institutional/aurea-v5.glb.bin';
+const output='Biblioteca.Web/wwwroot/assets/home/institutional/aurea-ophelia.glb.bin';
 export async function buildBook(view) {
     const inputs=await Promise.all(['Biblioteca.Web/Frontend/book-model.js','Biblioteca.Web/Frontend/page-artwork.js','Biblioteca.Web/wwwroot/fonts/CormorantGaramond-Regular.ttf','Biblioteca.Web/wwwroot/fonts/CormorantGaramond-Italic.ttf'].map(file=>readFile(file)));
+    for(const name of (await readdir('Biblioteca.Web/wwwroot/assets/home/institutional/ophelia')).sort())inputs.push(await readFile('Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/'+name));
+    inputs.push(await readFile('scripts/build-book.mjs'));
     const editorial=view.slice(view.indexOf('<section id="sobre"'),view.indexOf('<section id="categorias"'));
     const digest=createHash('sha256').update(Buffer.concat([...inputs,Buffer.from(editorial)])).digest('hex');
     try {
         const old=await readFile(output),length=old.readUInt32LE(12);
         const json=JSON.parse(old.subarray(20,20+length).toString());
-        if(json.nodes?.some(node=>node.name==='InstitutionalBook'&&node.extras?.sourceDigest===digest)){for(const image of json.images||[])if(image.uri)await readFile(path.join(path.dirname(output),image.uri));await externalTextures(old);return;}
+        if(json.nodes?.some(node=>node.name==='InstitutionalBook'&&node.extras?.sourceDigest===digest)){for(const image of json.images||[])if(image.uri)await readFile(path.join(path.dirname(output),image.uri.split('?')[0]));await externalTextures(old);return;}
     } catch(error) {if(error.code!=='ENOENT'&&!(error instanceof SyntaxError))throw error;}
     const bundle=await build({entryPoints:['Biblioteca.Web/Frontend/book-model.js'],bundle:true,format:'iife',globalName:'AureaAuthoring',write:false,target:'es2022'});
     const browser=await chromium.launch({channel:process.platform==='win32'?'chrome':undefined,headless:true});
@@ -27,14 +29,14 @@ export async function buildBook(view) {
             const relative=decodeURIComponent(url.pathname).replace(/^\/+/,''),absolute=path.resolve('Biblioteca.Web/wwwroot',relative);
             if(!absolute.startsWith(path.resolve('Biblioteca.Web/wwwroot')+path.sep))return route.fulfill({status:403,body:''});
             const ext=path.extname(absolute);
-            await route.fulfill({body:await readFile(absolute),contentType:ext==='.css'?'text/css':ext==='.ttf'?'font/ttf':'application/octet-stream'});
+            await route.fulfill({body:await readFile(absolute),contentType:ext==='.css'?'text/css':ext==='.ttf'?'font/ttf':ext==='.png'?'image/png':ext==='.json'?'application/json':'application/octet-stream'});
         });
         await page.goto('http://aurea-authoring.local/');
         await page.addScriptTag({url:'http://aurea-authoring.local/authoring.js'});
         const result=await page.evaluate(hash=>window.AureaAuthoring.exportApprovedBook(hash),digest);
         await mkdir(path.dirname(output),{recursive:true});
         await externalTextures(Buffer.from(result.base64,'base64'));
-        console.log(`Livro GLB V5: ${result.bytes} bytes, ${result.nodes} nós; diagramação ${JSON.stringify(result.bounds)}.`);
+        console.log(`Livro GLB Ofélia: ${result.bytes} bytes, ${result.nodes} nós; diagramação ${JSON.stringify(result.bounds)}.`);
     } finally {await browser.close();}
 }
 
@@ -45,11 +47,12 @@ async function externalTextures(binary) {
     if(!json.images?.some(image=>image.bufferView!==undefined))return;
     const binStart=20+jsonLength+8,bin=binary.subarray(binStart),removed=new Set(),directory=path.dirname(output),used=new Set();
     await mkdir(directory,{recursive:true});
-    for(const image of json.images){
+    for(const [imageIndex,image] of json.images.entries()){
         if(image.bufferView===undefined)continue;
         const index=image.bufferView,view=json.bufferViews[index],data=bin.subarray(view.byteOffset||0,(view.byteOffset||0)+view.byteLength);
-        const name=`texture-${createHash('sha256').update(data).digest('hex').slice(0,16)}.png`;
-        await writeFile(path.join(directory,name),data);used.add(name);image.uri=name;delete image.bufferView;delete image.mimeType;removed.add(index);
+        const original=json.textures.find(texture=>texture.source===imageIndex&&texture.name?.startsWith('ophelia/'))?.name;
+        const name=original||`texture-${createHash('sha256').update(data).digest('hex').slice(0,16)}.png`;
+        if(!original)await writeFile(path.join(directory,name),data);used.add(name);image.uri=original?name+'?v='+createHash('sha256').update(await readFile(path.join(directory,name))).digest('hex').slice(0,12):name;delete image.bufferView;delete image.mimeType;removed.add(index);
     }
     const mapping=new Map(),views=[],parts=[];let offset=0;
     for(const [index,view] of json.bufferViews.entries()){

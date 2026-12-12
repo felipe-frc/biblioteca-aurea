@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-const INK = '#800e1b', MIDNIGHT = '#17293d', IVORY = '#f2e5d0', GOLD = '#c49a45';
+const INK = '#800e1b', MIDNIGHT = '#17293d', IVORY = '#f1f2ed', GOLD = '#c49a45';
 function surface(width, height, background) {
     const canvas = document.createElement('canvas');
     canvas.width = width; canvas.height = height;
@@ -26,31 +26,7 @@ function lines(ctx, text, width) {
     return result;
 }
 
-export function coverPrint() {
-    const {canvas,ctx} = surface(1536, 2219);
-    ctx.fillStyle = INK; ctx.textAlign = 'center';
-    ctx.font = '400 169px "Cormorant Garamond"';
-    ctx.fillText('Biblioteca', 768, 2219 * 242 / 310);
-    ctx.font = '400 249px "Cormorant Garamond"';
-    ctx.fillText('Áurea', 768, 2219 * 268 / 310);
-    return texture(canvas);
-}
-export function spinePrint() {
-    const {canvas,ctx} = surface(384, 2048);
-    ctx.translate(192, 1024); ctx.rotate(Math.PI / 2);
-    ctx.font = '400 189px "Cormorant Garamond"';
-    ctx.fillStyle = INK; ctx.textAlign = 'center';
-    ctx.fillText('Biblioteca Áurea', 0, 51);
-    return texture(canvas);
-}
-export function endpaperPrint() {
-    const {canvas,ctx} = surface(512, 768);
-    ctx.fillStyle = '#917b54'; ctx.font = 'italic 400 92px "Cormorant Garamond"';
-    ctx.textAlign = 'center'; ctx.fillText('Áurea', 256, 412);
-    return texture(canvas);
-}
-
-export function editorialPages(root = document) {
+export function editorialPages(root = document, ornament) {
     const width = 1536, height = 2304;
     const title = surface(width, height, IVORY);
     title.ctx.textAlign = 'center';
@@ -59,10 +35,11 @@ export function editorialPages(root = document) {
     title.ctx.fillStyle = INK; title.ctx.font = '400 316px "Cormorant Garamond"';
     title.ctx.fillText('Áurea', width / 2, height * .54);
     title.ctx.fillStyle = GOLD; title.ctx.fillRect(width * .426, height * .585, width * .148, 4);
-    title.ctx.fillStyle = '#746957'; title.ctx.font = 'italic 400 90px "Cormorant Garamond"';
+    title.ctx.fillStyle = '#526064'; title.ctx.font = 'italic 400 90px "Cormorant Garamond"';
     title.ctx.fillText('Uma biblioteca virtual', width / 2, height * .655);
     title.ctx.fillText('feita para você.', width / 2, height * .705);
     const letter = surface(width, height, IVORY), guide = surface(width, height, IVORY);
+    if(ornament){title.ctx.drawImage(ornament[1],0,0,width,height);letter.ctx.drawImage(ornament[0],0,0,width,height);guide.ctx.drawImage(ornament[1],0,0,width,height);}
     const inset = 136, right = width - inset, contentWidth = right - inset;
     const bounds = {};
     function heading(ctx, text, italic) {
@@ -79,7 +56,7 @@ export function editorialPages(root = document) {
         const signature = paragraph.classList.contains('signature');
         const salutation = paragraph.classList.contains('salutation');
         letter.ctx.font = `${signature || salutation ? 'italic ' : ''}400 ${signature ? 101 : 78}px "Cormorant Garamond"`;
-        letter.ctx.fillStyle = signature ? INK : salutation ? '#746957' : '#403a32';
+        letter.ctx.fillStyle = signature ? INK : salutation ? '#526064' : '#27333b';
         for (const line of lines(letter.ctx, paragraph.textContent.trim(), contentWidth)) {
             letter.ctx.fillText(line, inset, y); y += signature ? 117 : 108;
         }
@@ -97,7 +74,7 @@ export function editorialPages(root = document) {
         guide.ctx.font = '400 85px "Cormorant Garamond"'; guide.ctx.fillStyle = MIDNIGHT;
         guide.ctx.fillText(step.querySelector('h3').textContent.trim(), inset + 144, y + 48);
         y += 140;
-        guide.ctx.font = '400 68px "Cormorant Garamond"'; guide.ctx.fillStyle = '#665e51';
+        guide.ctx.font = '400 68px "Cormorant Garamond"'; guide.ctx.fillStyle = '#3c494e';
         for (const line of lines(guide.ctx, step.querySelector('p').textContent.trim(), contentWidth - 144)) {
             guide.ctx.fillText(line, inset + 144, y); y += 92;
         }
@@ -111,9 +88,9 @@ export function editorialPages(root = document) {
     bounds.guideEnd = y / height;
     if (Math.max(bounds.letterEnd, bounds.guideEnd) > .92) throw new Error('A diagramação ultrapassa a área editorial segura.');
     for (const [page, number, x] of [[letter, '01', inset], [guide, '02', right]]) {
-        page.ctx.font = '400 55px "Cormorant Garamond"'; page.ctx.fillStyle = '#86765e';
+        page.ctx.font = '400 64px "Cormorant Garamond"'; page.ctx.fillStyle = '#34444d';
         page.ctx.textAlign = number === '01' ? 'left' : 'right';
-        page.ctx.fillText(number, x, height - 76);
+        page.ctx.fillText(number, x, height - 150);
     }
     return {title: texture(title.canvas), letter: texture(letter.canvas), guide: texture(guide.canvas), bounds};
 }
