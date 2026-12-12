@@ -4,6 +4,27 @@ import { CATEGORY_TONES, enhanceCategoryFace } from './category-effects.js';
 const SIZE = Object.freeze({ width: 307, height: 440, depth: 68, gap: 18, perspective: 1800, scene: 1160, pull: 185 });
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
 
+// Sampled from the approved front PNGs' cover ground and lettering (not the board tones).
+// The mounted SVG lettering supplies the exact inks for the last three illustrated editions.
+const CATEGORY_ENVIRONMENTS = Object.freeze({
+    romance: { background: '#b2121f', lettering: '#fde6c2' },
+    fantasia: { background: '#3e1829', lettering: '#ca7d1b' },
+    ficcao: { background: '#c5ad9e', lettering: '#43291b' },
+    aventura: { background: '#f0d7c6', lettering: '#383b23' },
+    classicos: { background: '#fae4c1', lettering: '#343c30' },
+    infantojuvenil: { background: '#112e46', lettering: '#f5d99f', gradient: 'linear-gradient(171deg, #fff0ce 0%, #f5d99f 48%, #eac78b 100%)' },
+    'terror-suspense': { background: '#320a0d', lettering: '#c57615' }
+});
+
+function neutralInk(background) {
+    const channels = background.slice(1).match(/../g).map(value => {
+        const channel = parseInt(value, 16) / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    return luminance > 0.179 ? '#191715' : '#f5f5f2';
+}
+
 /** One CSS hardcover, seven approved sets of face layers; no graphics engine or repaint loop. */
 export function mountCategories(section) {
     if (!section || section.dataset.collectionReady) return null;
@@ -28,7 +49,12 @@ export function mountCategories(section) {
         for (const book of CATEGORY_BOOKS) {
             const title = document.createElement('span');
             title.textContent = book.name;
-            title.style.setProperty('--genre-color', CATEGORY_TONES[book.key].ink);
+            const environment = CATEGORY_ENVIRONMENTS[book.key];
+            title.style.setProperty('--genre-color', environment.lettering);
+            if (environment.gradient) {
+                title.dataset.genreGradient = 'true';
+                title.style.setProperty('--genre-lettering-gradient', environment.gradient);
+            }
             titleStrip.append(title);
         }
     }
@@ -159,6 +185,15 @@ export function mountCategories(section) {
 
     function updateTitle() {
         const index = Math.max(0, selected);
+        if (selected >= 0) {
+            const environment = CATEGORY_ENVIRONMENTS[slots[selected].key];
+            section.style.setProperty('--genre-environment-bg', environment.background);
+            section.style.setProperty('--genre-environment-ink', neutralInk(environment.background));
+            section.dataset.genreActive = 'true';
+        } else {
+            delete section.dataset.genreActive;
+            section.style.removeProperty('--genre-environment-ink');
+        }
         for (const [i, title] of [...titleStrip.children].entries()) {
             title.classList.toggle('is-current', i % slots.length === index);
             title.classList.toggle('is-active', selected >= 0 && i % slots.length === selected);

@@ -316,6 +316,21 @@ test('Razor V5 sem JavaScript: carta integral e guia sem cortes no fallback can�
     }finally{await context.close();}
 });
 
+test('Categorias: ambiente e título acompanham o mesmo gênero ativo e retornam ao neutro',async({page})=>{
+    await page.goto('/');await page.locator('#categorias').scrollIntoViewIfNeeded();await expect(page.locator('.category-hit')).toHaveCount(7);
+    const expected=['#b2121f','#3e1829','#c5ad9e','#f0d7c6','#fae4c1','#112e46','#320a0d'];
+    const inks=['#fde6c2','#ca7d1b','#43291b','#383b23','#343c30','#f5d99f','#c57615'];
+    const controls=page.locator('.category-hit');
+    for(let i=0;i<7;i++){
+        await controls.nth(i).focus();await expect(controls.nth(i)).toHaveAttribute('aria-pressed','true');await expect(page.locator('#categorias')).toHaveAttribute('data-genre-active','true');await page.waitForTimeout(720);
+        const state=await page.locator('#categorias').evaluate(e=>({background:e.style.getPropertyValue('--genre-environment-bg'),ink:e.style.getPropertyValue('--genre-environment-ink'),active:[...e.querySelectorAll('.category-title-strip .is-active')].map(t=>getComputedStyle(t).getPropertyValue('--genre-color').trim()),others:[...e.querySelectorAll('.category-title-strip span:not(.is-active)')].map(t=>getComputedStyle(t).color)}));
+        expect(state.background).toBe(expected[i]);expect(state.active).toEqual([inks[i],inks[i]]);expect(new Set(state.others).size).toBe(1);
+        await page.screenshot({path:`${out}/category-${i}.png`});
+    }
+    await page.keyboard.press('Escape');await expect(page.locator('#categorias')).not.toHaveAttribute('data-genre-active','true');await page.waitForTimeout(700);
+    expect(await page.locator('#categorias').evaluate(e=>getComputedStyle(e,'::before').opacity)).toBe('0');await page.screenshot({path:`${out}/categories-neutral.png`});
+});
+
 test('Minha biblioteca usa autenticação existente com CSRF e feedback acessível', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Minha biblioteca' }).click();

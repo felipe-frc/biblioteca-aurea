@@ -298,11 +298,24 @@ body:is([data-nav-theme="hero"],[data-nav-theme="sobre"]) .library-link { color:
 /* ── Section 3: Categorias Literárias — reference composition ──────────── */
 
 .categories-chapter {
+    position: relative;
     background: linear-gradient(#f5f5f2eb, #f5f5f2eb), url('/assets/home/categories/paper-grain.png') repeat;
-    color: #191715;
+    color: var(--genre-environment-ink, #191715);
     isolation: isolate;
     scroll-margin-top: calc(-1 * var(--header-h));
+    transition: color 650ms ease;
 }
+.categories-chapter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--genre-environment-bg, #f5f5f2);
+    opacity: 0;
+    transition: background-color 650ms ease, opacity 650ms ease;
+}
+.categories-chapter[data-genre-active="true"]::before { opacity: 1; }
 .categories-inner {
     position: relative;
     min-height: 100svh;
@@ -319,7 +332,11 @@ body:is([data-nav-theme="hero"],[data-nav-theme="sobre"]) .library-link { color:
     width: 100%;
     padding-bottom: 16px;
     border-bottom: 1px solid #29282526;
-    color: #292825;
+    color: var(--genre-environment-ink, #292825);
+    transition: color 650ms ease, border-color 650ms ease;
+}
+.categories-chapter[data-genre-active="true"] .categories-header {
+    border-bottom-color: color-mix(in srgb, var(--genre-environment-ink) 15%, transparent);
 }
 .categories-eyebrow {
     color: inherit;
@@ -332,7 +349,7 @@ body:is([data-nav-theme="hero"],[data-nav-theme="sobre"]) .library-link { color:
     font: 400 clamp(34px, 3.2vw, 58px)/1.04 var(--serif);
     letter-spacing: -0.035em;
 }
-.categories-intro { margin: 0; font: 400 20px/1.35 var(--serif); color: #54534d; max-width: 44ch; }
+.categories-intro { margin: 0; font: 400 20px/1.35 var(--serif); color: var(--genre-environment-ink, #54534d); max-width: 44ch; transition: color 650ms ease; }
 .categories-header h2 em { color: inherit; font-style: normal; }
 .category-titles {
     flex: none;
@@ -354,9 +371,15 @@ body:is([data-nav-theme="hero"],[data-nav-theme="sobre"]) .library-link { color:
     white-space: nowrap;
     transition: transform 650ms cubic-bezier(.2, .7, .2, 1);
 }
-.category-title-strip span { flex: none; opacity: 0.72; color: #191715; transition: color 180ms ease-out, opacity 180ms ease-out; }
+.category-title-strip span { flex: none; opacity: 0.72; color: var(--genre-environment-ink, #191715); transition: color 180ms ease-out, opacity 180ms ease-out; }
 .category-title-strip .is-current { font-style: normal; opacity: 1; }
 .category-title-strip .is-active { color: var(--genre-color); }
+.category-title-strip .is-active[data-genre-gradient] {
+    background-image: var(--genre-lettering-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
 .category-viewport {
     flex: none;
     width: 100%;
@@ -467,6 +490,9 @@ body:is([data-nav-theme="hero"],[data-nav-theme="sobre"]) .library-link { color:
 }
 .category-hit:active { cursor: grabbing; }
 .category-hit:focus-visible { outline: 1px solid #19171580; outline-offset: 4px; }
+.categories-chapter[data-genre-active="true"] .category-hit:focus-visible {
+    outline-color: color-mix(in srgb, var(--genre-environment-ink) 50%, transparent);
+}
 .category-shadow {
     position: absolute;
     top: 140px;
@@ -500,6 +526,11 @@ body:is([data-nav-theme="hero"],[data-nav-theme="sobre"]) .library-link { color:
     letter-spacing: -0.025em;
     text-transform: uppercase;
     pointer-events: none;
+    transition: color 650ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .categories-chapter, .categories-chapter::before, .categories-header, .categories-intro,
+    .category-title-strip span, .category-caption { transition: none; }
 }
 .category-static { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .category-static img { width: 68px; height: 440px; object-fit: fill; }
