@@ -3,97 +3,83 @@
     Layout = "~/Views/Shared/_LayoutHome.cshtml";
 }
 <div class="book-experience" data-book-experience>
-    <div class="visual-stage" aria-hidden="true">
-        <div class="scene-window"><canvas class="landscape-canvas"></canvas></div>
-        <canvas class="books-canvas"></canvas>
-    </div>
+    <div class="visual-stage" aria-hidden="true"></div>
+    <canvas class="books-canvas" aria-hidden="true"></canvas>
 
-    <section id="inicio" class="story-chapter hero-chapter" aria-labelledby="hero-title">
+    <section id="inicio" class="story-chapter hero-chapter" data-hero-version="5" aria-labelledby="hero-title">
         <div class="chapter-sticky hero-sticky">
-            <div class="hero-editorial">
-                <h1 id="hero-title">Cada página é uma <em>porta.</em></h1>
-            </div>
+            <h1 id="hero-title">Áurea</h1>
             <div class="hero-fallback" aria-hidden="true">
-                <img src="~/assets/home/hero-about/institutional-book-reference.png" alt="" width="270" height="360" />
-            </div>
-            <div class="hero-footer">
-                <a class="scroll-cue" href="#sobre">
-                    <span>Role para abrir o livro</span>
-                    <span class="scroll-arrow" aria-hidden="true">↓</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="sobre" class="story-chapter about-chapter" aria-labelledby="about-title">
-        <div class="chapter-sticky about-sticky">
-            <div class="about-copy" data-about-copy>
-                <span class="eyebrow">[ 02 — Sobre a Biblioteca ]</span>
-                <h2 id="about-title">Sobre a Biblioteca <em>Áurea</em></h2>
-                <p>A Biblioteca Áurea é uma biblioteca online criada para conectar leitores a histórias, gêneros e novas descobertas.</p>
-                <p>Explore diferentes universos literários, descubra títulos e encontre sua próxima leitura.</p>
-                <ul class="about-facts">
-                    <li>Oito gêneros em destaque</li>
-                    <li>Plataforma exclusivamente online</li>
-                </ul>
-                <a class="text-link" asp-controller="Catalogo" asp-action="Index">Ver acervo <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="about-footer">
-                <span class="chapter-marker">[ 02 — Sobre a Biblioteca ]</span>
-                <a class="scroll-cue about-cue" href="#categorias">Explorar categorias <span aria-hidden="true">↓</span></a>
+                <svg viewBox="0 0 212 310" role="presentation">
+                    <path class="fallback-cloth" d="M3 0H209Q212 0 212 3V307Q212 310 209 310H3Q0 310 0 307V3Q0 0 3 0Z" />
+                    <path class="fallback-ivory" d="M0 120C55 175 150 202 212 241V310H0Z" />
+                    <path class="fallback-gold" d="M0 120C55 175 150 202 212 241M92 284H120" />
+                    <g class="fallback-print" text-anchor="middle"><text x="106" y="242" font-size="23">Biblioteca</text><text x="106" y="268" font-size="34">Áurea</text></g>
+                </svg>
             </div>
         </div>
-    </section>
-
-    <section id="categorias" class="story-chapter shelf-chapter" aria-labelledby="shelf-title">
-        <div class="chapter-sticky shelf-sticky">
-            <div class="shelf-header">
-                <span class="eyebrow shelf-eyebrow">[ 03 — Categorias Literárias ]</span>
-                <h2 id="shelf-title">Escolha um universo <em>para explorar.</em></h2>
-            </div>
-
-            <div class="shelf-bottom">
-                <div class="shelf-status" aria-live="polite" aria-atomic="true">
-                    <div class="shelf-meta">
-                        <span class="shelf-counter" data-category-number>01 / @Model.Categorias.Count.ToString("D2")</span>
-                        <h3 class="shelf-active-title" data-category-title>Romance</h3>
-                        <p class="shelf-active-desc" data-category-description>Vidas que se encontram. Histórias que ficam.</p>
-                    </div>
-                    <div class="shelf-actions">
-                        <span class="category-unavailable">Em breve no acervo</span>
-                        <a class="shelf-cta category-visit" asp-controller="Catalogo" asp-action="Index" data-default-url="@Url.Action("Index", "Catalogo")">Ver acervo</a>
-                    </div>
+        <div class="hero-interface">
+            <p class="hero-note">Uma biblioteca virtual<br /><i>feita para você.</i></p>
+            <a class="hero-continue" href="#sobre">CONTINUE A LEITURA <span aria-hidden="true">↓</span></a>
+            <div class="hero-finishes" role="group" aria-label="Cor da encadernação">
+                <div class="finish-buttons">
+                    <button type="button" data-finish="midnight" aria-label="Midnight" aria-pressed="true" disabled><span></span></button>
+                    <button type="button" data-finish="vinho" aria-label="Vinho" aria-pressed="false" disabled><span></span></button>
+                    <button type="button" data-finish="dourado" aria-label="Dourado" aria-pressed="false" disabled><span></span></button>
                 </div>
-
-                <nav class="category-list" aria-label="Categorias literárias">
-                    @for (var i = 0; i < Model.Categorias.Count; i++)
-                    {
-                        var categoria = Model.Categorias[i];
-                        <div class="category-item"
-                             data-category
-                             data-name="@categoria.Nome"
-                             data-theme="@categoria.Tema"
-                             data-description="@categoria.Frase"
-                             data-index="@i"
-                             data-url="@(categoria.Id.HasValue ? Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value }) : "")">
-                            @if (categoria.Id.HasValue)
-                            {
-                                <a class="category-control" href="@Url.Action("Index", "Catalogo", new { categoriaId = categoria.Id.Value })">
-                                    <span class="cat-idx">@((i + 1).ToString("D2"))</span>
-                                    <span class="cat-name">@categoria.Nome</span>
-                                </a>
-                            }
-                            else
-                            {
-                                <button type="button" class="category-control" aria-label="@categoria.Nome — prévia, ainda não disponível no acervo">
-                                    <span class="cat-idx">@((i + 1).ToString("D2"))</span>
-                                    <span class="cat-name">@categoria.Nome</span>
-                                </button>
-                            }
-                        </div>
-                    }
-                </nav>
+                <button type="button" class="finish-name" data-auto-colors aria-pressed="false" aria-label="Pausar alternância automática de cores" title="Pausar alternância automática de cores" disabled><span data-finish-name>MIDNIGHT</span><span class="auto-symbol" aria-hidden="true">Ⅱ</span></button>
             </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="story-chapter about-chapter" aria-label="Sobre a Biblioteca Áurea">
+        <div class="reading-transcript" data-reading-transcript>
+            <article class="reading-page" data-paper="letter" aria-labelledby="letter-title">
+                <h2 id="letter-title">Caro leitor,</h2>
+                <p>Seja bem-vindo à Biblioteca Áurea.</p>
+                <p>Este espaço foi criado para quem encontra na leitura novas formas de descobrir, aprender e imaginar.</p>
+                <p>Aqui, você poderá explorar nosso acervo, conhecer diferentes universos literários e realizar empréstimos online.</p>
+                <p>Que cada página seja o início de uma nova descoberta.</p>
+                <p class="salutation">Boa leitura,</p>
+                <p class="signature">Biblioteca Áurea</p>
+                <span class="reading-folio">01</span>
+            </article>
+            <article class="reading-page" data-paper="guide" aria-labelledby="guide-title">
+                <h2 id="guide-title">Como funciona</h2>
+                <ol class="reading-steps">
+                    <li><span class="roman">I</span><div><h3>Explore o acervo</h3><p>Descubra obras e diferentes gêneros literários.</p></div></li>
+                    <li><span class="roman">II</span><div><h3>Escolha sua leitura</h3><p>Encontre a obra que desperta sua curiosidade.</p></div></li>
+                    <li><span class="roman">III</span><div><h3>Realize o empréstimo</h3><p>Solicite seu livro pela plataforma.</p></div></li>
+                    <li><span class="roman">IV</span><div><h3>Minha biblioteca</h3><p>Acompanhe e gerencie seus empréstimos.</p></div></li>
+                </ol>
+                <span class="reading-folio">02</span>
+            </article>
+        </div>
+    </section>
+
+    <section id="categorias" class="story-chapter categories-chapter" aria-labelledby="categories-title">
+        <div class="categories-inner">
+            <header class="categories-header" data-genre-intro="true">
+                <div>
+                    <span class="eyebrow categories-eyebrow">GÊNEROS LITERÁRIOS</span>
+                    <h2 id="categories-title">Universos literários.</h2>
+                </div>
+                <p class="categories-intro">Cada gênero, uma nova descoberta. Explore o acervo e encontre histórias que despertam a sua curiosidade.</p>
+            </header>
+
+            <div data-category-shelf></div>
+            <noscript>
+                <div class="category-static" aria-label="Sete categorias literárias">
+                    <img src="~/assets/home/categories/books/romance/spine.png" alt="Romance" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/fantasia/spine.png" alt="Fantasia" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/ficcao/spine.png" alt="Ficção Científica" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/aventura/spine-neutral.png" alt="Aventura" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/classicos/spine.png" alt="Clássicos da Literatura" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/infantojuvenil/spine.png" alt="Infantojuvenil" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/terror-suspense/spine.png" alt="Terror e Suspense" width="68" height="440" />
+                    <a asp-controller="Catalogo" asp-action="Index">Explorar o acervo</a>
+                </div>
+            </noscript>
         </div>
     </section>
 </div>
