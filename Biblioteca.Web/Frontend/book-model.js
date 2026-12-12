@@ -70,7 +70,7 @@ export async function createApprovedBook(root=document){
         const edgeMaterial=binding.clone();edgeMaterial.name=face+'-binding-edge';edgeMaterial.color.set('#ffffff');edgeMaterial.map=textures[face+'-albedo'];
         group.add(new THREE.Mesh(edgeGeometry,edgeMaterial));
         const image=new THREE.Mesh(artPlane(pixels(textures[face+'-height'].image),reverse),surface(face));image.name=face+'-surface';image.position.z=reverse?-.019:.019;group.add(image);
-        const points=manifest.surfaces[face].curve.map(([u,v])=>new THREE.Vector3(u*W,H*(.5-v),reverse?-.026:.026));
+        const points=manifest.surfaces[face].curve.map(([u,v])=>new THREE.Vector3((reverse?1-u:u)*W,H*(.5-v),reverse?-.026:.026));
         const trim=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),96,.0026,8,false),gold);trim.name=face+'-gold-curve';group.add(trim);center.add(group);return group;
     }
     const back=board('back-cover',-D/2,'back',true),cover=board('cover-pivot',D/2,'front',false);

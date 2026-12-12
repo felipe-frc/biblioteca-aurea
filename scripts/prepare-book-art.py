@@ -37,7 +37,11 @@ def fit_surface(image,box,size):
  crop=image.crop(box).convert('RGB');tw,th=size;scale=min(tw/crop.width,th/crop.height)
  cw,ch=round(crop.width*scale),round(crop.height*scale);res=np.asarray(crop.resize((cw,ch),Image.Resampling.LANCZOS))
  left=(tw-cw)//2;top=(th-ch)//2
- return np.pad(res,((top,th-ch-top),(left,tw-cw-left),(0,0)),mode='edge'),[left,top,cw,ch]
+ padded=np.pad(res,((top,th-ch-top),(left,tw-cw-left),(0,0)),mode='edge')
+ # Plain binding margins preserve the art's aspect without stretching the last embossed row.
+ if top:padded[:top,:,:]=np.median(res[:min(12,ch),:,:],axis=(0,1)).astype(np.uint8)
+ if th-ch-top:padded[top+ch:,:,:]=np.median(res[-min(12,ch):,:,:],axis=(0,1)).astype(np.uint8)
+ return padded,[left,top,cw,ch]
 
 def prepare(name,filename,box,size,kind):
  rgb,placement=fit_surface(Image.open(args.source/filename),box,size);rgb=rgb.astype(float);hh,ww=rgb.shape[:2]

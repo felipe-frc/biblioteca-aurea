@@ -73,10 +73,10 @@ test('Ofélia: arte fixa, PBR seletivo, UV e microinteração na superfície',as
     const structure=await page.evaluate(()=>{
         const book=window.__studio.scene.getObjectByName('InstitutionalBook'),spine=book.getObjectByName('rounded-spine'),p=spine.geometry.attributes.position,n=spine.geometry.attributes.normal;
         const samples=[];for(let i=0;i<p.count;i+=99)samples.push(p.getX(i)*n.getX(i)+p.getZ(i)*n.getZ(i));
-        const front=book.getObjectByName('front-surface'),mat=front.material;
-        return {outward:samples.every(v=>v>0),fixed:mat.userData.fixedPigment,normal:!!mat.normalMap,roughness:!!mat.roughnessMap,metal:!!mat.metalnessMap,ao:!!mat.aoMap,uvTop:front.geometry.attributes.uv.getY(0),relief:Math.max(...front.geometry.attributes.position.array.filter((_,i)=>i%3===2))};
+        const front=book.getObjectByName('front-surface'),mat=front.material,backFoil=book.getObjectByName('back-gold-curve').geometry.attributes.position;
+        return {backFoilMirrored:backFoil.getX(0)>backFoil.getX(backFoil.count-1),outward:samples.every(v=>v>0),fixed:mat.userData.fixedPigment,normal:!!mat.normalMap,roughness:!!mat.roughnessMap,metal:!!mat.metalnessMap,ao:!!mat.aoMap,uvTop:front.geometry.attributes.uv.getY(0),relief:Math.max(...front.geometry.attributes.position.array.filter((_,i)=>i%3===2))};
     });
-    expect(structure).toMatchObject({outward:true,fixed:true,normal:true,roughness:true,metal:true,ao:true,uvTop:0});expect(structure.relief).toBeGreaterThan(.001);
+    expect(structure).toMatchObject({backFoilMirrored:true,outward:true,fixed:true,normal:true,roughness:true,metal:true,ao:true,uvTop:0});expect(structure.relief).toBeGreaterThan(.001);
     await page.mouse.move(650,350);await page.waitForTimeout(450);const before=await page.evaluate(()=>{const u=window.__studio.scene.getObjectByName('front-surface').material.userData.artUniforms;return {time:u.uArtTime.value,cursor:u.uArtCursor.value.toArray()};});
     await page.mouse.move(820,460);await page.waitForTimeout(600);const after=await page.evaluate(()=>{const u=window.__studio.scene.getObjectByName('front-surface').material.userData.artUniforms;return {time:u.uArtTime.value,cursor:u.uArtCursor.value.toArray(),strength:u.uArtStrength.value};});
     expect(after.time).toBeGreaterThan(before.time);expect(after.cursor).not.toEqual(before.cursor);expect(after.strength).toBeGreaterThan(0);expect(await identity(page)).toEqual(initial);
