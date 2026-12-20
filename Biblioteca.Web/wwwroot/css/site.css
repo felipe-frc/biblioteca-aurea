@@ -1403,3 +1403,20 @@ button {
         max-width: none;
     }
 }
+
+/* Keep keyboard bypass visible above the fixed navigation. */
+.inner-skip-link {
+    position: fixed;
+    z-index: 1100;
+    top: 8px;
+    left: 12px;
+    padding: .65rem 1rem;
+    background: var(--neutral-white);
+    color: var(--primary-dark);
+    transform: translateY(-160%);
+}
+.inner-skip-link:focus {
+    transform: none;
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+}

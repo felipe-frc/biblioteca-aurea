@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Biblioteca Áurea - Sistema de Gerenciamento" />
     <meta name="theme-color" content="#183d60" />
 
@@ -17,13 +17,14 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="inner-body">
+    <a class="inner-skip-link" href="#conteudo">Ir para o conteúdo</a>
     @{
         var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
         var usuarioLogado = User.Identity?.IsAuthenticated == true;
     }
 
     <header>
-        <nav class="navbar navbar-expand-lg inner-navbar fixed-top">
+        <nav class="navbar navbar-expand-lg inner-navbar fixed-top" aria-label="Navegação principal">
             <div class="container-fluid inner-navbar-container">
                 <a class="navbar-brand inner-brand"
                    href="@Url.Action("Index", "Home")"
@@ -132,7 +133,7 @@
         </nav>
     </header>
 
-    <main class="inner-main">
+    <main class="inner-main" id="conteudo" tabindex="-1">
         <div class="container-fluid">
             @RenderBody()
         </div>
