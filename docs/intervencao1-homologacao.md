@@ -105,3 +105,12 @@ A integração usa feat/graphics-engine-reconstruction. O trabalho local anterio
 A integração conserva o conteúdo de categoria e página, assinatura, atlas e fábrica do acervo. Não houve mudança C# em relação ao estado de trabalho original preservado. A organização Git passou a preservar os bytes dos insumos gráficos, evitando que a conversão LF/CRLF invalide a verificação em Linux. Essa regra não altera o conteúdo aprovado.
 
 A Intervenção 2 deve tratar a primeira rasterização e a latência de interação sem reduzir qualidade, validar horas de navegação e GC, ampliar testes físicos e homologar a hospedagem equivalente ao Azure. O PR permanece draft enquanto a prontidão for NÃO APROVADO. Nenhum merge, release ou deploy foi executado.
+
+
+**Encerramento dos gates locais**
+
+A integração concluiu sete de sete testes essenciais em Chrome e 385 de 385 testes .NET. O build Release isolado terminou com zero avisos e erros. A imagem Docker compilou e respondeu HTTP 200 em saúde, Home e catálogo usando SQLite temporário. O container de teste foi encerrado. O Gitleaks examinou 24 commits, sem vazamentos. As auditorias de dependências npm e NuGet não identificaram vulnerabilidades nos relatórios obtidos.
+
+O WebKit 27.2 instalado apresentou WebGL e permitiu seleção dos gêneros sem overflow no smoke test. O Firefox 153 instalado rejeitou um campo de protocolo do Playwright e não foi homologado. Nenhum navegador foi instalado. A cobertura completa permanece concentrada no Chrome com a Intel UHD.
+
+O código integrado está em http://127.0.0.1:5140/. O PR foi preparado como draft. Checks remotos são uma etapa separada dos resultados locais e seu estado deve ser consultado no PR. O parecer de prontidão continua NÃO APROVADO enquanto persistirem as pausas de primeira interação e as lacunas de validação física e de produção.
