@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
-// A separate clip-space pass keeps the dust behind the binding. Four
-// time-offset samples share one draw call, without accumulating book pixels.
+// The clip-space gradient precedes opaque meshes in the same render list.
+// Alpha blending keeps the approved photographic studio below the glass.
 export function atmosphere(scene,pivot) {
     const uniforms={
         magic:{value:0},clock:{value:0},pointer:{value:new THREE.Vector2()},aspect:{value:1},
@@ -9,7 +9,7 @@ export function atmosphere(scene,pivot) {
         spread:{value:new THREE.Vector4()}
     };
     const background=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({
-        uniforms,depthWrite:false,depthTest:false,transparent:true,
+        uniforms,depthWrite:false,depthTest:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.OneFactor,
         vertexShader:`
             varying vec2 p;
             void main(){p=position.xy;gl_Position=vec4(p,0.,1.);}
@@ -70,14 +70,14 @@ export function atmosphere(scene,pivot) {
                 float flare=pow(z,8.);
                 tint=vec4(1.,.72,.24,(.25+.7*flare)*exp(-trail*.85));
                 if(seed<.42 && magic>0.){
-                    if(seed>.105){gl_Position=vec4(3.,3.,1.,1.);tint.a=0.;return;}
+                    if(seed>.105){tint.a*=1.-smoothstep(0.,.45,magic);return;}
                     float age=fract(t*.16+r*19.);
                     vec2 plume=vec2((seed-.0525)*.75+.018*sin(12.*r+t*.8),-.24+age*.98);
                     vec4 spark=projectionMatrix*modelViewMatrix*vec4(plume.x*1.6,plume.y*1.55,.22+.48*r,1.);
-                    gl_Position=spark;
+                    gl_Position=mix(gl_Position,spark,smoothstep(0.,.45,magic));
                     gl_Position.xy+=vec2(.003*trail*sin(seed*300.),0.)*spark.w;
                     gl_PointSize=ratio*(1.5+2.3*z)*(1.-.2*trail);
-                    tint=vec4(.96,.86,.66,magic*sin(age*3.14159)*exp(-trail*.55));
+                    tint=mix(tint,vec4(.96,.86,.66,magic*sin(age*3.14159)*exp(-trail*.55)),smoothstep(0.,.45,magic));
                 }
             }
         `,
@@ -94,5 +94,5 @@ export function atmosphere(scene,pivot) {
     points.renderOrder=-2;
     scene.add(background);
     pivot.add(points);
-    return uniforms;
+    return {...uniforms,background};
 }

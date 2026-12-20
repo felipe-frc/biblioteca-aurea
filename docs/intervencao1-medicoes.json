@@ -1,0 +1,4214 @@
+{
+  "recovered": {
+    "history": {
+      "cold": 2222,
+      "warm": 1169.3,
+      "transfer": 87.15,
+      "tasks": 11,
+      "duration": 1065,
+      "maxTask": 503,
+      "compile": 417,
+      "upload": 0,
+      "errors": 0,
+      "gpu": [
+        "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      ],
+      "heapMiB": [
+        9.03,
+        9.19,
+        9.16,
+        10.98,
+        11.78,
+        10.43,
+        9.2,
+        9.18,
+        9.15,
+        8.99,
+        9.11,
+        11.35,
+        9.12,
+        10.38,
+        11.29
+      ],
+      "samples": {
+        "hero": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 56.36,
+          "max": 133.3,
+          "count": 103,
+          "worst": 216.8,
+          "lost": 30,
+          "over100": 3
+        },
+        "rotation": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.28,
+          "max": 16.9,
+          "count": 58,
+          "worst": 33.2,
+          "lost": 1,
+          "over100": 0
+        },
+        "opening": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.53,
+          "max": 16.8,
+          "count": 57,
+          "worst": 17.2,
+          "lost": 0,
+          "over100": 0
+        },
+        "page-turn": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.58,
+          "max": 16.9,
+          "count": 52,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        },
+        "finish": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "fps": 51.15,
+          "max": 133.5,
+          "count": 44,
+          "worst": 150,
+          "lost": 36,
+          "over100": 4
+        },
+        "reverse": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 59.99,
+          "max": 17.1,
+          "count": 63,
+          "worst": 49.9,
+          "lost": 3,
+          "over100": 0
+        },
+        "shelf": {
+          "median": 16.7,
+          "p95": 16.7,
+          "p99": 16.7,
+          "fps": 44.5,
+          "max": 83.2,
+          "count": 10,
+          "worst": 133.3,
+          "lost": 20,
+          "over100": 1
+        },
+        "universe-0": {
+          "median": 33.3,
+          "p95": 83.4,
+          "p99": 183.3,
+          "fps": 17.58,
+          "max": 450.9,
+          "count": 22,
+          "worst": 675.8,
+          "lost": 251,
+          "over100": 5
+        },
+        "universe-1": {
+          "median": 16.7,
+          "p95": 33.3,
+          "p99": 83.3,
+          "fps": 48.37,
+          "max": 116.6,
+          "count": 61,
+          "worst": 149.9,
+          "lost": 64,
+          "over100": 3
+        },
+        "universe-2": {
+          "median": 16.7,
+          "p95": 49.9,
+          "p99": 50.1,
+          "fps": 39.7,
+          "max": 199.9,
+          "count": 49,
+          "worst": 250,
+          "lost": 112,
+          "over100": 4
+        },
+        "universe-3": {
+          "median": 16.7,
+          "p95": 50,
+          "p99": 116.7,
+          "fps": 42.6,
+          "max": 133.4,
+          "count": 54,
+          "worst": 166.7,
+          "lost": 104,
+          "over100": 4
+        },
+        "universe-4": {
+          "median": 16.7,
+          "p95": 50,
+          "p99": 66.7,
+          "fps": 46.01,
+          "max": 99.9,
+          "count": 59,
+          "worst": 133.5,
+          "lost": 74,
+          "over100": 2
+        },
+        "universe-5": {
+          "median": 16.7,
+          "p95": 133.3,
+          "p99": 150,
+          "fps": 25.03,
+          "max": 233.3,
+          "count": 32,
+          "worst": 466.6,
+          "lost": 216,
+          "over100": 4
+        },
+        "universe-6": {
+          "median": 16.7,
+          "p95": 16.9,
+          "p99": 50.1,
+          "fps": 54.07,
+          "max": 83.4,
+          "count": 67,
+          "worst": 150.2,
+          "lost": 49,
+          "over100": 2
+        },
+        "interrupt": {
+          "median": 16.7,
+          "p95": 50,
+          "p99": 66.9,
+          "fps": 45.17,
+          "max": 83.4,
+          "count": 72,
+          "worst": 149.9,
+          "lost": 123,
+          "over100": 2
+        }
+      }
+    },
+    "before": {
+      "cold": 1752.6,
+      "warm": 948.2,
+      "transfer": 44.07,
+      "tasks": 6,
+      "duration": 978,
+      "maxTask": 638,
+      "compile": 288.3,
+      "upload": 245.8,
+      "errors": 0,
+      "gpu": [
+        "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      ],
+      "heapMiB": [
+        14.31,
+        14.98,
+        15.55,
+        14.74,
+        15.4,
+        15.93,
+        15.22,
+        15.28,
+        15.55,
+        14.27,
+        16.36,
+        15.79,
+        15.97,
+        14.95,
+        15.09
+      ],
+      "samples": {
+        "hero": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.24,
+          "max": 16.9,
+          "count": 109,
+          "worst": 17,
+          "lost": 0,
+          "over100": 0
+        },
+        "rotation": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.53,
+          "max": 16.9,
+          "count": 65,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        },
+        "opening": {
+          "median": 16.7,
+          "p95": 33.2,
+          "p99": 33.4,
+          "fps": 55.04,
+          "max": 33.5,
+          "count": 59,
+          "worst": 33.6,
+          "lost": 23,
+          "over100": 0
+        },
+        "page-turn": {
+          "median": 16.7,
+          "p95": 33.2,
+          "p99": 33.4,
+          "fps": 54.16,
+          "max": 66.7,
+          "count": 53,
+          "worst": 116.7,
+          "lost": 31,
+          "over100": 1
+        },
+        "finish": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "fps": 57.63,
+          "max": 50,
+          "count": 51,
+          "worst": 66.7,
+          "lost": 12,
+          "over100": 0
+        },
+        "reverse": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.67,
+          "max": 16.8,
+          "count": 72,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        },
+        "shelf": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 56.26,
+          "max": 33.3,
+          "count": 5,
+          "worst": 33.4,
+          "lost": 3,
+          "over100": 0
+        },
+        "universe-0": {
+          "median": 16.7,
+          "p95": 120.0,
+          "p99": 231.5,
+          "fps": 21.93,
+          "max": 266.9,
+          "count": 27,
+          "worst": 500,
+          "lost": 213,
+          "over100": 5
+        },
+        "universe-1": {
+          "median": 16.7,
+          "p95": 33.3,
+          "p99": 49.9,
+          "fps": 49.01,
+          "max": 183.4,
+          "count": 60,
+          "worst": 250.1,
+          "lost": 85,
+          "over100": 5
+        },
+        "universe-2": {
+          "median": 16.7,
+          "p95": 16.9,
+          "p99": 33.4,
+          "fps": 52.44,
+          "max": 150,
+          "count": 65,
+          "worst": 183.2,
+          "lost": 51,
+          "over100": 4
+        },
+        "universe-3": {
+          "median": 16.7,
+          "p95": 33.2,
+          "p99": 66.6,
+          "fps": 51.81,
+          "max": 83.2,
+          "count": 65,
+          "worst": 99.8,
+          "lost": 47,
+          "over100": 0
+        },
+        "universe-4": {
+          "median": 16.7,
+          "p95": 33.3,
+          "p99": 33.4,
+          "fps": 54.24,
+          "max": 83.3,
+          "count": 67,
+          "worst": 116.6,
+          "lost": 40,
+          "over100": 1
+        },
+        "universe-5": {
+          "median": 16.7,
+          "p95": 17,
+          "p99": 50,
+          "fps": 52.48,
+          "max": 66.6,
+          "count": 66,
+          "worst": 116.8,
+          "lost": 44,
+          "over100": 2
+        },
+        "universe-6": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 53.58,
+          "max": 149.8,
+          "count": 66,
+          "worst": 183.3,
+          "lost": 38,
+          "over100": 3
+        },
+        "interrupt": {
+          "median": 16.7,
+          "p95": 33.4,
+          "p99": 50,
+          "fps": 52.14,
+          "max": 66.7,
+          "count": 73,
+          "worst": 83.4,
+          "lost": 65,
+          "over100": 0
+        },
+        "arrival": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 42.76,
+          "max": 116.8,
+          "count": 16,
+          "worst": 183.4,
+          "lost": 33,
+          "over100": 4
+        },
+        "collection": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 59.97,
+          "max": 33.4,
+          "count": 75,
+          "worst": 50,
+          "lost": 5,
+          "over100": 0
+        }
+      }
+    },
+    "verified": {
+      "cold": 870,
+      "warm": 541.8,
+      "transfer": 34.79,
+      "tasks": 3,
+      "duration": 383,
+      "maxTask": 314,
+      "compile": 140.3,
+      "upload": 178.9,
+      "errors": 0,
+      "gpu": [
+        "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      ],
+      "heapMiB": [
+        15.17,
+        14.78,
+        15.75,
+        14.82,
+        14.46,
+        15.36,
+        14.69,
+        15.93,
+        15.31,
+        15.09,
+        16.06,
+        15.41,
+        14.65,
+        14.94,
+        15.37
+      ],
+      "samples": {
+        "hero": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.43,
+          "max": 16.9,
+          "count": 109,
+          "worst": 17.1,
+          "lost": 0,
+          "over100": 0
+        },
+        "rotation": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.83,
+          "max": 16.8,
+          "count": 53,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        },
+        "opening": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.67,
+          "max": 16.9,
+          "count": 54,
+          "worst": 17.2,
+          "lost": 0,
+          "over100": 0
+        },
+        "page-turn": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.64,
+          "max": 16.9,
+          "count": 50,
+          "worst": 17.3,
+          "lost": 0,
+          "over100": 0
+        },
+        "finish": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 57.25,
+          "max": 66.6,
+          "count": 44,
+          "worst": 100,
+          "lost": 16,
+          "over100": 0
+        },
+        "reverse": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.5,
+          "max": 16.9,
+          "count": 73,
+          "worst": 17.3,
+          "lost": 0,
+          "over100": 0
+        },
+        "shelf": {
+          "median": 16.7,
+          "p95": 16.7,
+          "p99": 16.7,
+          "fps": 68.34,
+          "max": 16.7,
+          "count": 4,
+          "worst": 216.6,
+          "lost": 12,
+          "over100": 1
+        },
+        "universe-0": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "fps": 53.07,
+          "max": 133.2,
+          "count": 65,
+          "worst": 166.7,
+          "lost": 42,
+          "over100": 5
+        },
+        "universe-1": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 17,
+          "fps": 56.39,
+          "max": 100.1,
+          "count": 68,
+          "worst": 149.9,
+          "lost": 30,
+          "over100": 3
+        },
+        "universe-2": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 58.34,
+          "max": 66.5,
+          "count": 71,
+          "worst": 83.1,
+          "lost": 14,
+          "over100": 0
+        },
+        "universe-3": {
+          "median": 16.7,
+          "p95": 16.9,
+          "p99": 33.2,
+          "fps": 58.98,
+          "max": 33.4,
+          "count": 72,
+          "worst": 83.7,
+          "lost": 17,
+          "over100": 0
+        },
+        "universe-4": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 17,
+          "fps": 59.77,
+          "max": 33.3,
+          "count": 73,
+          "worst": 50.1,
+          "lost": 5,
+          "over100": 0
+        },
+        "universe-5": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 59.67,
+          "max": 33.4,
+          "count": 73,
+          "worst": 49.9,
+          "lost": 8,
+          "over100": 0
+        },
+        "universe-6": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 59.41,
+          "max": 33.5,
+          "count": 72,
+          "worst": 66.7,
+          "lost": 8,
+          "over100": 0
+        },
+        "interrupt": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "fps": 59.1,
+          "max": 33.4,
+          "count": 77,
+          "worst": 49.8,
+          "lost": 7,
+          "over100": 0
+        },
+        "arrival": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.34,
+          "max": 16.8,
+          "count": 44,
+          "worst": 66.7,
+          "lost": 4,
+          "over100": 0
+        },
+        "collection": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.34,
+          "max": 16.8,
+          "count": 75,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        }
+      }
+    }
+  },
+  "supplement": [
+    {
+      "name": "rotation",
+      "count": 102,
+      "p50": 16.699999999999818,
+      "p95": 16.799999999999955,
+      "p99": 16.800000000000182,
+      "max": 33.399999999999864,
+      "fpsMean": 59.154439484324485,
+      "fpsMedian": 59.88023952095874,
+      "over16.67": 64,
+      "over33.33": 1,
+      "over50": 0,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "opening",
+      "count": 78,
+      "p50": 16.699999999999818,
+      "p95": 33.5,
+      "p99": 50,
+      "max": 50,
+      "fpsMean": 44.673539521340444,
+      "fpsMedian": 59.88023952095874,
+      "over16.67": 51,
+      "over33.33": 12,
+      "over50": 0,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "finish",
+      "count": 99,
+      "p50": 16.699999999999818,
+      "p95": 16.899999999999636,
+      "p99": 33.5,
+      "max": 166.69999999999982,
+      "fpsMean": 53.59172846857575,
+      "fpsMedian": 59.88023952095874,
+      "over16.67": 53,
+      "over33.33": 3,
+      "over50": 1,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "reverse",
+      "count": 246,
+      "p50": 0,
+      "p95": 16.800000000000182,
+      "p99": 16.900000000000546,
+      "max": 17.199999999999818,
+      "fpsMean": 120.94989921692415,
+      "fpsMedian": 0,
+      "over16.67": 68,
+      "over33.33": 0,
+      "over50": 0,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "shelf",
+      "count": 54,
+      "p50": 0,
+      "p95": 16.899999999999636,
+      "p99": 50,
+      "max": 700,
+      "fpsMean": 53.97301349582568,
+      "fpsMedian": 0,
+      "over16.67": 10,
+      "over33.33": 2,
+      "over50": 1,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "genre-0",
+      "count": 80,
+      "p50": 0,
+      "p95": 50.100000000000364,
+      "p99": 66.70000000000073,
+      "max": 433.39999999999964,
+      "fpsMean": 82.80716281958387,
+      "fpsMedian": 0,
+      "over16.67": 12,
+      "over33.33": 7,
+      "over50": 5,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "genre-1",
+      "count": 180,
+      "p50": 0,
+      "p95": 16.799999999999272,
+      "p99": 50,
+      "max": 250.10000000000036,
+      "fpsMean": 193.0087926326437,
+      "fpsMedian": 0,
+      "over16.67": 23,
+      "over33.33": 3,
+      "over50": 2,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "genre-2",
+      "count": 234,
+      "p50": 0,
+      "p95": 16.700000000000728,
+      "p99": 16.899999999999636,
+      "max": 233.3000000000011,
+      "fpsMean": 254.18205523406633,
+      "fpsMedian": 0,
+      "over16.67": 22,
+      "over33.33": 3,
+      "over50": 2,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "genre-3",
+      "count": 41,
+      "p50": 16.700000000000728,
+      "p95": 66.59999999999854,
+      "p99": 66.70000000000073,
+      "max": 83.40000000000146,
+      "fpsMean": 44.03866810558514,
+      "fpsMedian": 59.88023952095548,
+      "over16.67": 24,
+      "over33.33": 6,
+      "over50": 3,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "genre-4",
+      "count": 86,
+      "p50": 0,
+      "p95": 33.30000000000109,
+      "p99": 66.40000000000146,
+      "max": 66.89999999999964,
+      "fpsMean": 93.13406976149432,
+      "fpsMedian": 0,
+      "over16.67": 28,
+      "over33.33": 5,
+      "over50": 3,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "genre-5",
+      "count": 132,
+      "p50": 0,
+      "p95": 18,
+      "p99": 50.399999999999636,
+      "max": 83.19999999999891,
+      "fpsMean": 140.78498294947346,
+      "fpsMedian": 0,
+      "over16.67": 27,
+      "over33.33": 5,
+      "over50": 3,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "genre-6",
+      "count": 140,
+      "p50": 0,
+      "p95": 33.399999999999636,
+      "p99": 49.899999999999636,
+      "max": 216.79999999999927,
+      "fpsMean": 144.6729358486057,
+      "fpsMedian": 0,
+      "over16.67": 22,
+      "over33.33": 9,
+      "over50": 1,
+      "over100": 1,
+      "events": []
+    }
+  ],
+  "matrix": [
+    {
+      "width": 360,
+      "height": 640,
+      "dpr": 2,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 105.4532524924286,
+            "right": 260.09114719765836,
+            "top": 144.22301319634545,
+            "bottom": 359.7631506624193
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 23.84571083283697,
+            "right": 323.3506248886559,
+            "top": 189.55391704428038,
+            "bottom": 432.17086791671676
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 20.08238776310951,
+            "right": 339.9176122368905,
+            "top": 237.15026560714745,
+            "bottom": 475.8497343928525
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 60.76842759734164,
+            "right": 340.9788962731095,
+            "top": 158.24932910295163,
+            "bottom": 548.4706840196048
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 23.263705274947334,
+            "right": 354.4998925047466,
+            "top": 280.0291968090949,
+            "bottom": 546.2290081559105
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 19.70371261645844,
+            "right": 370.29628738354154,
+            "top": 327.6402694472879,
+            "bottom": 589.3597305527121
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 2,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 55.566159712014375,
+            "right": 389.0338503663456,
+            "top": 164.9686252965483,
+            "bottom": 629.1687221200835
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 24.134592616734064,
+            "right": 392.1959418554346,
+            "top": 309.1195116308681,
+            "bottom": 605.0547865119328
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 20.144795956310627,
+            "right": 409.85520404368935,
+            "top": 357.040601897298,
+            "bottom": 647.959398102702
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 158.85556777605026,
+            "right": 633.619924131999,
+            "top": 178.206499922156,
+            "bottom": 837.8512402127958
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 57.1531851402498,
+            "right": 677.7877376618942,
+            "top": 269.89858105407643,
+            "bottom": 779.1497902099306
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 47.38747697307116,
+            "right": 720.6125230269288,
+            "top": 286.9025377276155,
+            "bottom": 789.0974622723845
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 1,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 340.67879089982637,
+            "right": 699.0928521832728,
+            "top": 127.50204684985066,
+            "bottom": 626.4024304482557
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 179.8025103855009,
+            "right": 809.3186344379405,
+            "top": 133.2891071749936,
+            "bottom": 651.4163377756306
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 152.19156042557518,
+            "right": 871.8084395744248,
+            "top": 137.67767024943208,
+            "bottom": 674.3223297505679
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 511.6787908998263,
+            "right": 870.0928521832728,
+            "top": 127.50204684985066,
+            "bottom": 626.4024304482557
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 350.8025103855009,
+            "right": 980.3186344379407,
+            "top": 133.2891071749936,
+            "bottom": 651.4163377756306
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 323.1915604255752,
+            "right": 1042.8084395744247,
+            "top": 137.67767024943208,
+            "bottom": 674.3223297505679
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 713.0329658664247,
+            "right": 1230.072958150457,
+            "top": 176.4325941842176,
+            "bottom": 896.0184504493915
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 450.1099987626349,
+            "right": 1412.5578474031927,
+            "top": 152.88607585230437,
+            "bottom": 948.8368401939791
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 405.40677806062985,
+            "right": 1514.5932219393703,
+            "top": 152.54471747726967,
+            "bottom": 979.4552825227304
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 950.710621155233,
+            "right": 1640.0972775339426,
+            "top": 235.74345891229012,
+            "bottom": 1195.1912672658552
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 564.1848919314845,
+            "right": 1911.9700466024913,
+            "top": 169.9008123320387,
+            "bottom": 1288.3270251768067
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 495.18241527698603,
+            "right": 2064.817584723014,
+            "top": 161.03386745914105,
+            "bottom": 1330.966132540859
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 1426.0659317328493,
+            "right": 2460.145916300914,
+            "top": 354.3651883684353,
+            "bottom": 1793.5369008987832
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 846.4105183646587,
+            "right": 2867.8358114199136,
+            "top": 247.9040054902815,
+            "bottom": 1925.459374783771
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 675.0668567197964,
+            "right": 3164.933143280204,
+            "top": 178.28088287582625,
+            "bottom": 2033.7191171241736
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 3440,
+      "height": 1440,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 1390.710621155233,
+            "right": 2080.0972775339424,
+            "top": 235.74345891229012,
+            "bottom": 1195.1912672658552
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 1004.1848919314846,
+            "right": 2351.970046602491,
+            "top": 169.9008123320387,
+            "bottom": 1288.3270251768067
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 935.1824152769861,
+            "right": 2504.8175847230136,
+            "top": 161.03386745914105,
+            "bottom": 1330.966132540859
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    }
+  ],
+  "works": [
+    "O Acordo — Elle Kennedy · Consultar catálogo",
+    "O Verão que Mudou Minha Vida — Jenny Han · Consultar catálogo",
+    "Orgulho e Preconceito — Jane Austen · Consultar catálogo",
+    "A Sociedade do Anel — J. R. R. Tolkien · Consultar catálogo",
+    "Corte de Espinhos e Rosas — Sarah J. Maas · Consultar catálogo",
+    "Duna — Frank Herbert · Consultar catálogo",
+    "O Problema dos Três Corpos — Liu Cixin · Consultar catálogo",
+    "Fundação — Isaac Asimov · Consultar catálogo",
+    "Amanhecer na colheita — Suzanne Collins · Consultar catálogo",
+    "A Ilha do Tesouro — Robert Louis Stevenson · Consultar catálogo",
+    "Dom Casmurro — Machado de Assis · Consultar catálogo",
+    "A Hora da Estrela — Clarice Lispector · Consultar catálogo",
+    "Crime e Castigo — Fiódor Dostoiévski · Consultar catálogo",
+    "O Ladrão de Raios — Rick Riordan · Consultar catálogo",
+    "Extraordinário — R. J. Palacio · Consultar catálogo",
+    "A Empregada — Freida McFadden · Consultar catálogo",
+    "O Paciente Silencioso (A Paciente Silenciosa) — Alex Michaelides · Consultar catálogo",
+    "Frankenstein — Mary Shelley · Consultar catálogo",
+    "A Hipótese do Amor — Ali Hazelwood · Consultar catálogo",
+    "É Assim que Acaba — Colleen Hoover · Consultar catálogo",
+    "Harry Potter e a Pedra Filosofal — J. K. Rowling · Consultar catálogo",
+    "Quarta Asa — Rebecca Yarros · Consultar catálogo",
+    "O Hobbit — J. R. R. Tolkien · Consultar catálogo",
+    "1984 — George Orwell · Consultar catálogo",
+    "Devoradores de Estrelas — Andy Weir · Consultar catálogo",
+    "Vinte Mil Léguas Submarinas — Júlio Verne · Consultar catálogo",
+    "Maze Runner: Correr ou Morrer — James Dashner · Consultar catálogo",
+    "Viagem ao Centro da Terra — Júlio Verne · Consultar catálogo",
+    "Memórias Póstumas de Brás Cubas — Machado de Assis · Consultar catálogo",
+    "O Morro dos Ventos Uivantes — Emily Brontë · Consultar catálogo",
+    "O Pequeno Príncipe — Antoine de Saint-Exupéry · Consultar catálogo",
+    "Alice no País das Maravilhas — Lewis Carroll · Consultar catálogo",
+    "O Leão, a Feiticeira e o Guarda-Roupa — C. S. Lewis · Consultar catálogo",
+    "O Iluminado — Stephen King · Consultar catálogo",
+    "Drácula — Bram Stoker · Consultar catálogo"
+  ],
+  "sequences": [
+    {
+      "p": 0,
+      "phase": "hero",
+      "progress": "0.0000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.1,
+      "phase": "rotation",
+      "progress": "0.1001",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.2,
+      "phase": "rotation",
+      "progress": "0.2000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.3,
+      "phase": "rotation",
+      "progress": "0.3000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.4,
+      "phase": "opening",
+      "progress": "0.3999",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.49,
+      "phase": "leaf",
+      "progress": "0.4899",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.54,
+      "phase": "leaf",
+      "progress": "0.5400",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.58,
+      "phase": "leaf",
+      "progress": "0.5800",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.6,
+      "phase": "leaf",
+      "progress": "0.6001",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.65,
+      "phase": "leaf",
+      "progress": "0.6499",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.69,
+      "phase": "leaf",
+      "progress": "0.6899",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.704,
+      "phase": "reading",
+      "progress": "0.7040",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.74,
+      "phase": "reading",
+      "progress": "0.7399",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.8,
+      "phase": "reading",
+      "progress": "0.8000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.6,
+      "phase": "leaf",
+      "progress": "0.6001",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.4,
+      "phase": "opening",
+      "progress": "0.3999",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.2,
+      "phase": "rotation",
+      "progress": "0.2000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0,
+      "phase": "hero",
+      "progress": "0.0000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    }
+  ],
+  "diagnostics": {
+    "tasks": [
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 200.20000004768372,
+        "duration": 91,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 352.60000014305115,
+        "duration": 80,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 614.4000000953674,
+        "duration": 65,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 862.4000000953674,
+        "duration": 127,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 4542.5,
+        "duration": 158,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 8546.600000143051,
+        "duration": 705,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      }
+    ],
+    "gl": [],
+    "decodes": [
+      {
+        "start": 467.2000000476837,
+        "duration": 51.90000009536743,
+        "width": 642,
+        "height": 960
+      },
+      {
+        "start": 495.5,
+        "duration": 29.5,
+        "width": 131,
+        "height": 1242
+      },
+      {
+        "start": 528.4000000953674,
+        "duration": 34.200000047683716,
+        "width": 1536,
+        "height": 2304
+      },
+      {
+        "start": 504.2000000476837,
+        "duration": 179,
+        "width": 962,
+        "height": 1463
+      },
+      {
+        "start": 586.2000000476837,
+        "duration": 106.60000014305115,
+        "width": 1536,
+        "height": 2304
+      },
+      {
+        "start": 715.9000000953674,
+        "duration": 14,
+        "width": 642,
+        "height": 960
+      },
+      {
+        "start": 724.3000001907349,
+        "duration": 14,
+        "width": 895,
+        "height": 385
+      },
+      {
+        "start": 721.8000001907349,
+        "duration": 42.69999980926514,
+        "width": 1536,
+        "height": 2304
+      },
+      {
+        "start": 722,
+        "duration": 53.200000047683716,
+        "width": 1536,
+        "height": 2304
+      },
+      {
+        "start": 791.5,
+        "duration": 2.4000000953674316,
+        "width": 68,
+        "height": 948
+      },
+      {
+        "start": 788.7000000476837,
+        "duration": 6.700000047683716,
+        "width": 815,
+        "height": 148
+      },
+      {
+        "start": 790.2000000476837,
+        "duration": 17.799999952316284,
+        "width": 550,
+        "height": 1310
+      },
+      {
+        "start": 802.7000000476837,
+        "duration": 41.90000009536743,
+        "width": 1080,
+        "height": 938
+      },
+      {
+        "start": 5262.400000095367,
+        "duration": 50.5,
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "start": 5264.5,
+        "duration": 54.700000047683716,
+        "width": 1671,
+        "height": 941
+      },
+      {
+        "start": 5264.200000047684,
+        "duration": 60.200000047683716,
+        "width": 1671,
+        "height": 941
+      },
+      {
+        "start": 5263,
+        "duration": 73.70000004768372,
+        "width": 1671,
+        "height": 941
+      },
+      {
+        "start": 5344.700000047684,
+        "duration": 56,
+        "width": 1670,
+        "height": 941
+      },
+      {
+        "start": 5344.200000047684,
+        "duration": 62.40000009536743,
+        "width": 1670,
+        "height": 941
+      },
+      {
+        "start": 5264.700000047684,
+        "duration": 148.70000004768372,
+        "width": 1086,
+        "height": 1448
+      },
+      {
+        "start": 5343.600000143051,
+        "duration": 102.79999995231628,
+        "width": 1671,
+        "height": 941
+      },
+      {
+        "start": 5460.700000047684,
+        "duration": 129.5,
+        "width": 975,
+        "height": 1448
+      },
+      {
+        "start": 5712.200000047684,
+        "duration": 103.60000014305115,
+        "width": 1024,
+        "height": 1535
+      },
+      {
+        "start": 6017.700000047684,
+        "duration": 86.29999995231628,
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "start": 6170.200000047684,
+        "duration": 117.60000014305115,
+        "width": 896,
+        "height": 1284
+      },
+      {
+        "start": 6311.5,
+        "duration": 123.40000009536743,
+        "width": 1024,
+        "height": 1536
+      }
+    ],
+    "lcp": [
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 292,
+        "duration": 0,
+        "navigationId": 6010,
+        "paintTime": 178.10000014305115,
+        "presentationTime": 292,
+        "size": 62835,
+        "renderTime": 292,
+        "loadTime": 0,
+        "id": "hero-title",
+        "url": ""
+      },
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 12472,
+        "duration": 0,
+        "navigationId": 6010,
+        "paintTime": 12339.900000095367,
+        "presentationTime": 12472,
+        "size": 230840,
+        "renderTime": 12472,
+        "loadTime": 5579.700000047684,
+        "id": "",
+        "url": "http://127.0.0.1:5140/assets/home/categories/books/ficcao/front.webp?v=5fa8f2be3a64"
+      }
+    ],
+    "cls": 0.0010815101817802147,
+    "renderers": [
+      {
+        "memory": {
+          "geometries": 35,
+          "textures": 28
+        },
+        "render": {
+          "frame": 373,
+          "calls": 0,
+          "triangles": 0,
+          "points": 0,
+          "lines": 0
+        },
+        "programs": 12
+      },
+      {
+        "memory": {
+          "geometries": 0,
+          "textures": 0
+        },
+        "render": {
+          "frame": 0,
+          "calls": 0,
+          "triangles": 0,
+          "points": 0,
+          "lines": 0
+        },
+        "programs": 0
+      }
+    ]
+  },
+  "operational": {
+    "database": "fresh local SQLite",
+    "profiles": [
+      {
+        "name": "smoke",
+        "users": 5,
+        "peak": 5,
+        "duration": 2.0801385,
+        "requests": 54,
+        "rps": 25.959809887658924,
+        "errors": 0,
+        "codes": {
+          "200": 54
+        },
+        "bytes": 460707,
+        "p50": 5.774800000000141,
+        "p95": 188.5550000000003,
+        "p99": 291.2966999999999,
+        "max": 291.2966999999999,
+        "before": {
+          "CPU": 3.375,
+          "WorkingSet64": 125800448,
+          "PrivateMemorySize64": 43913216,
+          "HandleCount": 511,
+          "Threads": 29
+        },
+        "after": {
+          "CPU": 5.6875,
+          "WorkingSet64": 144347136,
+          "PrivateMemorySize64": 56492032,
+          "HandleCount": 566,
+          "Threads": 35
+        }
+      },
+      {
+        "name": "load",
+        "users": 10,
+        "peak": 4,
+        "duration": 3.1355935,
+        "requests": 185,
+        "rps": 58.99999473783831,
+        "errors": 0,
+        "codes": {
+          "200": 185
+        },
+        "bytes": 1603257,
+        "p50": 3.9337999999988824,
+        "p95": 8.01549999999952,
+        "p99": 10.751500000000306,
+        "max": 12.676100000000588,
+        "before": {
+          "CPU": 6.078125,
+          "WorkingSet64": 145072128,
+          "PrivateMemorySize64": 56569856,
+          "HandleCount": 566,
+          "Threads": 35
+        },
+        "after": {
+          "CPU": 8.390625,
+          "WorkingSet64": 171429888,
+          "PrivateMemorySize64": 78835712,
+          "HandleCount": 571,
+          "Threads": 35
+        }
+      },
+      {
+        "name": "load",
+        "users": 20,
+        "peak": 11,
+        "duration": 3.1507805000000007,
+        "requests": 373,
+        "rps": 118.3833656454329,
+        "errors": 0,
+        "codes": {
+          "200": 373
+        },
+        "bytes": 3232980,
+        "p50": 3.5385999999998603,
+        "p95": 8.335900000000038,
+        "p99": 46.9346000000005,
+        "max": 60.44869999999901,
+        "before": {
+          "CPU": 8.859375,
+          "WorkingSet64": 172408832,
+          "PrivateMemorySize64": 78995456,
+          "HandleCount": 571,
+          "Threads": 35
+        },
+        "after": {
+          "CPU": 11.125,
+          "WorkingSet64": 190410752,
+          "PrivateMemorySize64": 93216768,
+          "HandleCount": 579,
+          "Threads": 36
+        }
+      },
+      {
+        "name": "stress",
+        "users": 50,
+        "peak": 24,
+        "duration": 3.1211795,
+        "requests": 927,
+        "rps": 297.0031041149668,
+        "errors": 0,
+        "codes": {
+          "200": 927
+        },
+        "bytes": 8054079,
+        "p50": 3.350399999999354,
+        "p95": 9.407599999998638,
+        "p99": 14.872200000001612,
+        "max": 17.580299999997806,
+        "before": {
+          "CPU": 11.4375,
+          "WorkingSet64": 193110016,
+          "PrivateMemorySize64": 95457280,
+          "HandleCount": 579,
+          "Threads": 36
+        },
+        "after": {
+          "CPU": 16.8125,
+          "WorkingSet64": 205561856,
+          "PrivateMemorySize64": 106344448,
+          "HandleCount": 600,
+          "Threads": 38
+        }
+      },
+      {
+        "name": "stress",
+        "users": 100,
+        "peak": 54,
+        "duration": 3.0997530999999983,
+        "requests": 1800,
+        "rps": 580.6914105513762,
+        "errors": 0,
+        "codes": {
+          "200": 1800
+        },
+        "bytes": 15552874,
+        "p50": 4.9703000000008615,
+        "p95": 16.690699999999197,
+        "p99": 21.765300000002753,
+        "max": 29.128199999999197,
+        "before": {
+          "CPU": 17.140625,
+          "WorkingSet64": 205905920,
+          "PrivateMemorySize64": 106348544,
+          "HandleCount": 600,
+          "Threads": 38
+        },
+        "after": {
+          "CPU": 23.140625,
+          "WorkingSet64": 205119488,
+          "PrivateMemorySize64": 103550976,
+          "HandleCount": 656,
+          "Threads": 47
+        }
+      },
+      {
+        "name": "stress",
+        "users": 200,
+        "peak": 162,
+        "duration": 3.159932700000001,
+        "requests": 3612,
+        "rps": 1143.0623190171104,
+        "errors": 0,
+        "codes": {
+          "200": 3612
+        },
+        "bytes": 31349998,
+        "p50": 5.256999999997788,
+        "p95": 45.40490000000136,
+        "p99": 55.056399999997666,
+        "max": 61.29249999999956,
+        "before": {
+          "CPU": 23.359375,
+          "WorkingSet64": 205975552,
+          "PrivateMemorySize64": 104165376,
+          "HandleCount": 656,
+          "Threads": 47
+        },
+        "after": {
+          "CPU": 30.0625,
+          "WorkingSet64": 200450048,
+          "PrivateMemorySize64": 101347328,
+          "HandleCount": 729,
+          "Threads": 51
+        }
+      },
+      {
+        "name": "stress",
+        "users": 500,
+        "peak": 500,
+        "duration": 3.325394700000001,
+        "requests": 6463,
+        "rps": 1943.5286884892187,
+        "errors": 0,
+        "codes": {
+          "200": 6463
+        },
+        "bytes": 55934192,
+        "p50": 30.668399999998655,
+        "p95": 267.42719999999827,
+        "p99": 434.54759999999806,
+        "max": 529.4223999999995,
+        "before": {
+          "CPU": 30.0625,
+          "WorkingSet64": 200450048,
+          "PrivateMemorySize64": 101347328,
+          "HandleCount": 729,
+          "Threads": 51
+        },
+        "after": {
+          "CPU": 39.09375,
+          "WorkingSet64": 228528128,
+          "PrivateMemorySize64": 130863104,
+          "HandleCount": 800,
+          "Threads": 52
+        }
+      },
+      {
+        "name": "stress",
+        "users": 1000,
+        "peak": 1000,
+        "duration": 3.3101563999999963,
+        "requests": 7150,
+        "rps": 2160.018783402503,
+        "errors": 1929,
+        "codes": {
+          "200": 5221,
+          "network-error": 1929
+        },
+        "bytes": 44967783,
+        "p50": 172.13379999999597,
+        "p95": 627.9852000000028,
+        "p99": 649.7777999999998,
+        "max": 682.0088000000032,
+        "before": {
+          "CPU": 39.09375,
+          "WorkingSet64": 228528128,
+          "PrivateMemorySize64": 130863104,
+          "HandleCount": 800,
+          "Threads": 52
+        },
+        "after": {
+          "CPU": 47.921875,
+          "WorkingSet64": 265158656,
+          "PrivateMemorySize64": 166330368,
+          "HandleCount": 1109,
+          "Threads": 52
+        }
+      },
+      {
+        "name": "recovery",
+        "users": 5,
+        "peak": 1,
+        "duration": 3.141938900000001,
+        "requests": 94,
+        "rps": 29.91783194765499,
+        "errors": 0,
+        "codes": {
+          "200": 94
+        },
+        "bytes": 830235,
+        "p50": 1.6103000000002794,
+        "p95": 3.314700000002631,
+        "p99": 8.23399999999674,
+        "max": 8.23399999999674,
+        "before": {
+          "CPU": 47.921875,
+          "WorkingSet64": 265158656,
+          "PrivateMemorySize64": 166330368,
+          "HandleCount": 1109,
+          "Threads": 52
+        },
+        "after": {
+          "CPU": 47.96875,
+          "WorkingSet64": 265162752,
+          "PrivateMemorySize64": 166977536,
+          "HandleCount": 1109,
+          "Threads": 52
+        }
+      },
+      {
+        "name": "spike",
+        "users": 1000,
+        "peak": 929,
+        "duration": 2.572373599999999,
+        "requests": 4630,
+        "rps": 1799.8940744843603,
+        "errors": 1133,
+        "codes": {
+          "200": 3497,
+          "network-error": 1133
+        },
+        "bytes": 30305853,
+        "p50": 155.33250000000407,
+        "p95": 1052.8488999999972,
+        "p99": 1123.0975000000035,
+        "max": 1155.134699999995,
+        "before": {
+          "CPU": 47.96875,
+          "WorkingSet64": 265162752,
+          "PrivateMemorySize64": 166977536,
+          "HandleCount": 1109,
+          "Threads": 52
+        },
+        "after": {
+          "CPU": 53.90625,
+          "WorkingSet64": 296394752,
+          "PrivateMemorySize64": 200499200,
+          "HandleCount": 946,
+          "Threads": 56
+        }
+      },
+      {
+        "name": "recovery",
+        "users": 5,
+        "peak": 2,
+        "duration": 5.1329217999999965,
+        "requests": 158,
+        "rps": 30.781688511210145,
+        "errors": 0,
+        "codes": {
+          "200": 158
+        },
+        "bytes": 1358292,
+        "p50": 1.6656999999977415,
+        "p95": 3.135999999998603,
+        "p99": 3.989500000003318,
+        "max": 7.660600000002887,
+        "before": {
+          "CPU": 53.90625,
+          "WorkingSet64": 296394752,
+          "PrivateMemorySize64": 200499200,
+          "HandleCount": 946,
+          "Threads": 56
+        },
+        "after": {
+          "CPU": 54.1875,
+          "WorkingSet64": 298184704,
+          "PrivateMemorySize64": 201990144,
+          "HandleCount": 943,
+          "Threads": 55
+        }
+      },
+      {
+        "name": "soak-short",
+        "users": 20,
+        "peak": 20,
+        "duration": 60.318435799999996,
+        "requests": 5668,
+        "rps": 93.96795398994747,
+        "errors": 0,
+        "codes": {
+          "200": 5668
+        },
+        "bytes": 49133279,
+        "p50": 3.3245999999926426,
+        "p95": 506.2155999999959,
+        "p99": 1259.3608999999997,
+        "max": 1551.1970000000001,
+        "before": {
+          "CPU": 54.1875,
+          "WorkingSet64": 298184704,
+          "PrivateMemorySize64": 201990144,
+          "HandleCount": 943,
+          "Threads": 55
+        },
+        "after": {
+          "CPU": 65.375,
+          "WorkingSet64": 230445056,
+          "PrivateMemorySize64": 134750208,
+          "HandleCount": 703,
+          "Threads": 51
+        }
+      },
+      {
+        "name": "recovery-final",
+        "users": 5,
+        "peak": 1,
+        "duration": 3.1304066999999924,
+        "requests": 94,
+        "rps": 30.028047154384197,
+        "errors": 0,
+        "codes": {
+          "200": 94
+        },
+        "bytes": 830235,
+        "p50": 2.0185999999957858,
+        "p95": 3.714700000011362,
+        "p99": 6.485599999999977,
+        "max": 6.485599999999977,
+        "before": {
+          "CPU": 65.375,
+          "WorkingSet64": 230445056,
+          "PrivateMemorySize64": 134750208,
+          "HandleCount": 703,
+          "Threads": 51
+        },
+        "after": {
+          "CPU": 65.65625,
+          "WorkingSet64": 230420480,
+          "PrivateMemorySize64": 134709248,
+          "HandleCount": 701,
+          "Threads": 50
+        }
+      }
+    ],
+    "limitations": [
+      "Server and generator share CPU",
+      "Process CPU and memory sampled at phase boundaries",
+      "GC and exact SQLite connection counts unavailable",
+      "Short soak does not certify hours of operation"
+    ],
+    "auth": {
+      "status": 200,
+      "synthetic": true,
+      "session": true
+    },
+    "books": 0,
+    "stressStoppedAt": 1000,
+    "databaseBytes": 4096,
+    "routes": [
+      "/",
+      "/Catalogo",
+      "/Catalogo?busca=historia&disponibilidade=disponiveis",
+      "/api/v1/livros/paginado?page=1&pageSize=12",
+      "/api/v1/auth/session",
+      "/Dashboard"
+    ]
+  },
+  "technicalCorrection": [
+    {
+      "run": 1,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 149.5
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 289.7000000476837
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 772.7000000476837
+          },
+          {
+            "name": "aurea:ready",
+            "time": 852.3000001907349
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5188/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 218.30000019073486,
+          "navigationId": 1681,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 1.6000001430511475,
+          "domainLookupStart": 1.6000001430511475,
+          "domainLookupEnd": 1.6000001430511475,
+          "connectStart": 1.6000001430511475,
+          "secureConnectionStart": 0,
+          "connectEnd": 1.6000001430511475,
+          "requestStart": 3.1000001430511475,
+          "responseStart": 6.800000190734863,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 6.800000190734863,
+          "responseEnd": 7.700000047683716,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 25,
+          "domContentLoadedEventStart": 216.30000019073486,
+          "domContentLoadedEventEnd": 216.5,
+          "domComplete": 218.20000004768372,
+          "loadEventStart": 218.30000019073486,
+          "loadEventEnd": 218.30000019073486,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 33.5,
+          "lost": 1,
+          "count": 109,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999977,
+          "p99": 16.90000000000009,
+          "fps": 59.86050853659798
+        },
+        {
+          "name": "rotation",
+          "max": 17,
+          "lost": 0,
+          "count": 54,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 60.58566138050511
+        },
+        {
+          "name": "opening",
+          "max": 33.30000000000018,
+          "lost": 2,
+          "count": 51,
+          "median": 16.699999999999818,
+          "p95": 16.90000000000009,
+          "p99": 33.19999999999982,
+          "fps": 58.42593652381956
+        },
+        {
+          "name": "page-turn",
+          "max": 16.900000000000546,
+          "lost": 0,
+          "count": 51,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.900000000000546,
+          "fps": 59.98588567395908
+        },
+        {
+          "name": "finish",
+          "max": 50.399999999999636,
+          "lost": 2,
+          "count": 44,
+          "median": 16.600000000000364,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 57.87189266305586
+        },
+        {
+          "name": "reverse",
+          "max": 17,
+          "lost": 0,
+          "count": 74,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999636,
+          "p99": 17,
+          "fps": 60.324447698190674
+        },
+        {
+          "name": "shelf",
+          "max": 17,
+          "lost": 0,
+          "count": 5,
+          "median": 16.700000000000728,
+          "p95": 16.899999999999636,
+          "p99": 16.899999999999636,
+          "fps": 65.96306060302501
+        },
+        {
+          "name": "universe-0",
+          "max": 183.10000000000036,
+          "lost": 23,
+          "count": 51,
+          "median": 16.700000000000728,
+          "p95": 50.20000000000073,
+          "p99": 94.60000004768335,
+          "fps": 41.52756290043142
+        },
+        {
+          "name": "universe-1",
+          "max": 99.79999999999927,
+          "lost": 7,
+          "count": 67,
+          "median": 16.69999999999891,
+          "p95": 17,
+          "p99": 33.399999999999636,
+          "fps": 54.5735928909287
+        },
+        {
+          "name": "universe-2",
+          "max": 100.10000000000036,
+          "lost": 5,
+          "count": 69,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 16.899999999999636,
+          "fps": 56.28058727350438
+        },
+        {
+          "name": "universe-3",
+          "max": 66.5,
+          "lost": 5,
+          "count": 68,
+          "median": 16.600000000000364,
+          "p95": 16.899999999999636,
+          "p99": 50.100000000000364,
+          "fps": 56.05473579863747
+        },
+        {
+          "name": "universe-4",
+          "max": 33.30000000000109,
+          "lost": 2,
+          "count": 72,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 33.19999999999891,
+          "fps": 58.87644124621794
+        },
+        {
+          "name": "universe-5",
+          "max": 33.29999999999927,
+          "lost": 1,
+          "count": 73,
+          "median": 16.700000000000728,
+          "p95": 16.899999999997817,
+          "p99": 16.900000000001455,
+          "fps": 59.61130164719698
+        },
+        {
+          "name": "universe-6",
+          "max": 49.89999999999782,
+          "lost": 2,
+          "count": 72,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 17,
+          "fps": 59.045432175142686
+        },
+        {
+          "name": "interrupt",
+          "max": 49.900000000001455,
+          "lost": 4,
+          "count": 76,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 33.39999999999782,
+          "fps": 57.427837388544596
+        },
+        {
+          "name": "arrival",
+          "max": 16.900000000001455,
+          "lost": 0,
+          "count": 50,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 16.799999999999272,
+          "fps": 60.85686464726898
+        },
+        {
+          "name": "collection",
+          "max": 17.600000000002183,
+          "lost": 0,
+          "count": 75,
+          "median": 16.69999999999709,
+          "p95": 17,
+          "p99": 17.200000000000728,
+          "fps": 60.6697945222683
+        }
+      ],
+      "tasks": [
+        {
+          "start": 266.09999990463257,
+          "duration": 67
+        },
+        {
+          "start": 532.3999998569489,
+          "duration": 55
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 14463927,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            },
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 16190233,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 16845384,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 15155126,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 15158880,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 14
+            },
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 120,
+              "triangles": 240,
+              "programs": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 2,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 12611.799999952316
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 13204.099999904633
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 17218.200000047684
+          },
+          {
+            "name": "aurea:ready",
+            "time": 17548.799999952316
+          },
+          {
+            "name": "aurea:first-frame",
+            "time": 17681.200000047684
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 12658.799999952316,
+          "navigationId": 540,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 1.0999999046325684,
+          "domainLookupStart": 7715,
+          "domainLookupEnd": 7715,
+          "connectStart": 7715,
+          "secureConnectionStart": 0,
+          "connectEnd": 7717.599999904633,
+          "requestStart": 7725.400000095367,
+          "responseStart": 11280.700000047684,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 11280.700000047684,
+          "responseEnd": 11500.200000047684,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 11503.900000095367,
+          "domContentLoadedEventStart": 12653.5,
+          "domContentLoadedEventEnd": 12653.900000095367,
+          "domComplete": 12658.599999904633,
+          "loadEventStart": 12658.799999952316,
+          "loadEventEnd": 12658.799999952316,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 33.400000000000546,
+          "lost": 1,
+          "count": 121,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.899999999999636,
+          "fps": 59.51209915404289
+        },
+        {
+          "name": "rotation",
+          "max": 16.800000000000182,
+          "lost": 0,
+          "count": 57,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 60.27281380088414
+        },
+        {
+          "name": "opening",
+          "max": 33.400000000001455,
+          "lost": 14,
+          "count": 44,
+          "median": 16.700000000000728,
+          "p95": 33.399999999999636,
+          "p99": 33.400000000001455,
+          "fps": 45.99142887236653
+        },
+        {
+          "name": "page-turn",
+          "max": 100.09999999999854,
+          "lost": 17,
+          "count": 39,
+          "median": 16.700000000000728,
+          "p95": 33.400000000001455,
+          "p99": 50.099999999998545,
+          "fps": 42.16672073308682
+        },
+        {
+          "name": "finish",
+          "max": 166.60000000000036,
+          "lost": 9,
+          "count": 60,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 16.899999999999636,
+          "fps": 52.872752908001445
+        },
+        {
+          "name": "reverse",
+          "max": 33.5,
+          "lost": 6,
+          "count": 77,
+          "median": 16.69999999999891,
+          "p95": 33.29999999999927,
+          "p99": 33.5,
+          "fps": 56.04891542487295
+        },
+        {
+          "name": "shelf",
+          "max": 466.7999999999993,
+          "lost": 74,
+          "count": 555,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 50,
+          "fps": 53.01011490324724
+        },
+        {
+          "name": "universe-0",
+          "max": 783.1999999999971,
+          "lost": 64,
+          "count": 15,
+          "median": 16.799999999999272,
+          "p95": 133.40000000000146,
+          "p99": 133.40000000000146,
+          "fps": 11.4968958381237
+        },
+        {
+          "name": "universe-1",
+          "max": 466.40000000000146,
+          "lost": 50,
+          "count": 43,
+          "median": 16.799999999995634,
+          "p95": 66.60000000000582,
+          "p99": 133.40000000000146,
+          "fps": 27.923891165222507
+        },
+        {
+          "name": "universe-2",
+          "max": 516.8000000000029,
+          "lost": 46,
+          "count": 35,
+          "median": 16.700000000004366,
+          "p95": 66.69999999999709,
+          "p99": 116.60000000000582,
+          "fps": 26.15453594473704
+        },
+        {
+          "name": "universe-3",
+          "max": 266.59999999999854,
+          "lost": 45,
+          "count": 41,
+          "median": 16.700000000004366,
+          "p95": 100.09999999999854,
+          "p99": 150.09999999999854,
+          "fps": 28.850890158417588
+        },
+        {
+          "name": "universe-4",
+          "max": 383,
+          "lost": 49,
+          "count": 36,
+          "median": 16.69999999999709,
+          "p95": 66.5,
+          "p99": 350.20000000000437,
+          "fps": 25.712449114280567
+        },
+        {
+          "name": "universe-5",
+          "max": 149.89999999999418,
+          "lost": 38,
+          "count": 48,
+          "median": 16.69999999999709,
+          "p95": 83.5,
+          "p99": 133.3000000000029,
+          "fps": 33.78616175351738
+        },
+        {
+          "name": "universe-6",
+          "max": 250.09999999999854,
+          "lost": 31,
+          "count": 53,
+          "median": 16.69999999999709,
+          "p95": 49.900000000001455,
+          "p99": 99.90000000000146,
+          "fps": 38.02554168850591
+        },
+        {
+          "name": "interrupt",
+          "max": 133.3000000000029,
+          "lost": 70,
+          "count": 53,
+          "median": 33.30000000000291,
+          "p95": 99.79999999999563,
+          "p99": 116.70000000000437,
+          "fps": 25.913068989851155
+        },
+        {
+          "name": "arrival",
+          "max": 133.40000000000146,
+          "lost": 62,
+          "count": 271,
+          "median": 16.69999999999709,
+          "p95": 50,
+          "p99": 83.5,
+          "fps": 48.94170338967978
+        },
+        {
+          "name": "collection",
+          "max": 100,
+          "lost": 13,
+          "count": 67,
+          "median": 16.69999999999709,
+          "p95": 33.5,
+          "p99": 66.70000000000437,
+          "fps": 50.807613562482345
+        }
+      ],
+      "tasks": [
+        {
+          "start": 1679.9000000953674,
+          "duration": 70
+        },
+        {
+          "start": 1787,
+          "duration": 68
+        },
+        {
+          "start": 1985.2000000476837,
+          "duration": 209
+        },
+        {
+          "start": 2205.100000143051,
+          "duration": 65
+        },
+        {
+          "start": 3277.300000190735,
+          "duration": 84
+        },
+        {
+          "start": 3443.5,
+          "duration": 191
+        },
+        {
+          "start": 4733.200000047684,
+          "duration": 198
+        },
+        {
+          "start": 12876.700000047684,
+          "duration": 141
+        },
+        {
+          "start": 29410.60000014305,
+          "duration": 52
+        },
+        {
+          "start": 33359.90000009537,
+          "duration": 55
+        },
+        {
+          "start": 36204.60000014305,
+          "duration": 63
+        },
+        {
+          "start": 48190.60000014305,
+          "duration": 68
+        },
+        {
+          "start": 48418.40000009537,
+          "duration": 65
+        },
+        {
+          "start": 49359.5,
+          "duration": 66
+        },
+        {
+          "start": 49916.800000190735,
+          "duration": 69
+        },
+        {
+          "start": 50134.90000009537,
+          "duration": 66
+        },
+        {
+          "start": 50521.200000047684,
+          "duration": 80
+        },
+        {
+          "start": 51010.800000190735,
+          "duration": 86
+        },
+        {
+          "start": 51105.800000190735,
+          "duration": 70
+        },
+        {
+          "start": 51916.40000009537,
+          "duration": 76
+        },
+        {
+          "start": 52316.60000014305,
+          "duration": 73
+        },
+        {
+          "start": 52536.700000047684,
+          "duration": 86
+        },
+        {
+          "start": 52829,
+          "duration": 89
+        },
+        {
+          "start": 53055.700000047684,
+          "duration": 80
+        },
+        {
+          "start": 53136,
+          "duration": 54
+        },
+        {
+          "start": 53681.5,
+          "duration": 64
+        },
+        {
+          "start": 53987.40000009537,
+          "duration": 54
+        },
+        {
+          "start": 54054.60000014305,
+          "duration": 68
+        },
+        {
+          "start": 54456.60000014305,
+          "duration": 53
+        },
+        {
+          "start": 55002.200000047684,
+          "duration": 73
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 13734518,
+          "renderers": [
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15076103,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 14812458,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 15260175,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 16338111,
+          "renderers": [
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 144,
+              "triangles": 288,
+              "programs": 2
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 3,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 2648.5
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 3406
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 4933
+          },
+          {
+            "name": "aurea:ready",
+            "time": 5038.200000047684
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 2813.5,
+          "navigationId": 5117,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.9000000953674316,
+          "domainLookupStart": 0.9000000953674316,
+          "domainLookupEnd": 0.9000000953674316,
+          "connectStart": 0.9000000953674316,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.9000000953674316,
+          "requestStart": 2.4000000953674316,
+          "responseStart": 1683.4000000953674,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 1683.4000000953674,
+          "responseEnd": 1691.4000000953674,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 1702.7999999523163,
+          "domContentLoadedEventStart": 2658.5,
+          "domContentLoadedEventEnd": 2658.7000000476837,
+          "domComplete": 2813.4000000953674,
+          "loadEventStart": 2813.4000000953674,
+          "loadEventEnd": 2813.5,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 16.90000000000009,
+          "lost": 0,
+          "count": 111,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999864,
+          "p99": 16.90000000000009,
+          "fps": 60.53004689715344
+        },
+        {
+          "name": "rotation",
+          "max": 17,
+          "lost": 0,
+          "count": 53,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 60.45397513073723
+        },
+        {
+          "name": "opening",
+          "max": 17,
+          "lost": 0,
+          "count": 54,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999636,
+          "p99": 16.900000000000546,
+          "fps": 60.98249576838835
+        },
+        {
+          "name": "page-turn",
+          "max": 33.400000000000546,
+          "lost": 1,
+          "count": 50,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.900000000000546,
+          "fps": 59.94485073389477
+        },
+        {
+          "name": "finish",
+          "max": 33.30000000000018,
+          "lost": 1,
+          "count": 46,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 59.86465382241728
+        },
+        {
+          "name": "reverse",
+          "max": 16.899999999999636,
+          "lost": 0,
+          "count": 73,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.899999999999636,
+          "fps": 60.6866738738829
+        },
+        {
+          "name": "shelf",
+          "max": 16.700000000000728,
+          "lost": 0,
+          "count": 4,
+          "median": 16.599999999998545,
+          "p95": 16.700000000000728,
+          "p99": 16.700000000000728,
+          "fps": 76.92307699361389
+        },
+        {
+          "name": "universe-0",
+          "max": 233.39999999999964,
+          "lost": 21,
+          "count": 53,
+          "median": 16.69999999999891,
+          "p95": 33.400000000001455,
+          "p99": 83.19999999999891,
+          "fps": 43.07192197959555
+        },
+        {
+          "name": "universe-1",
+          "max": 149.89999999999964,
+          "lost": 11,
+          "count": 63,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 66.5,
+          "fps": 51.157125450817645
+        },
+        {
+          "name": "universe-2",
+          "max": 116.69999999999891,
+          "lost": 6,
+          "count": 68,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 16.80000000000109,
+          "fps": 55.49208421523902
+        },
+        {
+          "name": "universe-3",
+          "max": 66.79999999999927,
+          "lost": 8,
+          "count": 67,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 66.5,
+          "fps": 54.07586763727078
+        },
+        {
+          "name": "universe-4",
+          "max": 33.29999999999927,
+          "lost": 1,
+          "count": 72,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 17,
+          "fps": 59.415745174808684
+        },
+        {
+          "name": "universe-5",
+          "max": 83.40000000000146,
+          "lost": 9,
+          "count": 65,
+          "median": 16.69999999999709,
+          "p95": 16.900000000001455,
+          "p99": 83.29999999999927,
+          "fps": 52.704127138571344
+        },
+        {
+          "name": "universe-6",
+          "max": 66.5,
+          "lost": 3,
+          "count": 72,
+          "median": 16.700000000000728,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 58.3232077764277
+        },
+        {
+          "name": "interrupt",
+          "max": 50.099999999998545,
+          "lost": 8,
+          "count": 79,
+          "median": 16.700000000000728,
+          "p95": 33.39999999999782,
+          "p99": 50,
+          "fps": 54.983296213808494
+        },
+        {
+          "name": "arrival",
+          "max": 49.900000000001455,
+          "lost": 3,
+          "count": 51,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 33.29999999999927,
+          "fps": 57.51014884979707
+        },
+        {
+          "name": "collection",
+          "max": 16.900000000001455,
+          "lost": 0,
+          "count": 75,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 60.333038367183775
+        }
+      ],
+      "tasks": [
+        {
+          "start": 425.59999990463257,
+          "duration": 62
+        },
+        {
+          "start": 545.2000000476837,
+          "duration": 71
+        },
+        {
+          "start": 827.8999998569489,
+          "duration": 56
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 20092916,
+          "renderers": [
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15264854,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 17086643,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 14
+              }
+            ]
+          },
+          {
+            "heap": 16508158,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 14
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 15235300,
+          "renderers": [
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 120,
+              "triangles": 240,
+              "programs": 2
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 14
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 4,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 406.89999985694885
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 565.5
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 1027.3999998569489
+          },
+          {
+            "name": "aurea:ready",
+            "time": 1120.5
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 473.2000000476837,
+          "navigationId": 1527,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.7999999523162842,
+          "domainLookupStart": 0.7999999523162842,
+          "domainLookupEnd": 0.7999999523162842,
+          "connectStart": 0.7999999523162842,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.7999999523162842,
+          "requestStart": 2.299999952316284,
+          "responseStart": 270.7000000476837,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 270.7000000476837,
+          "responseEnd": 278.7999999523163,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 287.2000000476837,
+          "domContentLoadedEventStart": 471.39999985694885,
+          "domContentLoadedEventEnd": 471.5,
+          "domComplete": 473.2000000476837,
+          "loadEventStart": 473.2000000476837,
+          "loadEventEnd": 473.2000000476837,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 17,
+          "lost": 0,
+          "count": 109,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999864,
+          "p99": 16.90000000000009,
+          "fps": 60.30095153795088
+        },
+        {
+          "name": "rotation",
+          "max": 16.90000000000009,
+          "lost": 0,
+          "count": 53,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.90000000000009,
+          "fps": 60.33010812904918
+        },
+        {
+          "name": "opening",
+          "max": 33.5,
+          "lost": 10,
+          "count": 44,
+          "median": 16.699999999999818,
+          "p95": 33.40000000000009,
+          "p99": 33.5,
+          "fps": 49.58305160079194
+        },
+        {
+          "name": "page-turn",
+          "max": 33.599999999999454,
+          "lost": 9,
+          "count": 42,
+          "median": 16.699999999999818,
+          "p95": 33.399999999999636,
+          "p99": 33.400000000000546,
+          "fps": 50.371791787951864
+        },
+        {
+          "name": "finish",
+          "max": 116.69999999999982,
+          "lost": 6,
+          "count": 43,
+          "median": 16.699999999999818,
+          "p95": 16.700000000000728,
+          "p99": 16.799999999999272,
+          "fps": 52.66380894060012
+        },
+        {
+          "name": "reverse",
+          "max": 17,
+          "lost": 0,
+          "count": 73,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.900000000000546,
+          "fps": 60.470510266926006
+        },
+        {
+          "name": "shelf",
+          "max": 16.799999999999272,
+          "lost": 0,
+          "count": 7,
+          "median": 16.600000000000364,
+          "p95": 16.700000000000728,
+          "p99": 16.700000000000728,
+          "fps": 63.98537468781412
+        },
+        {
+          "name": "universe-0",
+          "max": 300.10000000000036,
+          "lost": 40,
+          "count": 35,
+          "median": 16.700000000000728,
+          "p95": 116.60000000000036,
+          "p99": 254.5000000953678,
+          "fps": 27.897337794786772
+        },
+        {
+          "name": "universe-1",
+          "max": 116.60000000000036,
+          "lost": 9,
+          "count": 65,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 49.899999999999636,
+          "fps": 53.03957567926702
+        },
+        {
+          "name": "universe-2",
+          "max": 100.09999999999854,
+          "lost": 5,
+          "count": 69,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 17,
+          "fps": 56.04743724906788
+        },
+        {
+          "name": "universe-3",
+          "max": 66.69999999999891,
+          "lost": 8,
+          "count": 67,
+          "median": 16.69999999999891,
+          "p95": 16.900000000001455,
+          "p99": 49.900000000001455,
+          "fps": 54.17205691690958
+        },
+        {
+          "name": "universe-4",
+          "max": 49.900000000001455,
+          "lost": 2,
+          "count": 72,
+          "median": 16.69999999999709,
+          "p95": 16.899999999997817,
+          "p99": 17,
+          "fps": 59.001884777819434
+        },
+        {
+          "name": "universe-5",
+          "max": 50.10000000000218,
+          "lost": 6,
+          "count": 69,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 49.79999999999927,
+          "fps": 55.62721702676549
+        },
+        {
+          "name": "universe-6",
+          "max": 66.69999999999709,
+          "lost": 3,
+          "count": 71,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 58.096718753718164
+        },
+        {
+          "name": "interrupt",
+          "max": 50,
+          "lost": 10,
+          "count": 76,
+          "median": 16.700000000000728,
+          "p95": 33.30000000000291,
+          "p99": 33.5,
+          "fps": 53.585278148096265
+        },
+        {
+          "name": "arrival",
+          "max": 66.70000000000073,
+          "lost": 4,
+          "count": 50,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 33.29999999999927,
+          "fps": 55.64830272086037
+        },
+        {
+          "name": "collection",
+          "max": 16.80000000000291,
+          "lost": 0,
+          "count": 75,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 16.80000000000291,
+          "fps": 60.40592783041173
+        }
+      ],
+      "tasks": [
+        {
+          "start": 420.59999990463257,
+          "duration": 78
+        },
+        {
+          "start": 632.8999998569489,
+          "duration": 59
+        },
+        {
+          "start": 5941.699999809265,
+          "duration": 80
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 13986908,
+          "renderers": [
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15966672,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 16351599,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 15776169,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 15780448,
+          "renderers": [
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 120,
+              "triangles": 240,
+              "programs": 2
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 5,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 420.5
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 650
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 1130.1999998092651
+          },
+          {
+            "name": "aurea:ready",
+            "time": 1223.0999999046326
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 482.5,
+          "navigationId": 1314,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.6999998092651367,
+          "domainLookupStart": 0.6999998092651367,
+          "domainLookupEnd": 0.6999998092651367,
+          "connectStart": 0.6999998092651367,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.6999998092651367,
+          "requestStart": 2.0999999046325684,
+          "responseStart": 288.19999980926514,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 288.19999980926514,
+          "responseEnd": 294.19999980926514,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 304.09999990463257,
+          "domContentLoadedEventStart": 480.69999980926514,
+          "domContentLoadedEventEnd": 480.7999999523163,
+          "domComplete": 482.5,
+          "loadEventStart": 482.5,
+          "loadEventEnd": 482.5,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 17.700000000000045,
+          "lost": 0,
+          "count": 109,
+          "median": 16.699999999999932,
+          "p95": 16.800000000000182,
+          "p99": 16.90000000000009,
+          "fps": 60.264278214047245
+        },
+        {
+          "name": "rotation",
+          "max": 16.90000000000009,
+          "lost": 0,
+          "count": 55,
+          "median": 16.600000000000364,
+          "p95": 16.90000000000009,
+          "p99": 16.90000000000009,
+          "fps": 61.09753389106872
+        },
+        {
+          "name": "opening",
+          "max": 33.40000000000009,
+          "lost": 8,
+          "count": 45,
+          "median": 16.699999999999818,
+          "p95": 33.30000000000018,
+          "p99": 33.40000000000009,
+          "fps": 51.42857143697931
+        },
+        {
+          "name": "page-turn",
+          "max": 33.5,
+          "lost": 15,
+          "count": 36,
+          "median": 16.800000000000182,
+          "p95": 33.5,
+          "p99": 33.5,
+          "fps": 42.85714285957571
+        },
+        {
+          "name": "finish",
+          "max": 83.19999999999982,
+          "lost": 4,
+          "count": 44,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 55.33895108861161
+        },
+        {
+          "name": "reverse",
+          "max": 16.899999999999636,
+          "lost": 0,
+          "count": 73,
+          "median": 16.69999999999891,
+          "p95": 16.800000000000182,
+          "p99": 16.80000000000109,
+          "fps": 60.092196248654446
+        },
+        {
+          "name": "shelf",
+          "max": 16.700000000000728,
+          "lost": 0,
+          "count": 7,
+          "median": 16.600000000000364,
+          "p95": 16.69999999999891,
+          "p99": 16.69999999999891,
+          "fps": 67.50241083142517
+        },
+        {
+          "name": "universe-0",
+          "max": 266.6999999999989,
+          "lost": 31,
+          "count": 43,
+          "median": 16.69999999999891,
+          "p95": 50,
+          "p99": 216.89999990463184,
+          "fps": 34.85450271810324
+        },
+        {
+          "name": "universe-1",
+          "max": 216.60000000000036,
+          "lost": 13,
+          "count": 62,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 33.29999999999927,
+          "fps": 49.85525893334606
+        },
+        {
+          "name": "universe-2",
+          "max": 100,
+          "lost": 6,
+          "count": 67,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 33.29999999999927,
+          "fps": 55.23495466004432
+        },
+        {
+          "name": "universe-3",
+          "max": 83.39999999999964,
+          "lost": 10,
+          "count": 65,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 83.39999999999964,
+          "fps": 52.31388330180643
+        },
+        {
+          "name": "universe-4",
+          "max": 133.20000000000073,
+          "lost": 12,
+          "count": 62,
+          "median": 16.700000000000728,
+          "p95": 16.799999999999272,
+          "p99": 66.60000000000218,
+          "fps": 50.30425963683461
+        },
+        {
+          "name": "universe-5",
+          "max": 166.79999999999927,
+          "lost": 12,
+          "count": 64,
+          "median": 16.700000000000728,
+          "p95": 17,
+          "p99": 33.5,
+          "fps": 51.081490944905056
+        },
+        {
+          "name": "universe-6",
+          "max": 66.5,
+          "lost": 5,
+          "count": 70,
+          "median": 16.69999999999709,
+          "p95": 16.900000000001455,
+          "p99": 33.29999999999927,
+          "fps": 56.961510298179114
+        },
+        {
+          "name": "interrupt",
+          "max": 49.89999999999782,
+          "lost": 8,
+          "count": 76,
+          "median": 16.700000000000728,
+          "p95": 33.20000000000073,
+          "p99": 33.5,
+          "fps": 54.61339466112144
+        },
+        {
+          "name": "arrival",
+          "max": 50.099999999998545,
+          "lost": 4,
+          "count": 52,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 50.099999999998545,
+          "fps": 55.950075317408995
+        },
+        {
+          "name": "collection",
+          "max": 16.900000000001455,
+          "lost": 0,
+          "count": 76,
+          "median": 16.69999999999709,
+          "p95": 16.899999999997817,
+          "p99": 16.900000000001455,
+          "fps": 60.43256997455478
+        }
+      ],
+      "tasks": [
+        {
+          "start": 266.5,
+          "duration": 70
+        },
+        {
+          "start": 408.2000000476837,
+          "duration": 64
+        },
+        {
+          "start": 693.8000001907349,
+          "duration": 70
+        },
+        {
+          "start": 6490.300000190735,
+          "duration": 80
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 14621093,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            },
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15182764,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 16208067,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 15479511,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 15576262,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 12
+            },
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 120,
+              "triangles": 240,
+              "programs": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "visualDiff": [
+    {
+      "state": "hero",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    },
+    {
+      "state": "opening",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    },
+    {
+      "state": "reading",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    },
+    {
+      "state": "genres",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    },
+    {
+      "state": "collection",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    }
+  ],
+  "integration": {
+    "branch": "feat/graphics-engine-reconstruction",
+    "preservation_branch": "archive/graphics-before-integration-20261220",
+    "preservation_commit": "febcb9ae2788d6b5dbb2d458b3fd6c61167ecc37",
+    "base": "62af36e7e3d933657515c0189227fe3d865386e5",
+    "copied": 157,
+    "removed": 238,
+    "mismatch": []
+  }
+}

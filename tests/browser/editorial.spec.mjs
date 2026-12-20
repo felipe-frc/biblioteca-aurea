@@ -85,9 +85,11 @@ test('toque, redução de movimento e preservação de Infantojuvenil',async({br
         await page.evaluate(()=>scrollTo({top:__aureaMetrics.scrollLength*.8,behavior:'instant'}));
         await expect(page.locator('.books-canvas')).toHaveAttribute('data-phase','reading');
         await page.screenshot({path:`${out}/mobile-about.png`});
-        const preservation=await readFile('TestResults/consolidation-final/infanto-preservation.json','utf8').catch(e=>{if(e.code!=='ENOENT')throw e;});
-        if(preservation)for(const [file,hash] of Object.entries(JSON.parse(preservation))){
-            expect(createHash('sha256').update(await readFile(file)).digest('hex')).toBe(hash);
+        const inventory=JSON.parse(await readFile('docs/resource-sanitation-inventory.json','utf8'));
+        const migrated=inventory.records.filter(r=>r.action==='migrated'&&r.path.includes('/infantojuvenil/'));
+        expect(migrated.length).toBeGreaterThan(0);
+        for(const resource of migrated){
+            expect(createHash('sha256').update(await readFile(resource.destination)).digest('hex')).toBe(resource.sha256);
         }
     }finally{await context.close();}
 });

@@ -4,7 +4,7 @@
 }
 <div class="book-experience" data-book-experience>
     <div class="institutional-scene" aria-hidden="true"><div class="institutional-sticky">
-        <div class="visual-stage"></div><partial name="_HeroPreview" /><canvas class="books-canvas"></canvas><div class="reading-signature"><div class="chapter-sign"><span class="chapter-label">CAPÍTULO II</span><span class="editorial-jewel" aria-hidden="true"></span></div><h2>Sobre a biblioteca.</h2></div>
+        <div class="visual-stage"></div><canvas class="books-canvas"></canvas><div class="reading-signature"><div class="chapter-sign"><span class="chapter-label">CAPÍTULO II</span><span class="editorial-jewel" aria-hidden="true"></span></div><h2>Sobre a biblioteca.</h2></div>
     </div></div>
     <section id="inicio" class="story-chapter hero-chapter" data-hero-version="silver" aria-labelledby="hero-title">
         <div class="chapter-sticky hero-sticky"><div class="hero-fallback" aria-hidden="true"><partial name="_HeroCoverFallback" /></div>
@@ -50,20 +50,20 @@
                 <p class="categories-intro">Cada gênero, uma nova descoberta. Explore o acervo e encontre histórias que despertam a sua curiosidade.</p>
             </header>
 
-            <div data-category-shelf><partial name="_CategoryPreview" /></div>
+            <partial name="_GenreShelf" />
             <div class="category-caption" aria-live="polite" aria-atomic="true">
                 <a class="category-explore editorial-button" asp-controller="Catalogo" asp-action="Index">Explorar o acervo</a>
             </div>
             <span class="folio">III</span>
             <noscript>
                 <div class="category-static" aria-label="Sete categorias literárias">
-                    <img src="~/assets/home/categories/books/romance/spine.png" alt="Romance" width="68" height="440" />
-                    <img src="~/assets/home/categories/books/fantasia/spine.png" alt="Fantasia" width="68" height="440" />
-                    <img src="~/assets/home/categories/books/ficcao/spine.png" alt="Ficção Científica" width="68" height="440" />
-                    <img src="~/assets/home/categories/books/aventura/spine-neutral.png" alt="Aventura" width="68" height="440" />
-                    <img src="~/assets/home/categories/books/classicos/spine.png" alt="Clássicos da Literatura" width="68" height="440" />
-                    <img src="~/assets/home/categories/books/infantojuvenil/spine.png" alt="Infantojuvenil" width="68" height="440" />
-                    <img src="~/assets/home/categories/books/terror-suspense/spine.png" alt="Terror e Suspense" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/romance/spine.webp" alt="Romance" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/fantasia/spine.webp" alt="Fantasia" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/ficcao/spine.webp" alt="Ficção Científica" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/aventura/spine-neutral.webp" alt="Aventura" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/classicos/spine.webp" alt="Clássicos da Literatura" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/infantojuvenil/spine.webp" alt="Infantojuvenil" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/terror-suspense/spine.webp" alt="Terror e Suspense" width="68" height="440" />
                 </div>
             </noscript>
         </div>
@@ -73,7 +73,7 @@
         <div class="chapter-sign"><span class="chapter-label">CAPÍTULO IV</span><span class="editorial-jewel" aria-hidden="true"></span></div>
         <h2 id="collection-title">Próximas leituras.</h2>
         <p>Uma nova história começa com uma escolha.</p>
-        <div class="exhibition" aria-label="Obras em destaque"><partial name="_CollectionPreview" /></div>
+        <div class="exhibition" aria-label="Obras em destaque"><partial name="_CollectionLinks" /></div>
         <div class="collection-actions"><button class="editorial-button playback" type="button" hidden aria-pressed="false">Pausar movimento</button>
         <a class="editorial-button" href="/Catalogo">Explorar o catálogo completo</a></div>
         <span class="folio">IV</span>

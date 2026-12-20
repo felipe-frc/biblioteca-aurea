@@ -9,8 +9,8 @@ export function smooth(a,b,x) {
 export function sampleStory(p) {
     const turn=smooth(.018,.355,p);
     const cover=smooth(.325,.612,p);
-    const leaf=smooth(.491,.703,p);
-    const approach=smooth(.345,.726,p);
+    const leaf=smooth(.485,.703,p);
+    const approach=smooth(.345,.704,p);
     return {
         turn,cover,leaf,approach,
         yaw:mix(.48,Math.PI*2+.57,turn)-.57*approach-.32*Math.sin(cover*Math.PI),
@@ -20,4 +20,25 @@ export function sampleStory(p) {
         ui:1-smooth(.25,.38,p),
         phase:p>=.704?'reading':leaf?'leaf':cover?'opening':turn?'rotation':'hero'
     };
+}
+
+// Exact critically damped step for a fixed scroll target. Carry velocity
+// through reversals and bound the distance a late frame can travel.
+export class StoryMotion {
+    reset(position){
+        this.speed=0;
+        return this.position=position;
+    }
+    advance(target,dt){
+        const error=this.position-target;
+        if(Math.abs(error)<.00008&&Math.abs(this.speed)<.002)return this.reset(target);
+        const spring=14,decay=Math.exp(-spring*dt);
+        const slope=this.speed+spring*error;
+        this.speed=Math.max(-1.32,Math.min(1.32,(this.speed-spring*slope*dt)*decay));
+        const next=target+(error+slope*dt)*decay;
+        const maxStep=Math.min(.026,dt*1.32);
+        const step=Math.max(-maxStep,Math.min(maxStep,next-this.position));
+        this.position=Math.min(1,Math.max(0,this.position+step));
+        return this.position;
+    }
 }

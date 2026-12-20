@@ -29,4 +29,15 @@
     <ProjectReference Include="..\Biblioteca\Biblioteca.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Update="Frontend\**;Logs\**;DataProtection-Keys\**;**\*.db;**\*.db-shm;**\*.db-wal;appsettings.Development.json;appsettings.example.json"
+             CopyToPublishDirectory="Never" />
+    <None Update="Frontend\**;Logs\**;DataProtection-Keys\**;**\*.db;**\*.db-shm;**\*.db-wal"
+          CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <Target Name="VerifyGraphicsForPublish" BeforeTargets="ComputeFilesToPublish">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)/.." Command="node scripts/audit-assets.mjs" />
+  </Target>
+
 </Project>

@@ -1,8 +1,8 @@
 // Pack the existing transparent star pixels into small independent sprites.
 import {PNG} from 'pngjs';
 import {readFile,writeFile} from 'node:fs/promises';
-import {STAR_CELLS} from '../Biblioteca.Web/Frontend/category-effects.js';
-import {FRONT_STAR_CELLS} from '../Biblioteca.Web/Frontend/front-star-cells.js';
+const STAR_CELLS=JSON.parse(await readFile('artwork-sources/categories/star-cells.json'));
+const sources='artwork-sources/categories/rasters/infantojuvenil';
 const directory='Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil';
 const sprites=[];
 function contains(x,y,polygon){
@@ -13,8 +13,8 @@ function contains(x,y,polygon){
     }
     return inside;
 }
-for(const [side,{width,height,polygons}] of Object.entries({...STAR_CELLS,front:FRONT_STAR_CELLS})){
-    const source=PNG.sync.read(await readFile(`${directory}/${side}-stars.png`));
+for(const [side,{width,height,polygons}] of Object.entries(STAR_CELLS)){
+    const source=PNG.sync.read(await readFile(side==='front'?`${directory}/front-stars.png`:`${sources}/${side}-stars.png`));
     for(const [index,points] of polygons.entries()){
         const polygon=points.split(' ').map(p=>p.split(',').map(Number));
         let left=width,top=height,right=0,bottom=0;

@@ -1,23 +1,25 @@
 import * as THREE from 'three';
-import {loadImage} from './assets.js';
+import {loadImage,prepareImages} from './assets.js';
 
 // Keep photographed pigment in linear light. The microfacet highlight moves
 // independently of the diffuse contribution already present in the pictures.
-function photograph(map) {
+function photograph(map,stock) {
     const m=new THREE.MeshStandardMaterial({
-        map,roughness:.86,bumpMap:map,bumpScale:.00026,
+        map,roughness:.86,bumpMap:stock??map,bumpScale:.00026,
         side:THREE.DoubleSide
     });
     m.name=map.name;
 
-    const paper=['letter','guide','guard','title'].includes(map.name);
-    const leftSide=map.name==='letter'||map.name==='guard';
+    const paper=!!stock;
+    const leftSide=map.name==='letter'||map.name==='illustration';
     if(paper)m.roughness=.94;
-    m.customProgramCacheKey=()=>paper?(leftSide?'printed-L':'printed-R'):'cut';
+    m.customProgramCacheKey=()=>paper?(map.name==='illustration'?'graphite':leftSide?'letter':'right'):'cut';
     m.onBeforeCompile=shader=>{
         shader.fragmentShader=shader.fragmentShader
             .replace('#include <map_fragment>',paper
-                ? 'diffuseColor *= texture2D(map, vMapUv);'
+                ? `vec4 ink=texture2D(map,vMapUv,-.55);
+                   vec3 stock=texture2D(bumpMap,vBumpMapUv).rgb;
+                   diffuseColor.rgb*=${map.name==='illustration'?'stock*ink.rgb':'mix(stock,ink.rgb,ink.a)'};`
                 : '#include <map_fragment>')
             .replace('#include <metalnessmap_fragment>',`
                 #include <metalnessmap_fragment>
@@ -50,7 +52,7 @@ function silver(map,light){
     const spine=map.name==='spine-albedo';
     const m=new THREE.MeshPhysicalMaterial({
         map,bumpMap:map,bumpScale:.00075,roughness:.42,metalness:.52,
-        iridescence:.65,iridescenceIOR:1.42,iridescenceThicknessRange:[210,560],
+        iridescence:.65,iridescenceIOR:1.42,iridescenceThicknessMinimum:210,iridescenceThicknessMaximum:560,
         side:THREE.DoubleSide
     });
     m.name=map.name;
@@ -79,8 +81,12 @@ function silver(map,light){
                 float foil=smoothstep(.045,.19,pigment.r-pigment.b);
                 float silverMask=(1.-foil)*smoothstep(.055,.27,pigment.g);
                 vec2 slope=vec2(cos(2.4*facet),sin(2.4*facet))*.14*step(.5,facet);
-                normal=normalize(normal+silverMask*slope.x*normalize(dFdx(vViewPosition))
-                                       +silverMask*slope.y*normalize(dFdy(vViewPosition)));
+                // Tangents follow the binding through the entire revolution.
+                vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);
+                vec2 du=dFdx(p),dv=dFdy(p);
+                vec3 tangent=normalize(dx*dv.y-dy*du.y);
+                vec3 bitangent=normalize(dy*du.x-dx*dv.x);
+                normal=normalize(normal+silverMask*(slope.x*tangent-slope.y*bitangent));
                 metalnessFactor=.52*silverMask+.76*foil;
                 roughnessFactor=mix(.52,.34,silverMask+foil);
             `)
@@ -114,79 +120,35 @@ function silver(map,light){
     return m;
 }
 
-// Build the program variants while the images decode. A closed binding only
-// needs the boards and cut edges; the printed faces are uploaded separately.
-export function bindingMaterials(renderer,light,signal) {
-    const materials={},photos={};
+// Allocate each sampler once. All variants can compile before decoding ends.
+export function bindingMaterials(renderer,light,signal){
+    const materials={},maps=new Map();
     const anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());
-    const silverPath='/assets/home/institutional/silver/';
-    const image=(file,priority='auto')=>loadImage(file.includes('?')?file:file+'?v='+__BOOK_VERSION__,{priority,signal,critical:true});
-    const exterior=Promise.all(['front-albedo','spine-albedo','back-albedo','head','tail','fore','folds','gutter'].map(async name=>{
-        const board=name.endsWith('albedo');
+    const root='/assets/home/institutional/silver/';
+    function sampler(name,path=name){
         const map=new THREE.Texture();
         Object.assign(map,{name,flipY:false,colorSpace:THREE.SRGBColorSpace,anisotropy});
-        photos[name]=map;
-        materials[name]=board?silver(map,light):photograph(map);
-        const path=board?silverPath+name+'.webp':'/assets/home/institutional/ophelia/'+name+'.webp';
-        map.image=await image(board?path:path+'?v='+__BOOK_VERSION__,board?'high':'auto');
-        map.needsUpdate=true;
-        if(!signal.aborted)renderer.initTexture(map);
-    }));
-    const guardMap=new THREE.Texture();
-    Object.assign(guardMap,{name:'guard',flipY:false,colorSpace:THREE.SRGBColorSpace,anisotropy});
-    photos.guard=guardMap;
-    materials.guard=photograph(guardMap);
+        maps.set(path,map);
+        return map;
+    }
+    for(const name of ['front-albedo','back-albedo','spine-albedo'])materials[name]=silver(sampler(name),light);
+    const left=sampler('left-page'),right=sampler('right-page');
+    materials.guard=photograph(left);
+    for(const face of ['title','illustration','letter','guide']){
+        const stock=face==='letter'||face==='illustration'?left:right;
+        materials[face==='illustration'?'illustratedGuard':face]=photograph(sampler(face,'editorial/'+face),stock);
+    }
+    for(const name of ['head','tail','fore','folds','gutter'])materials[name]=photograph(sampler(name));
     materials.gold=new THREE.MeshStandardMaterial({color:0xd9ac5e,metalness:.76,roughness:.3,side:THREE.DoubleSide});
-    const faces=['title','illustration','letter','guide'];
-    for(const face of faces){
-        const map=new THREE.Texture();
-        map.name=face==='illustration'?'guard':face;
-        map.colorSpace=THREE.SRGBColorSpace;
-        materials[face==='illustration'?'illustratedGuard':face]=photograph(map);
+    async function upload([path,map]){
+        const cover=document.querySelector('.hero-fallback img');
+        if(path==='front-albedo'&&cover){
+            await cover.decode();
+            map.image=cover;
+        }else map.image=await loadImage(root+path+'.webp?v='+__BOOK_VERSION__,{signal,priority:'high'});
+        if(signal.aborted){map.image.close?.();return;}
+        map.needsUpdate=true;
+        renderer.initTexture(map);
     }
-    exterior.catch(()=>{});
-    const printedPages=exterior.then(()=>Promise.all([
-            image(silverPath+'left-page.webp','low'),
-            image(silverPath+'right-page.webp','low'),
-            fetch(silverPath+'editorial/manifest.json?v='+__BOOK_VERSION__).then(r=>{
-                if(!r.ok)throw new Error('Diagramação editorial indisponível');
-                return r.json();
-            }),
-            ...faces.map(face=>image(silverPath+'editorial/'+face+'.webp?v='+__BOOK_VERSION__,'low'))
-    ]));
-    printedPages.catch(()=>{});
-    async function printPages() {
-        const [left,right,manifest,...printed]=await printedPages;
-        if(signal.aborted)return;
-        guardMap.image=left;
-        guardMap.needsUpdate=true;
-        renderer.initTexture(guardMap);
-        await new Promise(resolve=>requestAnimationFrame(resolve));
-        if(signal.aborted)return;
-        photos.letter=photos.guard;
-        const rightPaper=new THREE.Texture(right);
-        Object.assign(rightPaper,{flipY:false,colorSpace:THREE.SRGBColorSpace,anisotropy,needsUpdate:true});
-        photos.guide=photos.title=rightPaper;
-        if(signal.aborted)return;
-        renderer.initTexture(rightPaper);
-        await new Promise(resolve=>requestAnimationFrame(resolve));
-        if(signal.aborted){rightPaper.dispose();return;}
-        for(const face of faces){
-            if(signal.aborted)return;
-            const material=materials[face==='illustration'?'illustratedGuard':face];
-            const map=new THREE.Texture(printed[faces.indexOf(face)]);
-            Object.assign(map,{flipY:false,colorSpace:THREE.SRGBColorSpace,needsUpdate:true});
-            map.anisotropy=anisotropy;
-            map.name=material.map.name;
-            material.map.dispose();
-            // Keep the printed glyphs out of the relief. Both shader slots were
-            // already present during compilation, so only the samplers change.
-            material.map=map;
-            material.bumpMap=face==='letter'||face==='illustration'?guardMap:rightPaper;
-            renderer.initTexture(map);
-            if(face!==faces.at(-1))await new Promise(resolve=>requestAnimationFrame(resolve));
-        }
-        return manifest.bounds;
-    }
-    return {materials,exterior,printPages};
+    return {materials,prepare:()=>prepareImages([...maps],upload,signal)};
 }

@@ -4,13 +4,12 @@ import {makeBook} from './binding.js';
 import {mix,smooth,sampleStory} from './cinematics.js';
 import {atmosphere} from './atmosphere.js';
 
-// Keep input responsive between WebGL context creation, studio setup and shader compilation.
-const yieldToBrowser=()=>globalThis.scheduler?.yield?.()??new Promise(resolve=>setTimeout(resolve,0));
+import {density} from './assets.js';
+import {StoryMotion} from './cinematics.js';
 
 // Frozen RoomEnvironment (sigma .03), RGB + alpha, half float. CubeTexture
 // uses reflected X compared with the original render target (baked into the file).
-async function studioMap(buffer) {
-    const bytes=await buffer;
+function studioMap(bytes) {
     // r187 computes the diffuse LOD from the per-face mip chain, including
     // level zero. Its RGBA upload path keeps the half-float samples intact.
     const faces=Array.from({length:6},()=>({width:256,height:256,mipmaps:[]}));
@@ -46,7 +45,7 @@ export class BookScene {
         this.renderer.shadowMap.type=THREE.PCFShadowMap;
         this.scene=new THREE.Scene();
         this.scene.name='Áurea persistent studio';
-        this.backdrop=new THREE.Scene();
+        this.motion=new StoryMotion();
 
         this.signature=root.querySelector('.reading-signature');
         this.light=new THREE.PointLight(0xffcc73,0,2);
@@ -61,7 +60,7 @@ export class BookScene {
         this.pivot=new THREE.Group();
         this.scene.add(this.pivot);
         this.pivot.add(this.light);
-        this.sky=atmosphere(this.backdrop,this.pivot);
+        this.sky=atmosphere(this.scene,this.pivot);
         this.key=new THREE.DirectionalLight(0xfff7ec,2.05);
         this.key.castShadow=true;
         const shadow=this.key.shadow;
@@ -69,7 +68,7 @@ export class BookScene {
         shadow.normalBias=.002;
         shadow.bias=-.00012;
         shadow.radius=2.8;
-        shadow.mapSize.setScalar(innerWidth<760?1024:1536);
+        shadow.mapSize.setScalar(Math.min(this.renderer.capabilities.maxTextureSize,navigator.deviceMemory<=4?1024:1536));
         const rim=new THREE.DirectionalLight(0xe3eeff,1.25);
         rim.position.set(2.4,3,-3);
         const fill=new THREE.DirectionalLight(0xecf3ff,.72);
@@ -90,29 +89,29 @@ export class BookScene {
     }
 
     async start() {
-        const {materials,exterior,printPages}=bindingMaterials(this.renderer,this.studio,this.abort.signal);
-        this.book=makeBook(materials);
+        const signal=this.abort.signal,passive={passive:true,signal};
+        this.canvas.addEventListener('webglcontextlost',event=>{
+            event.preventDefault();
+            this.options.onFailure();
+            this.dispose();
+        },{signal});
+        const {materials,prepare}=bindingMaterials(this.renderer,this.studio,signal);
+        this.book=makeBook(materials,this.options.rig);
+        this.options.rig=null;
         this.pivot.add(this.book.model);
         this.coverMesh=this.book.model.getObjectByName('front-surface');
         this.printed=['leaf-recto','leaf-verso','leaf-edge','left-guard','page-right'].map(name=>this.book.model.getObjectByName(name));
-        if(this.disposed){this.release(this.scene);return;}
-        this.env=await studioMap(this.options.environment);
-        if(this.disposed){this.env.dispose();return;}
+        this.env=studioMap(this.options.environment);
+        this.options.environment=null;
         this.scene.environment=this.env;
         this.scene.environmentIntensity=.46;
         this.resize();
-        this.progress=this.goal;
         this.key.position.set(-3,4,6);
-        await yieldToBrowser();
-        if(this.disposed)return;
-        const programs=Promise.all([this.renderer.compileAsync(this.scene,this.camera),this.renderer.compileAsync(this.backdrop,this.camera)]);
-        await exterior;
-        if(this.disposed)return;
         this.renderer.initTexture(this.env);
-        this.options.environment=null;
-        await programs;
+        this.editorial=__PAGE_BOUNDS__;
+        // Compile and upload with the final set of material slots and lights.
+        await Promise.all([prepare(),this.renderer.compileAsync(this.scene,this.camera)]);
         if(this.disposed)return;
-        const passive={passive:true,signal:this.abort.signal};
         window.addEventListener('scroll',()=>this.track(),passive);
         window.addEventListener('resize',()=>this.resize(),passive);
         // Moving between displays can change density without changing CSS bounds.
@@ -134,32 +133,13 @@ export class BookScene {
             this.previous=null;
             if(!document.hidden)this.wake();
         },passive);
-        this.canvas.addEventListener('webglcontextlost',e=>{
-            e.preventDefault();
-            this.options.onFailure();
-            this.dispose();
-        },passive);
         this.mountReadingControls();
         this.track();
-        const prepare=async()=>{
-            if(this.preparingPages)return;
-            this.preparingPages=true;
-            this.editorial=await printPages();
-            if(!this.disposed)this.wake();
-        };
-        this.ensurePages=()=>{
-            if(!this.disposed&&!this.preparingPages)prepare().catch(()=>{this.options.onFailure();this.dispose();});
-        };
-        await prepare();
-        if(this.disposed)return;
-        // Scroll restoration or an intentional anchor may have changed while
-        // the assets were loading. The first visible pose uses that position.
-        this.track();
-        this.progress=this.goal;
+        this.progress=this.motion.reset(this.goal);
         performance.mark('aurea:resources-ready');
         // Prepare the paper depth programs on the actual drawing buffer.
         // This synchronous pass is cleared before the canvas becomes visible.
-        if(this.progress<.325){
+        if(!this.outside){
             const initial=this.progress;
             this.progress=.6;
             const opened=sampleStory(.6);
@@ -203,14 +183,15 @@ export class BookScene {
         this.w=this.canvas.clientWidth;
         this.h=this.canvas.clientHeight;
         this.nav=document.querySelector('.press-header').getBoundingClientRect().height;
-        this.length=Math.max(1,this.wrapper.offsetHeight-.34*this.h);
+        this.origin=this.wrapper.getBoundingClientRect().top+scrollY;
+        this.end=this.origin+this.wrapper.offsetHeight;
+        this.length=Math.max(1,this.end-this.origin-.34*this.h);
         const aspect=this.w/this.h;
         this.camera.aspect=aspect;
         this.camera.fov=aspect<.8?32:25;
         this.camera.updateProjectionMatrix();
-        const budget=navigator.deviceMemory<=4?3200000:6200000;
         this.displayDpr=devicePixelRatio||1;
-        const dpr=Math.min(this.displayDpr,2,Math.max(1,Math.sqrt(budget/(this.w*this.h))));
+        const dpr=density(this.renderer,this.w,this.h);
         this.framed=false;
         const sizeChanged=this.nativeDpr!==dpr||this.bufferWidth!==this.w||this.bufferHeight!==this.h;
         this.nativeDpr=dpr;
@@ -227,7 +208,6 @@ export class BookScene {
     setResolution(dpr) {
         if(this.renderer.getPixelRatio()!==dpr||this.canvas.width!==Math.floor(this.w*dpr)||this.canvas.height!==Math.floor(this.h*dpr))
             this.renderer.setDrawingBufferSize(this.w,this.h,dpr);
-        this.lastResolution=performance.now();
         this.sky.ratio.value=dpr;
         this.samples.fill(0);
         this.sampleCount=0;
@@ -235,13 +215,13 @@ export class BookScene {
     }
 
     track() {
-        const rect=this.wrapper.getBoundingClientRect();
-        if(this.outside&&rect.bottom<=0)return;
-        this.goal=THREE.MathUtils.clamp(-rect.top/this.length,0,1);
-        this.outside=rect.bottom<=0;
-        const theme=rect.bottom<this.nav?'midnight':this.goal>.49?'sobre':'hero';
+        const bottom=this.end-scrollY;
+        if(this.outside&&bottom<=0)return;
+        this.goal=THREE.MathUtils.clamp((scrollY-this.origin)/this.length,0,1);
+        this.outside=bottom<=0;
+        const theme=bottom<this.nav?'midnight':this.goal>.49?'sobre':'hero';
         if(document.body.dataset.navTheme!==theme)document.body.dataset.navTheme=theme;
-        if(this.goal>.05)this.ensurePages?.();
+        if(this.goal>.34){this.target.set(0,0);this.overCover=false;this.pick=false;}
 
         this.wake();
     }
@@ -269,7 +249,8 @@ export class BookScene {
         camera.lookAt(0,0,0);
         camera.updateMatrixWorld();
         pivot.rotation.set(state.pitch+.11*intro,state.yaw+.36*intro,state.roll,'ZXY');
-        book.model.position.x=-.5*1.94*(1-state.cover);
+        const {coverWidth,coverHeight,depth}=book.model.userData.dimensions;
+        book.model.position.x=-.5*coverWidth*(1-state.cover);
         pivot.updateMatrixWorld(true);
 
         // Project support points into the rotating camera basis. A world
@@ -280,7 +261,7 @@ export class BookScene {
             matrix.multiplyMatrices(camera.matrixWorldInverse,group.matrixWorld);
             if(group.isGroup) {
                 if(group.name==='binding')continue;
-                for(const x of [-.12,1.94])for(const y of [-1.45,1.45])for(const z of [-.18,.18])
+                for(const x of [-.12,coverWidth])for(const y of [-coverHeight/2,coverHeight/2])for(const z of [-depth,depth])
                     box.expandByPoint(p.set(x,y,z).applyMatrix4(matrix));
             } else if(group.name==='leaf-recto'&&state.leaf>0&&state.leaf<1) {
                 const attr=group.geometry.attributes.position;
@@ -318,10 +299,9 @@ export class BookScene {
         if(this.displayDpr!==devicePixelRatio)this.resize();
         const ms=this.previous?time-this.previous:16.67;
         this.previous=time;
-        const dt=Math.min(ms/1000,.10);
+        const dt=Math.max(0,Math.min(ms/1000,.04));
         if(!this.options.reduced)this.elapsed+=dt;
-        this.progress=mix(this.progress,this.goal,1-Math.exp(-8*dt));
-        if(this.options.reduced||this.outside||Math.abs(this.progress-this.goal)<.00013)this.progress=this.goal;
+        this.progress=this.options.reduced||this.outside?this.motion.reset(this.goal):this.motion.advance(this.goal,dt);
         this.orbit.lerp(this.target,1-Math.exp(-5.6*dt));
         if(this.orbit.distanceToSquared(this.target)<1e-9)this.orbit.copy(this.target);
         if(this.pick&&(!this.lastPick||time-this.lastPick>=32)){
@@ -338,7 +318,7 @@ export class BookScene {
         const state=sampleStory(this.progress);
         const canRead=(this.w<=900||this.w/Math.max(1,this.h)<.95)&&state.phase==='reading'&&this.goal>=.704&&this.goal<.88;
         if(this.controls.hidden===canRead)this.controls.hidden=!canRead;
-        if(!canRead)this.focusGoal=this.focus=0;
+        if(!canRead)this.focusGoal=0;
         if(canRead) {
             for(const [index,button] of [...this.controls.children].entries()) {
                 const selected=String(this.focusGoal===index-1);
@@ -362,8 +342,6 @@ export class BookScene {
         sky.reveal.value=state.approach;
         sky.density.value=(1-state.approach)*.91;
         const renderer=this.renderer;
-        const readingStill=state.phase==='reading'&&!moving;
-        if((readingStill||this.options.reduced)&&renderer.getPixelRatio()!==this.nativeDpr)this.setResolution(this.nativeDpr);
         renderer.clear();
         if(!this.outside) {
             if(this.lastCover!==state.cover||this.lastLeaf!==state.leaf){
@@ -402,12 +380,8 @@ export class BookScene {
                 this.shadowRoll=this.pivot.rotation.z;
                 this.shadowX=key.x;this.shadowY=key.y;
             }
-            const refresh=shadows.needsUpdate;
-            // The backdrop pass has no shadow casters. Keep the pending update for the binding.
-            shadows.needsUpdate=false;
-            renderer.render(this.backdrop,this.camera);
-            shadows.needsUpdate=refresh;
         }
+        this.sky.background.visible=!this.outside;
         renderer.render(this.scene,this.camera);
         if(state.ui!==this.uiOpacity){
             this.uiOpacity=state.ui;
@@ -428,15 +402,6 @@ export class BookScene {
             this.options.onChapterChange();
         }
         const avgMs=this.sampleTime/Math.min(this.sampleCount,this.samples.length);
-        // Require a full sampling window and a cooldown. Keep the last stable
-        // resolution through short spikes, including the initial shader upload.
-        if(this.sampleCount>=90&&!readingStill&&!this.outside&&!this.options.reduced&&time-this.lastResolution>2500){
-            const current=renderer.getPixelRatio();
-            const floor=Math.max(1,this.nativeDpr*.8);
-            const step=.1;
-            if(avgMs>25&&current>floor)this.setResolution(Math.max(floor,current-step));
-            else if(avgMs<18&&current<this.nativeDpr)this.setResolution(Math.min(this.nativeDpr,current+step));
-        }
         window.__aureaMetrics=this.metrics;
         Object.assign(this.metrics,{scrollLength:this.length,navHeight:this.nav,editorial:this.editorial,
             dpr:renderer.getPixelRatio(),drawCalls:info.render.calls,triangles:info.render.triangles,
@@ -467,10 +432,10 @@ export class BookScene {
         cancelAnimationFrame(this.frame);
         this.abort.abort();
         this.controls?.remove();
+        this.signature.style.removeProperty('opacity');
         this.ui.inert=false;
         this.ui.style.removeProperty('opacity');
         this.release(this.scene);
-        this.release(this.backdrop);
         this.key.shadow.dispose();
         this.env?.dispose();
         this.renderer.dispose();

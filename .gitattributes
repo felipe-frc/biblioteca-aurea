@@ -61,3 +61,14 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Graphics gate hashes exact approved bytes on Windows and Linux.
+Biblioteca.Web/Frontend/** -text whitespace=cr-at-eol
+Biblioteca.Web/Views/** -text whitespace=cr-at-eol
+Biblioteca.Web/wwwroot/** -text whitespace=cr-at-eol
+scripts/** -text whitespace=cr-at-eol
+artwork-sources/** -text whitespace=cr-at-eol
+docs/landing-*.json -text whitespace=cr-at-eol
+package.json -text whitespace=cr-at-eol
+package-lock.json -text whitespace=cr-at-eol
+requirements-build.txt -text whitespace=cr-at-eol

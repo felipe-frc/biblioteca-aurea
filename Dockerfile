@@ -1,4 +1,16 @@
-# Stage 1: Build & Publish
+# Verify the committed graphical build before packaging. This stage needs only Node.
+FROM node:24-bookworm-slim AS graphics
+WORKDIR /src
+COPY package.json package-lock.json requirements-build.txt ./
+COPY scripts/ scripts/
+COPY docs/landing-build-graph.json docs/landing-bundle-manifest.json docs/
+COPY artwork-sources/categories/ artwork-sources/categories/
+COPY artwork-sources/acervo/editions.json artwork-sources/acervo/
+COPY artwork-sources/silver/reader.webp artwork-sources/silver/
+COPY Biblioteca.Web/ Biblioteca.Web/
+RUN node scripts/audit-assets.mjs
+
+# Build & Publish (verification already performed in the graphics stage).
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
@@ -10,7 +22,12 @@ COPY Biblioteca.Web/Biblioteca.Web.csproj Biblioteca.Web/
 RUN dotnet restore Biblioteca.Web/Biblioteca.Web.csproj
 
 COPY Biblioteca/ Biblioteca/
-COPY Biblioteca.Web/ Biblioteca.Web/
+COPY --from=graphics /src/Biblioteca.Web/ Biblioteca.Web/
+COPY --from=graphics /usr/local/bin/node /usr/local/bin/node
+COPY --from=graphics /src/package.json /src/package-lock.json /src/requirements-build.txt ./
+COPY --from=graphics /src/scripts/ scripts/
+COPY --from=graphics /src/docs/ docs/
+COPY --from=graphics /src/artwork-sources/ artwork-sources/
 
 RUN dotnet publish Biblioteca.Web/Biblioteca.Web.csproj \
     -c Release \

@@ -2,7 +2,8 @@ import {createAtmosphere,environments,prepareRaster} from './genre-atmosphere.js
 import { CATEGORY_BOOKS } from './category-artwork.js';
 import { CATEGORY_TONES, enhanceCategoryFace, reflectFoil } from './category-effects.js';
 
-const SIZE = Object.freeze({ width: 307, height: 440, depth: 68, gap: 18, perspective: 1800, scene: 1160, pull: 190 });
+import {SIZE,pose,project} from './shelf-projection.js';
+import {prepareImages} from './assets.js';
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
 
 
@@ -13,105 +14,27 @@ export function mountCategories(section) {
     const { signal } = abort;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const assets = new Map();
-    const viewport = document.createElement('div');
-    viewport.className = 'category-viewport';
-    viewport.setAttribute('aria-label', 'Coleção de sete categorias literárias');
-    const titleBand = document.createElement('div');
-    titleBand.className = 'category-titles';
-    titleBand.setAttribute('role','region');
-    titleBand.setAttribute('aria-label','Gêneros em ordem literária');
-    titleBand.tabIndex=0;
-    const titleStrip = document.createElement('div');
-    titleStrip.className = 'category-title-strip';
-    for (const book of CATEGORY_BOOKS) {
-            const title = document.createElement('span');
-            title.className='category-title';
-            const label=document.createElement('span');label.className='genre-label';label.textContent=book.name;title.append(label);
-            titleStrip.append(title);
-    }
-    titleBand.append(titleStrip);
+    const viewport=section.querySelector('[data-category-shelf]');
+    const titleBand=section.querySelector('.category-titles');
+    const titleStrip=titleBand.firstElementChild;
+    const space=viewport.firstElementChild;
     const link=section.querySelector('.category-explore');
-    const space = document.createElement('div');
-    space.className = 'category-space';
-    const scene = document.createElement('div');
-    scene.className = 'category-scene';
+    const scene=document.createElement('div');
+    scene.className='category-scene';
     space.append(scene);
-    viewport.append(space);
-    const previous = section.querySelector('[data-category-shelf]');
-    const preview=previous?.querySelector('.category-preview');
-    if(preview)viewport.append(preview);
-    scene.style.visibility='hidden';
-    if (previous) previous.replaceWith(viewport);
-    else section.querySelector('.categories-inner').append(viewport);
     const marker=document.createElement('span');
     marker.className='shelf-gem';
     marker.setAttribute('aria-hidden','true');
     const activeLabel=document.createElement('span');activeLabel.className='active-genre-label';marker.append(activeLabel);
-    const ambience=createAtmosphere(section,reduced,signal);
+    const ambience=createAtmosphere(section,signal);
     const inner=section.querySelector('.categories-inner');
-    let alignmentFrame=0,markerX;
-    function incidence(index){
-        const progress=trajectory?.clock.effect.getComputedTiming().progress;
-        const target=previousPose?.[index]?.angle??90;
-        const angle=progress==null?target:trajectory.from[index].angle+(target-trajectory.from[index].angle)*progress;
-        return Math.abs(Math.cos(angle*Math.PI/180));
-    }
-    function trackAlignment(){
-        cancelAnimationFrame(alignmentFrame);
-        if(selected<0)return;
-        if(!slots[selected].reflect&&!reduced.matches){
-            const animation=movements.get(marker);
-            if(animation?.playState==='running'){animation.onfinish=alignGem;return;}
-        }
-        const start=performance.now();
-        function follow(now){
-            if(!reduced.matches&&selected>=0&&slots[selected].reflect&&now-start<670){
-                slots[selected].reflect?.(undefined,undefined,incidence(selected));
-                alignmentFrame=requestAnimationFrame(follow);
-            }else alignGem();
-        }
-        alignmentFrame=requestAnimationFrame(follow);
-    }
-    viewport.before(titleBand,marker);
-    function alignGem(){
-        if(selected<0)return;
-        const slot=slots[selected];
-        slot.reflect?.(undefined,undefined,incidence(selected));
-        const r=slot.front.getBoundingClientRect();
-        const center=r.left+r.width/2-inner.getBoundingClientRect().left;
-        if(markerX!==center){
-            marker.style.transform='translate3d('+(center-8)+'px,0,0)';
-            markerX=center;
-        }
-        if(activeLabel.textContent!==slot.name)activeLabel.textContent=slot.name;
-    }
-    let shelfScroll=0;
+    viewport.before(marker);
+    let selected=-1,scale=1,shelfScroll=0,markerOrigin=0;
+    let lastPointer,disposed=false,initialLayout=true;
     viewport.addEventListener('scroll',()=>{
         shelfScroll=viewport.scrollLeft;
-        alignGem();
+        placeMarker();
     },{signal,passive:true});
-
-    let selected = -1;
-    let intent = 0;
-    let scale = 1;
-    let lastPointer = '';
-    let disposed = false;
-    let initialLayout = true;
-    let pending=-1,previousPose,trajectory,markerOrigin=0;
-    const movements=new Map();
-    const timing={duration:650,easing:'cubic-bezier(.2,.7,.2,1)'};
-    function animatePath(node,frames){
-        let animation=movements.get(node);
-        if(!animation){
-            animation=node.animate(frames,timing);
-            movements.set(node,animation);
-        }else{
-            animation.effect.setKeyframes(frames);
-            animation.currentTime=0;
-            animation.play();
-        }
-        return animation;
-    }
 
     function layers(markup) {
         const template = document.createElement('template');
@@ -169,6 +92,7 @@ export function mountCategories(section) {
         const contact = document.createElement('div');
         contact.className = 'category-contact';
         contact.setAttribute('aria-hidden', 'true');
+        contact.hidden=index===CATEGORY_BOOKS.length-1;
         slot.append(shadow, contact, position, hit);
         scene.append(slot);
         for (const svg of volume.querySelectorAll('svg.heat, svg[data-category-motion]')) { svg.pauseAnimations(); svg.setCurrentTime(0); }
@@ -178,9 +102,9 @@ export function mountCategories(section) {
     function load(image) {
         const source = image.dataset.source;
         if (!source) return Promise.resolve();
-        const file=/-(stars|gold)\.png$/.test(source)?source:source.replace(/\.png$/,'.webp');
+        const file=source;
         const url=file+'?v='+__CATEGORY_VERSION__;
-        if(image.matches('.front > img:first-child')&&file.endsWith('.webp'))return prepareRaster(image,url,'auto',signal);
+        if(image.matches('.front > img:first-child')&&!image.parentElement.querySelector('svg image')&&file.endsWith('.webp'))return prepareRaster(image,url,'auto',signal);
         const svg=image.tagName.toLowerCase()==='image';
         image.setAttribute(svg?'href':'src',url);
         if(!assets.has(url)){
@@ -194,47 +118,27 @@ export function mountCategories(section) {
         return assets.get(url).then(()=>{delete image.dataset.source;});
     }
 
-    function prepare(index) {
-        const slot=slots[index];
-        return slot.loading??=Promise.all([...slot.volume.querySelectorAll('[data-source]')].map(load))
-            .catch(error=>{slot.loading=null;throw error;});
-    }
-
     function effect(slot, active) {
         const playing=active&&!reduced.matches;
         if(Boolean(slot.playing)===playing)return;
         slot.playing=playing;
         for(const svg of slot.motion){
-            svg.pauseAnimations();
-            svg.setCurrentTime(0);
-            if (active && !reduced.matches) svg.unpauseAnimations();
+            if(playing)svg.unpauseAnimations();
+            else svg.pauseAnimations();
         }
-    }
-
-    function bounds(center, edges) {
-        const a = center * edges[0] + edges[1], b = center * edges[2] + edges[3];
-        const c = center * edges[4] + edges[5], d = center * edges[6] + edges[7];
-        return { left: Math.min(a, b, c, d), right: Math.max(a, b, c, d) };
-    }
-
-    function shadowTransform(pose) {
-        const depth = pose.z / SIZE.pull;
-        const width = pose.rect.right - pose.rect.left;
-        const x = (pose.rect.left + pose.rect.right) / 2 - 55 + 28 + 193 * depth;
-        return `translate3d(${x}px,${67 * depth}px,0) scale(${Math.max(0.5, width / 110 * (1 - 0.16 * depth))},${1 - 0.1 * depth})`;
     }
 
     function updateTitle() {
         const index = Math.max(0, selected);
         if (selected >= 0) {
             const environment = environments[slots[selected].key];
-            ambience(slots[selected].key);
+            activeLabel.textContent=slots[selected].name;
             section.dataset.genreActive = 'true';
             section.dataset.genreContrast=environment.light?'light':'dark';
             section.dataset.genreScene=slots[selected].key;
             activeLabel.style.color=environment.lettering;
         } else {
-            ambience(null);
+
             delete section.dataset.genreActive;
             delete section.dataset.genreContrast;
             delete section.dataset.genreScene;
@@ -249,182 +153,73 @@ export function mountCategories(section) {
         link.setAttribute('aria-label',link.textContent+' · '+slots[index].name);
     }
 
-    // Pack projected silhouettes, including intermediate rotation, rather than flat cover widths.
-    function arrange(poses) {
-        const origin = SIZE.scene / 2;
-        // Each corner is affine in horizontal position. Reuse its projection throughout the solver.
-        const footprints = poses.map(p => {
-            const angle = p.angle * Math.PI / 180, sin = Math.sin(angle), cos = Math.cos(angle);
-            const edges = [];
-            for (const x of [-SIZE.width / 2, SIZE.width / 2]) {
-                for (const z of [-SIZE.depth / 2, SIZE.depth / 2]) {
-                    const zoom = SIZE.perspective / (SIZE.perspective - p.z + x * sin - z * cos);
-                    edges.push(zoom, origin + (x * cos + z * sin - origin) * zoom);
-                }
-            }
-            return edges;
-        });
-        let widths = footprints.map(edges => { const r = bounds(origin, edges); return r.right - r.left; });
-        let arranged;
-        for (let iteration = 0; iteration < 6; iteration++) {
-            let cursor = (SIZE.scene - widths.reduce((a, b) => a + b, 0) - SIZE.gap * (slots.length - 1)) / 2;
-            arranged = poses.map((p, index) => {
-                const desired = cursor + widths[index] / 2;
-                let center = desired;
-                for (let step = 0; step < 4; step++) {
-                    const r = bounds(center, footprints[index]);
-                    center += (desired - (r.left + r.right) / 2) * (SIZE.perspective - p.z) / SIZE.perspective;
-                }
-                const rect = bounds(center, footprints[index]);
-                cursor += widths[index] + SIZE.gap;
-                return { ...p, x: center - SIZE.width / 2, rect };
-            });
-            widths = arranged.map(p => p.rect.right - p.rect.left);
+    // One clock drives the seven poses, projected controls, foil and atmosphere.
+    // Capturing the last painted values makes reversal independent of wall time.
+    const poses=slots.map(pose);
+    let frame=0,start=null,elapsed=0,markerX,markerStart,viewportWidth;
+    function draw(time){
+        frame=0;
+        if(disposed)return;
+        if(start===null)start=time;
+        elapsed=reduced.matches?1:Math.min(1,Math.max(0,(time-start)/650));
+        const blend=1-(1-elapsed)**3;
+        for(const [i,p] of poses.entries()){
+            p.open=p.from*(1-blend)+Number(i===selected)*blend;
         }
-        return arranged;
+        project(poses);
+        for(const [i,p] of poses.entries()){
+            const slot=slots[i],width=p.right-p.left,center=(p.left+p.right)*.5;
+            slot.position.style.transform='translate3d('+p.x+'px,'+(6*p.open)+'px,'+p.z+'px)';
+            if(slot.angle!==p.angle){
+                slot.angle=p.angle;
+                slot.volume.style.transform='rotateY('+p.angle+'deg)';
+                slot.reflect?.(undefined,undefined,Math.cos(p.angle*Math.PI/180));
+            }
+            slot.shadow.style.transform='translate3d('+(center-27+193*p.open)+'px,'+(67*p.open)+'px,0) scale('+Math.max(.5,width/110*(1-.16*p.open))+','+(1-.1*p.open)+')';
+            slot.shadow.style.opacity=.26+.14*p.open;
+            slot.contact.style.transform='translateX('+(p.right+3)+'px)';
+            slot.hit.style.transform='translateX('+center+'px) scaleX('+(width+24*p.open)/100+')';
+        }
+        if(selected>=0){
+            const face=poses[selected].face;
+            markerX=(markerStart??face)*(1-blend)+face*blend;
+            placeMarker();
+        }
+        ambience.paint(poses);
+        if(elapsed<1)frame=requestAnimationFrame(draw);
     }
-
-    const restingPoses=new Map();
-    function layout(animate = false) {
-        // All tracks use the same easing. Recover interrupted poses without
-        // forcing style resolution on fourteen animated elements.
-        let from=animate&&!reduced.matches?previousPose:null;
-        if(from&&trajectory){
-            const progress=trajectory.clock.effect.getComputedTiming().progress;
-            if(progress!=null)from=previousPose.map((pose,i)=>{
-                const initial=trajectory.from[i];
-                return {
-                    angle:initial.angle+(pose.angle-initial.angle)*progress,
-                    y:initial.y+(pose.y-initial.y)*progress,
-                    z:initial.z+(pose.z-initial.z)*progress
-                };
-            });
-        }
-        if(!from){
-            for(const movement of movements.values())movement.cancel();
-            trajectory=null;
-        }
-        const markerOffset=markerOrigin-shelfScroll;
-        const sceneWidth = SIZE.scene;
-        if(!restingPoses.has(selected))restingPoses.set(selected,arrange(slots.map((slot, index) => {
-            const active = selected === index;
-            return { angle: active ? 0 : 90, y: active ? 6 : 0, z: active ? SIZE.pull : 0 };
-        })));
-        const target=restingPoses.get(selected);
-        previousPose=target;
-        for (const [index, slot] of slots.entries()) {
-            const active = selected === index;
-            const pose = target[index];
-            const projectedCenter = (pose.rect.left + pose.rect.right) / 2;
-            const hitWidth = pose.rect.right - pose.rect.left + (active ? 24 : 0);
-            slot.position.style.transform = 'translate3d('+pose.x+'px,'+pose.y+'px,'+pose.z+'px)';
-            slot.volume.style.transform = 'rotateY('+pose.angle+'deg)';
-            slot.hit.style.left = `${projectedCenter - hitWidth / 2}px`;
-            slot.hit.style.width = `${hitWidth}px`;
-            slot.hit.style.zIndex = active ? '5' : '4';
-            slot.shadow.style.transform = shadowTransform(pose);
-            slot.shadow.style.opacity = active ? '0.4' : '0.26';
-            slot.contact.style.left = `${pose.rect.right + 3}px`;
-            slot.contact.hidden = index === slots.length - 1;
-        }
-        if (from && !reduced.matches) {
-            const frames = Array.from({ length: 17 }, (_, step) => arrange(target.map((p, index) => {
-                const t = step / 16, previous = from[index];
-                return { angle: previous.angle + (p.angle - previous.angle) * t,
-                    y: previous.y + (p.y - previous.y) * t, z: previous.z + (p.z - previous.z) * t };
-            })));
-            trajectory={from};
-            // Project the front corners once per keyframe, avoiding a geometry read on every paint.
-            if(selected>=0){
-                const path=frames.map(frame=>{
-                    const pose=frame[selected],angle=pose.angle*Math.PI/180;
-                    const sin=Math.sin(angle),cos=Math.cos(angle),origin=SIZE.scene/2;
-                    const project=x=>origin+(pose.x+SIZE.width/2-origin+x*cos+SIZE.depth/2*sin)
-                        *SIZE.perspective/(SIZE.perspective-pose.z+x*sin-SIZE.depth/2*cos);
-                    const center=markerOffset+scale*(project(-SIZE.width/2)+project(SIZE.width/2))/2;
-                    return {transform:'translate3d('+(center-8)+'px,0,0)'};
-                });
-                activeLabel.textContent=slots[selected].name;
-                marker.style.transform=path.at(-1).transform;
-                markerX=undefined;
-                animatePath(marker,path);
-            }
-            for (const [index, slot] of slots.entries()) {
-                const clock=animatePath(slot.position,frames.map(f=>({
-                    transform:'translate3d('+f[index].x+'px,'+f[index].y+'px,'+f[index].z+'px)'
-                })));
-                trajectory.clock??=clock;
-                if(from[index].angle!==target[index].angle){
-                    animatePath(slot.volume,frames.map(f=>({transform:'rotateY('+f[index].angle+'deg)'})));
-                }else if(movements.get(slot.volume)?.playState==='running')movements.get(slot.volume).cancel();
-                animatePath(slot.shadow,frames.map(f=>({transform:shadowTransform(f[index])})));
-            }
-        }
-        if(!animate){
-            space.style.width = `${sceneWidth * scale}px`;
-            // The shadow ends at y=572 plus three blur radii, in shelf coordinates.
-            space.style.height = `${594 * scale}px`;
-            scene.style.width = `${sceneWidth}px`;
-            scene.style.setProperty('--collection-scale', String(scale));
-            shelfScroll=viewport.scrollLeft;
-            markerOrigin=space.getBoundingClientRect().left-inner.getBoundingClientRect().left+shelfScroll;
-            marker.style.top=(titleBand.offsetTop+titleBand.offsetHeight-2)+'px';
-        }
-        updateTitle();
-        trackAlignment();
+    function placeMarker(){
+        if(markerX!=null)marker.style.transform='translate3d('+(markerOrigin+scale*markerX-shelfScroll-8)+'px,0,0)';
     }
-
-    function close(animate = true) {
-        if(pending>=0){
-            slots[pending].hit.removeAttribute('aria-busy');
-            pending=-1;
-            intent++;
-        }
-        if(selected<0)return;
-        selected = -1;
-        layout(animate);
-        for(const slot of slots)if(slot.slot.classList.contains('is-selected')){
-            slot.slot.classList.remove('is-selected');
-            slot.hit.setAttribute('aria-pressed','false');
-            effect(slot,false);
-        }
-    }
-
-    async function select(index, scroll = false) {
-
-        if(disposed||section.dataset.collectionReady!=='true'||pending===index)return;
-        if(pending>=0)slots[pending].hit.removeAttribute('aria-busy');
-        const request=++intent;
-        pending=-1;
-        if(selected===index)return;
-        pending=index;
-        const hit=slots[index].hit;
-        hit.setAttribute('aria-busy','true');
-        try{await prepare(index);}
-        catch(error){console.error(error);return;}
-        finally{
-            if(request===intent){
-                pending=-1;
-                hit.removeAttribute('aria-busy');
-            }
-        }
-        if(disposed||request!==intent||document.hidden)return;
+    function choose(index,immediate=false){
+        if(disposed||index===selected&&!immediate)return;
         const previous=selected;
         selected=index;
-        layout(true);
-        for (const [i, slot] of slots.entries()) {
-            if(i!==index&&i!==previous)continue;
-            const active = i === index;
-            slot.slot.classList.toggle('is-selected', active);
-            slot.hit.setAttribute('aria-pressed', String(active));
-            effect(slot, active);
+        cancelAnimationFrame(frame);
+        markerStart=previous<0?undefined:markerX;
+        for(const [i,slot] of slots.entries()){
+            poses[i].from=poses[i].open;
+            const active=i===selected;
+            slot.slot.classList.toggle('is-selected',active);
+            slot.hit.setAttribute('aria-pressed',String(active));
+            slot.hit.style.zIndex=active?'5':'4';
+            effect(slot,active);
         }
-        if ((scroll || innerWidth<=760) && viewport.scrollWidth > viewport.clientWidth) {
-            const button = slots[index].hit;
-            viewport.scrollTo({ left: (parseFloat(button.style.left) + parseFloat(button.style.width) / 2) * scale - viewport.clientWidth / 2, behavior: reduced.matches ? 'instant' : 'smooth' });
+        updateTitle();
+        start=immediate||reduced.matches?performance.now()-650:null;
+        if(immediate||reduced.matches)draw(performance.now());
+        else frame=requestAnimationFrame(draw);
+    }
+    function close(animate=true){choose(-1,!animate);}
+    function select(index,scroll=false){
+        if(disposed||section.dataset.collectionReady!=='true'||index===selected)return;
+        choose(index);
+        if((scroll||innerWidth<=760)&&SIZE.scene*scale>viewportWidth){
+            const dest=slots.map((_,i)=>({...pose(),open:Number(i===index)}));
+            project(dest);
+            viewport.scrollTo({left:dest[index].face*scale-viewportWidth/2,behavior:reduced.matches?'instant':'smooth'});
         }
     }
-
     let pointerFrame=0,pointer;
     function move(){
         pointerFrame=0;
@@ -436,13 +231,13 @@ export function mountCategories(section) {
         const slot=hit&&slots[Number(hit.dataset.categoryIndex)];
         if(slot?.reflect&&!reduced.matches){
             const rect=hit.getBoundingClientRect();
-            slot.reflect((event.clientX-rect.x)/rect.width*2-1,(event.clientY-rect.y)/rect.height*2-1,incidence(Number(hit.dataset.categoryIndex)));
+            slot.reflect((event.clientX-rect.x)/rect.width*2-1,(event.clientY-rect.y)/rect.height*2-1,Math.cos(slot.angle*Math.PI/180));
         }
         if(hit){
             const index=Number(hit.dataset.categoryIndex);
-            if(index!==selected||pending>=0)void select(index);
+            if(index!==selected)void select(index);
         }
-        else if ((selected >= 0||pending>=0) && event.clientY<viewport.getBoundingClientRect().bottom-46) close();
+        else if ((selected >= 0) && event.clientY<viewport.getBoundingClientRect().bottom-46) close();
     }
     viewport.addEventListener('pointermove',event=>{
         pointer=event;
@@ -482,16 +277,19 @@ export function mountCategories(section) {
     });
 
     function resize() {
-        // Preserve the previous book scale; the editorial header grows the section instead.
-        const navHeight = innerWidth <= 760 ? 92 : 64;
-        const previousHeadingHeight = navHeight + 40 + Math.min(94,Math.max(66,innerHeight*.09));
-        const heightScale = Math.max(0.65, (innerHeight - previousHeadingHeight) / 620);
-        scale = innerWidth <= 760 ? Math.min(0.92, (innerWidth - 32) / 400, heightScale)
-            : Math.min(1.6, (innerWidth - 32) / SIZE.scene, heightScale);
-        layout();
-        if (initialLayout && innerWidth <= 760) {
-            viewport.scrollLeft = Math.max(0, parseFloat(slots[0].hit.style.left) * scale - 16);
-        }
+        scale=space.getBoundingClientRect().height/594;
+        viewportWidth=viewport.clientWidth;
+        const width=SIZE.scene*scale;
+        markerOrigin=(inner.clientWidth-Math.min(width,viewportWidth))/2;
+        const top=titleBand.offsetTop+titleBand.offsetHeight-2;
+        space.style.width=width+'px';
+        scene.style.width=SIZE.scene+'px';
+        scene.style.setProperty('--collection-scale',scale);
+        marker.style.top=top+'px';
+        if(initialLayout){
+            choose(-1,true);
+            if(innerWidth<=760)viewport.scrollLeft=Math.max(0,poses[0].left*scale-16);
+        }else placeMarker();
         initialLayout = false;
     }
     const observer = new IntersectionObserver(entries => {
@@ -501,30 +299,28 @@ export function mountCategories(section) {
     observer.observe(section);
     window.addEventListener('resize', resize, { passive: true, signal });
     document.addEventListener('visibilitychange', () => { if (document.hidden) close(false); }, { signal });
-    reduced.addEventListener('change', () => {
-        if (selected >= 0) effect(slots[selected], true);
-        if (reduced.matches) layout();
-    }, { signal });
+    reduced.addEventListener('change',()=>choose(selected,true),{signal});
     resize();
-    section.dataset.collectionReady = 'loading';
-    const ready=(async () => {
-        // Prioritize exact full-resolution spines; cover, reverse and effects decode on intent.
-        for (let index = 0; index < slots.length; index += 2) {
-            await Promise.all(slots.slice(index, index + 2).map(slot => Promise.all([...slot.volume.querySelectorAll('.spine img')].map(load))));
-        }
-        // Publish one complete shelf, including the top and reverse faces.
-        for(let index=0;index<slots.length&&!disposed;index+=2){
-            await Promise.all(slots.slice(index,index+2).map((_,offset)=>prepare(index+offset)));
-        }
+    section.dataset.collectionReady='loading';
+    // The spines are native HTML surfaces. Publish each as it decodes.
+    // Prepare all seven scenes and overlays before enabling selection.
+    async function prepare(){
+        const spines=[...scene.querySelectorAll('.spine [data-source]')];
+        await prepareImages(spines,load,signal);
         if(disposed)return;
-        scene.style.visibility='';
+        const images=[...scene.querySelectorAll('[data-source]')];
+        await Promise.all([prepareImages(images,load,signal),ambience.prepare()]);
+        if(disposed)return;
+        await new Promise(requestAnimationFrame);
+        if(disposed)return;
         for(const slot of slots)slot.hit.disabled=false;
-        preview?.remove();
         section.dataset.collectionReady='true';
-    })().catch(error=>{
-        if(error.name==='AbortError')return;
+        performance.mark('aurea:genres-ready');
+    }
+    prepare().catch(error=>{
+        if(disposed)return;
         section.dataset.collectionReady='fallback';
-        console.error(error);
+        console.warn('Coleção indisponível.',error.message);
     });
     void fetch('/api/v1/categorias', { signal }).then(response => {
         if (!response.ok) return [];
@@ -542,12 +338,12 @@ export function mountCategories(section) {
 
     function dispose(){
         disposed=true;
-        cancelAnimationFrame(pointerFrame);cancelAnimationFrame(alignmentFrame);
-        for(const animation of movements.values())animation.cancel();
+        cancelAnimationFrame(pointerFrame);cancelAnimationFrame(frame);
+        assets.clear();
+        for(const canvas of scene.querySelectorAll('canvas'))canvas.width=0;
         for(const slot of slots){effect(slot,false);slot.slot.classList.remove('is-selected');slot.hit.disabled=true;}
         section.classList.remove('is-in-view');
         observer.disconnect();abort.abort();
     }
-    window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); }, { signal });
-    return {dispose,ready};
+    return {dispose};
 }

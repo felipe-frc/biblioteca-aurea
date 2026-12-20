@@ -1,5 +1,6 @@
 .institutional-scene {display:none;}
-[data-category-shelf] {display:none;}
+[data-category-shelf],.category-titles {display:none;}
+.exhibition a[data-cover]:not([data-presented]) span {display:none;}
 .hero-chapter {height:100svh;}
 .hero-interface {position:absolute;height:100svh;opacity:1;}
 

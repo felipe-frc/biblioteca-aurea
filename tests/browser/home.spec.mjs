@@ -26,7 +26,7 @@ async function captureStudio(page) {
         window.__studio = {};
         window.__THREE_DEVTOOLS__.addEventListener('observe', event => {
             const renderer = event.detail;
-            if (!renderer.isWebGLRenderer) return;
+            if (!renderer.isWebGLRenderer || !renderer.domElement.matches('.books-canvas')) return;
             window.__rendererCount = (window.__rendererCount || 0) + 1;
             const render = renderer.render;
             renderer.render = function(scene, camera) {
@@ -244,7 +244,7 @@ test('Categorias CSS 3D: sete efeitos isolados e trajetórias sem colisões', as
 
 test('mobile: layout, livro articulado, toque alternado na estante e navegação sem overflow', async ({ browser }) => {
     const context = await browser.newContext({
-        baseURL: process.env.BASE_URL || 'http://127.0.0.1:5026',
+        baseURL: process.env.BASE_URL || `http://127.0.0.1:${process.env.E2E_PORT||5026}`,
         viewport: { width: 390, height: 844 },
         hasTouch: true,
         isMobile: true
@@ -332,7 +332,7 @@ test('sem JavaScript oferece sete lombadas e acesso ao acervo no Razor atualizad
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     try {
         const page = await context.newPage();
-        await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5026/');
+        await page.goto(process.env.BASE_URL || `http://127.0.0.1:${process.env.E2E_PORT||5026}/`);
         await page.locator('.main-nav [href="#categorias"]').click();
         await expect(page.locator('.category-static img'),
             'O servidor deve carregar o Razor atualizado; não reiniciar automaticamente.').toHaveCount(7);
@@ -348,7 +348,7 @@ test('Razor Prata sem JavaScript: carta integral e guia sem cortes no fallback c
     try{
         const page=await context.newPage();
         await page.route('**/v5-source-fallback',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/css/home-v4.css"><link rel="stylesheet" href="/css/home-nojs.css"><body class="aurea-home" data-nav-theme="hero">${html}</body>`}));
-        await page.goto(`${process.env.BASE_URL||'http://127.0.0.1:5026'}/v5-source-fallback`);
+        await page.goto(`${process.env.BASE_URL||`http://127.0.0.1:${process.env.E2E_PORT||5026}`}/v5-source-fallback`);
         await page.locator('[data-paper="letter"]').scrollIntoViewIfNeeded();
         await expect(page.locator('[data-paper="letter"]')).toContainText('Boa leitura,');
         await expect(page.locator('.signature')).toHaveText('Biblioteca Áurea');
@@ -370,13 +370,13 @@ test('Categorias: ambiente e título acompanham o mesmo gênero ativo e retornam
         await expect(page.locator('#categorias')).toHaveAttribute('data-genre-scene',expected[i]);
         await page.waitForTimeout(720);
         await expect(page.locator('.active-genre-label')).toHaveText(await controls.nth(i).getAttribute('aria-label'));
-        expect(await page.locator('.genre-atmosphere').evaluate(e=>getComputedStyle(e).opacity)).toBe('1');
+        await expect(page.locator('[data-scene="'+expected[i]+'"]')).toHaveCSS('opacity','1');
         const colors=await page.locator('.category-title-strip > span:not(.is-active)').evaluateAll(es=>es.map(e=>getComputedStyle(e).color));
         expect(new Set(colors).size).toBe(1);
     }
     await page.keyboard.press('Escape');
     await expect(page.locator('#categorias')).not.toHaveAttribute('data-genre-active','true');
-    await expect(page.locator('.genre-atmosphere')).toHaveCSS('opacity','0');
+    await expect.poll(()=>page.locator('.genre-atmosphere [data-scene]').evaluateAll(ls=>ls.every(l=>getComputedStyle(l).opacity==='0'))).toBe(true);
 });
 
 test('Minha biblioteca usa autenticação existente com CSRF e feedback acessível', async ({ page }) => {

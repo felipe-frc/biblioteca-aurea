@@ -2,6 +2,7 @@
 import {PNG} from 'pngjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 const source=process.argv[2];
 if(!source)throw Error('Informe o arquivo aprovado da capa frontal.');
 const bytes=await readFile(source),image=PNG.sync.read(bytes);
@@ -59,9 +60,14 @@ function cell(center){
 }
 const metadata={width,height,polygons:centers.map(cell)};
 const directory='Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil';
-await writeFile(`${directory}/front.png`,PNG.sync.write(front));
+const sourceDirectory='artwork-sources/categories/rasters/infantojuvenil';
+await mkdir(sourceDirectory,{recursive:true});
+await writeFile(`${sourceDirectory}/front.png`,PNG.sync.write(front));
 await writeFile(`${directory}/front-stars.png`,PNG.sync.write(stars));
-await writeFile('Biblioteca.Web/Frontend/front-star-cells.js','// Generated from the approved Stellar front.\nexport const FRONT_STAR_CELLS='+JSON.stringify(metadata)+';\n');
+const cellsFile='artwork-sources/categories/star-cells.json';
+const cells=JSON.parse(await readFile(cellsFile));cells.front=metadata;
+await writeFile(cellsFile,JSON.stringify(cells,null,2)+'\n');
+execFileSync('python',['-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],format="WEBP",lossless=True,method=6)',`${sourceDirectory}/front.png`,`${directory}/front.webp`]);
 await mkdir('TestResults/consolidation-final',{recursive:true});
 await writeFile('TestResults/consolidation-final/stellar-front.json',JSON.stringify({source,sha256:createHash('sha256').update(bytes).digest('hex'),quad,width,height,sourceWidth:image.width,sourceHeight:image.height,stars:centers},null,2));
 console.log(JSON.stringify({width,height,stars:centers.length,quad}));

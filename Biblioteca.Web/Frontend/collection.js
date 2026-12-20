@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {loadImage,imageConcurrency} from './assets.js';
+import {loadImage,imageConcurrency,density} from './assets.js';
 import {collectionBook,collectionMaterial} from './collection-model.js';
 
 const root='/assets/home/acervo/';
@@ -10,15 +10,9 @@ const json=async(file,signal)=>{
 };
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 
-export async function exhibit(stage){
-    if(!stage||stage.dataset.renderState)return;
-    const abort=new AbortController(),signal=abort.signal;
-    stage.dataset.renderState='loading';
-    const [{obras},{materiais},catalog]=await Promise.all([
-        json('manifest.json',signal),json('materiais/materials-manifest.json',signal),
-        fetch('/api/v1/livros',{signal}).then(r=>r.ok?r.json():[]).catch(()=>[])
-    ]);
-    const pause=document.querySelector('.collection-actions button');
+// Context creation and the synchronous driver capability queries belong
+// together, before scrolling can put a large CSS 3D shelf on the GPU.
+export function gallerySurface(stage,lifetime){
     const canvas=document.createElement('canvas');
     canvas.ariaHidden='true';
     stage.append(canvas);
@@ -27,8 +21,56 @@ export async function exhibit(stage){
         const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
         renderer=context?new T.WebGLRenderer({canvas,context,alpha:true,antialias:true}):null;
     }catch{renderer=null;}
-    canvas.hidden=!renderer;
-    stage.dataset.renderState=renderer?'preparing':'fallback';
+    // Three queries EXT_texture_filter_anisotropic lazily. Querying later
+    // synchronizes the driver with the shelf's first rasterization.
+    const maxAniso=Math.min(4,renderer?.capabilities.getMaxAnisotropy()||1);
+    // Allocate the final framebuffer before another chapter starts animating.
+    // Reassigning canvas dimensions later synchronizes the ANGLE driver.
+    if(renderer)renderer.setDrawingBufferSize(stage.clientWidth,stage.clientHeight,
+        density(renderer,stage.clientWidth,stage.clientHeight,1.6));
+    const surface={canvas,renderer,maxAniso};
+    if(!renderer)canvas.remove();
+    else{
+        const release=()=>{
+            surface.renderer?.dispose();
+            surface.renderer=null;
+        };
+        canvas.addEventListener('webglcontextlost',event=>{
+            event.preventDefault();
+            surface.onLoss?.();
+            release();
+        },{once:true,signal:lifetime});
+        lifetime.addEventListener('abort',release,{once:true});
+    }
+    return surface;
+}
+
+export async function exhibit(stage,lifetime,surface){
+    if(!stage||stage.dataset.renderState)return;
+    const abort=new AbortController(),signal=abort.signal;
+    stage.dataset.renderState='loading';
+    lifetime?.addEventListener('abort',()=>abort.abort(),{once:true});
+    const fallback=()=>{
+        stage.dataset.renderState='fallback';
+        for(const link of stage.querySelectorAll('[data-cover]')){
+            delete link.dataset.presented;
+            link.style.backgroundImage='url("'+link.dataset.cover+'")';
+        }
+    };
+    if(!surface.renderer){fallback();return;}
+    const catalog=fetch('/api/v1/livros',{signal}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+    let obras,materiais;
+    try{
+        [{obras},{materiais}]=await Promise.all([json('manifest.json',signal),json('materiais/materials-manifest.json',signal)]);
+    }catch{
+        if(!signal.aborted)fallback();
+        return;
+    }
+    if(signal.aborted)return;
+    const {canvas,renderer,maxAniso}=surface;
+    if(!renderer){fallback();return;}
+    const pause=document.querySelector('.collection-actions button');
+    stage.dataset.renderState='preparing';
     const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,2000);
     camera.position.z=800;
     const key=new T.DirectionalLight(0xfff6e8,1.3);
@@ -42,36 +84,39 @@ export async function exhibit(stage){
     }
     const pending=[],ready=new Map(),uploads=[];
     const limit=imageConcurrency;
-    let loading=0,preparing=false,uploadScheduled=false,programs;
+    let loading=0,preparing=false,uploadFrame=0,programs,estimate=1;
     function scheduleUpload(){
-        if(uploadScheduled||!preparing||document.hidden||disposed||!uploads.length)return;
-        uploadScheduled=true;
-        const upload=deadline=>{
-            uploadScheduled=false;
-            if(!preparing||disposed||document.hidden)return;
-            const start=performance.now();
-            // One guaranteed upload; a second only if the first was cheap and
-            // the browser still has idle budget before the next presentation.
-            for(let i=0;i<2&&uploads.length;i++){
-                if(i&&(performance.now()-start>1.5||!deadline||deadline.timeRemaining()<4))break;
-                const {map,resolve}=uploads.shift();
-                renderer.initTexture(map);
-                resolve(true);
-            }
-            pump();
-            scheduleUpload();
-        };
-        if(window.requestIdleCallback)requestIdleCallback(upload,{timeout:visible?12:25});
-        else setTimeout(upload,8);
+        if(!uploadFrame&&preparing&&!document.hidden&&!disposed&&uploads.length)
+            uploadFrame=requestAnimationFrame(upload);
+    }
+    function upload(frameTime){
+        uploadFrame=0;
+        if(!preparing||disposed||document.hidden)return;
+        const deadline=frameTime+(visible?5:8);
+        // Respect elapsed time and the measured cost of the next submission.
+        // No fixed texture count, idle timer or second scheduler.
+        let submitted=false;
+        while(uploads.length){
+            const before=performance.now();
+            if(submitted&&before+estimate>deadline)break;
+            submitted=true;
+            const {map,resolve}=uploads.shift();
+            renderer.initTexture(map);
+            const cost=performance.now()-before;
+            estimate=Math.max(cost,.75*estimate);
+            resolve(true);
+
+        }
+        pump();
+        scheduleUpload();
     }
     function pump(){
-        while(!disposed&&preparing&&loading<limit&&uploads.length<limit&&pending.length){
+        while(!disposed&&!document.hidden&&preparing&&loading<limit&&uploads.length<limit&&pending.length){
             const job=pending.shift();
             loading++;
             job().finally(()=>{loading--;pump();});
         }
     }
-    const maxAniso=Math.min(4,renderer?.capabilities.getMaxAnisotropy()||1);
     const maxTexHeight=Math.min(renderer?.capabilities.maxTextureSize||1024,Math.max(768,Math.ceil(stage.clientHeight*.5*Math.min(devicePixelRatio,1.6))));
     function texture(url,color=false,urgent=false){
         if(maps.has(url))return maps.get(url);
@@ -82,7 +127,7 @@ export async function exhibit(stage){
         ready.set(map,new Promise(resolve=>{
             const task=async()=>{
                 try{
-                    const bitmap=await loadImage(url+'?v='+__COLLECTION_VERSION__,{signal,priority:urgent?'high':'auto',flipY:true,height:maxTexHeight});
+                    const bitmap=await loadImage(url+'?v='+__COLLECTION_VERSION__,{signal,priority:urgent?'high':'auto',flipY:true,height:url.includes('/materiais/')?undefined:maxTexHeight});
                     if(disposed){bitmap.close?.();resolve(false);return;}
                     map.image=bitmap;map.needsUpdate=true;
                     uploads.push({map,resolve});scheduleUpload();
@@ -118,10 +163,13 @@ export async function exhibit(stage){
         Promise.all(dependencies).then(results=>{
             if(disposed)return;
             item.ready=results.every(Boolean);
-            if(!item.ready)delete item.link.dataset.presented;
+            if(!item.ready){
+                item.link.style.backgroundImage='url("'+item.link.dataset.cover+'")';
+                delete item.link.dataset.presented;
+            }
             item.link.dataset.loaded='true';
             wake();
-        });
+        }).catch(()=>{if(!disposed){fallback();canvas.hidden=true;dispose();}});
         pump();
     }
     const rows=[0,1].map(index=>{
@@ -134,13 +182,11 @@ export async function exhibit(stage){
             const bookIndex=obras.indexOf(book);
             const link=[...row.children].find(e=>Number(e.dataset.bookIndex)===bookIndex)||document.createElement('a');
             const label=link.querySelector('span')||document.createElement('span');
-            const match=catalog.find(b=>b.isbn13?.replace(/\D/g,'')===book.isbn);
-            link.href=match?'/Catalogo?busca='+encodeURIComponent(match.titulo):'/Catalogo';
+            if(!link.hasAttribute('href'))link.href='/Catalogo?busca='+encodeURIComponent(book.titulo);
             link.setAttribute('aria-label',book.titulo+' — '+book.autor+' · Consultar catálogo');
             label.textContent=book.titulo+' · '+book.autor;
             if(!label.isConnected)link.append(label);
             if(!link.isConnected)row.append(link);
-            if(!link.querySelector('.book-preview'))link.style.backgroundImage='url('+book.texturas.front_webp+')';
             const item={book,link,lift:0};
             const m=book.metadados_renderizacao;
             link.style.setProperty('--shadow-width',(m.largura_cm/23*100)+'%');
@@ -161,13 +207,23 @@ export async function exhibit(stage){
         row.onpointerup=row.onpointercancel=()=>{state.drag=false;wake();};
         return state;
     });
+    catalog.then(records=>{
+        if(disposed||!Array.isArray(records))return;
+        const titles=new Map(records.map(b=>[b.isbn13?.replace(/\D/g,''),b.titulo]));
+        for(const {items} of rows)for(const {link,book} of items){
+            const title=titles.get(book.isbn);
+            if(title)link.href='/Catalogo?busca='+encodeURIComponent(title);
+        }
+    });
     let w,h;
     function resize(){
         const width=stage.clientWidth,height=stage.clientHeight;
         if(width===w&&height===h)return;
         w=width;h=height;
         for(const state of rows)state.step=state.row.scrollWidth/state.items.length;
-        renderer?.setDrawingBufferSize(w,h,Math.min(devicePixelRatio,1.6,Math.max(1,Math.sqrt(3400000/(w*h)))));
+        const ratio=density(renderer,w,h,1.6);
+        if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))
+            renderer.setDrawingBufferSize(w,h,ratio);
         Object.assign(camera,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});
         camera.updateProjectionMatrix();
         wake();
@@ -177,13 +233,15 @@ export async function exhibit(stage){
         frame=0;
         if(!preparing||disposed||!w||document.hidden)return;
         const dt=Math.min(.05,(now-last)/1000);last=now;
+        const offsets=rows.map(state=>state.row.scrollLeft);
+        const running=visible&&stage.dataset.renderState==='ready';
         let moving=false,allVisibleReady=true;
         presentations.length=0;
         for(const [i,state] of rows.entries()){
             const {row,items,step}=state;
-            let offset=row.scrollLeft;
+            let offset=offsets[i];
             const active=items.find(b=>b.link===document.activeElement)||state.hover;
-            const run=visible&&!paused&&!active&&!state.drag;
+            const run=running&&!paused&&!active&&!state.drag;
             state.speed+=(Number(run)-state.speed)*(1-Math.exp(-12*dt));
             if(visible&&!state.drag&&state.speed>.01){
                 state.carry+=dt*26*state.speed*(i?-1:1);
@@ -193,15 +251,16 @@ export async function exhibit(stage){
                 }else if(offset+dx+w>=step*items.length){
                     row.append(row.firstElementChild);items.push(items.shift());offset-=step;
                 }
-                if(dx){row.scrollLeft=offset+dx;offset=row.scrollLeft;}
+                if(dx){offset+=dx;row.scrollLeft=offset;}
             }
             moving ||= visible&&(run||state.speed>.01);
             // The reverse row wraps to its last item immediately.
-            if(i&&offset<step)prepare(items.at(-1));
+            if(i&&offset<step){prepare(items.at(-1),true);if(!items.at(-1).ready&&!items.at(-1).link.dataset.loaded)allVisibleReady=false;}
             for(const [j,item] of items.entries()){
                 const x=(j+.5)*step-offset;
-                if(x>=-2*step&&x<=w+2*step)prepare(item,x>=-step&&x<=w+step);
-                if(x< -step||x>w+step){if(item.model)item.model.visible=false;continue;}
+                const radius=step*.64;
+                if(x>=-2*step&&x<=w+2*step)prepare(item,x>=-radius&&x<=w+radius);
+                if(x< -radius||x>w+radius){if(item.model)item.model.visible=false;continue;}
                 const delta=Number(active===item)-item.lift;
                 item.lift+=delta*(reduced.matches?1:1-Math.exp(-11*dt));
                 moving ||= Math.abs(delta)>.002;
@@ -217,7 +276,7 @@ export async function exhibit(stage){
                     if(item.shift!==shift)item.link.style.setProperty('--shift',shift+'px');
                     item.shift=shift;
                 }
-                if(!item.ready){allVisibleReady=false;continue;}
+                if(!item.ready){if(!item.link.dataset.loaded)allVisibleReady=false;continue;}
                 if(!item.link.dataset.presented)presentations.push(item);
                 const model=item.model;
                 const scale=Math.min(h/59,step/20)*(1+.18*item.lift);
@@ -227,14 +286,17 @@ export async function exhibit(stage){
                 model.rotation.set(-.09,.39-.33*item.lift,0);
             }
         }
-        if(visible&&renderer){
+        if(visible){
             renderer.render(scene,camera);
             for(const item of presentations){
                 item.link.dataset.presented='true';
                 item.link.style.removeProperty('background-image');
             }
             const state=allVisibleReady?'ready':'preparing';
-            if(stage.dataset.renderState!==state)stage.dataset.renderState=state;
+            if(stage.dataset.renderState!==state){
+                stage.dataset.renderState=state;
+                if(allVisibleReady){performance.mark('aurea:collection-ready');moving=true;}
+            }
         }
         if(moving)wake();
     }
@@ -248,7 +310,7 @@ export async function exhibit(stage){
     const approach=new IntersectionObserver(([entry])=>{
         preparing=entry.isIntersecting;
         if(preparing){pump();scheduleUpload();wake();}
-    },{rootMargin:'45% 0px'});
+    },{rootMargin:'30% 0px'});
     approach.observe(stage);
     const observer=new IntersectionObserver(([entry])=>{
         visible=entry.isIntersecting;
@@ -256,20 +318,18 @@ export async function exhibit(stage){
     });
     observer.observe(stage);
     const size=new ResizeObserver(resize);size.observe(stage);
-    const onVisibility=()=>{if(!document.hidden){last=performance.now();scheduleUpload();wake();}};
+    const onVisibility=()=>{if(!document.hidden){last=performance.now();pump();scheduleUpload();wake();}};
     document.addEventListener('visibilitychange',onVisibility,{signal});
-    canvas.addEventListener('webglcontextlost',e=>{
-        e.preventDefault();
-        for(const state of rows)for(const item of state.items)delete item.link.dataset.presented;
+    surface.onLoss=()=>{
         canvas.hidden=true;
-        stage.dataset.renderState='fallback';
+        fallback();
         dispose();
-    },{signal});
+    };
     sync();
     function dispose(){
         if(disposed)return;
-        disposed=true;abort.abort();
-        approach.disconnect();observer.disconnect();size.disconnect();cancelAnimationFrame(frame);
+        disposed=true;surface.onLoss=null;abort.abort();
+        approach.disconnect();observer.disconnect();size.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(uploadFrame);
         for(const job of pending.splice(0))job.cancel();
         for(const job of uploads.splice(0))job.resolve(false);
         reduced.removeEventListener('change',motion);
@@ -284,8 +344,8 @@ export async function exhibit(stage){
         scene.traverse(o=>{if(o.isMesh)for(const m of o.material)used.add(m);});
         for(const material of used)material.dispose();
         for(const map of maps.values()){map.image?.close?.();map.dispose();}
-        maps.clear();ready.clear();stock.clear();scene.clear();cube.dispose();renderer?.dispose();
+        maps.clear();ready.clear();stock.clear();scene.clear();cube.dispose();
     }
-    window.addEventListener('pagehide',e=>{if(!e.persisted)dispose()},{signal});
+    lifetime?.addEventListener('abort',dispose,{once:true});
     return {dispose};
 }

@@ -1,5 +1,7 @@
 # Consolidação do repositório
 
+> Registro histórico. Os caminhos, scripts e restrições descritos abaixo refletem aquela intervenção. A arquitetura vigente e o saneamento de 19/12/2026 estão em [landing-architecture.md](landing-architecture.md) e [graphics-sanitation.md](graphics-sanitation.md).
+
 Intervenção de 15 de dezembro de 2026.
 
 ## Base preservada

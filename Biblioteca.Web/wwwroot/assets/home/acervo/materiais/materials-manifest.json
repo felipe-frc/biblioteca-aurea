@@ -4,58 +4,10 @@
   "licenca": "Autoral interno Biblioteca Áurea (síntese espectral periódica 2D fisicamente calibrada, livre de restrições de terceiros)",
   "convencao_normal_map": "OpenGL (+Y tangent space)",
   "resolucao_padrao": "512x512",
-  "total_materiais": 10,
-  "tamanho_total_bytes": 3666816,
-  "memoria_gpu_estimada_mb_rgba8_com_mipmaps": 37.33,
+  "total_materiais": 7,
+  "tamanho_total_bytes": 2589048,
+  "memoria_gpu_estimada_mb_rgba8_com_mipmaps": 21.33,
   "materiais": [
-    {
-      "id": "papel-miolo-branco",
-      "nome": "Papel de Miolo Branco (Offset Editorial)",
-      "aplicacao": "Folhas internas e miolo de edições em papel offset branco",
-      "tileable": true,
-      "repeticao_recomendada_uv": [
-        6,
-        6
-      ],
-      "parametros_pbr": {
-        "baseColorHex": "#F7F6F1",
-        "roughnessMean": 0.87,
-        "metalness": 0.0,
-        "normalScale": 0.35
-      },
-      "mapas": {
-        "albedo": {
-          "caminho": "/assets/home/acervo/materiais/papel-miolo-branco/albedo.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 2970,
-          "sha256": "c9ea160e4c5b18e7"
-        },
-        "normal": {
-          "caminho": "/assets/home/acervo/materiais/papel-miolo-branco/normal.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 254588,
-          "sha256": "7408af88ab56c6c5"
-        },
-        "roughness": {
-          "caminho": "/assets/home/acervo/materiais/papel-miolo-branco/roughness.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 7802,
-          "sha256": "dc7a6e83e22173f0"
-        }
-      }
-    },
     {
       "id": "papel-miolo-marfim",
       "nome": "Papel de Miolo Marfim (Pólen Soft / Bold)",
@@ -149,16 +101,6 @@
           "formato": "webp",
           "bytes": 2032,
           "sha256": "c58508f14f1f7ac2"
-        },
-        "height": {
-          "caminho": "/assets/home/acervo/materiais/bordas-folhas/height.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 72770,
-          "sha256": "ded501b1428f6144"
         }
       }
     },
@@ -202,45 +144,6 @@
       }
     },
     {
-      "id": "capa-papel-laminado",
-      "nome": "Capa em Papel Laminado Brilho / Soft-Touch",
-      "aplicacao": "Capas comerciais com película BOPP laminada ou verniz localizado",
-      "tileable": true,
-      "repeticao_recomendada_uv": [
-        3,
-        5
-      ],
-      "parametros_pbr": {
-        "roughnessMean": 0.3,
-        "metalness": 0.0,
-        "clearcoat": 0.35,
-        "clearcoatRoughness": 0.22,
-        "normalScale": 0.1
-      },
-      "mapas": {
-        "normal": {
-          "caminho": "/assets/home/acervo/materiais/capa-papel-laminado/normal.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 160722,
-          "sha256": "3bad2d9e1b37dd7e"
-        },
-        "roughness": {
-          "caminho": "/assets/home/acervo/materiais/capa-papel-laminado/roughness.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 14522,
-          "sha256": "c519cd6e5b679210"
-        }
-      }
-    },
-    {
       "id": "tecido-encadernacao",
       "nome": "Tecido Editorial de Encadernação (Bookcloth / Linho)",
       "aplicacao": "Lombadas enteladas e edições de luxo em capa dura revestida em tecido",
@@ -256,16 +159,6 @@
         "normalScale": 0.55
       },
       "mapas": {
-        "albedo": {
-          "caminho": "/assets/home/acervo/materiais/tecido-encadernacao/albedo.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 40864,
-          "sha256": "50e07b25cb2705b9"
-        },
         "normal": {
           "caminho": "/assets/home/acervo/materiais/tecido-encadernacao/normal.webp",
           "resolucao": {
@@ -285,16 +178,6 @@
           "formato": "webp",
           "bytes": 23918,
           "sha256": "cc2b213b05a3fde8"
-        },
-        "height": {
-          "caminho": "/assets/home/acervo/materiais/tecido-encadernacao/height.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 154388,
-          "sha256": "2773f9f9a22d926e"
         }
       }
     },
@@ -373,64 +256,6 @@
           "formato": "webp",
           "bytes": 20510,
           "sha256": "792cc122ffc58509"
-        }
-      }
-    },
-    {
-      "id": "hot-stamping-metalico",
-      "nome": "Hot Stamping Metálico Editorial (Foil Dourado)",
-      "aplicacao": "USO EXCLUSIVO MEDIANTE MÁSCARA LOCALIZADA em edições com hot stamping confirmado (nunca aplicar sobre toda a capa)",
-      "tileable": true,
-      "repeticao_recomendada_uv": [
-        6,
-        6
-      ],
-      "parametros_pbr": {
-        "baseColorHex": "#D4AF5A",
-        "roughnessMean": 0.19,
-        "metalness": 0.95,
-        "normalScale": 0.18
-      },
-      "mapas": {
-        "albedo": {
-          "caminho": "/assets/home/acervo/materiais/hot-stamping-metalico/albedo.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 5890,
-          "sha256": "2a77515869a2c8fb"
-        },
-        "normal": {
-          "caminho": "/assets/home/acervo/materiais/hot-stamping-metalico/normal.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 322804,
-          "sha256": "4ec41047173e97fc"
-        },
-        "roughness": {
-          "caminho": "/assets/home/acervo/materiais/hot-stamping-metalico/roughness.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 29934,
-          "sha256": "a6205fedcaf1f47d"
-        },
-        "metalness": {
-          "caminho": "/assets/home/acervo/materiais/hot-stamping-metalico/metalness.webp",
-          "resolucao": {
-            "width": 512,
-            "height": 512
-          },
-          "formato": "webp",
-          "bytes": 10514,
-          "sha256": "c2244a25b132ec34"
         }
       }
     },

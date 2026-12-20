@@ -1,0 +1,2 @@
+# Offline editorial/preview WebP generation; never included in the public package.
+Pillow==13.0.0

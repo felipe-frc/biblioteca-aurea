@@ -20,6 +20,9 @@
 **/.env
 **/.env.*
 docker-compose.override.yml
-docs/
+docs/*
+!docs/landing-build-graph.json
+!docs/landing-bundle-manifest.json
+!docs/landing-preview-manifest.json
 README.md
 LICENSE.txt

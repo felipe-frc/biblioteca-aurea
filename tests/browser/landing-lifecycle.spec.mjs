@@ -5,18 +5,18 @@ async function ready(page){
     await expect(page.locator('body')).toHaveClass(/webgl-ready/);
 }
 
-test('prévias completas precedem o JavaScript e são substituídas por frames válidos',async({page})=>{
+test('navegação precede o JavaScript e a Hero apresenta o Silver nativo',async({page})=>{
     let release;
     const gate=new Promise(resolve=>{release=resolve});
     await page.route('**/js/home/home.js*',async route=>{await gate;await route.continue()});
     await page.goto('/',{waitUntil:'commit'});
-    await expect(page.locator('.hero-poster img')).toBeVisible();
-    await expect(page.locator('.book-preview')).toHaveCount(35);
+    await expect(page.locator('.hero-catalog')).toBeVisible();
+    await expect(page.locator('.exhibition [data-cover]')).toHaveCount(35);
     await expect(page.locator('.exhibition a[href^="/Catalogo"]')).toHaveCount(35);
-    await expect.poll(()=>page.locator('.hero-poster img').evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
+    await expect(page.locator('.hero-poster')).toHaveCount(0);
     release();
     await expect(page.locator('body')).toHaveClass(/webgl-ready/);
-    await expect(page.locator('.hero-poster')).toBeHidden();
+    await expect(page.locator('.books-canvas')).toHaveCSS('opacity','1');
     await page.locator('#categorias').evaluate(e=>e.scrollIntoView({behavior:'instant'}));
     await expect(page.locator('#categorias')).toHaveAttribute('data-collection-ready','true');
     expect(await page.locator('.category-volume [data-source]').count()).toBe(0);

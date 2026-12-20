@@ -5,27 +5,22 @@ if(navigation?.type==='reload'&&!location.hash){
     history.scrollRestoration='manual';
 }
 const components=[];
-let secondary=Promise.resolve();
+const lifetime=new AbortController();
 function onApproach(element,load,margin){
     if(!element)return;
-    let pending=false;
     const observer=new IntersectionObserver(entries=>{
-        if(pending||!entries.some(entry=>entry.isIntersecting))return;
-        pending=true;
-        secondary=secondary.catch(()=>{}).then(async()=>{
-            await sceneStartup;
-            if(element.getBoundingClientRect().bottom<0){pending=false;return;}
-            const component=await load(element);
-            if(component)components.push(component);
-            await component?.ready;
-            observer.disconnect();
+        if(!entries.some(entry=>entry.isIntersecting))return;
+        observer.disconnect();
+        load(element).then(component=>{
+            if(!component)return;
+            if(lifetime.signal.aborted)component.dispose();
+            else components.push(component);
         }).catch(error=>{
-            pending=false;
-            console.warn('A prévia permanece disponível.',error.message);
+            if(!lifetime.signal.aborted)console.warn('Navegação editorial disponível.',error.message);
         });
     },{rootMargin:margin});
     observer.observe(element);
-    components.push({dispose:()=>observer.disconnect()});
+    lifetime.signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
 }
 const navigationLinks=[...document.querySelectorAll('.main-nav a[href^="#"]')];
 const header=document.querySelector('.press-header');
@@ -132,29 +127,24 @@ async function start() {
         performance.mark('aurea:loading');
         sceneAbort=new AbortController();
         if(!root.querySelector('.books-canvas').getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'}))throw new Error('WebGL indisponível');
-        if(!globalThis.DecompressionStream)throw new Error('A prévia estática é usada neste navegador');
-        const environment=fetch('/assets/home/institutional/silver/studio-r187.bin?v='+__BOOK_VERSION__,{signal:sceneAbort.signal})
-            .then(response=>{
-                if(!response.ok)throw new Error('Mapa de iluminação indisponível');
-                return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-            });
-        environment.catch(()=>{});
-        const fonts=Promise.all(['400 100px Allura','400 74px "Brygada 1918"','500 74px "Brygada 1918"']
-            .map(font=>document.fonts.load(font))).then(loaded=>{
-                if(loaded.some(faces=>!faces.length))throw new Error('Fontes editoriais indisponíveis');
-                performance.mark('aurea:fonts-ready');
-            });
-        const { BookScene } = await import('./scene.js');
+        if(!globalThis.DecompressionStream)throw new Error('Descompressão indisponível');
+        const binary=async file=>{
+            const response=await fetch('/assets/home/institutional/silver/'+file+'?v='+__BOOK_VERSION__,{signal:sceneAbort.signal,priority:'high'});
+            if(!response.ok)throw new Error(file);
+            return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+        };
+        const [{BookScene},rig,environment]=await Promise.all([import('./scene.js'),binary('rig.bin'),binary('studio-r187.bin')]);
+        if(lifetime.signal.aborted)return;
         performance.mark('aurea:module-ready');
         scene = new BookScene(root, {
-            environment, reduced:reduced.matches, onChapterChange:updateNavigation,
+            rig,environment, reduced:reduced.matches, onChapterChange:updateNavigation,
             onFailure: () => {
                 document.body.classList.remove('webgl-ready');
                 document.body.classList.add('no-webgl');
             }
         });
         const current=scene;
-        await Promise.all([current.start(),fonts]);
+        await current.start();
         if(scene!==current||current.disposed)return;
         document.body.classList.add('webgl-ready');
         performance.mark('aurea:ready');
@@ -167,21 +157,24 @@ async function start() {
     }
 }
 
-const sceneStartup=root?start():Promise.resolve();
+if(root)start();
 onApproach(document.querySelector('#categorias'),async element=>{
     const module=await import('./categories.js');
-    return module.mountCategories(element);
-},'100% 0px');
-onApproach(document.querySelector('.exhibition'),async element=>{
-    const module=await import('./collection.js');
-    return module.exhibit(element);
-},'45% 0px');
+    if(!lifetime.signal.aborted)return module.mountCategories(element);
+},'65% 0px');
+const gallery=document.querySelector('.exhibition');
+if(gallery)import('./collection.js').then(module=>{
+    if(lifetime.signal.aborted)return;
+    const surface=module.gallerySurface(gallery,lifetime.signal);
+    onApproach(gallery,element=>module.exhibit(element,lifetime.signal,surface),'80% 0px');
+}).catch(error=>console.warn('O catálogo permanece disponível.',error.message));
 
 reduced.addEventListener('change', () => scene?.setReduced(reduced.matches));
 
 window.addEventListener('pagehide', event => {
     history.scrollRestoration='auto';
     if(event.persisted)return;
+    lifetime.abort();
     sceneAbort?.abort();
     for(const component of components)component.dispose();
     scene?.dispose();
@@ -195,4 +188,3 @@ window.addEventListener('pageshow', event => {
     }
     if (event.persisted && !scene) start();
 });
-

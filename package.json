@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node scripts/build-home.mjs",
     "test": "playwright test",
-    "reference": "node scripts/inspect-reference.mjs"
+    "test:assets": "node --test tests/assets/gate.spec.mjs",
+    "verify:assets": "node scripts/audit-assets.mjs",
+    "audit:graphics": "node scripts/audit-graphics.mjs"
   },
   "repository": {
     "type": "git",
