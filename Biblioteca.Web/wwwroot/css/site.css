@@ -203,14 +203,14 @@ button {
 
     .inner-nav-link:hover,
     .inner-nav-link:focus {
-        color: var(--secondary-gold-dark) !important;
+        color: var(--primary-dark) !important;
         transform: translateY(-1px);
         text-shadow: 0 0 6px rgba(212, 176, 77, 0.30), 0 0 12px rgba(212, 176, 77, 0.18);
         outline: none;
     }
 
     .inner-nav-link.active {
-        color: var(--secondary-gold-dark) !important;
+        color: var(--primary-dark) !important;
         text-shadow: 0 0 6px rgba(212, 176, 77, 0.30), 0 0 12px rgba(212, 176, 77, 0.18);
     }
 
@@ -1419,4 +1419,11 @@ button {
     transform: none;
     outline: 2px solid var(--primary-dark);
     outline-offset: 2px;
+}
+
+/* Keep secondary copy and keyboard focus readable on the existing cream surfaces. */
+.inner-body .text-muted { color: var(--neutral-text) !important; }
+.inner-nav-link:focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 3px;
 }
