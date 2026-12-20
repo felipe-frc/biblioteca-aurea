@@ -372,7 +372,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "Biblioteca.Web/wwwroot/js/home/scene-WEXFMF32.js",
+          "path": "Biblioteca.Web/wwwroot/js/home/scene-VTC7X2WM.js",
           "kind": "dynamic-import"
         },
         {
@@ -399,7 +399,7 @@
       },
       "bytes": 120781
     },
-    "Biblioteca.Web/wwwroot/js/home/scene-WEXFMF32.js": {
+    "Biblioteca.Web/wwwroot/js/home/scene-VTC7X2WM.js": {
       "imports": [
         {
           "path": "Biblioteca.Web/wwwroot/js/home/chunk-2AGQWIAI.js",
@@ -617,7 +617,7 @@
     "artwork-sources/categories/star-cells.json": "c45f4a5bf1beea9e4e5a6ee46e333290e7ebea9bc3aa9e6fcf59cbe68771340a",
     "artwork-sources/acervo/editions.json": "bb3138d58aabb497331b2ec94681bb1319c97b10b881361b82e498a816ea1f6f",
     "artwork-sources/silver/reader.webp": "2df491e9f0d104401325cb83e22337f1c4fada2aa46da40de7b7921d6661c57b",
-    "docs/landing-bundle-manifest.json": "52b382ac61c1130e94b64b4b08fe0fbafa6e21476454b1cb636ca6c5050c527a",
+    "docs/landing-bundle-manifest.json": "6fee859f6a8e6c52059febdc46a52bd27babbf617112ef8a934239b04b78d3d8",
     "scripts/audit-assets.mjs": "9b00ef9f3b111e964ae97c8b2b216238c3323c7078cfd0eb50b00ed42c8afd97",
     "scripts/audit-graphics.mjs": "431a9da10d1a72a9bcada7a755dcbc088e53b4e20e3f76876c1a8c52db00fa52",
     "scripts/audit-publish.mjs": "7d5008d13660a6b20172326ded4f9763feca5cd9fc93909c16432c1c3209c643",
@@ -625,7 +625,7 @@
     "scripts/build-editorial-pages.mjs": "e2a1f5a509a85ab2c20fcd5c7f78411ae69fa28b5be2373698e6d73e93c1095f",
     "scripts/build-home.mjs": "2b132976c89e37b8cdc8bd1bb46ced35567876274ee0a929dd1af1f240cfa87f",
     "scripts/build-signature.mjs": "9023484dc47b1c4baee6cd14bdb5f117eca9f61f21543c7338d6dd05e4a7cd2d",
-    "scripts/build-silver.mjs": "d758d1868d47217ba368443fcb597cee1db0fbeecbecd755b25d3c2b91f9fbeb",
+    "scripts/build-silver.mjs": "76c5c96a1b930ccfacb866dcbffa3e52662e2fed8cf5b33e3981ca3174fff8f0",
     "scripts/build-star-atlas.mjs": "37dd3d996b688a512e59162db740a53014bfcc79ee16ea4ae668775e203a81e2",
     "scripts/homologate-graphics.mjs": "bc7a16bec449f6d4464a87acc4c2d470b4f060101cd4ab81381231c2402c41db",
     "scripts/load-home.mjs": "d4f44458134cc54ae2accff00b3e048d2a0befdfe74e73d5c69ec90565a24e87",
@@ -639,10 +639,10 @@
     "Biblioteca.Web/Views/Emprestimos/Create.cshtml": "4ca0b2069af837004d471f0377e06743644dddac14f46b0046de8d0228d8864f",
     "Biblioteca.Web/Views/Emprestimos/Index.cshtml": "178abf065ed49dfd4264f8227a15d59a17cbc0cdda65bb707a15a48d11f8662f",
     "Biblioteca.Web/Views/Home/Index.cshtml": "8746c67e28f7d2ba80315937e1cdbe84211fec1bf0659c9d61bd319d540573cb",
-    "Biblioteca.Web/Views/Home/_BookPreloads.cshtml": "f6118978646275f3fffe99198d7209c14870c3370cab6cd88c163d3bd0519685",
+    "Biblioteca.Web/Views/Home/_BookPreloads.cshtml": "7d19273096b424bec66d00ea840d63a3f6380334d5419b5b4871606660a01ecf",
     "Biblioteca.Web/Views/Home/_CollectionLinks.cshtml": "676531158c3b86c87a2dba490e7ffd6bb66de1355c67ad967392eadc11da75de",
     "Biblioteca.Web/Views/Home/_GenreShelf.cshtml": "4df0a3f607436773ba8bb3a43503c464495e1dbc21e65f169eb422efeceb567e",
-    "Biblioteca.Web/Views/Home/_HeroCoverFallback.cshtml": "5c60fa6cb687bf906c79117a0f098351908d1e7b858a5ad965c3240140c5a759",
+    "Biblioteca.Web/Views/Home/_HeroCoverFallback.cshtml": "2dd1a3d312a0c05c55cff0ea33ae70fb1a564830de53d10deacf2186b1874093",
     "Biblioteca.Web/Views/Livros/Create.cshtml": "f2d94a2d5a4bf4e27eb27b7a0b64f5e29f2939ff184095bd5a42e9506f0e597f",
     "Biblioteca.Web/Views/Livros/Delete.cshtml": "75a929007ddc2aef61ef964a480122bebb6e9bcbe9848a521daeae0807f0a144",
     "Biblioteca.Web/Views/Livros/Edit.cshtml": "bac631c2369daca2f6742fc4690118fc2a47b7a76c81428ac029c292c5c2f9e2",
@@ -662,8 +662,8 @@
     "artwork-sources/categories/rasters/infantojuvenil/spine-stars.png": "512f492dde8be5b49faa2413d42417ed23bad1f4e73643b402ccecf2fd33ac3b"
   },
   "outputHashes": {
-    "Biblioteca.Web/wwwroot/js/home/home.js": "64cc4319a77b6797340c9fd94b936e92dd42708c6b41cc6b4ae6ec6abee4c991",
-    "Biblioteca.Web/wwwroot/js/home/scene-WEXFMF32.js": "a2931f6c5af8ce8b91472da0feee420a4ca4ab0dc2fef3f667b4ca17a4505155",
+    "Biblioteca.Web/wwwroot/js/home/home.js": "ef6b0e33139bc1c308006ac90c4bb79b785e1385396e5a5a36dd1b87ada1ac87",
+    "Biblioteca.Web/wwwroot/js/home/scene-VTC7X2WM.js": "ffcd20ef60fc604512fba3cfa01b83376d907fc7cb29e6b50208cb4db26daee7",
     "Biblioteca.Web/wwwroot/js/home/categories-DN75WA7G.js": "60ef13612d530ab5837ae1d4d7a8ff154d3edcd158142a419bb3e026b72a182a",
     "Biblioteca.Web/wwwroot/js/home/collection-HUHZSQWI.js": "f9bcc5204147dafba54340b1df2215383a45fadd91427a4082d2042c115b57b4",
     "Biblioteca.Web/wwwroot/js/home/chunk-2AGQWIAI.js.LEGAL.txt": "cc7cc7e2f53d5db0235ab2226e85fc6e91655161573b39813b41bb00e5919674",
@@ -867,7 +867,7 @@
     "Biblioteca.Web/wwwroot/assets/home/institutional/silver/head.webp": "6c5653e51336049ff9e91bdaca4db61a12be879a209b99f7d6f8374e8aab710e",
     "Biblioteca.Web/wwwroot/assets/home/institutional/silver/left-page.webp": "df26d32570550d2b5e175bd5bf63ecc5f4c5b1c45aabd8dc6c9ec9d1902b2b79",
     "Biblioteca.Web/wwwroot/assets/home/institutional/silver/pearl-studio.webp": "f86b272dfb8c49a319b4c22261537955e9e86b5277a307b9fbae082a46af9165",
-    "Biblioteca.Web/wwwroot/assets/home/institutional/silver/rig.bin": "88e007d39d92d1996590bc179cb8684d80ccc93eb2d795a7e949f0caf9133e1f",
+    "Biblioteca.Web/wwwroot/assets/home/institutional/silver/rig.bin": "116f388388615023fbbc9e752aa3c5311163ba1046738092b1e3e5513054a7f1",
     "Biblioteca.Web/wwwroot/assets/home/institutional/silver/right-page.webp": "db466f648f99c33feffe74724a520297cc033d7a171af5463cf347aa65822ca8",
     "Biblioteca.Web/wwwroot/assets/home/institutional/silver/spine-albedo.webp": "c3826a26094b6af80d588bdbf2a4714902878288ca883276a7f3a164837a2771",
     "Biblioteca.Web/wwwroot/assets/home/institutional/silver/studio-r187.bin": "466d709e1d8ea5666513938f25f2e1e888c1c1905558ad78ed47b6d053a8e39d",

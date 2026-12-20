@@ -200,5 +200,7 @@ const prefix=Buffer.alloc(4+Math.ceil(header.length/4)*4);
 prefix.writeUInt32LE(header.length);
 header.copy(prefix,4);
 const rig=gzipSync(Buffer.concat([prefix,...blocks]),{level:9});
+// RFC 1952 OS 255 avoids host-specific metadata in this build artifact.
+rig[9]=255;
 await writeFile('Biblioteca.Web/wwwroot/assets/home/institutional/silver/rig.bin',rig);
 console.log('Silver:',parts.length,'peças,',bytes,'bytes de atributos,',rig.length,'bytes em trânsito');
