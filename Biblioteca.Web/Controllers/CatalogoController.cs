@@ -140,18 +140,15 @@ namespace Biblioteca.Web.Controllers
             return View(model);
         }
 
-        private static string CriarChaveCache(
+        private static object CriarChaveCache(
             string? busca,
             string disponibilidade,
             int page,
             long version,
             int? categoriaId)
         {
-            var buscaNormalizada = string.IsNullOrWhiteSpace(busca)
-                ? "sem-busca"
-                : busca.Trim().ToLowerInvariant();
-
-            return $"catalogo-publico:v={version}:busca={buscaNormalizada}:disponibilidade={disponibilidade}:page={page}:categoria={categoriaId}";
+            // Keep each query component distinct and preserve the provider's search semantics.
+            return ("catalogo-publico", version, busca?.Trim() ?? string.Empty, disponibilidade, page, categoriaId);
         }
     }
 }

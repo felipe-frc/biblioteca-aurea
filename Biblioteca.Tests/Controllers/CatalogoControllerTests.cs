@@ -78,7 +78,7 @@ public class CatalogoControllerTests
     private static CatalogoController CriarController(BibliotecaDbContext context)
     {
         var cache = new MemoryCache(new MemoryCacheOptions());
-        var cacheVersionService = new CatalogoCacheVersionService(cache);
+        var cacheVersionService = new CatalogoCacheVersionService();
 
         return new CatalogoController(
             context,
@@ -639,7 +639,7 @@ public class CatalogoControllerTests
     {
         using var context = CriarContexto();
         var cache = new MemoryCache(new MemoryCacheOptions());
-        var cacheVersionService = new CatalogoCacheVersionService(cache);
+        var cacheVersionService = new CatalogoCacheVersionService();
         var controller = CriarController(context, cache, cacheVersionService);
 
         context.Livros.Add(CriarLivro("Clean Code"));
@@ -659,4 +659,26 @@ public class CatalogoControllerTests
 
         Assert.Equal(2, segundoModel.TotalLivros);
     }
+    [Fact]
+    public void Index_SearchMatchingOldEmptyMarker_MustNotReuseTheUnfilteredCatalog()
+    {
+        using var context = CriarContexto();
+        context.Livros.Add(CriarLivro("Clean Code"));
+        context.SaveChanges();
+        var controller = CriarController(context);
+        Assert.Single(ObterIndexViewModel(controller.Index()).Livros);
+        Assert.Empty(ObterIndexViewModel(controller.Index(busca: "sem-busca")).Livros);
+    }
+
+    [Fact]
+    public void Index_DifferentCaseSensitiveSearches_MustKeepTheirOwnResults()
+    {
+        using var context = CriarContexto();
+        context.Livros.Add(CriarLivro("Clean Code"));
+        context.SaveChanges();
+        var controller = CriarController(context);
+        Assert.Empty(ObterIndexViewModel(controller.Index(busca: "clean")).Livros);
+        Assert.Single(ObterIndexViewModel(controller.Index(busca: "Clean")).Livros);
+    }
+
 }
