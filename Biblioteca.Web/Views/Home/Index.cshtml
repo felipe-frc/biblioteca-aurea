@@ -4,18 +4,20 @@
 }
 <div class="book-experience" data-book-experience>
     <div class="institutional-scene" aria-hidden="true"><div class="institutional-sticky">
-        <div class="visual-stage"></div><canvas class="books-canvas"></canvas>
+        <div class="visual-stage"></div><partial name="_HeroPreview" /><canvas class="books-canvas"></canvas><div class="reading-signature"><div class="chapter-sign"><span class="chapter-label">CAPÍTULO II</span><span class="editorial-jewel" aria-hidden="true"></span></div><h2>Sobre a biblioteca.</h2></div>
     </div></div>
-    <section id="inicio" class="story-chapter hero-chapter" data-hero-version="ophelia" aria-labelledby="hero-title">
-        <div class="chapter-sticky hero-sticky"><div class="hero-fallback" aria-hidden="true"><img src="~/assets/home/institutional/ophelia/front-albedo.png" width="1024" height="1479" alt="" fetchpriority="high" /></div></div>
+    <section id="inicio" class="story-chapter hero-chapter" data-hero-version="silver" aria-labelledby="hero-title">
+        <div class="chapter-sticky hero-sticky"><div class="hero-fallback" aria-hidden="true"><partial name="_HeroCoverFallback" /></div>
         <div class="hero-interface">
-            <h1 id="hero-title" class="hero-note">Uma biblioteca virtual<br /><i>feita para você.</i></h1>
-            <a class="hero-catalog" asp-controller="Catalogo" asp-action="Index">Explorar o acervo <span aria-hidden="true">→</span></a>
-            <a class="hero-scroll" href="#sobre" aria-label="Continue a leitura, Sobre a Biblioteca Áurea"><span aria-hidden="true">↓</span></a>
+            <div class="hero-editorial"><div class="chapter-sign"><span class="chapter-label">CAPÍTULO I</span><span class="editorial-jewel" aria-hidden="true"></span></div><h1 id="hero-title" class="hero-note">Cada página<br /><i>é uma porta.</i></h1><p>Descubra obras e solicite seus empréstimos online.</p><a class="hero-catalog editorial-button" asp-controller="Catalogo" asp-action="Index">Explorar o acervo</a></div>
+            <a class="hero-scroll" href="#sobre"><span>Role para abrir o livro</span></a>
         </div>
+        </div>
+        <span class="folio">I</span>
     </section>
 
     <section id="sobre" class="story-chapter about-chapter" aria-label="Sobre a Biblioteca Áurea">
+        <span class="folio">II</span>
         <div class="reading-transcript" data-reading-transcript>
             <article class="reading-page" data-paper="letter" aria-labelledby="letter-title">
                 <h2 id="letter-title">Caro leitor,</h2>
@@ -25,7 +27,6 @@
                 <p>Que cada página seja o início de uma nova descoberta.</p>
                 <p class="salutation">Boa leitura,</p>
                 <p class="signature">Biblioteca Áurea</p>
-                <span class="reading-folio">01</span>
             </article>
             <article class="reading-page" data-paper="guide" aria-labelledby="guide-title">
                 <h2 id="guide-title">Como funciona</h2>
@@ -35,7 +36,6 @@
                     <li><span class="roman">III</span><div><h3>Realize o empréstimo</h3><p>Solicite seu livro pela plataforma.</p></div></li>
                     <li><span class="roman">IV</span><div><h3>Minha biblioteca</h3><p>Acompanhe e gerencie seus empréstimos.</p></div></li>
                 </ol>
-                <span class="reading-folio">02</span>
             </article>
         </div>
     </section>
@@ -44,13 +44,17 @@
         <div class="categories-inner">
             <header class="categories-header" data-genre-intro="true">
                 <div>
-                    <span class="eyebrow categories-eyebrow">GÊNEROS LITERÁRIOS</span>
+                    <div class="chapter-sign"><span class="chapter-label">CAPÍTULO III</span><span class="editorial-jewel" aria-hidden="true"></span></div>
                     <h2 id="categories-title">Universos literários.</h2>
                 </div>
                 <p class="categories-intro">Cada gênero, uma nova descoberta. Explore o acervo e encontre histórias que despertam a sua curiosidade.</p>
             </header>
 
-            <div data-category-shelf></div>
+            <div data-category-shelf><partial name="_CategoryPreview" /></div>
+            <div class="category-caption" aria-live="polite" aria-atomic="true">
+                <a class="category-explore editorial-button" asp-controller="Catalogo" asp-action="Index">Explorar o acervo</a>
+            </div>
+            <span class="folio">III</span>
             <noscript>
                 <div class="category-static" aria-label="Sete categorias literárias">
                     <img src="~/assets/home/categories/books/romance/spine.png" alt="Romance" width="68" height="440" />
@@ -60,9 +64,35 @@
                     <img src="~/assets/home/categories/books/classicos/spine.png" alt="Clássicos da Literatura" width="68" height="440" />
                     <img src="~/assets/home/categories/books/infantojuvenil/spine.png" alt="Infantojuvenil" width="68" height="440" />
                     <img src="~/assets/home/categories/books/terror-suspense/spine.png" alt="Terror e Suspense" width="68" height="440" />
-                    <a asp-controller="Catalogo" asp-action="Index">Explorar o acervo</a>
                 </div>
             </noscript>
         </div>
     </section>
+
+    <section id="acervo" class="collection" aria-labelledby="collection-title">
+        <div class="chapter-sign"><span class="chapter-label">CAPÍTULO IV</span><span class="editorial-jewel" aria-hidden="true"></span></div>
+        <h2 id="collection-title">Próximas leituras.</h2>
+        <p>Uma nova história começa com uma escolha.</p>
+        <div class="exhibition" aria-label="Obras em destaque"><partial name="_CollectionPreview" /></div>
+        <div class="collection-actions"><button class="editorial-button playback" type="button" hidden aria-pressed="false">Pausar movimento</button>
+        <a class="editorial-button" href="/Catalogo">Explorar o catálogo completo</a></div>
+        <span class="folio">IV</span>
+    </section>
+    <footer id="epilogo">
+        <div class="chapter-sign"><span class="chapter-label">EPÍLOGO</span><span class="editorial-jewel" aria-hidden="true"></span></div>
+        <h2>Toda história merece <i>continuar.</i></h2>
+        <p>O fim de uma página é o começo de outra história.</p>
+        <a class="wordmark" href="#inicio">
+            <span class="wordmark-name handwrite">
+                <svg viewBox="0 0 630 120" role="img" aria-label="Biblioteca Áurea">
+                    <defs><mask id="footer-ink"><path stroke="white" stroke-width="11" stroke-linecap="round" fill="none"/></mask></defs>
+                    <text x="10" y="100" fill="currentColor" font-size="100">Biblioteca Áurea</text>
+                </svg>
+                <img src="~/images/quill.webp" alt="" width="360" height="240" />
+            </span>
+            <span class="wordmark-library">Biblioteca virtual</span></a>
+        <nav aria-label="Serviços"><a href="#acervo">Acervo</a><a href="@Url.Action("Login", "Admin")" data-open-access>Minha biblioteca</a>
+        <span aria-disabled="true">Avaliar</span><span aria-disabled="true">Fale conosco</span></nav>
+        <small>© @DateTime.Now.Year Biblioteca Áurea</small><span class="folio">V</span>
+    </footer>
 </div>

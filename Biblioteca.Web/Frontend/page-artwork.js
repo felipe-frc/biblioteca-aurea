@@ -1,19 +1,27 @@
 import * as THREE from 'three';
 
-const INK = '#800e1b', MIDNIGHT = '#17293d', IVORY = '#f1f2ed', GOLD = '#c49a45';
-function surface(width, height, background) {
+const INK = '#831d30', MIDNIGHT = '#17283c', GOLD = '#c49a45';
+const BASE_W = 1536, BASE_H = 2304;
+function surface(width, height, paper) {
     const canvas = document.createElement('canvas');
     canvas.width = width; canvas.height = height;
     const ctx = canvas.getContext('2d');
-    if (background) {ctx.fillStyle = background; ctx.fillRect(0, 0, width, height);}
+    ctx.drawImage(paper,0,0,BASE_W,BASE_H);
     ctx.textBaseline = 'alphabetic';
     return {canvas,ctx};
 }
-function texture(canvas, color = true) {
+function texture(canvas) {
     const map = new THREE.CanvasTexture(canvas);
-    map.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    map.anisotropy = 8;
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.flipY = false;
     return map;
+}
+function print(ctx, text, x, y) {
+    ctx.strokeStyle = ctx.fillStyle;
+    ctx.lineWidth = 1.9;
+    ctx.lineJoin = 'round';
+    ctx.strokeText(text,x,y);
+    ctx.fillText(text,x,y);
 }
 function lines(ctx, text, width) {
     const result = []; let line = '';
@@ -26,104 +34,97 @@ function lines(ctx, text, width) {
     return result;
 }
 
-export function editorialPages(root = document, ornament) {
-    const width = 1536, height = 2304;
-    const title = surface(width, height, IVORY);
+function illustratedGuard(paper,reader,width,height) {
+    const page=surface(width,height,paper);
+    const w=Math.round((BASE_W-2*154)*.78),h=Math.round(w*reader.height/reader.width);
+    const sw=Math.round(w*(width/BASE_W)),sh=Math.round(h*(height/BASE_H));
+    const sketch=document.createElement('canvas');
+    sketch.width=sw;sketch.height=sh;
+    const ctx=sketch.getContext('2d');
+    ctx.drawImage(reader,0,0,sw,sh);
+    // Fade the edges where the graphite reaches the PNG boundary.
+    ctx.globalCompositeOperation='destination-in';
+    for(const fade of [ctx.createLinearGradient(0,0,sw,0),ctx.createLinearGradient(0,0,0,sh)]){
+        fade.addColorStop(0,'transparent');
+        fade.addColorStop(.075,'black');
+        fade.addColorStop(.95,'black');
+        fade.addColorStop(1,'transparent');
+        ctx.fillStyle=fade;
+        ctx.fillRect(0,0,sw,sh);
+    }
+    page.ctx.globalCompositeOperation='multiply';
+    page.ctx.drawImage(sketch,(BASE_W-w)/2,(BASE_H-h)/2,w,h);
+    return texture(page.canvas);
+}
+
+const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+
+export async function editorialPages(root, photos, reader, signal) {
+    const width = BASE_W, height = BASE_H;
+    const title = surface(width, height, photos.title.image);
     title.ctx.textAlign = 'center';
-    title.ctx.fillStyle = MIDNIGHT; title.ctx.font = '400 192px "Cormorant Garamond"';
+    title.ctx.fillStyle = MIDNIGHT; title.ctx.font = '400 228px Allura';
     title.ctx.fillText('Biblioteca', width / 2, height * .41);
-    title.ctx.fillStyle = INK; title.ctx.font = '400 316px "Cormorant Garamond"';
+    title.ctx.fillStyle = INK; title.ctx.font = '400 325px Allura';
     title.ctx.fillText('Áurea', width / 2, height * .54);
     title.ctx.fillStyle = GOLD; title.ctx.fillRect(width * .426, height * .585, width * .148, 4);
-    title.ctx.fillStyle = '#526064'; title.ctx.font = 'italic 400 90px "Cormorant Garamond"';
+    title.ctx.fillStyle = '#526064'; title.ctx.font = '400 80px "Brygada 1918"';
     title.ctx.fillText('Uma biblioteca virtual', width / 2, height * .655);
     title.ctx.fillText('feita para você.', width / 2, height * .705);
-    const letter = surface(width, height, IVORY), guide = surface(width, height, IVORY);
-    if(ornament){title.ctx.drawImage(ornament[1],0,0,width,height);letter.ctx.drawImage(ornament[0],0,0,width,height);guide.ctx.drawImage(ornament[1],0,0,width,height);}
-    const inset = 136, right = width - inset, contentWidth = right - inset;
-    const bounds = {};
-    function heading(ctx, text, italic) {
-        ctx.fillStyle = italic ? INK : MIDNIGHT;
-        ctx.font = `${italic ? 'italic ' : ''}400 173px "Cormorant Garamond"`;
-        ctx.fillText(text, inset, 300);
+    await nextFrame();
+    if (signal?.aborted) return null;
+    const letter = surface(width, height, photos.letter.image);
+    const inset = 154, right = width - inset, contentWidth = right - inset;
+    const bounds = { pageResolution: `${width}x${height}` };
+    function heading(ctx, text, ruby) {
+        ctx.fillStyle = ruby ? INK : MIDNIGHT;
+        ctx.font = '400 170px Allura';
+        print(ctx, text, inset, 300);
     }
     const letterNode = root.querySelector('[data-paper="letter"]');
     const guideNode = root.querySelector('[data-paper="guide"]');
     if (!letterNode || !guideNode) throw new Error('O conteúdo editorial canônico não foi encontrado.');
     heading(letter.ctx, letterNode.querySelector('h2').textContent, true);
-    let y = 424;
+    let y = 436;
     for (const paragraph of letterNode.querySelectorAll('p')) {
         const signature = paragraph.classList.contains('signature');
         const salutation = paragraph.classList.contains('salutation');
-        letter.ctx.font = `${signature || salutation ? 'italic ' : ''}400 ${signature ? 101 : 78}px "Cormorant Garamond"`;
-        letter.ctx.fillStyle = signature ? INK : salutation ? '#526064' : '#27333b';
+        letter.ctx.font = signature ? '400 116px Allura' : '400 70px "Brygada 1918"';
+        letter.ctx.fillStyle = signature ? INK : salutation ? '#526064' : '#162735';
         for (const line of lines(letter.ctx, paragraph.textContent.trim(), contentWidth)) {
-            letter.ctx.fillText(line, inset, y); y += signature ? 117 : 108;
+            print(letter.ctx, line, inset, y); y += signature ? 112 : 94;
         }
-        y += salutation ? 12 : signature ? 0 : 53;
+        y += salutation ? 12 : signature ? 0 : 50;
     }
     bounds.letterEnd = y / height;
+    await nextFrame();
+    if (signal?.aborted) return null;
+    const guide = surface(width, height, photos.guide.image);
     heading(guide.ctx, guideNode.querySelector('h2').textContent, false);
     guide.ctx.fillStyle = GOLD; guide.ctx.fillRect(inset, 361, 210, 4);
     y = 434;
     const steps = [...guideNode.querySelectorAll('li')];
     for (let i = 0; i < steps.length; i++) {
         const step = steps[i];
-        guide.ctx.font = '400 76px "Cormorant Garamond"'; guide.ctx.fillStyle = INK;
-        guide.ctx.fillText(step.querySelector('.roman').textContent.trim(), inset, y + 48);
-        guide.ctx.font = '400 85px "Cormorant Garamond"'; guide.ctx.fillStyle = MIDNIGHT;
-        guide.ctx.fillText(step.querySelector('h3').textContent.trim(), inset + 144, y + 48);
+        guide.ctx.font = '400 69px "Brygada 1918"'; guide.ctx.fillStyle = INK;
+        print(guide.ctx, step.querySelector('.roman').textContent.trim(), inset, y + 48);
+        guide.ctx.font = '500 73px "Brygada 1918"'; guide.ctx.fillStyle = MIDNIGHT;
+        print(guide.ctx, step.querySelector('h3').textContent.trim(), inset + 144, y + 48);
         y += 140;
-        guide.ctx.font = '400 68px "Cormorant Garamond"'; guide.ctx.fillStyle = '#3c494e';
+        guide.ctx.font = '400 65px "Brygada 1918"'; guide.ctx.fillStyle = '#1c2a31';
         for (const line of lines(guide.ctx, step.querySelector('p').textContent.trim(), contentWidth - 144)) {
-            guide.ctx.fillText(line, inset + 144, y); y += 92;
+            print(guide.ctx, line, inset + 144, y); y += 84;
         }
-        y += 62;
+        y += 48;
         if (i < steps.length - 1) {
             guide.ctx.strokeStyle = '#c6b99f'; guide.ctx.lineWidth = 2;
             guide.ctx.beginPath(); guide.ctx.moveTo(inset, y); guide.ctx.lineTo(right, y); guide.ctx.stroke();
         }
-        y += 65;
+        y += 48;
     }
     bounds.guideEnd = y / height;
     if (Math.max(bounds.letterEnd, bounds.guideEnd) > .92) throw new Error('A diagramação ultrapassa a área editorial segura.');
-    for (const [page, number, x] of [[letter, '01', inset], [guide, '02', right]]) {
-        page.ctx.font = '400 64px "Cormorant Garamond"'; page.ctx.fillStyle = '#34444d';
-        page.ctx.textAlign = number === '01' ? 'left' : 'right';
-        page.ctx.fillText(number, x, height - 150);
-    }
-    return {title: texture(title.canvas), letter: texture(letter.canvas), guide: texture(guide.canvas), bounds};
-}
-
-// Clean material data: woven relief and roughness, not a lit photograph.
-export function clothMaps() {
-    const size = 256, normal = surface(size,size), rough = surface(size,size), albedo = surface(size,size);
-    const n = normal.ctx.createImageData(size,size), r = rough.ctx.createImageData(size,size), a = albedo.ctx.createImageData(size,size);
-    const heightAt = (x,y) => {
-        const u = x / size * Math.PI * 32, v = y / size * Math.PI * 32;
-        return Math.sin(u)*.34 + Math.cos(v)*.30 + Math.sin(u*2+Math.cos(v))*.045;
-    };
-    for (let y=0;y<size;y++) for (let x=0;x<size;x++) {
-        const i=(y*size+x)*4, h=heightAt(x,y);
-        const dx=(heightAt(x+1,y)-heightAt(x-1,y))*1.2, dy=(heightAt(x,y+1)-heightAt(x,y-1))*1.2;
-        const length=Math.hypot(dx,dy,1);
-        n.data.set([Math.round(128-dx/length*127),Math.round(128-dy/length*127),Math.round(128+127/length),255],i);
-        const rv=Math.round(196+h*16); r.data.set([rv,rv,rv,255],i);
-        const av=Math.round(247+h*3); a.data.set([av,av,av,255],i);
-    }
-    normal.ctx.putImageData(n,0,0); rough.ctx.putImageData(r,0,0); albedo.ctx.putImageData(a,0,0);
-    const maps={normal:texture(normal.canvas,false),roughness:texture(rough.canvas,false),albedo:texture(albedo.canvas)};
-    for (const map of Object.values(maps)) {map.wrapS=map.wrapT=THREE.RepeatWrapping; map.repeat.set(6,8);}
-    return maps;
-}
-export function paperMaps() {
-    const {canvas,ctx}=surface(256,256); const data=ctx.createImageData(256,256);
-    for(let y=0;y<256;y++)for(let x=0;x<256;x++) {
-        const i=(y*256+x)*4, v=128+Math.round(Math.sin(x*12.9898+y*78.233)*7);
-        data.data.set([128+(v-128)*.4,128+(v-128)*.4,254,255],i);
-    }
-    ctx.putImageData(data,0,0);const normal=texture(canvas,false);normal.wrapS=normal.wrapT=THREE.RepeatWrapping;normal.repeat.set(9,13);
-    const edge=surface(512,128,'#eee5d6');
-    for(let x=0;x<512;x++) {const v=Math.round(208+Math.sin(x*2.399)*12);edge.ctx.fillStyle=`rgb(${v},${v-7},${v-18})`;edge.ctx.fillRect(x,0,Math.sin(x*4.37)>.3?1:.3,128);}
-    return {normal,edge:texture(edge.canvas)};
+    await nextFrame();
+    if (signal?.aborted) return null;
+    return {illustration: illustratedGuard(photos.guard.image,reader,width,height),title: texture(title.canvas), letter: texture(letter.canvas), guide: texture(guide.canvas), bounds};
 }

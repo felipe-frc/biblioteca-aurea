@@ -1,79 +1,95 @@
+import {createAtmosphere,environments,prepareRaster} from './genre-atmosphere.js';
 import { CATEGORY_BOOKS } from './category-artwork.js';
-import { CATEGORY_TONES, enhanceCategoryFace } from './category-effects.js';
+import { CATEGORY_TONES, enhanceCategoryFace, reflectFoil } from './category-effects.js';
 
-const SIZE = Object.freeze({ width: 307, height: 440, depth: 68, gap: 18, perspective: 1800, scene: 1160, pull: 185 });
+const SIZE = Object.freeze({ width: 307, height: 440, depth: 68, gap: 18, perspective: 1800, scene: 1160, pull: 190 });
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
 
-// Sampled from the approved front PNGs' cover ground and lettering (not the board tones).
-// The mounted SVG lettering supplies the exact inks for the last three illustrated editions.
-const CATEGORY_ENVIRONMENTS = Object.freeze({
-    romance: { background: '#b2121f', lettering: '#fde6c2' },
-    fantasia: { background: '#3e1829', lettering: '#ca7d1b' },
-    ficcao: { background: '#c5ad9e', lettering: '#43291b' },
-    aventura: { background: '#f0d7c6', lettering: '#383b23' },
-    classicos: { background: '#fae4c1', lettering: '#343c30' },
-    infantojuvenil: { background: '#112e46', lettering: '#f5d99f', gradient: 'linear-gradient(171deg, #fff0ce 0%, #f5d99f 48%, #eac78b 100%)' },
-    'terror-suspense': { background: '#320a0d', lettering: '#c57615' }
-});
 
-function neutralInk(background) {
-    const channels = background.slice(1).match(/../g).map(value => {
-        const channel = parseInt(value, 16) / 255;
-        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-    });
-    const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
-    return luminance > 0.179 ? '#191715' : '#f5f5f2';
-}
-
-/** One CSS hardcover, seven approved sets of face layers; no graphics engine or repaint loop. */
+/** One CSS hardcover, seven approved sets of face layers. */
 export function mountCategories(section) {
     if (!section || section.dataset.collectionReady) return null;
     const abort = new AbortController();
     const { signal } = abort;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const assets = new Map();
-    const header = section.querySelector('.categories-header');
-    if (header && header.dataset.genreIntro !== 'true') {
-        header.innerHTML = '<div><span class="eyebrow categories-eyebrow">GÊNEROS LITERÁRIOS</span><h2 id="categories-title">Universos literários.</h2></div><p class="categories-intro">Cada gênero, uma nova descoberta. Explore o acervo e encontre histórias que despertam a sua curiosidade.</p>';
-        header.dataset.genreIntro = 'true';
-    }
     const viewport = document.createElement('div');
     viewport.className = 'category-viewport';
     viewport.setAttribute('aria-label', 'Coleção de sete categorias literárias');
     const titleBand = document.createElement('div');
     titleBand.className = 'category-titles';
-    titleBand.setAttribute('aria-hidden', 'true');
+    titleBand.setAttribute('role','region');
+    titleBand.setAttribute('aria-label','Gêneros em ordem literária');
+    titleBand.tabIndex=0;
     const titleStrip = document.createElement('div');
     titleStrip.className = 'category-title-strip';
-    for (let cycle = 0; cycle < 2; cycle++) {
-        for (const book of CATEGORY_BOOKS) {
+    for (const book of CATEGORY_BOOKS) {
             const title = document.createElement('span');
-            title.textContent = book.name;
-            const environment = CATEGORY_ENVIRONMENTS[book.key];
-            title.style.setProperty('--genre-color', environment.lettering);
-            if (environment.gradient) {
-                title.dataset.genreGradient = 'true';
-                title.style.setProperty('--genre-lettering-gradient', environment.gradient);
-            }
+            title.className='category-title';
+            const label=document.createElement('span');label.className='genre-label';label.textContent=book.name;title.append(label);
             titleStrip.append(title);
-        }
     }
     titleBand.append(titleStrip);
-    const caption = document.createElement('div');
-    caption.className = 'category-caption';
-    caption.setAttribute('aria-live', 'polite');
-    caption.setAttribute('aria-atomic', 'true');
+    const link=section.querySelector('.category-explore');
     const space = document.createElement('div');
     space.className = 'category-space';
     const scene = document.createElement('div');
     scene.className = 'category-scene';
     space.append(scene);
     viewport.append(space);
-    const previous = section.querySelector('[data-category-shelf], .romance-stage');
+    const previous = section.querySelector('[data-category-shelf]');
+    const preview=previous?.querySelector('.category-preview');
+    if(preview)viewport.append(preview);
+    scene.style.visibility='hidden';
     if (previous) previous.replaceWith(viewport);
     else section.querySelector('.categories-inner').append(viewport);
-    viewport.before(titleBand);
-    viewport.after(caption);
+    const marker=document.createElement('span');
+    marker.className='shelf-gem';
+    marker.setAttribute('aria-hidden','true');
+    const activeLabel=document.createElement('span');activeLabel.className='active-genre-label';marker.append(activeLabel);
+    const ambience=createAtmosphere(section,reduced,signal);
+    const inner=section.querySelector('.categories-inner');
+    let alignmentFrame=0,markerX;
+    function incidence(index){
+        const progress=trajectory?.clock.effect.getComputedTiming().progress;
+        const target=previousPose?.[index]?.angle??90;
+        const angle=progress==null?target:trajectory.from[index].angle+(target-trajectory.from[index].angle)*progress;
+        return Math.abs(Math.cos(angle*Math.PI/180));
+    }
+    function trackAlignment(){
+        cancelAnimationFrame(alignmentFrame);
+        if(selected<0)return;
+        if(!slots[selected].reflect&&!reduced.matches){
+            const animation=movements.get(marker);
+            if(animation?.playState==='running'){animation.onfinish=alignGem;return;}
+        }
+        const start=performance.now();
+        function follow(now){
+            if(!reduced.matches&&selected>=0&&slots[selected].reflect&&now-start<670){
+                slots[selected].reflect?.(undefined,undefined,incidence(selected));
+                alignmentFrame=requestAnimationFrame(follow);
+            }else alignGem();
+        }
+        alignmentFrame=requestAnimationFrame(follow);
+    }
+    viewport.before(titleBand,marker);
+    function alignGem(){
+        if(selected<0)return;
+        const slot=slots[selected];
+        slot.reflect?.(undefined,undefined,incidence(selected));
+        const r=slot.front.getBoundingClientRect();
+        const center=r.left+r.width/2-inner.getBoundingClientRect().left;
+        if(markerX!==center){
+            marker.style.transform='translate3d('+(center-8)+'px,0,0)';
+            markerX=center;
+        }
+        if(activeLabel.textContent!==slot.name)activeLabel.textContent=slot.name;
+    }
+    let shelfScroll=0;
+    viewport.addEventListener('scroll',()=>{
+        shelfScroll=viewport.scrollLeft;
+        alignGem();
+    },{signal,passive:true});
 
     let selected = -1;
     let intent = 0;
@@ -81,7 +97,21 @@ export function mountCategories(section) {
     let lastPointer = '';
     let disposed = false;
     let initialLayout = true;
-    let movements = [];
+    let pending=-1,previousPose,trajectory,markerOrigin=0;
+    const movements=new Map();
+    const timing={duration:650,easing:'cubic-bezier(.2,.7,.2,1)'};
+    function animatePath(node,frames){
+        let animation=movements.get(node);
+        if(!animation){
+            animation=node.animate(frames,timing);
+            movements.set(node,animation);
+        }else{
+            animation.effect.setKeyframes(frames);
+            animation.currentTime=0;
+            animation.play();
+        }
+        return animation;
+    }
 
     function layers(markup) {
         const template = document.createElement('template');
@@ -102,6 +132,7 @@ export function mountCategories(section) {
         slot.style.setProperty('--category-board', CATEGORY_TONES[book.key].board);
         const hit = document.createElement('button');
         hit.type = 'button';
+        hit.disabled=true;
         hit.className = 'category-hit';
         hit.dataset.categoryIndex = String(index);
         hit.setAttribute('aria-label', book.name);
@@ -123,6 +154,14 @@ export function mountCategories(section) {
             cap.append(layers(book.cap));
             volume.append(cap);
         }
+        // CSSOM preserves the CSP while assigning independent timings.
+        for(const star of volume.querySelectorAll('.star-flare')){
+            for(const key of ['time','delay','low'])star.style.setProperty('--star-'+key,star.dataset['star'+key[0].toUpperCase()+key.slice(1)]);
+            const [left,top,width,height,sizeX,sizeY,x,y]=star.dataset.starSprite.split(',').map(Number);
+            Object.assign(star.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%',backgroundSize:sizeX+'% '+sizeY+'%',backgroundPosition:x+'% '+y+'%'});
+            star.style.backgroundImage=`url('/assets/home/categories/books/infantojuvenil/stars-atlas.png?v=${__CATEGORY_VERSION__}')`;
+            delete star.dataset.starSprite;
+        }
         position.append(volume);
         const shadow = document.createElement('div');
         shadow.className = 'category-shadow';
@@ -133,37 +172,39 @@ export function mountCategories(section) {
         slot.append(shadow, contact, position, hit);
         scene.append(slot);
         for (const svg of volume.querySelectorAll('svg.heat, svg[data-category-motion]')) { svg.pauseAnimations(); svg.setCurrentTime(0); }
-        return { ...book, slot, hit, position, volume, shadow, contact, loaded: false, url: '' };
+        return { ...book, slot, hit, position, volume, front:volume.querySelector('.front'), motion:volume.querySelectorAll('svg.heat, svg[data-category-motion]'), reflect:book.key==='aventura'?reflectFoil(volume):null, shadow, contact, url: '' };
     });
 
     function load(image) {
-        const url = image.dataset.source;
-        if (!url) return Promise.resolve();
-        if (!assets.has(url)) {
-            assets.set(url, new Promise((resolve, reject) => {
-                const source = new Image();
-                source.onload = () => source.decode().then(resolve, resolve);
-                source.onerror = () => reject(new Error(`Não foi possível carregar ${url}`));
-                source.src = url;
+        const source = image.dataset.source;
+        if (!source) return Promise.resolve();
+        const file=/-(stars|gold)\.png$/.test(source)?source:source.replace(/\.png$/,'.webp');
+        const url=file+'?v='+__CATEGORY_VERSION__;
+        if(image.matches('.front > img:first-child')&&file.endsWith('.webp'))return prepareRaster(image,url,'auto',signal);
+        const svg=image.tagName.toLowerCase()==='image';
+        image.setAttribute(svg?'href':'src',url);
+        if(!assets.has(url)){
+            const source=svg?new Image():image;
+            if(svg)source.src=url;
+            assets.set(url,source.decode().catch(error=>{
+                assets.delete(url);
+                throw error;
             }));
         }
-        return assets.get(url).then(() => {
-            if (disposed) return;
-            image.setAttribute(image.tagName.toLowerCase() === 'image' ? 'href' : 'src', url);
-            delete image.dataset.source;
-        });
+        return assets.get(url).then(()=>{delete image.dataset.source;});
     }
 
-    async function prepare(index) {
-        const slot = slots[index];
-        if (!slot.loaded) {
-            await Promise.all([...slot.volume.querySelectorAll('img, image')].map(load));
-            slot.loaded = true;
-        }
+    function prepare(index) {
+        const slot=slots[index];
+        return slot.loading??=Promise.all([...slot.volume.querySelectorAll('[data-source]')].map(load))
+            .catch(error=>{slot.loading=null;throw error;});
     }
 
     function effect(slot, active) {
-        for (const svg of slot.volume.querySelectorAll('svg.heat, svg[data-category-motion]')) {
+        const playing=active&&!reduced.matches;
+        if(Boolean(slot.playing)===playing)return;
+        slot.playing=playing;
+        for(const svg of slot.motion){
             svg.pauseAnimations();
             svg.setCurrentTime(0);
             if (active && !reduced.matches) svg.unpauseAnimations();
@@ -186,21 +227,26 @@ export function mountCategories(section) {
     function updateTitle() {
         const index = Math.max(0, selected);
         if (selected >= 0) {
-            const environment = CATEGORY_ENVIRONMENTS[slots[selected].key];
-            section.style.setProperty('--genre-environment-bg', environment.background);
-            section.style.setProperty('--genre-environment-ink', neutralInk(environment.background));
+            const environment = environments[slots[selected].key];
+            ambience(slots[selected].key);
             section.dataset.genreActive = 'true';
+            section.dataset.genreContrast=environment.light?'light':'dark';
+            section.dataset.genreScene=slots[selected].key;
+            activeLabel.style.color=environment.lettering;
         } else {
+            ambience(null);
             delete section.dataset.genreActive;
-            section.style.removeProperty('--genre-environment-ink');
+            delete section.dataset.genreContrast;
+            delete section.dataset.genreScene;
         }
         for (const [i, title] of [...titleStrip.children].entries()) {
-            title.classList.toggle('is-current', i % slots.length === index);
-            title.classList.toggle('is-active', selected >= 0 && i % slots.length === selected);
+            title.classList.toggle('is-current', i === index);
+            title.classList.toggle('is-active', selected >= 0 && i === selected);
         }
-        const inset = innerWidth <= 760 ? 8 : 32;
-        titleStrip.style.transform = `translate3d(${inset - titleStrip.children[index].offsetLeft}px,0,0)`;
-        caption.textContent = selected < 0 ? 'Explore os gêneros literários' : `[ ▸ ] ${slots[selected].name}`;
+        if(selected<0)titleBand.scrollTo({left:0,behavior:reduced.matches?'instant':'smooth'});
+        link.href=slots[index].url||'/Catalogo';
+        link.textContent=slots[index].url?'Explorar este gênero':'Explorar o acervo';
+        link.setAttribute('aria-label',link.textContent+' · '+slots[index].name);
     }
 
     // Pack projected silhouettes, including intermediate rotation, rather than flat cover widths.
@@ -238,120 +284,190 @@ export function mountCategories(section) {
         return arranged;
     }
 
+    const restingPoses=new Map();
     function layout(animate = false) {
-        const from = animate ? slots.map(slot => {
-            const position = new DOMMatrixReadOnly(getComputedStyle(slot.position).transform);
-            const volume = new DOMMatrixReadOnly(getComputedStyle(slot.volume).transform);
-            return { angle: Math.atan2(-volume.m13, volume.m11) * 180 / Math.PI, y: position.m42, z: position.m43 };
-        }) : null;
-        for (const movement of movements) movement.cancel();
-        movements = [];
+        // All tracks use the same easing. Recover interrupted poses without
+        // forcing style resolution on fourteen animated elements.
+        let from=animate&&!reduced.matches?previousPose:null;
+        if(from&&trajectory){
+            const progress=trajectory.clock.effect.getComputedTiming().progress;
+            if(progress!=null)from=previousPose.map((pose,i)=>{
+                const initial=trajectory.from[i];
+                return {
+                    angle:initial.angle+(pose.angle-initial.angle)*progress,
+                    y:initial.y+(pose.y-initial.y)*progress,
+                    z:initial.z+(pose.z-initial.z)*progress
+                };
+            });
+        }
+        if(!from){
+            for(const movement of movements.values())movement.cancel();
+            trajectory=null;
+        }
+        const markerOffset=markerOrigin-shelfScroll;
         const sceneWidth = SIZE.scene;
-        const target = arrange(slots.map((slot, index) => {
+        if(!restingPoses.has(selected))restingPoses.set(selected,arrange(slots.map((slot, index) => {
             const active = selected === index;
             return { angle: active ? 0 : 90, y: active ? 6 : 0, z: active ? SIZE.pull : 0 };
-        }));
+        })));
+        const target=restingPoses.get(selected);
+        previousPose=target;
         for (const [index, slot] of slots.entries()) {
             const active = selected === index;
             const pose = target[index];
             const projectedCenter = (pose.rect.left + pose.rect.right) / 2;
             const hitWidth = pose.rect.right - pose.rect.left + (active ? 24 : 0);
-            slot.position.style.setProperty('--book-x', `${pose.x}px`);
-            slot.position.style.setProperty('--book-y', `${pose.y}px`);
-            slot.position.style.setProperty('--book-z', `${pose.z}px`);
-            slot.volume.style.setProperty('--book-angle', `${pose.angle}deg`);
+            slot.position.style.transform = 'translate3d('+pose.x+'px,'+pose.y+'px,'+pose.z+'px)';
+            slot.volume.style.transform = 'rotateY('+pose.angle+'deg)';
             slot.hit.style.left = `${projectedCenter - hitWidth / 2}px`;
             slot.hit.style.width = `${hitWidth}px`;
             slot.hit.style.zIndex = active ? '5' : '4';
-            slot.shadow.style.setProperty('--shadow-transform', shadowTransform(pose));
-            slot.shadow.style.opacity = active ? '0.34' : '0.26';
+            slot.shadow.style.transform = shadowTransform(pose);
+            slot.shadow.style.opacity = active ? '0.4' : '0.26';
             slot.contact.style.left = `${pose.rect.right + 3}px`;
             slot.contact.hidden = index === slots.length - 1;
         }
         if (from && !reduced.matches) {
-            const frames = Array.from({ length: 33 }, (_, step) => arrange(target.map((p, index) => {
-                const t = step / 32, previous = from[index];
+            const frames = Array.from({ length: 17 }, (_, step) => arrange(target.map((p, index) => {
+                const t = step / 16, previous = from[index];
                 return { angle: previous.angle + (p.angle - previous.angle) * t,
                     y: previous.y + (p.y - previous.y) * t, z: previous.z + (p.z - previous.z) * t };
             })));
-            const timing = { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)' };
+            trajectory={from};
+            // Project the front corners once per keyframe, avoiding a geometry read on every paint.
+            if(selected>=0){
+                const path=frames.map(frame=>{
+                    const pose=frame[selected],angle=pose.angle*Math.PI/180;
+                    const sin=Math.sin(angle),cos=Math.cos(angle),origin=SIZE.scene/2;
+                    const project=x=>origin+(pose.x+SIZE.width/2-origin+x*cos+SIZE.depth/2*sin)
+                        *SIZE.perspective/(SIZE.perspective-pose.z+x*sin-SIZE.depth/2*cos);
+                    const center=markerOffset+scale*(project(-SIZE.width/2)+project(SIZE.width/2))/2;
+                    return {transform:'translate3d('+(center-8)+'px,0,0)'};
+                });
+                activeLabel.textContent=slots[selected].name;
+                marker.style.transform=path.at(-1).transform;
+                markerX=undefined;
+                animatePath(marker,path);
+            }
             for (const [index, slot] of slots.entries()) {
-                movements.push(slot.position.animate(frames.map(f => ({ transform: `translate3d(${f[index].x}px,${f[index].y}px,${f[index].z}px)` })), timing));
-                movements.push(slot.volume.animate(frames.map(f => ({ transform: `rotateY(${f[index].angle}deg)` })), timing));
-                movements.push(slot.shadow.animate(frames.map(f => ({ transform: shadowTransform(f[index]) })), timing));
+                const clock=animatePath(slot.position,frames.map(f=>({
+                    transform:'translate3d('+f[index].x+'px,'+f[index].y+'px,'+f[index].z+'px)'
+                })));
+                trajectory.clock??=clock;
+                if(from[index].angle!==target[index].angle){
+                    animatePath(slot.volume,frames.map(f=>({transform:'rotateY('+f[index].angle+'deg)'})));
+                }else if(movements.get(slot.volume)?.playState==='running')movements.get(slot.volume).cancel();
+                animatePath(slot.shadow,frames.map(f=>({transform:shadowTransform(f[index])})));
             }
         }
-        space.style.width = `${sceneWidth * scale}px`;
-        space.style.height = `${620 * scale}px`;
-        scene.style.width = `${sceneWidth}px`;
-        scene.style.setProperty('--collection-scale', String(scale));
+        if(!animate){
+            space.style.width = `${sceneWidth * scale}px`;
+            // The shadow ends at y=572 plus three blur radii, in shelf coordinates.
+            space.style.height = `${594 * scale}px`;
+            scene.style.width = `${sceneWidth}px`;
+            scene.style.setProperty('--collection-scale', String(scale));
+            shelfScroll=viewport.scrollLeft;
+            markerOrigin=space.getBoundingClientRect().left-inner.getBoundingClientRect().left+shelfScroll;
+            marker.style.top=(titleBand.offsetTop+titleBand.offsetHeight-2)+'px';
+        }
         updateTitle();
+        trackAlignment();
     }
 
     function close(animate = true) {
-        intent++;
-        if (selected < 0) {
-            for (const slot of slots) slot.hit.removeAttribute('aria-busy');
-            return;
+        if(pending>=0){
+            slots[pending].hit.removeAttribute('aria-busy');
+            pending=-1;
+            intent++;
         }
+        if(selected<0)return;
         selected = -1;
         layout(animate);
-        for (const slot of slots) {
+        for(const slot of slots)if(slot.slot.classList.contains('is-selected')){
             slot.slot.classList.remove('is-selected');
-            slot.hit.setAttribute('aria-pressed', 'false');
-            slot.hit.removeAttribute('aria-busy');
-            effect(slot, false);
+            slot.hit.setAttribute('aria-pressed','false');
+            effect(slot,false);
         }
     }
 
     async function select(index, scroll = false) {
-        if (selected === index) {
-            intent++; // Returning to the open book cancels a slower, still-decoding neighbour.
-            for (const slot of slots) slot.hit.removeAttribute('aria-busy');
-            return;
+
+        if(disposed||section.dataset.collectionReady!=='true'||pending===index)return;
+        if(pending>=0)slots[pending].hit.removeAttribute('aria-busy');
+        const request=++intent;
+        pending=-1;
+        if(selected===index)return;
+        pending=index;
+        const hit=slots[index].hit;
+        hit.setAttribute('aria-busy','true');
+        try{await prepare(index);}
+        catch(error){console.error(error);return;}
+        finally{
+            if(request===intent){
+                pending=-1;
+                hit.removeAttribute('aria-busy');
+            }
         }
-        const request = ++intent;
-        slots[index].hit.setAttribute('aria-busy', 'true');
-        try { await prepare(index); }
-        catch (error) { slots[index].hit.removeAttribute('aria-busy'); console.error(error); return; }
-        if (disposed || request !== intent || document.hidden) return;
-        selected = index;
+        if(disposed||request!==intent||document.hidden)return;
+        const previous=selected;
+        selected=index;
         layout(true);
         for (const [i, slot] of slots.entries()) {
+            if(i!==index&&i!==previous)continue;
             const active = i === index;
             slot.slot.classList.toggle('is-selected', active);
             slot.hit.setAttribute('aria-pressed', String(active));
-            slot.hit.removeAttribute('aria-busy');
             effect(slot, active);
         }
-        if (scroll && viewport.scrollWidth > viewport.clientWidth) {
+        if ((scroll || innerWidth<=760) && viewport.scrollWidth > viewport.clientWidth) {
             const button = slots[index].hit;
             viewport.scrollTo({ left: (parseFloat(button.style.left) + parseFloat(button.style.width) / 2) * scale - viewport.clientWidth / 2, behavior: reduced.matches ? 'instant' : 'smooth' });
         }
     }
 
-    viewport.addEventListener('pointermove', event => {
+    let pointerFrame=0,pointer;
+    function move(){
+        pointerFrame=0;
+        const event=pointer;
         if (event.pointerType === 'touch') return;
-        const point = `${event.clientX},${event.clientY}`;
-        if (point === lastPointer) return; // Layout cannot synthesize a new hover selection.
-        lastPointer = point;
+        if(lastPointer&&Math.abs(event.clientX-lastPointer.clientX)<2&&Math.abs(event.clientY-lastPointer.clientY)<2)return;
+        lastPointer=event;
         const hit = event.target.closest('.category-hit');
-        if (hit) void select(Number(hit.dataset.categoryIndex));
-        else if (selected >= 0) close();
-    }, { passive: true, signal });
+        const slot=hit&&slots[Number(hit.dataset.categoryIndex)];
+        if(slot?.reflect&&!reduced.matches){
+            const rect=hit.getBoundingClientRect();
+            slot.reflect((event.clientX-rect.x)/rect.width*2-1,(event.clientY-rect.y)/rect.height*2-1,incidence(Number(hit.dataset.categoryIndex)));
+        }
+        if(hit){
+            const index=Number(hit.dataset.categoryIndex);
+            if(index!==selected||pending>=0)void select(index);
+        }
+        else if ((selected >= 0||pending>=0) && event.clientY<viewport.getBoundingClientRect().bottom-46) close();
+    }
+    viewport.addEventListener('pointermove',event=>{
+        pointer=event;
+        if(!pointerFrame)pointerFrame=requestAnimationFrame(move);
+    },{passive:true,signal});
     viewport.addEventListener('pointerleave', event => {
-        if (event.pointerType !== 'touch' && !viewport.querySelector('.category-hit:focus-visible')) close();
+        cancelAnimationFrame(pointerFrame);pointerFrame=0;
+        if (event.pointerType !== 'touch' && !viewport.querySelector('.category-hit:focus-visible') && !event.relatedTarget?.closest?.('.category-caption')) close();
         lastPointer = '';
     }, { signal });
+
+    section.addEventListener('pointerleave',event=>{
+        if(event.pointerType!=='touch'&&!section.querySelector(':focus-visible'))close();
+    },{signal});
+    section.addEventListener('focusout',event=>{
+        if(!section.contains(event.relatedTarget))close();
+    },{signal});
 
     slots.forEach((slot, index) => {
         slot.hit.addEventListener('focus', () => {
             if (slot.hit.matches(':focus-visible')) void select(index, true);
         }, { signal });
-        slot.hit.addEventListener('blur', event => { if (!viewport.contains(event.relatedTarget)) close(); }, { signal });
+        slot.hit.addEventListener('blur', event => { if (!section.contains(event.relatedTarget)) close(); }, { signal });
         slot.hit.addEventListener('click', event => {
-            if (selected === index && slot.url && event.pointerType !== 'touch') location.assign(slot.url);
-            else if (selected === index && event.pointerType === 'touch') close();
+            if (event.pointerType !== 'touch' || selected === index) location.assign(slot.url || '/Catalogo');
             else void select(index, true);
         }, { signal });
         slot.hit.addEventListener('keydown', event => {
@@ -367,8 +483,8 @@ export function mountCategories(section) {
 
     function resize() {
         // Preserve the previous book scale; the editorial header grows the section instead.
-        const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h'));
-        const previousHeadingHeight = navHeight + 40 + titleBand.getBoundingClientRect().height;
+        const navHeight = innerWidth <= 760 ? 92 : 64;
+        const previousHeadingHeight = navHeight + 40 + Math.min(94,Math.max(66,innerHeight*.09));
         const heightScale = Math.max(0.65, (innerHeight - previousHeadingHeight) / 620);
         scale = innerWidth <= 760 ? Math.min(0.92, (innerWidth - 32) / 400, heightScale)
             : Math.min(1.6, (innerWidth - 32) / SIZE.scene, heightScale);
@@ -378,7 +494,10 @@ export function mountCategories(section) {
         }
         initialLayout = false;
     }
-    const observer = new IntersectionObserver(entries => { if (!entries[0].isIntersecting) close(false); });
+    const observer = new IntersectionObserver(entries => {
+        section.classList.toggle('is-in-view',entries[0].isIntersecting);
+        if (!entries[0].isIntersecting) close(false);
+    });
     observer.observe(section);
     window.addEventListener('resize', resize, { passive: true, signal });
     document.addEventListener('visibilitychange', () => { if (document.hidden) close(false); }, { signal });
@@ -388,17 +507,25 @@ export function mountCategories(section) {
     }, { signal });
     resize();
     section.dataset.collectionReady = 'loading';
-    void (async () => {
+    const ready=(async () => {
         // Prioritize exact full-resolution spines; cover, reverse and effects decode on intent.
         for (let index = 0; index < slots.length; index += 2) {
             await Promise.all(slots.slice(index, index + 2).map(slot => Promise.all([...slot.volume.querySelectorAll('.spine img')].map(load))));
         }
-        if (!disposed) section.dataset.collectionReady = 'true';
-        // Decode the approved faces before the first grab; idle perspective also reveals their edges.
-        for (let index = 0; index < slots.length && !disposed; index += 2) {
-            await Promise.all(slots.slice(index, index + 2).map((_, offset) => prepare(index + offset)));
+        // Publish one complete shelf, including the top and reverse faces.
+        for(let index=0;index<slots.length&&!disposed;index+=2){
+            await Promise.all(slots.slice(index,index+2).map((_,offset)=>prepare(index+offset)));
         }
-    })().catch(error => console.error(error));
+        if(disposed)return;
+        scene.style.visibility='';
+        for(const slot of slots)slot.hit.disabled=false;
+        preview?.remove();
+        section.dataset.collectionReady='true';
+    })().catch(error=>{
+        if(error.name==='AbortError')return;
+        section.dataset.collectionReady='fallback';
+        console.error(error);
+    });
     void fetch('/api/v1/categorias', { signal }).then(response => {
         if (!response.ok) return [];
         return response.json();
@@ -410,9 +537,17 @@ export function mountCategories(section) {
                 slot.hit.dataset.url = slot.url;
             }
         }
+        updateTitle();
     }).catch(error => { if (error.name !== 'AbortError') console.warn('Catálogo de categorias indisponível.'); });
 
-    function dispose() { disposed = true; close(false); observer.disconnect(); abort.abort(); }
+    function dispose(){
+        disposed=true;
+        cancelAnimationFrame(pointerFrame);cancelAnimationFrame(alignmentFrame);
+        for(const animation of movements.values())animation.cancel();
+        for(const slot of slots){effect(slot,false);slot.slot.classList.remove('is-selected');slot.hit.disabled=true;}
+        section.classList.remove('is-in-view');
+        observer.disconnect();abort.abort();
+    }
     window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); }, { signal });
-    return { dispose };
+    return {dispose,ready};
 }

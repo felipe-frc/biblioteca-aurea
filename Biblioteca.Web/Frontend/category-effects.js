@@ -1,3 +1,4 @@
+import {STAR_ATLAS} from './star-atlas.js';
 // Masks and star cells are derived from the approved ZIP assets; original artwork is never rewritten.
 export const CATEGORY_TONES = Object.freeze({
     romance: { ink: '#aa2837', board: '#a02530' },
@@ -9,7 +10,7 @@ export const CATEGORY_TONES = Object.freeze({
     'terror-suspense': { ink: '#722737', board: '#421b22' }
 });
 
-const STAR_CELLS = {
+export const STAR_CELLS = {
   "front": {
     "width": 1024,
     "height": 1536,
@@ -143,34 +144,51 @@ const STAR_CELLS = {
   }
 };
 
-function aurora(side) {
-    const id = 'aurora-' + side;
-    const waveA = 'M-25 12 C0 1 22 38 48 21 S100 9 125 24 L125 38 C99 23 76 39 49 35 S0 16 -25 26Z';
-    const waveB = 'M-25 16 C1 35 24 5 49 24 S99 37 125 18 L125 32 C99 51 75 23 49 38 S1 49 -25 30Z';
-    const waveC = 'M-25 20 C0 6 24 31 49 15 S99 27 125 13 L125 27 C100 41 75 29 49 29 S0 20 -25 34Z';
-    return `<svg class="aurora" data-category-motion viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="${id}" x1="0" y1="0" x2=".2" y2="1">
-            <stop stop-color="#b2d4f5" stop-opacity="0"/><stop offset=".28" stop-color="#c7f0d5" stop-opacity=".3"/>
-            <stop offset=".54" stop-color="#f7c6df" stop-opacity=".42"/><stop offset="1" stop-color="#d2dcf5" stop-opacity="0"/>
-        </linearGradient></defs>
-        <path fill="url(#${id})" d="${waveA}"><animate attributeName="d" values="${waveA};${waveB};${waveC};${waveA}" dur="8.8s" calcMode="spline" keyTimes="0;.34;.68;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/></path>
-        <path fill="url(#${id})" transform="translate(0 29)" opacity=".7" d="${waveC}"><animate attributeName="d" values="${waveC};${waveA};${waveB};${waveC}" dur="11.3s" calcMode="spline" keyTimes="0;.34;.68;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/></path>
-    </svg>`;
+// Optical path in the varnish varies along the ridge. Sample RGB wavelengths
+// once, then move the interference bands with incidence and viewing angle.
+export function reflectFoil(volume){
+    const film=volume.querySelector('.front .aurora');
+    const c=film.getContext('2d');
+    const stops=Array.from({length:97},(_,i)=>{
+        const u=i/96,thickness=185+550*u;
+        const rgb=[650,535,455].map(w=>Math.round(178+77*Math.cos(4*Math.PI*1.46*thickness/w)));
+        return 'rgb('+rgb.join(',')+')';
+    });
+    let x=0,y=0,lastShift,lastY;
+    return (pointerX,pointerY,cos=1)=>{
+        if(pointerX!==undefined){x=pointerX;y=pointerY;}
+        const incidence=Math.min(1,cos/Math.hypot(1,x*.68,y*.5));
+        const refraction=Math.sqrt(1-(1-incidence*incidence)/2.1316);
+        const shift=210*x+118*y+540*(1-refraction);
+        if(lastY===y&&Math.abs(lastShift-shift)<.25)return;
+        lastShift=shift;lastY=y;
+        const gradient=c.createLinearGradient(50+shift,-90,460+shift,520+95*y);
+        stops.forEach((color,i)=>gradient.addColorStop(i/96,color));
+        c.fillStyle=gradient;c.fillRect(0,0,614,880);
+        const streak=c.createLinearGradient(190+shift,100,340+shift,280+y*42);
+        for(const [at,color] of [[0,'#fff0'],[.45,'#fff2'],[.49,'#fff9'],[.52,'#fff3'],[1,'#fff0']])streak.addColorStop(at,color);
+        c.fillStyle=streak;c.fillRect(0,0,614,880);
+    };
 }
 
-function stars(side, source) {
-    const { width, height, polygons } = STAR_CELLS[side];
-    const id = 'stars-' + side;
-    // Voronoi cells partition the original glow map: every pixel belongs to exactly one star.
-    const clips = polygons.map((points, i) => `<clipPath id="${id}-${i}"><polygon points="${points}"/></clipPath>`).join('');
-    const flares = polygons.map((_, i) => `<g class="star-flare star-phase-${i % 7}" clip-path="url(#${id}-${i})"><use href="#${id}-map"/></g>`).join('');
-    return `<svg class="stars" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true"><defs><image id="${id}-map" href="${source}" width="${width}" height="${height}"/>${clips}</defs>${flares}</svg>`;
+function stars(side) {
+    const cells=STAR_ATLAS.faces[side];
+    return '<div class="stars" aria-hidden="true">'+cells.map(cell=>{
+        const i=cell.index;
+        const timing=[(3.11+(i*1.618%5.7)).toFixed(3)+'s',(-i*.873-(side==='back'?1.17:0)).toFixed(3)+'s',(.22+(i*.137%.4)).toFixed(3)];
+        const box=[cell.left/cell.faceWidth*100,cell.top/cell.faceHeight*100,cell.width/cell.faceWidth*100,cell.height/cell.faceHeight*100,STAR_ATLAS.width/cell.width*100,STAR_ATLAS.height/cell.height*100,cell.x/(STAR_ATLAS.width-cell.width)*100,cell.y/(STAR_ATLAS.height-cell.height)*100];
+        return `<span class="star-flare" data-star-time="${timing[0]}" data-star-delay="${timing[1]}" data-star-low="${timing[2]}" data-star-sprite="${box.join(',')}"></span>`;
+    }).join('')+'</div>';
 }
 
 export function enhanceCategoryFace(key, side, markup) {
-    if (key === 'aventura' && ['front', 'back', 'spine'].includes(side)) return markup + aurora(side);
+    if(key==='infantojuvenil'&&side==='front')markup=markup.replace(/<img class="lettering"[^>]+>/g,'');
+    if(key==='ficcao')markup=markup.replace(/dur="([\d.]+)s"/g,(_,time)=>'dur="'+(+time/.4)+'s"');
+    if(key==='classicos')markup=markup.replace(/<img class="foil"[^>]+>/g,'');
+
+    if (key === 'aventura' && side==='front') return markup+'<canvas class="aurora" width="614" height="880" aria-hidden="true"></canvas>';
     if (key === 'classicos' && ['front', 'back', 'spine'].includes(side)) return markup + '<div class="gold-flow" aria-hidden="true"></div>';
-    if (key === 'infantojuvenil' && STAR_CELLS[side]) {
+    if (key === 'infantojuvenil' && STAR_ATLAS.faces[side]) {
         return markup.replace(/<img class="stars"[^>]*src="([^"]+)"[^>]*>/, (_, source) => stars(side, source));
     }
     return markup;

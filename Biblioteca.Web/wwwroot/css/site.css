@@ -1,4 +1,6 @@
-﻿/* ============================================
+@import url("./identity.css");
+
+/* ============================================
    1. VARIÁVEIS E TEMA
    ============================================ */
 
@@ -73,10 +75,13 @@
     /* Transições */
     --transition-fast: 0.15s ease;
     --transition-normal: 0.25s ease;
+    --control-transition: transform var(--transition-normal), color var(--transition-normal),
+        background-color var(--transition-normal), border-color var(--transition-normal),
+        box-shadow var(--transition-normal), opacity var(--transition-normal);
     --transition-slow: 0.35s ease;
     /* Tipografia */
-    --font-family-serif: Georgia, "Times New Roman", serif;
-    --font-family-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --font-family-serif: var(--serif);
+    --font-family-mono: var(--mono);
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-base: 1rem;
@@ -110,7 +115,7 @@ body {
     margin: 0;
     background: var(--bg-page);
     color: var(--neutral-text);
-    font-family: var(--font-family-sans);
+    font-family: var(--font-family-mono);
     line-height: 1.6;
 }
 
@@ -272,7 +277,7 @@ button {
     display: flex;
     align-items: center;
     width: 100%;
-    background-image: linear-gradient(90deg, rgba(245, 243, 238, 0.92) 0%, rgba(245, 243, 238, 0.88) 28%, rgba(245, 243, 238, 0.58) 52%, rgba(245, 243, 238, 0.20) 100%), url('/images/home-hero.png');
+    background-image: linear-gradient(90deg, rgba(245, 243, 238, 0.92) 0%, rgba(245, 243, 238, 0.88) 28%, rgba(245, 243, 238, 0.58) 52%, rgba(245, 243, 238, 0.20) 100%);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -357,7 +362,7 @@ button {
     justify-content: center;
     border: none;
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--control-transition);
 }
 
 .btn-hero-primary {
@@ -442,7 +447,7 @@ button {
     padding: 42px;
     box-shadow: var(--shadow-md);
     border: 1px solid var(--border-color-light);
-    transition: all var(--transition-normal);
+    transition: var(--control-transition);
 }
 
     .feature-card:hover {
@@ -953,7 +958,7 @@ button {
     letter-spacing: 0.02em;
     text-transform: uppercase;
     box-shadow: var(--shadow-md);
-    transition: all var(--transition-normal);
+    transition: var(--control-transition);
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: center;
@@ -1129,7 +1134,7 @@ button {
     text-transform: uppercase;
     background: transparent;
     box-shadow: none;
-    transition: all var(--transition-normal);
+    transition: var(--control-transition);
     cursor: pointer;
 }
 
@@ -1199,7 +1204,7 @@ button {
     justify-content: center;
     position: relative;
     overflow: hidden;
-    transition: all var(--transition-normal);
+    transition: var(--control-transition);
 }
 
     .crud-stat-card:hover {
@@ -1354,7 +1359,7 @@ button {
     color: var(--neutral-text-dark);
     background: var(--bg-input);
     font-family: inherit;
-    transition: all var(--transition-normal);
+    transition: var(--control-transition);
 }
 
     .crud-form-control:focus {
@@ -1397,7 +1402,7 @@ button {
     font-weight: var(--font-weight-bold);
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    transition: all var(--transition-normal);
+    transition: var(--control-transition);
     cursor: pointer;
 }
 
@@ -1436,7 +1441,7 @@ button {
     text-decoration: none;
     font-size: 0.92rem;
     font-weight: var(--font-weight-bold);
-    transition: all var(--transition-normal);
+    transition: var(--control-transition);
     cursor: pointer;
 }
 
@@ -1594,7 +1599,7 @@ button {
 
     .hero-section {
         min-height: auto;
-        background-image: linear-gradient(180deg, rgba(245, 243, 238, 0.94) 0%, rgba(245, 243, 238, 0.90) 58%, rgba(245, 243, 238, 0.88) 100%), url('/images/home-hero.png');
+        background-image: linear-gradient(180deg, rgba(245, 243, 238, 0.94) 0%, rgba(245, 243, 238, 0.90) 58%, rgba(245, 243, 238, 0.88) 100%);
         background-position: center center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -2066,3 +2071,62 @@ button {
 /* ============================================
    FIM DO STYLESHEET
    ============================================ */
+
+.toast-alert-container {
+    position: fixed;
+    top: 100px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 420px;
+    width: calc(100% - 48px);
+    pointer-events: none;
+}
+
+.toast-alert-container .crud-alert {
+    margin: 0;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.14);
+    border-radius: 14px;
+    animation: toastSlideIn 0.35s ease forwards;
+    pointer-events: auto;
+}
+
+.toast-alert-container .crud-alert.toast-alert-hide {
+    animation: toastSlideOut 0.35s ease forwards;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+@media (max-width: 576px) {
+    .toast-alert-container {
+        top: 90px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+        max-width: none;
+    }
+}

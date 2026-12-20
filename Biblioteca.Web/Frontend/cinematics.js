@@ -1,14 +1,23 @@
-export const clamp = (v, lo=0, hi=1) => Math.min(hi, Math.max(lo,v));
 export const mix = (a,b,t) => a+(b-a)*t;
-export const smooth = (a,b,v) => {const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
-export const damp = (a,b,s,dt) => mix(a,b,1-Math.exp(-s*dt));
-// One reversible timeline: the two sides of the leaf keep their own print.
+export function smooth(a,b,x) {
+    const t=Math.max(0,Math.min(1,(x-a)/(b-a)));
+    return t*t*(3-2*t);
+}
+
+// Keep the turn continuous through the back and the fore-edge. Both halves
+// share the same frame of reference, including when scrolling backwards.
 export function sampleStory(p) {
-    const turn=smooth(.09,.40,p), cover=smooth(.27,.60,p), leaf=smooth(.43,.70,p);
-    const approach=smooth(.29,.75,p),exit=smooth(.88,1,p);
-    return {turn,cover,leaf,approach,exit,
-        interface:1-smooth(.08,.30,p),
-        yaw:mix(.31,.94,turn)*(1-cover),pitch:mix(.34,0,approach),roll:mix(-.055,0,approach),
-        y:-Math.sin(turn*Math.PI)*.08,
-        phase:exit>0?'exit':p>=.70?'reading':leaf>0?'leaf':cover>0?'opening':turn>0?'rotation':'hero'};
+    const turn=smooth(.018,.355,p);
+    const cover=smooth(.325,.612,p);
+    const leaf=smooth(.491,.703,p);
+    const approach=smooth(.345,.726,p);
+    return {
+        turn,cover,leaf,approach,
+        yaw:mix(.48,Math.PI*2+.57,turn)-.57*approach-.32*Math.sin(cover*Math.PI),
+        pitch:.425*(1-approach)+.19*Math.sin(turn*Math.PI)-.175*Math.sin(leaf*Math.PI),
+        roll:(-.078+.18*Math.sin(turn*2*Math.PI))*(1-approach),
+        drop:Math.sin(Math.PI*turn)*.048,
+        ui:1-smooth(.25,.38,p),
+        phase:p>=.704?'reading':leaf?'leaf':cover?'opening':turn?'rotation':'hero'
+    };
 }

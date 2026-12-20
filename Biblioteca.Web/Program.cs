@@ -397,7 +397,25 @@ try
 
     app.UseMiddleware<SecurityHeadersMiddleware>();
 
-    app.UseStaticFiles();
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        OnPrepareResponse = ctx =>
+        {
+            if (ctx.Context.Response.Headers.ContainsKey("Cache-Control"))
+                return;
+
+            var path = ctx.Context.Request.Path.Value ?? string.Empty;
+            var hasVersion = ctx.Context.Request.Query.ContainsKey("v") ||
+                             path.StartsWith("/js/home/chunk-", StringComparison.OrdinalIgnoreCase) ||
+                             path.StartsWith("/js/home/scene-", StringComparison.OrdinalIgnoreCase) ||
+                             path.StartsWith("/js/home/categories-", StringComparison.OrdinalIgnoreCase) ||
+                             path.StartsWith("/js/home/collection-", StringComparison.OrdinalIgnoreCase);
+
+            ctx.Context.Response.Headers["Cache-Control"] = hasVersion
+                ? "public, max-age=31536000, immutable"
+                : "public, max-age=604800, stale-while-revalidate=86400";
+        }
+    });
 
     app.UseRouting();
 

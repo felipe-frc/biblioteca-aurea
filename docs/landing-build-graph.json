@@ -1,0 +1,428 @@
+{
+  "inputs": {
+    "Biblioteca.Web/Frontend/generated/signature-data.js": {
+      "bytes": 113452,
+      "imports": [],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/signature.js": {
+      "bytes": 3427,
+      "imports": [
+        {
+          "path": "Biblioteca.Web/Frontend/generated/signature-data.js",
+          "kind": "import-statement",
+          "original": "./generated/signature-data.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/build/three.core.js": {
+      "bytes": 1474799,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/three/build/three.module.js": {
+      "bytes": 658900,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.core.js",
+          "kind": "import-statement",
+          "original": "./three.core.js"
+        },
+        {
+          "path": "node_modules/three/build/three.core.js",
+          "kind": "import-statement",
+          "original": "./three.core.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/assets.js": {
+      "bytes": 2539,
+      "imports": [],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/materials.js": {
+      "bytes": 10246,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/assets.js",
+          "kind": "import-statement",
+          "original": "./assets.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/cinematics.js": {
+      "bytes": 928,
+      "imports": [],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/binding.js": {
+      "bytes": 9440,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/cinematics.js",
+          "kind": "import-statement",
+          "original": "./cinematics.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/atmosphere.js": {
+      "bytes": 4754,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/scene.js": {
+      "bytes": 22514,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/materials.js",
+          "kind": "import-statement",
+          "original": "./materials.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/binding.js",
+          "kind": "import-statement",
+          "original": "./binding.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/cinematics.js",
+          "kind": "import-statement",
+          "original": "./cinematics.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/atmosphere.js",
+          "kind": "import-statement",
+          "original": "./atmosphere.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/genre-atmosphere.js": {
+      "bytes": 4428,
+      "imports": [
+        {
+          "path": "Biblioteca.Web/Frontend/assets.js",
+          "kind": "import-statement",
+          "original": "./assets.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/category-artwork.js": {
+      "bytes": 18132,
+      "imports": [],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/star-atlas.js": {
+      "bytes": 9630,
+      "imports": [],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/category-effects.js": {
+      "bytes": 12908,
+      "imports": [
+        {
+          "path": "Biblioteca.Web/Frontend/star-atlas.js",
+          "kind": "import-statement",
+          "original": "./star-atlas.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/categories.js": {
+      "bytes": 27027,
+      "imports": [
+        {
+          "path": "Biblioteca.Web/Frontend/genre-atmosphere.js",
+          "kind": "import-statement",
+          "original": "./genre-atmosphere.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/category-artwork.js",
+          "kind": "import-statement",
+          "original": "./category-artwork.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/category-effects.js",
+          "kind": "import-statement",
+          "original": "./category-effects.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/collection-model.js": {
+      "bytes": 1974,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/collection.js": {
+      "bytes": 14452,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/assets.js",
+          "kind": "import-statement",
+          "original": "./assets.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/collection-model.js",
+          "kind": "import-statement",
+          "original": "./collection-model.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "Biblioteca.Web/Frontend/home.js": {
+      "bytes": 8828,
+      "imports": [
+        {
+          "path": "Biblioteca.Web/Frontend/signature.js",
+          "kind": "import-statement",
+          "original": "./signature.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/scene.js",
+          "kind": "dynamic-import",
+          "original": "./scene.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/categories.js",
+          "kind": "dynamic-import",
+          "original": "./categories.js"
+        },
+        {
+          "path": "Biblioteca.Web/Frontend/collection.js",
+          "kind": "dynamic-import",
+          "original": "./collection.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "Biblioteca.Web/wwwroot/js/home/home.js": {
+      "imports": [
+        {
+          "path": "Biblioteca.Web/wwwroot/js/home/scene-XP7LI65V.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "Biblioteca.Web/wwwroot/js/home/categories-ATTVVTJ2.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "Biblioteca.Web/wwwroot/js/home/collection-AI57ZNRK.js",
+          "kind": "dynamic-import"
+        }
+      ],
+      "exports": [],
+      "entryPoint": "Biblioteca.Web/Frontend/home.js",
+      "inputs": {
+        "Biblioteca.Web/Frontend/generated/signature-data.js": {
+          "bytesInOutput": 113083
+        },
+        "Biblioteca.Web/Frontend/signature.js": {
+          "bytesInOutput": 2074
+        },
+        "Biblioteca.Web/Frontend/home.js": {
+          "bytesInOutput": 5696
+        }
+      },
+      "bytes": 120854
+    },
+    "Biblioteca.Web/wwwroot/js/home/scene-XP7LI65V.js": {
+      "imports": [
+        {
+          "path": "Biblioteca.Web/wwwroot/js/home/chunk-NMG7NM7E.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "Biblioteca.Web/wwwroot/js/home/chunk-2RDGAI4Z.js",
+          "kind": "import-statement"
+        }
+      ],
+      "exports": [
+        "BookScene"
+      ],
+      "entryPoint": "Biblioteca.Web/Frontend/scene.js",
+      "inputs": {
+        "Biblioteca.Web/Frontend/materials.js": {
+          "bytesInOutput": 7361
+        },
+        "Biblioteca.Web/Frontend/cinematics.js": {
+          "bytesInOutput": 512
+        },
+        "Biblioteca.Web/Frontend/binding.js": {
+          "bytesInOutput": 4380
+        },
+        "Biblioteca.Web/Frontend/atmosphere.js": {
+          "bytesInOutput": 3992
+        },
+        "Biblioteca.Web/Frontend/scene.js": {
+          "bytesInOutput": 13786
+        }
+      },
+      "bytes": 30360
+    },
+    "Biblioteca.Web/wwwroot/js/home/categories-ATTVVTJ2.js": {
+      "imports": [
+        {
+          "path": "Biblioteca.Web/wwwroot/js/home/chunk-2RDGAI4Z.js",
+          "kind": "import-statement"
+        }
+      ],
+      "exports": [
+        "mountCategories"
+      ],
+      "entryPoint": "Biblioteca.Web/Frontend/categories.js",
+      "inputs": {
+        "Biblioteca.Web/Frontend/genre-atmosphere.js": {
+          "bytesInOutput": 2117
+        },
+        "Biblioteca.Web/Frontend/category-artwork.js": {
+          "bytesInOutput": 16278
+        },
+        "Biblioteca.Web/Frontend/star-atlas.js": {
+          "bytesInOutput": 7921
+        },
+        "Biblioteca.Web/Frontend/category-effects.js": {
+          "bytesInOutput": 2215
+        },
+        "Biblioteca.Web/Frontend/categories.js": {
+          "bytesInOutput": 13711
+        }
+      },
+      "bytes": 42314
+    },
+    "Biblioteca.Web/wwwroot/js/home/collection-AI57ZNRK.js": {
+      "imports": [
+        {
+          "path": "Biblioteca.Web/wwwroot/js/home/chunk-NMG7NM7E.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "Biblioteca.Web/wwwroot/js/home/chunk-2RDGAI4Z.js",
+          "kind": "import-statement"
+        }
+      ],
+      "exports": [
+        "exhibit"
+      ],
+      "entryPoint": "Biblioteca.Web/Frontend/collection.js",
+      "inputs": {
+        "Biblioteca.Web/Frontend/collection-model.js": {
+          "bytesInOutput": 1148
+        },
+        "Biblioteca.Web/Frontend/collection.js": {
+          "bytesInOutput": 7807
+        }
+      },
+      "bytes": 9156
+    },
+    "Biblioteca.Web/wwwroot/js/home/chunk-NMG7NM7E.js.LEGAL.txt": {
+      "imports": [],
+      "exports": [],
+      "inputs": {},
+      "bytes": 188
+    },
+    "Biblioteca.Web/wwwroot/js/home/chunk-NMG7NM7E.js": {
+      "imports": [],
+      "exports": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "inputs": {
+        "node_modules/three/build/three.core.js": {
+          "bytesInOutput": 192186
+        },
+        "node_modules/three/build/three.module.js": {
+          "bytesInOutput": 355327
+        }
+      },
+      "bytes": 547855
+    },
+    "Biblioteca.Web/wwwroot/js/home/chunk-2RDGAI4Z.js": {
+      "imports": [],
+      "exports": [
+        "a",
+        "b"
+      ],
+      "inputs": {
+        "Biblioteca.Web/Frontend/assets.js": {
+          "bytesInOutput": 1624
+        }
+      },
+      "bytes": 1647
+    }
+  },
+  "stylesheet": {
+    "input": "Biblioteca.Web/Frontend/home-v4.css",
+    "output": "Biblioteca.Web/wwwroot/css/home-v4.css",
+    "bytes": 62089
+  }
+}

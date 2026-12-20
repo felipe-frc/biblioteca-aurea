@@ -1,0 +1,130 @@
+{
+  "skills": {
+    "threejs": {
+      "computedHash": "66b6cfb502e655288048743ec716ef6d2a802be910d2c350d7dd89b3bf9cf6e0",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-accessibility": {
+      "computedHash": "7e21d70c0f9404f8b4a82d844110790107870e79c04df92cf40bc12b62e5ac8d",
+      "source": "../Skills-Graficas-Review/cesar",
+      "sourceType": "local"
+    },
+    "threejs-animation": {
+      "computedHash": "55b1053a92db3de756790fa2cdc3e898011a8f097acded58c9ebdf74a2dc84df",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-asset-pipeline": {
+      "computedHash": "ac60a8001f902d57b19fa68cdfae5ba8dad61c9c65df4428f5101e5a9af6ac44",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-debugging": {
+      "computedHash": "52e56d9fcdde609222bde31d793d3298af0c0d3f3407ab92d03367011f2a1673",
+      "source": "../Skills-Graficas-Review/cesar",
+      "sourceType": "local"
+    },
+    "threejs-deployment": {
+      "computedHash": "f3940a0e3a06974824161ba64bff1e101308b8865121e9a1e58588fe53dbc582",
+      "source": "../Skills-Graficas-Review/cesar",
+      "sourceType": "local"
+    },
+    "threejs-fundamentals": {
+      "computedHash": "eb51543960891e7c7b50aa131fc3d018706b0ce9c593c05f27e07a062fa9bcea",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-geometry": {
+      "computedHash": "106afe6a4806c7bc0c280704f02f3bb3f046b1f45ee6e620aed8a365d4691e07",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-html": {
+      "computedHash": "b56344f07636778c3f82f43e17973ffd84170cb550238b31cc2472d4793ab344",
+      "source": "../Skills-Graficas-Review/cesar",
+      "sourceType": "local"
+    },
+    "threejs-interaction": {
+      "computedHash": "d17ae212cdd075a0a9362408d3a704c9e91bda27b9ee46dfe407220066fd9df1",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-lighting": {
+      "computedHash": "d0ad545a1c7b4e232a82142039eadcc9e278b093e6e5fd836d6a4a8ec58e74f6",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-loaders": {
+      "computedHash": "393e976faf48ee7b35a2f3d495c1bb1a99dee456203f02abd93b6d71a12dada6",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-materials": {
+      "computedHash": "4b8d853d03b25267b57210d7186e894551e9cb4c5eefe552605124fc32ba5c0b",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-model-customize": {
+      "computedHash": "df96ecb4f03517c1f9f8dc82115bb8bd16b781114a5278f8db8d7cc1b7abe41c",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-model-fix": {
+      "computedHash": "c6967eb9e1da6cd7cfa8ac750a3cb9295e5353dbef8410b7cfafa0b5beacc6fa",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-model-inspect": {
+      "computedHash": "39d45d623c0125f5a61b57ed345ef43f57fba787923983c5a44bdf2eb63c6951",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-model-optimize": {
+      "computedHash": "f6ccf1e1796e59565d2ccfc87243249738be2c6a03aca9e13a8f8e8aede292b5",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-performance": {
+      "computedHash": "b430505020f1e50ef1e1a010dba7f422d092991ca716c8e87433d001a8f27702",
+      "source": "../Skills-Graficas-Review/cesar",
+      "sourceType": "local"
+    },
+    "threejs-postprocessing": {
+      "computedHash": "c2a94fbb244a4a0f9eb6d786b218a2612fbdf442d664b9535e2148c1701b1731",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-scene-doctor": {
+      "computedHash": "ac4fb0ac085a6760621b06a8c1e0ff4b5aedda0f9f732b79ec1d17d2c9ce36b7",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-scroll": {
+      "computedHash": "6c379275e3f64d899fd384766dadd177b17a40cdcc2d4b1cb86dcb13a0fa3881",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-shaders": {
+      "computedHash": "a854983b83ef0257e3ae1ff1560b84f36b9dced3bb086a4b335274bf86a1e2d0",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-testing": {
+      "computedHash": "8b26616e6eb3ae38aebfa87c98c5a5da0b829a4e51a161864d33d2fe74debbbd",
+      "source": "../Skills-Graficas-Review/cesar",
+      "sourceType": "local"
+    },
+    "threejs-textures": {
+      "computedHash": "1c6716d6568c9ca40ba4ab0d656b66fb8dc5d0f501b1c8e1d31cde14fa3565ac",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    },
+    "threejs-upgrade": {
+      "computedHash": "6c1c90200652c65a3620738b58142ae74e642601c17934db3629725c003d0bdd",
+      "source": "../Skills-Graficas-Review/emilio",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}

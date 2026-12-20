@@ -4,12 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Biblioteca Áurea — Cada página é uma porta. Plataforma literária online para descobrir histórias, explorar gêneros e encontrar sua próxima leitura." />
-    <meta name="theme-color" content="#172335" />
+    <meta name="theme-color" content="#17283C" />
     <title>Biblioteca Áurea — Cada página é uma porta</title>
     <link rel="icon" type="image/png" href="~/images/logo-biblioteca.png" />
-    <link rel="preload" href="~/fonts/CormorantGaramond-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="~/fonts/CormorantGaramond-Italic.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="~/fonts/IBMPlexMono-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="~/fonts/Allura.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="~/fonts/Brygada1918.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="~/assets/home/institutional/silver/studio-r187.bin" as="fetch" crossorigin />
+    <link rel="modulepreload" href="~/js/home/home.js" asp-append-version="true" />
+    <link rel="preload" href="~/assets/home/institutional/silver/pearl-studio.webp" as="image" />
+    <partial name="~/Views/Home/_BookPreloads.cshtml" />
     <link rel="stylesheet" href="~/css/home-v4.css" asp-append-version="true" />
     <noscript><link rel="stylesheet" href="~/css/home-nojs.css" asp-append-version="true" /></noscript>
 </head>
@@ -17,14 +20,20 @@
     <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
     <header class="press-header">
         <div class="masthead">
-            <a class="wordmark" href="@Url.Action("Index", "Home")" aria-label="Biblioteca Áurea, início">Biblioteca Áurea</a>
+            <a class="wordmark" href="@Url.Action("Index", "Home")" aria-label="Biblioteca Áurea, início"><span class="wordmark-name">Biblioteca Áurea</span><span class="wordmark-library">Biblioteca virtual</span></a>
             <nav class="main-nav" aria-label="Navegação principal">
-                <a href="#inicio" aria-current="page">Início</a>
-                <a asp-controller="Catalogo" asp-action="Index">Acervo</a>
-                <a href="#categorias">Categorias</a>
-                <a href="#sobre">Sobre</a>
+                <a href="#inicio" aria-label="Início" aria-current="page" data-index="I"><span>Início</span></a>
+                <a href="#sobre" aria-label="Sobre" data-index="II"><span>Sobre</span></a>
+                <a href="#categorias" aria-label="Universos literários" data-index="III"><span>Universos literários</span></a>
+                <a href="#acervo" aria-label="Acervo" data-index="IV"><span>Acervo</span></a>
             </nav>
-            <a class="library-link" href="@Url.Action("Login", "Admin")" data-open-access>Minha biblioteca</a>
+            <a class="library-link handwrite" href="@Url.Action("Login", "Admin")" data-open-access>
+                <svg viewBox="0 0 630 120" role="img" aria-label="Minha biblioteca.">
+                    <defs><mask id="ink"><path stroke="white" stroke-width="10" stroke-linecap="round" fill="none"/></mask></defs>
+                    <text x="10" y="90" fill="currentColor" font-size="100">Minha biblioteca.</text>
+                </svg>
+                <img src="~/images/quill.webp" alt="" width="360" height="240" />
+            </a>
         </div>
     </header>
     <main id="conteudo">@RenderBody()</main>
@@ -35,14 +44,14 @@
         @if (User.Identity?.IsAuthenticated == true)
         {
             <p>Seu acesso está conectado. Explore os livros disponíveis no acervo.</p>
-            <a class="text-link" asp-controller="Catalogo" asp-action="Index">Explorar o acervo ↗</a>
+            <a class="text-link" asp-controller="Catalogo" asp-action="Index">Explorar o acervo</a>
             @if (User.IsInRole("Administrador"))
             {
-                <a class="text-link" asp-controller="Dashboard" asp-action="Index">Painel administrativo ↗</a>
+                <a class="text-link" asp-controller="Dashboard" asp-action="Index">Painel administrativo</a>
             }
             <form asp-controller="Admin" asp-action="Logout" method="post">
                 @Html.AntiForgeryToken()
-                <button class="text-link" type="submit">Sair da conta ↗</button>
+                <button class="text-link" type="submit">Sair da conta</button>
             </form>
         }
         else
@@ -52,11 +61,11 @@
                 <input id="access-id" name="identificador" autocomplete="username" required maxlength="254" />
                 <label for="access-password">Senha</label>
                 <input id="access-password" name="senha" type="password" autocomplete="current-password" required maxlength="256" />
-                <button class="text-link" type="submit">Entrar <span aria-hidden="true">↗</span></button>
+                <button class="text-link" type="submit">Entrar</button>
                 <p id="access-status" role="status"></p>
             </form>
             <p class="access-note">Use o acesso fornecido pela biblioteca.</p>
-            <a class="text-link small-link" asp-controller="Admin" asp-action="Login">Acesso administrativo ↗</a>
+            <a class="text-link small-link" asp-controller="Admin" asp-action="Login">Acesso administrativo</a>
         }
     </dialog>
     <script type="module" src="~/js/home/home.js" asp-append-version="true"></script>

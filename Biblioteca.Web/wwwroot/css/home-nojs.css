@@ -1,5 +1,9 @@
 .institutional-scene {display:none;}
+[data-category-shelf] {display:none;}
 .hero-chapter {height:100svh;}
 .hero-interface {position:absolute;height:100svh;opacity:1;}
 
 .about-chapter {height:auto;min-height:100svh;}
+
+body.aurea-home:not(.no-webgl) .hero-fallback {display:flex;}
+body.aurea-home:not(.no-webgl) .reading-transcript {position:relative;width:auto;height:auto;clip-path:none;margin:auto;padding:32px;}

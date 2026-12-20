@@ -1,0 +1,907 @@
+{
+  "checkpoint": "../Logs/landing-checkpoint-20261218-220227.zip",
+  "environment": {
+    "browser": "159.0.8154.107",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "runsPerVersion": 5,
+  "before": {
+    "cold": {
+      "first": {
+        "median": 863.5,
+        "min": 599.8000000715256,
+        "max": 1434.9000000953674
+      },
+      "ready": {
+        "median": 827.7000000476837,
+        "min": 569.5,
+        "max": 1410.6000000238419
+      },
+      "ttfb": {
+        "median": 6.200000047683716,
+        "min": 4.400000095367432,
+        "max": 88
+      },
+      "cls": {
+        "median": 0.0011755370118218841,
+        "min": 0.0007940607648636846,
+        "max": 0.0011755370118218841
+      },
+      "lcp": {
+        "median": 256,
+        "min": 148,
+        "max": 360
+      },
+      "transfer": {
+        "median": 12145576,
+        "min": 12145576,
+        "max": 12145576
+      },
+      "requests": {
+        "median": 33,
+        "min": 33,
+        "max": 33
+      }
+    },
+    "warm": {
+      "first": {
+        "median": 589,
+        "min": 463.10000002384186,
+        "max": 793
+      },
+      "ready": {
+        "median": 568,
+        "min": 439.60000002384186,
+        "max": 760.8999999761581
+      },
+      "ttfb": {
+        "median": 9,
+        "min": 3,
+        "max": 11.200000047683716
+      },
+      "cls": {
+        "median": 0.0011755370118218841,
+        "min": 0.0007940607648636846,
+        "max": 0.0011755370118218841
+      },
+      "lcp": {
+        "median": 212,
+        "min": 148,
+        "max": 308
+      },
+      "transfer": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "requests": {
+        "median": 33,
+        "min": 33,
+        "max": 33
+      }
+    },
+    "hard": {
+      "first": {
+        "median": 1316.7000000476837,
+        "min": 566.1000000238419,
+        "max": 1885
+      },
+      "ready": {
+        "median": 1258.7000000476837,
+        "min": 540.6000000238419,
+        "max": 1862.7000000476837
+      },
+      "ttfb": {
+        "median": 10.800000071525574,
+        "min": 6.700000047683716,
+        "max": 54
+      },
+      "cls": {
+        "median": 0.0011755370118218841,
+        "min": 0.0007940607648636846,
+        "max": 0.0011755370118218841
+      },
+      "lcp": {
+        "median": 644,
+        "min": 212,
+        "max": 1032
+      },
+      "transfer": {
+        "median": 3043235,
+        "min": 3043235,
+        "max": 3043235
+      },
+      "requests": {
+        "median": 33,
+        "min": 33,
+        "max": 33
+      }
+    },
+    "hero": {
+      "fps": {
+        "median": 60.54574106328275,
+        "min": 60.26583009989267,
+        "max": 60.76244381434268
+      },
+      "p50": {
+        "median": 16.699999999999818,
+        "min": 16.699999999999818,
+        "max": 16.700000000000045
+      },
+      "p95": {
+        "median": 16.800000000000182,
+        "min": 16.799999999999955,
+        "max": 16.90000000000009
+      },
+      "p99": {
+        "median": 16.90000000000009,
+        "min": 16.800000000000182,
+        "max": 17.299999999999955
+      },
+      "max": {
+        "median": 16.90000000000009,
+        "min": 16.800000000000182,
+        "max": 17.299999999999955
+      }
+    },
+    "opening": {
+      "fps": {
+        "median": 54.39362598586653,
+        "min": 36.85674548074972,
+        "max": 59.41884535766311
+      },
+      "p50": {
+        "median": 16.699999999999818,
+        "min": 16.699999999999818,
+        "max": 16.699999999999818
+      },
+      "p95": {
+        "median": 33.30000000000018,
+        "min": 16.800000000000182,
+        "max": 33.400000000000546
+      },
+      "p99": {
+        "median": 33.599999999999454,
+        "min": 33.40000000000009,
+        "max": 49.899999999999636
+      },
+      "max": {
+        "median": 83.40000000000055,
+        "min": 33.40000000000009,
+        "max": 1016.8000000000002
+      }
+    },
+    "hover": {
+      "fps": {
+        "median": 40.359490722679,
+        "min": 1.0414496979968273,
+        "max": 50.97389142146705
+      },
+      "p50": {
+        "median": 16.699999999999818,
+        "min": 16.699999999999818,
+        "max": 1000
+      },
+      "p95": {
+        "median": 66.39999999999964,
+        "min": 33.30000000000018,
+        "max": 1016.5999999999985
+      },
+      "p99": {
+        "median": 100,
+        "min": 83.20000000000073,
+        "max": 1016.5999999999985
+      },
+      "max": {
+        "median": 116.69999999999982,
+        "min": 83.39999999999964,
+        "max": 1016.5999999999985
+      }
+    },
+    "collection": {
+      "fps": {
+        "median": 51.92403442458499,
+        "min": 1.2112403101299871,
+        "max": 60.692609782220636
+      },
+      "p50": {
+        "median": 16.700000000000728,
+        "min": 16.69999999999891,
+        "max": 1000.3999999999996
+      },
+      "p95": {
+        "median": 50.100000000000364,
+        "min": 16.799999999999272,
+        "max": 1000.3999999999996
+      },
+      "p99": {
+        "median": 83.29999999999927,
+        "min": 16.80000000000109,
+        "max": 1000.3999999999996
+      },
+      "max": {
+        "median": 83.29999999999927,
+        "min": 16.80000000000109,
+        "max": 1000.3999999999996
+      }
+    },
+    "end": {
+      "cls": {
+        "median": 0.021209225263788902,
+        "min": 0.019336747242652486,
+        "max": 0.4089282239225163
+      },
+      "event": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "transfer": {
+        "median": 31107301,
+        "min": 29293297,
+        "max": 31107301
+      },
+      "requests": {
+        "median": 158,
+        "min": 152,
+        "max": 158
+      },
+      "heap": {
+        "median": 17680070,
+        "min": 14716436,
+        "max": 19418488
+      }
+    }
+  },
+  "after": {
+    "cold": {
+      "poster": {
+        "median": 488,
+        "min": 408,
+        "max": 532
+      },
+      "first": {
+        "median": 1451.3999999761581,
+        "min": 1160.0999999046326,
+        "max": 1675
+      },
+      "ready": {
+        "median": 1421,
+        "min": 1121.0999999046326,
+        "max": 1647.5
+      },
+      "ttfb": {
+        "median": 20.600000023841858,
+        "min": 18.700000047683716,
+        "max": 31.59999990463257
+      },
+      "cls": {
+        "median": 0.0007940607648636846,
+        "min": 0.0007940607648636846,
+        "max": 0.0007940607648636846
+      },
+      "lcp": {
+        "median": 488,
+        "min": 408,
+        "max": 532
+      },
+      "transfer": {
+        "median": 13730761,
+        "min": 13730761,
+        "max": 13730761
+      },
+      "requests": {
+        "median": 37,
+        "min": 37,
+        "max": 37
+      }
+    },
+    "warm": {
+      "poster": {
+        "median": 316,
+        "min": 264,
+        "max": 616
+      },
+      "first": {
+        "median": 990.1000000238419,
+        "min": 766.1000000238419,
+        "max": 1985.5
+      },
+      "ready": {
+        "median": 956.8000000715256,
+        "min": 741.2000000476837,
+        "max": 1959.3999999761581
+      },
+      "ttfb": {
+        "median": 15.399999976158142,
+        "min": 8,
+        "max": 25.100000023841858
+      },
+      "cls": {
+        "median": 0.0007940607648636846,
+        "min": 0.0007940607648636846,
+        "max": 0.0007940607648636846
+      },
+      "lcp": {
+        "median": 316,
+        "min": 264,
+        "max": 616
+      },
+      "transfer": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "requests": {
+        "median": 37,
+        "min": 37,
+        "max": 37
+      }
+    },
+    "hard": {
+      "poster": {
+        "median": 892,
+        "min": 340,
+        "max": 1068
+      },
+      "first": {
+        "median": 2233.600000023842,
+        "min": 825.6000000238419,
+        "max": 2304.7999999523163
+      },
+      "ready": {
+        "median": 2210.4000000953674,
+        "min": 792.1000000238419,
+        "max": 2274.5
+      },
+      "ttfb": {
+        "median": 29.799999952316284,
+        "min": 20.699999928474426,
+        "max": 44.10000002384186
+      },
+      "cls": {
+        "median": 0.0007940607648636846,
+        "min": 0.0007940607648636846,
+        "max": 0.0007940607648636846
+      },
+      "lcp": {
+        "median": 892,
+        "min": 340,
+        "max": 1068
+      },
+      "transfer": {
+        "median": 4626249,
+        "min": 4626249,
+        "max": 4626249
+      },
+      "requests": {
+        "median": 37,
+        "min": 37,
+        "max": 37
+      }
+    },
+    "hero": {
+      "fps": {
+        "median": 60.81812880354914,
+        "min": 60.4955664172313,
+        "max": 61.63071541845488
+      },
+      "p50": {
+        "median": 16.699999999999818,
+        "min": 16.699999999999818,
+        "max": 16.699999999999818
+      },
+      "p95": {
+        "median": 16.800000000000182,
+        "min": 16.800000000000182,
+        "max": 16.90000000000009
+      },
+      "p99": {
+        "median": 16.90000000000009,
+        "min": 16.90000000000009,
+        "max": 18.09999999999991
+      },
+      "max": {
+        "median": 16.90000000000009,
+        "min": 16.90000000000009,
+        "max": 18.09999999999991
+      }
+    },
+    "opening": {
+      "fps": {
+        "median": 50.62902730991646,
+        "min": 46.85178836874572,
+        "max": 51.82540596520572
+      },
+      "p50": {
+        "median": 16.699999999999818,
+        "min": 16.699999999999818,
+        "max": 16.699999999999818
+      },
+      "p95": {
+        "median": 33.399999999999636,
+        "min": 33.30000000000018,
+        "max": 33.5
+      },
+      "p99": {
+        "median": 50.09999999999991,
+        "min": 33.5,
+        "max": 50.20000000000073
+      },
+      "max": {
+        "median": 133.19999999999982,
+        "min": 99.89999999999964,
+        "max": 150.10000000000036
+      }
+    },
+    "hover": {
+      "fps": {
+        "median": 42.285050990378835,
+        "min": 20.700505091915588,
+        "max": 45.39586023162912
+      },
+      "p50": {
+        "median": 16.700000000000728,
+        "min": 16.69999999999891,
+        "max": 33.29999999999927
+      },
+      "p95": {
+        "median": 66.69999999999891,
+        "min": 50.100000000000364,
+        "max": 149.79999999999927
+      },
+      "p99": {
+        "median": 100,
+        "min": 83.30000000000109,
+        "max": 183.20000000000073
+      },
+      "max": {
+        "median": 100,
+        "min": 99.89999999999964,
+        "max": 183.20000000000073
+      }
+    },
+    "collection": {
+      "fps": {
+        "median": 34.8332977891519,
+        "min": 27.71264122835265,
+        "max": 57.99151343803579
+      },
+      "p50": {
+        "median": 16.700000000000728,
+        "min": 16.69999999999891,
+        "max": 16.700000000000728
+      },
+      "p95": {
+        "median": 66.79999999999927,
+        "min": 17,
+        "max": 133.10000000000036
+      },
+      "p99": {
+        "median": 133.29999999999927,
+        "min": 50,
+        "max": 133.39999999999964
+      },
+      "max": {
+        "median": 133.29999999999927,
+        "min": 50,
+        "max": 133.39999999999964
+      }
+    },
+    "end": {
+      "cls": {
+        "median": 0.020676452171832005,
+        "min": 0.019649780981225683,
+        "max": 0.024506478615257433
+      },
+      "event": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "transfer": {
+        "median": 34275223,
+        "min": 34275223,
+        "max": 34275223
+      },
+      "requests": {
+        "median": 158,
+        "min": 158,
+        "max": 158
+      },
+      "heap": {
+        "median": 19397163,
+        "min": 18339540,
+        "max": 21506744
+      }
+    }
+  },
+  "browserTests": {
+    "scenarios": 24,
+    "latestStatuses": {
+      "capítulos, exposição, gemas e navegação": "passed",
+      "composição editorial, enquadramento e sete gêneros": "passed",
+      "toque, redução de movimento e preservação de Infantojuvenil": "passed",
+      "rodapé vincula o gênero ao ID fornecido pela API": "passed",
+      "acabamentos finais e animação das estrelas sem violações de conteúdo": "passed",
+      "Prata: arte fixa, PBR seletivo, UV e microinteração na superfície": "passed",
+      "Prata: uma folha flexível, faces permanentes e limite estrutural antes das Categorias": "passed",
+      "estante: teclado, trocas rápidas, cenários e links com IDs reais": "passed",
+      "Categorias CSS 3D: sete efeitos isolados e trajetórias sem colisões": "passed",
+      "mobile: layout, livro articulado, toque alternado na estante e navegação sem overflow": "passed",
+      "Prata: enquadramento integral nas quatro resoluções solicitadas": "passed",
+      "movimento reduzido: arte fixa e interações localizadas suspensas": "passed",
+      "sem WebGL mantém conteúdo, categorias e acesso ao catálogo": "passed",
+      "sem JavaScript oferece sete lombadas e acesso ao acervo no Razor atualizado": "passed",
+      "Razor Prata sem JavaScript: carta integral e guia sem cortes no fallback canônico": "passed",
+      "Categorias: ambiente e título acompanham o mesmo gênero ativo e retornam ao neutro": "passed",
+      "Minha biblioteca usa autenticação existente com CSRF e feedback acessível": "passed",
+      "recursos locais, cabeçalhos seguros e ausência de categoria não retorna todo o acervo": "passed",
+      "prévias completas precedem o JavaScript e são substituídas por frames válidos": "passed",
+      "recarregamento começa na Hero e preserva âncoras intencionais": "passed",
+      "perda de contexto mantém obras, páginas e links acessíveis": "passed",
+      "capacidades opcionais ausentes mantêm imagens e CSP": "passed",
+      "tamanhos de viewport e movimento reduzido preservam navegação sem overflow": "passed",
+      "fontes locais e tipografia de Categorias preservadas": "passed"
+    },
+    "reports": [
+      {
+        "name": "final",
+        "statistics": {
+          "startTime": "2026-12-19T01:59:16.867Z",
+          "duration": 365128.79799999995,
+          "expected": 20,
+          "skipped": 0,
+          "unexpected": 4,
+          "flaky": 0
+        }
+      },
+      {
+        "name": "fixed",
+        "statistics": {
+          "startTime": "2026-12-19T02:06:35.714Z",
+          "duration": 122044.678,
+          "expected": 3,
+          "skipped": 0,
+          "unexpected": 1,
+          "flaky": 0
+        }
+      },
+      {
+        "name": "edge",
+        "statistics": {
+          "startTime": "2026-12-19T02:13:20.808Z",
+          "duration": 142521.383,
+          "expected": 3,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      {
+        "name": "startup",
+        "statistics": {
+          "startTime": "2026-12-19T02:21:00.730Z",
+          "duration": 92758.25,
+          "expected": 5,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      }
+    ]
+  },
+  "dotnetTests": {
+    "WebSecurityIntegrationTests": {
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "builds": {
+    "frontend": "passed",
+    "dotnetRelease": "passed, 0 warnings/errors",
+    "cachedRebuild": "0 changed outputs"
+  },
+  "integrity": {
+    "backendDifferences": [],
+    "changedOriginalAssets": [
+      "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/guide.webp",
+      "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/letter.webp",
+      "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/manifest.json",
+      "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/title.webp"
+    ],
+    "archived": [
+      {
+        "file": "Biblioteca.Web/wwwroot/assets/home/categories/books/livros.zip",
+        "bytes": 76034531,
+        "archived": true,
+        "identical": true
+      },
+      {
+        "file": "Biblioteca.Web/wwwroot/fonts/source-serif-4-italic.woff2",
+        "bytes": 51576,
+        "archived": true,
+        "identical": true
+      },
+      {
+        "file": "Biblioteca.Web/wwwroot/fonts/source-serif-4-normal.woff2",
+        "bytes": 50936,
+        "archived": true,
+        "identical": true
+      },
+      {
+        "file": "Biblioteca.Web/wwwroot/fonts/SourceSerif4-OFL.txt",
+        "bytes": 4400,
+        "archived": true,
+        "identical": true
+      }
+    ],
+    "publishedBytesBefore": 276052988,
+    "publishedBytesAfter": 210248397,
+    "publishedReduction": 65804591,
+    "retiredInitialBundles": [
+      "Biblioteca.Web/wwwroot/js/home/categories-FGVW4ZAS.js",
+      "Biblioteca.Web/wwwroot/js/home/categories-MCDRMIVF.js",
+      "Biblioteca.Web/wwwroot/js/home/collection-X2SIKQEV.js",
+      "Biblioteca.Web/wwwroot/js/home/scene-QSIVYMBY.js"
+    ],
+    "editorialPages": [
+      {
+        "file": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/guide.webp",
+        "size": [
+          1536,
+          2304
+        ],
+        "samePixels": false,
+        "sameBytes": false,
+        "differentPixels": 8,
+        "maxChannelDifference": 1
+      },
+      {
+        "file": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/illustration.webp",
+        "size": [
+          1536,
+          2304
+        ],
+        "samePixels": true,
+        "sameBytes": true,
+        "differentPixels": 0,
+        "maxChannelDifference": 0
+      },
+      {
+        "file": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/letter.webp",
+        "size": [
+          1536,
+          2304
+        ],
+        "samePixels": false,
+        "sameBytes": false,
+        "differentPixels": 3,
+        "maxChannelDifference": 1
+      },
+      {
+        "file": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/title.webp",
+        "size": [
+          1536,
+          2304
+        ],
+        "samePixels": false,
+        "sameBytes": false,
+        "differentPixels": 6,
+        "maxChannelDifference": 1
+      }
+    ],
+    "posterRgbaBytesUncropped": 103320000,
+    "posterRgbaBytesCropped": 29711944,
+    "packageFilesUnchanged": true,
+    "artisticShadersIdentical": true,
+    "residualGeneratedBundles": []
+  },
+  "session": {
+    "samples": [
+      {
+        "cycle": 0,
+        "time": 12879.200000047684,
+        "heap": 14059390,
+        "renderers": [
+          {
+            "geometries": 35,
+            "textures": 28,
+            "programs": 12
+          },
+          {
+            "geometries": 1,
+            "textures": 87,
+            "programs": 2
+          }
+        ],
+        "links": 35
+      },
+      {
+        "cycle": 5,
+        "time": 23139.700000047684,
+        "heap": 14374220,
+        "renderers": [
+          {
+            "geometries": 35,
+            "textures": 28,
+            "programs": 12
+          },
+          {
+            "geometries": 1,
+            "textures": 87,
+            "programs": 2
+          }
+        ],
+        "links": 35
+      },
+      {
+        "cycle": 10,
+        "time": 32985.10000002384,
+        "heap": 14495256,
+        "renderers": [
+          {
+            "geometries": 35,
+            "textures": 28,
+            "programs": 14
+          },
+          {
+            "geometries": 1,
+            "textures": 87,
+            "programs": 2
+          }
+        ],
+        "links": 35
+      },
+      {
+        "cycle": 15,
+        "time": 42670.700000047684,
+        "heap": 14532184,
+        "renderers": [
+          {
+            "geometries": 35,
+            "textures": 28,
+            "programs": 14
+          },
+          {
+            "geometries": 1,
+            "textures": 87,
+            "programs": 2
+          }
+        ],
+        "links": 35
+      },
+      {
+        "cycle": 20,
+        "time": 52313.800000071526,
+        "heap": 14633788,
+        "renderers": [
+          {
+            "geometries": 35,
+            "textures": 28,
+            "programs": 14
+          },
+          {
+            "geometries": 1,
+            "textures": 87,
+            "programs": 2
+          }
+        ],
+        "links": 35
+      }
+    ],
+    "errors": []
+  },
+  "limitedConnection": {
+    "conditions": {
+      "latency": 100,
+      "downloadBytesPerSecond": 625000,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2
+    },
+    "hero": {
+      "poster": 1992,
+      "ready": 22474.100000023842,
+      "overflow": false,
+      "links": 35
+    },
+    "errors": []
+  },
+  "publicHttpLoad": {
+    "scope": "Isolated local HTTP public routes only; no business traffic or browser sessions",
+    "stages": [
+      {
+        "clients": 10,
+        "requests": 60,
+        "p50": 17.40610000000001,
+        "p95": 63.5403,
+        "p99": 71.6948,
+        "max": 71.6948,
+        "bytes": 4191300,
+        "errors": []
+      },
+      {
+        "clients": 30,
+        "requests": 180,
+        "p50": 59.98380000000003,
+        "p95": 111.47899999999998,
+        "p99": 151.28340000000003,
+        "max": 158.76470000000006,
+        "bytes": 12573900,
+        "errors": []
+      },
+      {
+        "clients": 50,
+        "requests": 300,
+        "p50": 153.7378000000001,
+        "p95": 252.61040000000003,
+        "p99": 276.7408999999999,
+        "max": 282.62429999999995,
+        "bytes": 20956500,
+        "errors": []
+      },
+      {
+        "clients": 100,
+        "requests": 600,
+        "p50": 153.01220000000012,
+        "p95": 427.8085000000003,
+        "p99": 455.41740000000004,
+        "max": 461.6199999999999,
+        "bytes": 41913000,
+        "errors": []
+      },
+      {
+        "clients": 200,
+        "requests": 1200,
+        "p50": 755.2008000000005,
+        "p95": 1379.9661999999998,
+        "p99": 1540.9737,
+        "max": 1576.1241,
+        "bytes": 83826000,
+        "errors": []
+      },
+      {
+        "clients": 500,
+        "requests": 3000,
+        "p50": 2564.6813999999995,
+        "p95": 3405.294,
+        "p99": 3578.3223,
+        "max": 3654.4781000000003,
+        "bytes": 209565000,
+        "errors": []
+      }
+    ]
+  },
+  "coldPublicHttpLoad": {
+    "scope": "Isolated local HTTP public routes only; no business traffic or browser sessions",
+    "stages": [
+      {
+        "clients": 10,
+        "requests": 60,
+        "p50": 49.50590000000011,
+        "p95": 2006.2367000000002,
+        "p99": 2012.9373,
+        "max": 2012.9373,
+        "bytes": 4191300,
+        "errors": []
+      }
+    ]
+  },
+  "limitations": [
+    "The first faithful book presentation uses a build-time raster preview; native 3D readiness is reported separately.",
+    "Native readiness, initial transfer and collection median performance remain worse than baseline in these samples; full performance recovery is not approved.",
+    "20 navigation cycles are a short stability sample, not an hours-long endurance test.",
+    "JS heap and resource counters do not measure total GPU/driver memory.",
+    "Local HTTP clients are not simultaneous browser users or production business sessions.",
+    "Viewports/touch/network are emulated; physical devices were not tested.",
+    "EventTiming maximum is a laboratory proxy, not a representative field INP.",
+    "Final artistic approval remains with the user."
+  ]
+}
