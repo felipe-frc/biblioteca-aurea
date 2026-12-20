@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
@@ -41,6 +42,16 @@ try
     {
         options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
     });
+    // Compression is applied only to public static paths below.
+    builder.Services.AddResponseCompression(options =>
+    {
+        options.EnableForHttps = true;
+        options.Providers.Add<BrotliCompressionProvider>();
+        options.Providers.Add<GzipCompressionProvider>();
+        options.MimeTypes = ["text/css", "text/javascript", "application/javascript",
+            "application/json", "image/svg+xml", "font/ttf", "application/x-font-ttf"];
+    });
+
     builder.Services.AddHttpContextAccessor();
     builder.Services.AddProblemDetails();
 
@@ -396,6 +407,15 @@ try
     });
 
     app.UseMiddleware<SecurityHeadersMiddleware>();
+
+    // Keep token-bearing HTML and authenticated API responses outside compression.
+    app.UseWhen(
+        context => context.Request.Path.StartsWithSegments("/css", StringComparison.OrdinalIgnoreCase) ||
+                   context.Request.Path.StartsWithSegments("/js", StringComparison.OrdinalIgnoreCase) ||
+                   context.Request.Path.StartsWithSegments("/assets", StringComparison.OrdinalIgnoreCase) ||
+                   context.Request.Path.StartsWithSegments("/fonts", StringComparison.OrdinalIgnoreCase) ||
+                   context.Request.Path.StartsWithSegments("/lib", StringComparison.OrdinalIgnoreCase),
+        staticAssets => staticAssets.UseResponseCompression());
 
     app.UseStaticFiles(new StaticFileOptions
     {

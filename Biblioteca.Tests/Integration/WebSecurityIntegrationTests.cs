@@ -1,4 +1,5 @@
 using System.Net;
+using System.IO.Compression;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -15,6 +16,68 @@ public class WebSecurityIntegrationTests
 {
     private const string TestAdminUser = "admin_test";
     private const string TestAdminPass = "Biblioteca@2026!Sec";
+
+    [Theory]
+    [InlineData("br", "br")]
+    [InlineData("gzip", "gzip")]
+    [InlineData("identity", "")]
+    [InlineData("br;q=0,gzip;q=0", "")]
+    public async Task StaticAssets_NegotiateCompressionAndPreserveContent(string accepted, string expected)
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+            const string path = "/css/site.css?v=delivery-regression";
+            var original = await client.GetByteArrayAsync(path);
+            using var request = new HttpRequestMessage(HttpMethod.Get, path);
+            request.Headers.TryAddWithoutValidation("Accept-Encoding", accepted);
+            using var response = await client.SendAsync(request);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Contains("immutable", response.Headers.GetValues("Cache-Control").Single());
+
+            var bytes = await response.Content.ReadAsByteArrayAsync();
+            if (expected.Length == 0)
+            {
+                Assert.Empty(response.Content.Headers.ContentEncoding);
+                Assert.Equal(original, bytes);
+            }
+            else
+            {
+                Assert.Equal(expected, Assert.Single(response.Content.Headers.ContentEncoding));
+                Assert.Contains("Accept-Encoding", response.Headers.Vary);
+                Assert.True(bytes.Length < original.Length);
+                using var input = new MemoryStream(bytes);
+                using Stream decoded = expected == "br"
+                    ? new BrotliStream(input, CompressionMode.Decompress)
+                    : new GZipStream(input, CompressionMode.Decompress);
+                using var output = new MemoryStream();
+                await decoded.CopyToAsync(output);
+                Assert.Equal(original, output.ToArray());
+            }
+        }
+        finally { LimparBancoTemporario(dbPath); }
+    }
+
+    [Fact]
+    public async Task DynamicResponses_KeepAuthenticationTokensOutsideCompression()
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+            client.DefaultRequestHeaders.TryAddWithoutValidation("Accept-Encoding", "br,gzip");
+            foreach (var path in new[] { "/", "/admin/login", "/api/v1/auth/antiforgery-token" })
+            {
+                using var response = await client.GetAsync(path);
+                Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+                Assert.Empty(response.Content.Headers.ContentEncoding);
+            }
+        }
+        finally { LimparBancoTemporario(dbPath); }
+    }
 
     [Fact]
     public async Task RotasPublicasESwagger_DevemResponderComHeadersDeSegurancaECorrelationId()
