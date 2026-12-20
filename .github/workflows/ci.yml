@@ -223,6 +223,7 @@ jobs:
       - run: npm run build
       - name: Verify committed browser assets
         run: git diff --exit-code -- Biblioteca.Web/wwwroot/js/home
+      - run: npm run test:motion
       - run: npm test
       - uses: actions/upload-artifact@v4
         if: always()

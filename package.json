@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node scripts/build-home.mjs",
     "test": "playwright test",
+    "test:motion": "node --test tests/graphics/*.test.mjs",
     "test:assets": "node --test tests/assets/gate.spec.mjs",
     "verify:assets": "node scripts/audit-assets.mjs",
     "audit:graphics": "node scripts/audit-graphics.mjs"

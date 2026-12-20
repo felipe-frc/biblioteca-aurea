@@ -36,7 +36,7 @@ export class StoryMotion {
         const slope=this.speed+spring*error;
         this.speed=Math.max(-1.32,Math.min(1.32,(this.speed-spring*slope*dt)*decay));
         const next=target+(error+slope*dt)*decay;
-        const maxStep=Math.min(.026,dt*1.32);
+        const maxStep=dt*1.32;
         const step=Math.max(-maxStep,Math.min(maxStep,next-this.position));
         this.position=Math.min(1,Math.max(0,this.position+step));
         return this.position;

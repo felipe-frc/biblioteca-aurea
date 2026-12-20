@@ -299,7 +299,8 @@ export class BookScene {
         if(this.displayDpr!==devicePixelRatio)this.resize();
         const ms=this.previous?time-this.previous:16.67;
         this.previous=time;
-        const dt=Math.max(0,Math.min(ms/1000,.04));
+        // Analytic damping consumes elapsed seconds, including slow GPU frames.
+        const dt=Math.max(0,ms/1000);
         if(!this.options.reduced)this.elapsed+=dt;
         this.progress=this.options.reduced||this.outside?this.motion.reset(this.goal):this.motion.advance(this.goal,dt);
         this.orbit.lerp(this.target,1-Math.exp(-5.6*dt));

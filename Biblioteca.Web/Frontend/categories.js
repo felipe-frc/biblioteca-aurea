@@ -311,8 +311,6 @@ export function mountCategories(section) {
         const images=[...scene.querySelectorAll('[data-source]')];
         await Promise.all([prepareImages(images,load,signal),ambience.prepare()]);
         if(disposed)return;
-        await new Promise(requestAnimationFrame);
-        if(disposed)return;
         for(const slot of slots)slot.hit.disabled=false;
         section.dataset.collectionReady='true';
         performance.mark('aurea:genres-ready');

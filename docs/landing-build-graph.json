@@ -96,7 +96,7 @@
       "format": "esm"
     },
     "Biblioteca.Web/Frontend/cinematics.js": {
-      "bytes": 1844,
+      "bytes": 1829,
       "imports": [
         {
           "path": "<define:__PAGE_BOUNDS__>",
@@ -144,7 +144,7 @@
       "format": "esm"
     },
     "Biblioteca.Web/Frontend/scene.js": {
-      "bytes": 21094,
+      "bytes": 21162,
       "imports": [
         {
           "path": "node_modules/three/build/three.module.js",
@@ -190,7 +190,7 @@
       "format": "esm"
     },
     "Biblioteca.Web/Frontend/genre-atmosphere.js": {
-      "bytes": 3088,
+      "bytes": 3258,
       "imports": [
         {
           "path": "Biblioteca.Web/Frontend/assets.js",
@@ -255,7 +255,7 @@
       "format": "esm"
     },
     "Biblioteca.Web/Frontend/categories.js": {
-      "bytes": 16998,
+      "bytes": 16920,
       "imports": [
         {
           "path": "Biblioteca.Web/Frontend/genre-atmosphere.js",
@@ -372,11 +372,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "Biblioteca.Web/wwwroot/js/home/scene-VTC7X2WM.js",
+          "path": "Biblioteca.Web/wwwroot/js/home/scene-CR6KMBNG.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "Biblioteca.Web/wwwroot/js/home/categories-DN75WA7G.js",
+          "path": "Biblioteca.Web/wwwroot/js/home/categories-MI3MDGYL.js",
           "kind": "dynamic-import"
         },
         {
@@ -399,7 +399,7 @@
       },
       "bytes": 120781
     },
-    "Biblioteca.Web/wwwroot/js/home/scene-VTC7X2WM.js": {
+    "Biblioteca.Web/wwwroot/js/home/scene-CR6KMBNG.js": {
       "imports": [
         {
           "path": "Biblioteca.Web/wwwroot/js/home/chunk-2AGQWIAI.js",
@@ -423,7 +423,7 @@
           "bytesInOutput": 6638
         },
         "Biblioteca.Web/Frontend/cinematics.js": {
-          "bytesInOutput": 940
+          "bytesInOutput": 925
         },
         "Biblioteca.Web/Frontend/binding.js": {
           "bytesInOutput": 2551
@@ -432,12 +432,12 @@
           "bytesInOutput": 4117
         },
         "Biblioteca.Web/Frontend/scene.js": {
-          "bytesInOutput": 12856
+          "bytesInOutput": 12842
         }
       },
-      "bytes": 27523
+      "bytes": 27494
     },
-    "Biblioteca.Web/wwwroot/js/home/categories-DN75WA7G.js": {
+    "Biblioteca.Web/wwwroot/js/home/categories-MI3MDGYL.js": {
       "imports": [
         {
           "path": "Biblioteca.Web/wwwroot/js/home/chunk-QRGFIBLU.js",
@@ -454,7 +454,7 @@
       "entryPoint": "Biblioteca.Web/Frontend/categories.js",
       "inputs": {
         "Biblioteca.Web/Frontend/genre-atmosphere.js": {
-          "bytesInOutput": 1443
+          "bytesInOutput": 1529
         },
         "Biblioteca.Web/Frontend/category-artwork.js": {
           "bytesInOutput": 15591
@@ -469,10 +469,10 @@
           "bytesInOutput": 774
         },
         "Biblioteca.Web/Frontend/categories.js": {
-          "bytesInOutput": 9379
+          "bytesInOutput": 9332
         }
       },
-      "bytes": 37293
+      "bytes": 37332
     },
     "Biblioteca.Web/wwwroot/js/home/collection-HUHZSQWI.js": {
       "imports": [
@@ -597,27 +597,27 @@
     "node_modules/three/build/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
     "Biblioteca.Web/Frontend/assets.js": "ad53ef45e3afbea83494ec534ef87112632432793ad0febccac3a624bd28a55b",
     "Biblioteca.Web/Frontend/materials.js": "d5ac93ce0b3bd2c153be3c409dae82363a3cf8a286a7fe5a0d201fa3daf34f62",
-    "Biblioteca.Web/Frontend/cinematics.js": "52a1b312b99a8e49c237f430c2089bbd21a1f265686bfd4004c4d2bd465034eb",
+    "Biblioteca.Web/Frontend/cinematics.js": "aba77da3dd154d464222e4917f2eaf242cbb4bfbb948fe4f7b49b5db77ed8431",
     "Biblioteca.Web/Frontend/binding.js": "3e58684b707f6db8166bc38e3d2eddb79968b854d6b30754acc921091c627449",
     "Biblioteca.Web/Frontend/atmosphere.js": "9320718e6c05add7e0531d6be53d476a1862ff90d9ab25aee06acfca4d4f1ef2",
-    "Biblioteca.Web/Frontend/scene.js": "46cd0bdf03394d13762634694ed3e2f3e49f316b2e0ea50a4a654ee08eb92df1",
-    "Biblioteca.Web/Frontend/genre-atmosphere.js": "9d269c5b9c3e582fe825b148079077e2b476a8365e212ef8ebc000eae4a7a454",
+    "Biblioteca.Web/Frontend/scene.js": "c6c94dd2fc02927f1df948885ff1f192ed7221b876f7e0af792e98be00d9fc45",
+    "Biblioteca.Web/Frontend/genre-atmosphere.js": "a44c4db73533d71e3280c864d6c06719db27a485c03793a1e2b95f1945b22451",
     "Biblioteca.Web/Frontend/category-artwork.js": "fdc4fec6fbdb48f69e8510104b5dd59511fadd09ee72f65b108bb8afac55ef62",
     "Biblioteca.Web/Frontend/star-atlas.js": "50d45615cdfc8b18af2ec93dd210b1cc1d6cc6db36b82efbb2a4685cf8369f58",
     "Biblioteca.Web/Frontend/category-effects.js": "e4329b27a7a151fde2a5aebc0f90d24ed2d44cacddb7ee96111e93910e4546e6",
     "Biblioteca.Web/Frontend/shelf-projection.js": "cd0475a6792372f5b322d2bc536ec83c164ea25543640302395fb7557a66991e",
-    "Biblioteca.Web/Frontend/categories.js": "56995f6218c94c257cdf00439af25237854e2a50cbc3fce9466b2029783f6531",
+    "Biblioteca.Web/Frontend/categories.js": "ad6076db967479ad8ed83caef7dc5b220b1b458ae36893e13ad8eac7249bbed5",
     "Biblioteca.Web/Frontend/collection-model.js": "a90784a412862e8bc8d32e273cd21aef4fbdc4e219dd34a06ce1bf06bcceb7d2",
     "Biblioteca.Web/Frontend/collection.js": "06f2ebe12c7009b9adf1c5c53dd18f1a7523f9e6731e975e06be0527f695ba3e",
     "Biblioteca.Web/Frontend/home.js": "09e07d9fd60a3538c2f8e62be82ea82dc3d095545ceeaa4c82251a1013300f5c",
     "Biblioteca.Web/Frontend/home-v4.css": "4bea0d12b7e5a724b8c2153285616bba1c51651fa07fe1dc3f682471025a20f8",
-    "package.json": "515e333cfb02e09b3820540f3f010f2dfbbdea4070cc3c98725960c3bc8310d0",
+    "package.json": "44e378e1c6637f84104bd903164a32f4d1abb62ad5c495be9a25d1161a1455d9",
     "package-lock.json": "4e2032652d443f906f38fa74b44b8b859f831a2721551e6ebabdac42a595857a",
     "requirements-build.txt": "2209d80df397d22ef41740851fa373f2d3835f52efc8cbe9fc76161a5888d6b9",
     "artwork-sources/categories/star-cells.json": "c45f4a5bf1beea9e4e5a6ee46e333290e7ebea9bc3aa9e6fcf59cbe68771340a",
     "artwork-sources/acervo/editions.json": "bb3138d58aabb497331b2ec94681bb1319c97b10b881361b82e498a816ea1f6f",
     "artwork-sources/silver/reader.webp": "2df491e9f0d104401325cb83e22337f1c4fada2aa46da40de7b7921d6661c57b",
-    "docs/landing-bundle-manifest.json": "6fee859f6a8e6c52059febdc46a52bd27babbf617112ef8a934239b04b78d3d8",
+    "docs/landing-bundle-manifest.json": "33a40260045bce9bdd52a53d694cb954a4fdca94f2332bc91c73049f7962f2b4",
     "scripts/audit-assets.mjs": "9b00ef9f3b111e964ae97c8b2b216238c3323c7078cfd0eb50b00ed42c8afd97",
     "scripts/audit-graphics.mjs": "431a9da10d1a72a9bcada7a755dcbc088e53b4e20e3f76876c1a8c52db00fa52",
     "scripts/audit-publish.mjs": "7d5008d13660a6b20172326ded4f9763feca5cd9fc93909c16432c1c3209c643",
@@ -662,9 +662,9 @@
     "artwork-sources/categories/rasters/infantojuvenil/spine-stars.png": "512f492dde8be5b49faa2413d42417ed23bad1f4e73643b402ccecf2fd33ac3b"
   },
   "outputHashes": {
-    "Biblioteca.Web/wwwroot/js/home/home.js": "ef6b0e33139bc1c308006ac90c4bb79b785e1385396e5a5a36dd1b87ada1ac87",
-    "Biblioteca.Web/wwwroot/js/home/scene-VTC7X2WM.js": "ffcd20ef60fc604512fba3cfa01b83376d907fc7cb29e6b50208cb4db26daee7",
-    "Biblioteca.Web/wwwroot/js/home/categories-DN75WA7G.js": "60ef13612d530ab5837ae1d4d7a8ff154d3edcd158142a419bb3e026b72a182a",
+    "Biblioteca.Web/wwwroot/js/home/home.js": "77be6fde6b34d67b10c2c61fca8756a4d98849b924e154c6ac8c5919d254a88b",
+    "Biblioteca.Web/wwwroot/js/home/scene-CR6KMBNG.js": "60bad6571296acfdc5eb05c89d4d4658b40127d64958058461360cd5e233138b",
+    "Biblioteca.Web/wwwroot/js/home/categories-MI3MDGYL.js": "83ba20f9abf26047f5571b49bb1bbc86f429f7dc180889609e3498293a3708cf",
     "Biblioteca.Web/wwwroot/js/home/collection-HUHZSQWI.js": "f9bcc5204147dafba54340b1df2215383a45fadd91427a4082d2042c115b57b4",
     "Biblioteca.Web/wwwroot/js/home/chunk-2AGQWIAI.js.LEGAL.txt": "cc7cc7e2f53d5db0235ab2226e85fc6e91655161573b39813b41bb00e5919674",
     "Biblioteca.Web/wwwroot/js/home/chunk-2AGQWIAI.js": "43f3e90ca1af6852ce0fef81f6aa56bfc6924c6b425b593ae85ccac2d2b91dd4",

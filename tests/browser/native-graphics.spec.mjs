@@ -31,17 +31,18 @@ test('Silver isolado mantém papel, tinta e resolução durante inversões',asyn
         for(const [target,count] of [[.81,31],[.23,13],[.78,140]]){
             scrollTo({top:__aureaMetrics.scrollLength*target,behavior:'instant'});
             for(let i=0;i<count;i++){
-                await frame();
+                const time=await frame();
                 sizes.add(el.width+'x'+el.height);
-                frames.push(+el.dataset.progress);
+                frames.push({p:+el.dataset.progress,time});
                 if(i>4&&el.dataset.motion==='settled')break;
             }
         }
-        return {paper,sizes:sizes.size,max:Math.max(...frames.slice(1).map((v,i)=>Math.abs(v-frames[i]))),phase:el.dataset.phase};
+        return {paper,sizes:sizes.size,maxExcess:Math.max(...frames.slice(1).map((v,i)=>Math.abs(v.p-frames[i].p)-1.32*(v.time-frames[i].time)/1000)),phase:el.dataset.phase};
     });
     expect(result.paper).toEqual(Array(4).fill([true,1536,2304]));
     expect(result.phase).toBe('reading');
-    expect(result.max).toBeLessThan(.027);
+    // Preserve the 1.32/second speed bound at any frame rate, allowing only dataset rounding.
+    expect(result.maxExcess).toBeLessThanOrEqual(.000100001);
     expect(result.sizes).toBe(1);
     expect(failures).toEqual([]);
 });
@@ -84,4 +85,18 @@ test('Universos isolados mantêm cobertura em trocas interrompidas',async({page}
     expect(stats.jump).toBeLessThan(.01);
     await expect(page.locator('[data-scene="aventura"]')).toHaveCSS('opacity','1');
     await expect.poll(()=>page.locator('.genre-atmosphere [data-scene]').evaluateAll(ls=>ls.filter(l=>+getComputedStyle(l).opacity>0).length)).toBe(1);
+});
+
+test('genre readiness completes without a rendering-frame barrier',async({page})=>{
+ await page.addInitScript(()=>{
+  const get=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(type,...args){return /^webgl/.test(type)?null:get.call(this,type,...args)};
+ });
+ await page.goto('/');
+ await expect(page.locator('body')).toHaveClass(/no-webgl/);
+ await page.evaluate(()=>{window.heldFrames=[];window.requestAnimationFrame=fn=>(heldFrames.push(fn),heldFrames.length);});
+ await page.locator('#categorias').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
+ await expect(page.locator('#categorias')).toHaveAttribute('data-collection-ready','true');
+ await expect(page.locator('.category-hit:disabled')).toHaveCount(0);
+ expect(await page.locator('.genre-atmosphere canvas').evaluateAll(canvases=>canvases.length===7&&canvases.every(c=>c.width>0&&c.height>0))).toBe(true);
 });

@@ -10,18 +10,19 @@ export const environments={
     'terror-suspense':{lettering:'#f2c974'}
 };
 
-// Keep full-resolution raster artwork decoded across repeated 3D reveals.
-// SVG text, masks and foil overlays remain separate DOM layers.
-export async function prepareRaster(image,url,priority='auto',signal){
+// Keep the approved full-resolution face surfaces. Atmosphere fades use CPU
+// backing to avoid GPU readback when first composited behind the 3D shelf.
+export async function prepareRaster(image,url,priority='auto',signal,software=false){
     const canvas=document.createElement('canvas');
-    const context=canvas.getContext('bitmaprenderer');
+    const context=software?canvas.getContext('2d',{willReadFrequently:true}):canvas.getContext('bitmaprenderer');
     if(context&&window.createImageBitmap){
         try{
             const bitmap=await loadImage(url,{priority,signal});
             if(signal?.aborted){bitmap.close?.();return;}
             canvas.width=bitmap.width;
             canvas.height=bitmap.height;
-            context.transferFromImageBitmap(bitmap);
+            if(software){context.drawImage(bitmap,0,0);bitmap.close();}
+            else context.transferFromImageBitmap(bitmap);
             canvas.className='genre-raster';
             image.replaceWith(canvas);
             return;
@@ -58,7 +59,7 @@ export function createAtmosphere(section,signal){
     },{once:true});
     return {
         prepare:()=>prepareImages(frames,({key,image})=>prepareRaster(image,
-            '/assets/home/categories/backgrounds/'+key+'.webp?v='+__CATEGORY_VERSION__,'low',signal),signal),
+            '/assets/home/categories/backgrounds/'+key+'.webp?v='+__CATEGORY_VERSION__,'low',signal,true),signal),
         paint(poses){
             let total=1;
             for(const p of poses)total-=p.open;
