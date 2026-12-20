@@ -16,6 +16,7 @@ test('capítulos, exposição, gemas e navegação',async({page,browser})=>{
     const jump=async id=>page.evaluate(id=>document.querySelector(id).scrollIntoView({behavior:'instant'}),id);
     await expect(page.locator('body')).toHaveClass(/webgl-ready/);
     await page.evaluate(()=>document.fonts.ready);
+    report.runtime=await page.evaluate(()=>{const gl=document.querySelector('.books-canvas').getContext('webgl2'),debug=gl.getExtension('WEBGL_debug_renderer_info');return {renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),parallelShaderCompile:!!gl.getExtension('KHR_parallel_shader_compile'),cores:navigator.hardwareConcurrency,dpr:devicePixelRatio};});
     report.fonts=await page.evaluate(()=>[...document.fonts].filter(f=>f.status==='loaded').map(f=>[f.family,f.weight,f.style]));
     report.indices=await page.locator('.main-nav a').evaluateAll(a=>a.map(e=>e.dataset.index));
     await page.waitForTimeout(1800);
