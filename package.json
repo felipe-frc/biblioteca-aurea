@@ -1,6 +1,6 @@
 {
   "name": "biblioteca-aurea-home",
-  "version": "4.0.0-alpha.2",
+  "version": "4.0.0-alpha.3",
   "private": true,
   "description": "Assets locais e validação da Home editorial 3D em ASP.NET MVC.",
   "scripts": {
