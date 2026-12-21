@@ -6,6 +6,7 @@ using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
@@ -681,4 +682,33 @@ public class CatalogoControllerTests
         Assert.Single(ObterIndexViewModel(controller.Index(busca: "Clean")).Livros);
     }
 
+
+    [Fact]
+    public void Index_LogValuesCannotForgeLinesAndDoNotChangeSearchOrCacheSemantics()
+    {
+        using var context = CriarContexto();
+        using var cache = new MemoryCache(new MemoryCacheOptions());
+        var logger = new SearchLogRecorder();
+        var controller = new CatalogoController(context, logger, cache, new CatalogoCacheVersionService());
+        const string search = "Clean\r\nFORGED_EVENT_MARKER";
+
+        var cold = ObterIndexViewModel(controller.Index(busca: search));
+        var warm = ObterIndexViewModel(controller.Index(busca: search));
+
+        Assert.Equal(search, cold.Busca);
+        Assert.Equal(search, warm.Busca);
+        Assert.Equal(new[] { "Clean\\r\\nFORGED_EVENT_MARKER", "Clean\\r\\nFORGED_EVENT_MARKER" }, logger.SearchValues);
+    }
+
+    private sealed class SearchLogRecorder : ILogger<CatalogoController>
+    {
+        public List<string> SearchValues { get; } = [];
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel level) => true;
+        public void Log<TState>(LogLevel level, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            if (state is IEnumerable<KeyValuePair<string, object?>> properties)
+                SearchValues.AddRange(properties.Where(p => p.Key == "Busca").Select(p => p.Value?.ToString() ?? ""));
+        }
+    }
 }

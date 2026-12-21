@@ -24,8 +24,8 @@ namespace Biblioteca.Web.Services
             {
                 _logger.LogWarning(
                     "Requisicao cross-site bloqueada na API: {Method} {Path}",
-                    context.Request.Method,
-                    context.Request.Path);
+                    LogText.SingleLine(context.Request.Method),
+                    LogText.SingleLine(context.Request.Path.Value));
 
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
                 context.Response.ContentType = "application/problem+json";

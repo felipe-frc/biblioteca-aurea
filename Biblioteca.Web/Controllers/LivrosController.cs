@@ -153,13 +153,13 @@ namespace Biblioteca.Web.Controllers
             }
             catch (DbUpdateException ex)
             {
-                _logger.LogError(ex, "Erro de banco de dados ao criar livro: {Titulo}", model.Titulo);
+                _logger.LogError(ex, "Erro de banco de dados ao criar livro: {Titulo}", LogText.SingleLine(model.Titulo));
                 ModelState.AddModelError(string.Empty, Messages.ErroSalvarLivroDadosInvalidos);
                 return View(model);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Erro inesperado ao criar livro: {Titulo}", model.Titulo);
+                _logger.LogError(ex, "Erro inesperado ao criar livro: {Titulo}", LogText.SingleLine(model.Titulo));
                 ModelState.AddModelError(string.Empty, Messages.ErroSalvarLivroInesperado);
                 return View(model);
             }

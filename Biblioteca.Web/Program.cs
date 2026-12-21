@@ -19,7 +19,7 @@ using Serilog;
 using Serilog.Events;
 
 Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
+    .WriteTo.Console(new Serilog.Formatting.Compact.CompactJsonFormatter())
     .CreateLogger();
 
 try

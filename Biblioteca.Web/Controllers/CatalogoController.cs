@@ -61,8 +61,8 @@ namespace Biblioteca.Web.Controllers
             {
                 _logger.LogInformation(
                     "Catálogo público carregado do cache. Busca: {Busca}, Disponibilidade: {Disponibilidade}, Página: {Pagina}",
-                    busca,
-                    disponibilidade,
+                    LogText.SingleLine(busca),
+                    LogText.SingleLine(disponibilidade),
                     page);
 
                 return View(modelCache);
@@ -133,8 +133,8 @@ namespace Biblioteca.Web.Controllers
 
             _logger.LogInformation(
                 "Catálogo público armazenado em cache. Busca: {Busca}, Disponibilidade: {Disponibilidade}, Página: {Pagina}",
-                busca,
-                disponibilidade,
+                LogText.SingleLine(busca),
+                LogText.SingleLine(disponibilidade),
                 page);
 
             return View(model);
