@@ -1427,3 +1427,9 @@ button {
     outline: 2px solid var(--primary-dark);
     outline-offset: 3px;
 }
+
+/* Keep populated public catalog pagination inside narrow viewports. */
+.crud-page .pagination {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
