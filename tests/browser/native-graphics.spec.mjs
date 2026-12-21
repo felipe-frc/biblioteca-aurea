@@ -5,6 +5,18 @@ test('Silver isolado mantém papel, tinta e resolução durante inversões',asyn
     page.on('pageerror',error=>failures.push(error.message));
     page.on('console',m=>{if(m.type()==='error')failures.push(m.text());});
     await page.addInitScript(()=>{
+        // Pair progress with the RAF that actually updated it. Independent RAF
+        // callbacks can run before the renderer and otherwise label an old pose
+        // with a newer timestamp on slow GPUs.
+        const nativeFrame=requestAnimationFrame.bind(window);
+        window.__silverFrames=[];
+        window.requestAnimationFrame=callback=>nativeFrame(time=>{
+            const canvas=document.querySelector('.books-canvas');
+            const before=canvas?.dataset.progress;
+            callback(time);
+            const after=canvas?.dataset.progress;
+            if(after!==undefined&&after!==before)window.__silverFrames.push({p:+after,time});
+        });
         window.__THREE_DEVTOOLS__=new EventTarget();
         __THREE_DEVTOOLS__.addEventListener('observe',({detail:r})=>{
             if(!r.isWebGLRenderer)return;
@@ -22,7 +34,8 @@ test('Silver isolado mantém papel, tinta e resolução durante inversões',asyn
     await page.goto('/');
     await expect(page.locator('body')).toHaveClass(/webgl-ready/);
     const result=await page.evaluate(async()=>{
-        const el=document.querySelector('.books-canvas'),frames=[],sizes=new Set();
+        const el=document.querySelector('.books-canvas'),sizes=new Set();
+        const frames=window.__silverFrames=[];
         const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
         const paper=['leaf-verso','leaf-recto','page-right','left-guard'].map(name=>{
             const m=book.getObjectByName(name).material;
@@ -31,16 +44,16 @@ test('Silver isolado mantém papel, tinta e resolução durante inversões',asyn
         for(const [target,count] of [[.81,31],[.23,13],[.78,140]]){
             scrollTo({top:__aureaMetrics.scrollLength*target,behavior:'instant'});
             for(let i=0;i<count;i++){
-                const time=await frame();
+                await frame();
                 sizes.add(el.width+'x'+el.height);
-                frames.push({p:+el.dataset.progress,time});
                 if(i>4&&el.dataset.motion==='settled')break;
             }
         }
-        return {paper,sizes:sizes.size,maxExcess:Math.max(...frames.slice(1).map((v,i)=>Math.abs(v.p-frames[i].p)-1.32*(v.time-frames[i].time)/1000)),phase:el.dataset.phase};
+        return {paper,sizes:sizes.size,samples:frames.length,maxExcess:Math.max(...frames.slice(1).map((v,i)=>Math.abs(v.p-frames[i].p)-1.32*(v.time-frames[i].time)/1000)),phase:el.dataset.phase};
     });
     expect(result.paper).toEqual(Array(4).fill([true,1536,2304]));
     expect(result.phase).toBe('reading');
+    expect(result.samples).toBeGreaterThan(2);
     // Preserve the 1.32/second speed bound at any frame rate, allowing only dataset rounding.
     expect(result.maxExcess).toBeLessThanOrEqual(.000100001);
     expect(result.sizes).toBe(1);
