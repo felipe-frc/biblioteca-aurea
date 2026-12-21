@@ -18,6 +18,69 @@ public class WebSecurityIntegrationTests
     private const string TestAdminPass = "Biblioteca@2026!Sec";
 
     [Theory]
+    [InlineData("/", "/")]
+    [InlineData("/Catalogo", "/Catalogo")]
+    public async Task PublicMetadata_UsesConfiguredOriginInsteadOfRequestHost(string path, string canonicalPath)
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://untrusted.example") });
+            using var response = await client.GetAsync(path);
+            var html = await response.Content.ReadAsStringAsync();
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Contains($"rel=\"canonical\" href=\"https://public.example{canonicalPath}\"", html);
+            Assert.Contains("property=\"og:url\"", html);
+            Assert.Contains("físic", WebUtility.HtmlDecode(html).ToLowerInvariant());
+            Assert.DoesNotContain("name=\"robots\" content=\"noindex", html);
+            Assert.False(response.Headers.Contains("X-Robots-Tag"));
+        }
+        finally { LimparBancoTemporario(dbPath); }
+    }
+
+    [Theory]
+    [InlineData("/admin/login")]
+    [InlineData("/Dashboard")]
+    [InlineData("/api/v1/livros")]
+    [InlineData("/Catalogo?busca=private-search")]
+    public async Task PrivateAndFilteredResponses_RejectIndexing(string path)
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+            using var response = await client.GetAsync(path);
+            Assert.Contains("noindex", response.Headers.GetValues("X-Robots-Tag").Single());
+            if (path == "/Dashboard")
+                Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        }
+        finally { LimparBancoTemporario(dbPath); }
+    }
+
+    [Fact]
+    public async Task Discovery_ListsOnlyCanonicalPublicPages()
+    {
+        var dbPath = CriarCaminhoBancoTemporario();
+        try
+        {
+            await using var factory = CriarFactory(dbPath);
+            using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+            var robots = await client.GetStringAsync("/robots.txt");
+            Assert.Contains("Sitemap: https://public.example/sitemap.xml", robots);
+            var document = System.Xml.Linq.XDocument.Parse(await client.GetStringAsync("/sitemap.xml"));
+            System.Xml.Linq.XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
+            Assert.Equal(new[] { "https://public.example/", "https://public.example/Catalogo" },
+                document.Descendants(ns + "loc").Select(e => e.Value));
+            await AutenticarAdminAsync(client);
+            using var authenticated = await client.GetAsync("/Catalogo");
+            Assert.Contains("noindex", authenticated.Headers.GetValues("X-Robots-Tag").Single());
+        }
+        finally { LimparBancoTemporario(dbPath); }
+    }
+
+    [Theory]
     [InlineData("br", "br")]
     [InlineData("gzip", "gzip")]
     [InlineData("identity", "")]
@@ -323,6 +386,7 @@ public class WebSecurityIntegrationTests
             .WithWebHostBuilder(builder =>
             {
                 builder.UseEnvironment("Development");
+                builder.UseSetting("PublicSiteUrl", "https://public.example/");
                 builder.UseSetting("ConnectionStrings:DefaultConnection", $"Data Source={dbPath}");
                 builder.UseSetting("BootstrapAdmin:Username", TestAdminUser);
                 builder.UseSetting("BootstrapAdmin:Password", TestAdminPass);

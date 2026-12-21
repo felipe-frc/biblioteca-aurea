@@ -1,0 +1,21 @@
+@model string
+@inject Biblioteca.Web.Configuration.PublicSiteUrls PublicUrls
+@{
+    var catalog = Model == "/Catalogo";
+    var title = catalog ? "Catálogo Público — Biblioteca Áurea" : "Biblioteca Áurea — Cada página é uma porta";
+    var description = catalog
+        ? "Consulte obras, gêneros e disponibilidade de exemplares físicos na Biblioteca Áurea."
+        : "Sistema de gerenciamento de biblioteca física. Explore o acervo e acompanhe empréstimos, reservas e devoluções.";
+    var canonical = catalog ? PublicUrls.Catalog : PublicUrls.Home;
+    var indexable = Context.Request.Query.Count == 0 && User.Identity?.IsAuthenticated != true;
+}
+<meta name="description" content="@description" />
+<meta name="robots" content="@(indexable ? "index,follow" : "noindex,nofollow")" />
+<link rel="canonical" href="@canonical" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Biblioteca Áurea" />
+<meta property="og:title" content="@title" />
+<meta property="og:description" content="@description" />
+<meta property="og:url" content="@canonical" />
+<meta name="twitter:card" content="summary" />

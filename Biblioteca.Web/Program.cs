@@ -53,6 +53,7 @@ try
             "application/json", "image/svg+xml", "font/ttf", "application/x-font-ttf"];
     });
 
+    builder.Services.AddSingleton(new PublicSiteUrls(builder.Configuration["PublicSiteUrl"]));
     builder.Services.AddHttpContextAccessor();
     builder.Services.AddProblemDetails();
 

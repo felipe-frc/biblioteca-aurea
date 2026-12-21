@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Biblioteca Áurea — Cada página é uma porta. Plataforma literária online para descobrir histórias, explorar gêneros e encontrar sua próxima leitura." />
+    @{ var metadataPath = "/"; }
+    <partial name="_PublicMetadata" model="metadataPath" />
     <meta name="theme-color" content="#17283C" />
     <title>Biblioteca Áurea — Cada página é uma porta</title>
     <link rel="icon" type="image/png" href="~/images/logo-biblioteca.png" />
