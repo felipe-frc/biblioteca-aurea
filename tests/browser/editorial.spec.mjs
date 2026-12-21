@@ -80,7 +80,8 @@ test('toque, redução de movimento e preservação de Infantojuvenil',async({br
         await first.focus();await page.keyboard.press('End');
         await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowLeft');
         await expect(page.locator('.category-hit').nth(4)).toHaveAttribute('aria-pressed','true');
-        expect(await page.locator('.gold-flow').first().evaluate(e=>getComputedStyle(e,'::before').animationName)).toBe('none');
+        await expect(page.locator('.gold-flow, .aurora, .star-flare')).toHaveCount(0);
+        expect(await page.locator('.category-volume').evaluateAll(volumes=>volumes.flatMap(v=>v.getAnimations({subtree:true})).filter(a=>a.playState==='running').length)).toBe(0);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
         await page.evaluate(()=>scrollTo({top:__aureaMetrics.scrollLength*.8,behavior:'instant'}));
         await expect(page.locator('.books-canvas')).toHaveAttribute('data-phase','reading');
@@ -91,6 +92,9 @@ test('toque, redução de movimento e preservação de Infantojuvenil',async({br
         for(const resource of migrated){
             expect(createHash('sha256').update(await readFile(resource.destination)).digest('hex')).toBe(resource.sha256);
         }
+        const removed=inventory.records.filter(r=>r.action==='removed'&&r.destination?.includes('/infantojuvenil/')&&r.destination.endsWith('-stars.png'));
+        expect(removed).toHaveLength(3);
+        for(const resource of removed)await expect(readFile(resource.destination)).rejects.toMatchObject({code:'ENOENT'});
     }finally{await context.close();}
 });
 
@@ -106,7 +110,7 @@ test('rodapé vincula o gênero ao ID fornecido pela API',async({page})=>{
     }
 });
 
-test('acabamentos finais e animação das estrelas sem violações de conteúdo',async({page})=>{
+test('acabamentos finais e capas estáticas sem violações de conteúdo',async({page})=>{
     const policy=[];page.on('console',message=>{if(/Content Security Policy|Refused to/.test(message.text()))policy.push(message.text());});
     await page.goto('/');await expect(page.locator('body')).toHaveClass(/webgl-ready/);
     await page.waitForTimeout(1800);await page.screenshot({path:`${out}/hero.png`});
@@ -116,7 +120,9 @@ test('acabamentos finais e animação das estrelas sem violações de conteúdo'
     await page.keyboard.press('End');await page.keyboard.press('ArrowLeft');
     await expect(page.locator('.category-hit').nth(5)).toHaveAttribute('aria-pressed','true');
     await page.waitForTimeout(800);await page.screenshot({path:`${out}/genre-5.png`});
-    await page.waitForTimeout(1500);await page.screenshot({path:`${out}/genre-5-motion.png`});
+    await page.waitForTimeout(1500);
+    expect(await page.locator('.category-volume').evaluateAll(volumes=>volumes.flatMap(v=>v.getAnimations({subtree:true})).filter(a=>a.playState==='running').length)).toBe(0);
+    await page.screenshot({path:`${out}/genre-5-motion.png`});
     await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     await expect(page.locator('.books-canvas')).toHaveAttribute('data-phase','hero');
     await page.waitForTimeout(700);await page.screenshot({path:`${out}/mobile-hero.png`});
