@@ -34,6 +34,7 @@ try
     });
 
     builder.Host.UseSerilog((context, services, loggerConfiguration) => loggerConfiguration
+        .Enrich.WithProperty("EnvironmentName", context.HostingEnvironment.EnvironmentName)
         .ReadFrom.Configuration(context.Configuration)
         .ReadFrom.Services(services)
         .Enrich.FromLogContext());
