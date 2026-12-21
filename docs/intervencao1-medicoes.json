@@ -5733,5 +5733,576 @@
       "threejs-deployment"
     ],
     "codegraph": "Transport closed; directed sources and imports used"
+  },
+  "closure": {
+    "codeCommit": "b0c51ea",
+    "status": "NOT APPROVED FOR OFFICIAL RELEASE",
+    "preservedPriorTests": 400,
+    "newLogRegressionTests": 7,
+    "finalDotnetPassed": 407,
+    "targetedTestsPassed": 104,
+    "linesCovered": 4915,
+    "linesValid": 5486,
+    "coverletLineRatePercent": 89.59,
+    "visual": {
+      "states": [
+        {
+          "state": "hero",
+          "max": 0,
+          "changedPercent": 0
+        },
+        {
+          "state": "opening",
+          "max": 0,
+          "changedPercent": 0
+        },
+        {
+          "state": "reading",
+          "max": 0,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-0",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-1",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-2",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-3",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-4",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-5",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-6",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "collection",
+          "max": 0,
+          "changedPercent": 0
+        }
+      ],
+      "notice": [
+        {
+          "route": "/",
+          "width": 360,
+          "height": 640,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 18,
+          "right": 342,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/",
+          "width": 768,
+          "height": 1024,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 18,
+          "right": 750,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/",
+          "width": 1440,
+          "height": 900,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 200,
+          "right": 1240,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/",
+          "width": 3840,
+          "height": 2160,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 1400,
+          "right": 2440,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/Catalogo",
+          "width": 360,
+          "height": 640,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 12,
+          "right": 348,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/Catalogo",
+          "width": 768,
+          "height": 1024,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 12,
+          "right": 756,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/Catalogo",
+          "width": 1440,
+          "height": 900,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 200,
+          "right": 1240,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/Catalogo",
+          "width": 3840,
+          "height": 2160,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 1400,
+          "right": 2440,
+          "fontSize": "14px"
+        }
+      ],
+      "errors": []
+    },
+    "logForging": {
+      "before": {
+        "injectedPhysicalLogLines": 2,
+        "lines": [
+          "FORGED_EVENT_MARKER [INFO] fabricated, Disponibilidade: todos, P�gina: 1",
+          "FORGED_EVENT_MARKER [INFO] fabricated, Disponibilidade: todos, P�gina: 1"
+        ]
+      },
+      "after": {
+        "injectedPhysicalLogLines": 0,
+        "correlatedSearchEvents": 2,
+        "safeSearchValues": [
+          "qa-log-probe\\r\\nFORGED_EVENT_MARKER [INFO] fabricated",
+          "qa-log-probe\\r\\nFORGED_EVENT_MARKER [INFO] fabricated"
+        ]
+      },
+      "reportedCodeqlFlowsAddressed": 9,
+      "consoleFormat": "Compact JSON; event per physical line",
+      "domainSearchAndCacheValuesUnchanged": true
+    },
+    "strictFirstSelection": {
+      "protocol": "Fresh Chrome process per genre; MutationObserver selects in the same readiness microtask, 0-0.1 ms offset; 1440x900 DPR1, Intel UHD, normal motion",
+      "notDirectlyComparableToPreviousRafPollingSeries": true,
+      "results": [
+        {
+          "name": "Romance",
+          "genre": 0,
+          "readyToFocusMs": 0,
+          "preparationMs": 6947.599999999977,
+          "heroReadyMs": 7095.400000000023,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.5,
+          "p95": 816.5999999999985,
+          "p99": 816.5999999999985,
+          "max": 816.5999999999985,
+          "over100": 3,
+          "frames": [
+            12.19999999997708,
+            33.29999999999927,
+            16.80000000000109,
+            816.5999999999985,
+            33.5,
+            49.900000000001455,
+            33.399999999999636,
+            166.60000000000036,
+            16.599999999998545,
+            100.10000000000036
+          ]
+        },
+        {
+          "name": "Fantasia",
+          "genre": 1,
+          "readyToFocusMs": 0,
+          "preparationMs": 4501.5,
+          "heroReadyMs": 5071.70000000007,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.29999999999927,
+          "p95": 766.6000000000004,
+          "p99": 766.6000000000004,
+          "max": 766.6000000000004,
+          "over100": 3,
+          "frames": [
+            2.2999999999774445,
+            50,
+            16.69999999999891,
+            16.600000000000364,
+            766.6000000000004,
+            150.10000000000036,
+            33.29999999999927,
+            16.700000000000728,
+            183.29999999999927
+          ]
+        },
+        {
+          "name": "Ficção científica",
+          "genre": 2,
+          "readyToFocusMs": 0,
+          "preparationMs": 3803.9000000000233,
+          "heroReadyMs": 4684.900000000023,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 66.60000000000036,
+          "p95": 949.7999999999993,
+          "p99": 949.7999999999993,
+          "max": 949.7999999999993,
+          "over100": 1,
+          "frames": [
+            25.027999999929307,
+            16.67200000000048,
+            16.600000000000364,
+            16.700000000000728,
+            949.7999999999993,
+            83.60000000000036,
+            66.60000000000036,
+            83.29999999999927
+          ]
+        },
+        {
+          "name": "Aventura",
+          "genre": 3,
+          "readyToFocusMs": 0,
+          "preparationMs": 1062.1000000000931,
+          "heroReadyMs": 4471.099999999977,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.699999999999818,
+          "p95": 33.400000000000546,
+          "p99": 66.60000000000036,
+          "max": 66.60000000000036,
+          "over100": 0,
+          "frames": [
+            2.499999999976353,
+            16.600000000000364,
+            33.5,
+            66.60000000000036,
+            66.59999999999945,
+            16.800000000000182,
+            16.600000000000364,
+            16.599999999999454,
+            16.699999999999818,
+            16.800000000000182,
+            16.600000000000364,
+            16.800000000000182,
+            16.699999999999818,
+            16.399999999999636,
+            16.800000000000182,
+            16.699999999999818,
+            16.600000000000364,
+            16.800000000000182,
+            16.599999999999454,
+            16.800000000000182,
+            33.19999999999982,
+            16.800000000000182,
+            16.399999999999636,
+            16.700000000000728,
+            16.699999999999818,
+            16.699999999999818,
+            16.600000000000364,
+            16.699999999999818,
+            16.599999999999454,
+            16.800000000000182,
+            16.699999999999818,
+            16.600000000000364,
+            16.800000000000182,
+            16.599999999999454,
+            33.20000000000073,
+            16.599999999999454,
+            33.400000000000546,
+            16.5,
+            16.899999999999636,
+            16.600000000000364,
+            16.799999999999272,
+            16.600000000000364,
+            16.5,
+            16.699999999999818,
+            16.800000000000182,
+            16.600000000000364,
+            16.799999999999272,
+            16.600000000000364,
+            16.600000000000364,
+            16.699999999999818,
+            16.599999999999454,
+            16.600000000000364,
+            16.800000000000182,
+            16.599999999999454,
+            16.800000000000182,
+            16.5,
+            16.800000000000182,
+            16.5,
+            16.899999999999636,
+            16.800000000000182,
+            16.400000000000546,
+            16.699999999999818,
+            16.699999999999818
+          ]
+        },
+        {
+          "name": "Clássicos",
+          "genre": 4,
+          "readyToFocusMs": 0.09999999997671694,
+          "preparationMs": 3937.9000000000233,
+          "heroReadyMs": 4765.800000000047,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 17.100000000000364,
+          "p95": 566.7000000000007,
+          "p99": 566.7000000000007,
+          "max": 566.7000000000007,
+          "over100": 4,
+          "frames": [
+            12.700000000022555,
+            33.30000000000109,
+            66.69999999999891,
+            566.7000000000007,
+            116.60000000000036,
+            133.1999999999989,
+            33.30000000000109,
+            116.69999999999891,
+            17.100000000000364,
+            16.30000000000109,
+            16.69999999999891,
+            16.600000000000364,
+            16.799999999999272,
+            16.5,
+            16.900000000001455,
+            16.5
+          ]
+        },
+        {
+          "name": "Infantojuvenil",
+          "genre": 5,
+          "readyToFocusMs": 0,
+          "preparationMs": 4039.5,
+          "heroReadyMs": 4655.5,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.799999999999272,
+          "p95": 550.1000000000004,
+          "p99": 550.1000000000004,
+          "max": 550.1000000000004,
+          "over100": 3,
+          "frames": [
+            8.500000000069122,
+            33.30000000000109,
+            33.399999999999636,
+            550.1000000000004,
+            116.5,
+            116.60000000000036,
+            16.799999999999272,
+            99.89999999999964,
+            33.399999999999636,
+            33.5,
+            16.600000000000364,
+            16.600000000000364,
+            16.700000000000728,
+            16.799999999999272,
+            16.5,
+            16.600000000000364,
+            16.799999999999272,
+            16.700000000000728,
+            16.600000000000364,
+            16.599999999998545
+          ]
+        },
+        {
+          "name": "Terror e suspense",
+          "genre": 6,
+          "readyToFocusMs": 0,
+          "preparationMs": 4122,
+          "heroReadyMs": 4619.300000000047,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 83.29999999999927,
+          "p95": 783.2999999999993,
+          "p99": 783.2999999999993,
+          "max": 783.2999999999993,
+          "over100": 2,
+          "frames": [
+            8.69999999997708,
+            50,
+            16.600000000000364,
+            783.2999999999993,
+            83.29999999999927,
+            150.20000000000073,
+            49.79999999999927,
+            83.40000000000146
+          ]
+        }
+      ]
+    },
+    "discardedExperiments": {
+      "premultipliedCategoryBitmap": [
+        {
+          "genre": 0,
+          "readyToFocusMs": 0,
+          "preparationMs": 4517.70000000007,
+          "heroReadyMs": 4824.700000000012,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.700000000000728,
+          "p95": 633.2000000000007,
+          "p99": 633.2000000000007,
+          "max": 633.2000000000007,
+          "over100": 1
+        },
+        {
+          "genre": 1,
+          "readyToFocusMs": 0,
+          "preparationMs": 3691.5999999999767,
+          "heroReadyMs": 4745.5,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.399999999999636,
+          "p95": 716.7000000000007,
+          "p99": 716.7000000000007,
+          "max": 716.7000000000007,
+          "over100": 3
+        },
+        {
+          "genre": 2,
+          "readyToFocusMs": 0,
+          "preparationMs": 3784.0999999999767,
+          "heroReadyMs": 4481.400000000023,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.5,
+          "p95": 866.5,
+          "p99": 866.5,
+          "max": 866.5,
+          "over100": 3
+        },
+        {
+          "genre": 3,
+          "readyToFocusMs": 0,
+          "preparationMs": 4142.400000000023,
+          "heroReadyMs": 4286.79999999993,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.899999999999636,
+          "p95": 449.6999999999989,
+          "p99": 449.6999999999989,
+          "max": 449.6999999999989,
+          "over100": 4
+        },
+        {
+          "genre": 4,
+          "readyToFocusMs": 0,
+          "preparationMs": 4501.199999999953,
+          "heroReadyMs": 4632.20000000007,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.80000000000109,
+          "p95": 116.60000000000036,
+          "p99": 433.39999999999964,
+          "max": 433.39999999999964,
+          "over100": 3
+        },
+        {
+          "genre": 5,
+          "readyToFocusMs": 0,
+          "preparationMs": 1309.9000000000233,
+          "heroReadyMs": 3032.600000000093,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.099999999999454,
+          "p95": 600.1000000000004,
+          "p99": 600.1000000000004,
+          "max": 600.1000000000004,
+          "over100": 4
+        },
+        {
+          "genre": 6,
+          "readyToFocusMs": 0.09999999997671694,
+          "preparationMs": 3876.5999999999767,
+          "heroReadyMs": 4310.900000000023,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 49.79999999999927,
+          "p95": 750,
+          "p99": 750,
+          "max": 750,
+          "over100": 2
+        }
+      ],
+      "cpuBitmapSource": [
+        {
+          "premultiply": false,
+          "genre": 0,
+          "preparationMs": 4468.099999999977,
+          "heroReadyMs": 5598.100000000093,
+          "max": 633.2000000000007,
+          "p95": 633.2000000000007
+        },
+        {
+          "premultiply": true,
+          "genre": 0,
+          "preparationMs": 7763,
+          "heroReadyMs": 5308.29999999993,
+          "max": 683.2000000000007,
+          "p95": 683.2000000000007
+        }
+      ],
+      "rasterBackendControl": [
+        {
+          "genre": 0,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "max": 666.6999999999989,
+          "p95": 666.6999999999989,
+          "rasterBackend": "default GPU"
+        },
+        {
+          "genre": 0,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "max": 100,
+          "p95": 66.70000000000073,
+          "rasterBackend": "CPU flag diagnostic only"
+        }
+      ],
+      "productionGraphicsChangeApplied": false
+    },
+    "physicalLimitProven": false,
+    "academicNotice": "Shared footer partial and README; does not establish third-party permissions",
+    "codegraph": "Operational again during closure; some index entries stale; current on-disk sources and callers inspected",
+    "noNewInfrastructureInvestigation": true,
+    "noNewLoadTests": true,
+    "browserReuse": "30/30 local at c080f36; changed footer covered by 11 visual states and 8 layouts; entire browser suite required on final CI SHA",
+    "codeCommitsBeforeFinalDocumentation": [
+      "337181d fix(graphics): preserve elapsed motion time and optimize atmosphere compositing",
+      "7b231c1 fix(a11y): allow zoom and keyboard bypass on internal pages",
+      "3c069e7 fix(ci): use full Chromium and preserve isolated browser evidence",
+      "9df789e fix(a11y): improve contrast and visible navigation focus",
+      "dec0da6 perf(web): compress public static assets with Brotli and Gzip",
+      "64af8f9 fix(catalog): keep cache versions and query keys consistent",
+      "b30c35d fix(ci): validate graphics with Mesa and synchronized state reads",
+      "9fa211c fix(test): pair Silver progress with renderer frame timestamps",
+      "6776c7e fix(logging): report the actual host environment",
+      "ee0b13e fix(catalog): wrap populated pagination on narrow screens",
+      "9b3c8da feat(seo): add trusted public metadata and indexing boundaries",
+      "c080f36 docs(validation): consolidate technical results and release blockers",
+      "9c0b1ce fix(security): prevent forged lines in application logs",
+      "b0c51ea docs(site): clarify academic use and third-party artwork rights"
+    ]
   }
 }

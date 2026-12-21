@@ -116,7 +116,33 @@ CI de referência `9fa211c` passou em [50702784441](https://github.com/felipe-fr
 | Redistribuição artística | NÃO APROVADO: direitos não comprovados |
 | Oficialização | NÃO APROVADA |
 
-Skills: biblioteca-aurea-graphics (preservação), threejs-performance (profiling), debugging (causas), testing (regressões), accessibility (teclado/zoom/fallback), deployment (pacote). CodeGraph: Transport closed; fontes/imports/manifests direcionados. Ferramentas: Playwright/CDP, PerformanceObserver, dotnet-counters, xUnit/Coverlet, Docker, Azure CLI read-only, Gitleaks, GitHub Actions. Contadores instalados externamente para medir GC/filas; nenhuma skill nova.
+Skills: biblioteca-aurea-graphics (preservação), threejs-performance (profiling), debugging (causas), testing (regressões), accessibility (teclado/zoom/fallback), deployment (pacote). CodeGraph: Transport closed na etapa anterior; operacional no encerramento, com índice parcialmente desatualizado e fontes/imports/manifests conferidos. Ferramentas: Playwright/CDP, PerformanceObserver, dotnet-counters, xUnit/Coverlet, Docker, Azure CLI read-only, Gitleaks, GitHub Actions. Contadores instalados externamente para medir GC/filas; nenhuma skill nova.
+
+## Encerramento técnico de 21 de dezembro
+
+**A fluidez inicial permanece NÃO APROVADA; não se comprovou um limite físico inevitável.** Nenhuma hipótese gráfica sem ganho demonstrado foi aplicada. O motor, resolução, texturas, transições e interação imediata permanecem preservados. As únicas mudanças finais de produto são a segurança dos logs e a declaração acadêmica solicitada.
+
+O protocolo estrito novo seleciona cada gênero no mesmo microtask que observa prontidão, com atraso medido de 0–0,1 ms, em processo Chrome novo por gênero, Intel UHD, 1440 × 900, DPR 1 e movimento normal. Difere da série anterior com polling RAF e não permite declarar melhora/regressão direta entre datas/condições de host.
+
+| Primeiro gênero após prontidão, ms | P50 | P95 | P99 | Máximo |
+|---|---:|---:|---:|---:|
+|Romance|33.5|816.6|816.6|816.6|
+|Fantasia|33.3|766.6|766.6|766.6|
+|Ficção científica|66.6|949.8|949.8|949.8|
+|Aventura|16.7|33.4|66.6|66.6|
+|Clássicos|17.1|566.7|566.7|566.7|
+|Infantojuvenil|16.8|550.1|550.1|550.1|
+|Terror e suspense|83.3|783.3|783.3|783.3|
+
+Seis de sete gêneros excederam 100 ms. Premultiplicação explícita não removeu as pausas. Cópia CPU temporária, mantendo bitmaprenderer visível e resolução original, também não ajudou: Romance 633,2→683,2 ms e preparação 4.468,1→7.763 ms; descartada. Controle exclusivo do navegador com rasterização GPU desligada, WebGL ainda na Intel, observou 666,7→100 ms e P95 66,7 ms em Romance. Essa flag é diagnóstico, não configuração do site ou solução implantada. Corrobora a relevância do caminho GPU identificado nas traces, sem comprovar limitação física nem aprovação de fluidez. Os dados brutos das duas condições foram preservados.
+
+Nove avisos CodeQL de log forging foram tratados nas fronteiras de registro. A reprodução HTTP anônima de duas buscas criou duas linhas falsas no Console antes; depois criou zero. Valores registrados escapam CR/LF, separadores Unicode e escape de terminal; Console usa um evento JSON por linha, incluindo exceções. Busca, filtros, cache e regras de domínio não foram alterados. Os testes cobrem seis classes de entrada e a busca real no cache frio/quente. [Referência técnica do CodeQL](https://codeql.github.com/codeql-query-help/csharp/cs-log-forging/).
+
+Declaração acadêmica compartilhada nos rodapés da Home e páginas internas, e no README. Texto de 14 px, cores/tipografia existentes e sem novas imagens. O aviso não estabelece autorização de terceiros. Onze estados revalidados: quatro idênticos, sete com máximo de um nível por canal, zero pixels acima da tolerância; oito verificações dos rodapés sem overflow ou erros JS. As 130 combinações anteriores e as medições de carga foram reutilizadas; não se repetiu carga nem investigação de infraestrutura.
+
+104 testes dirigidos e **407 testes .NET completos aprovados**, incluindo os 400 preservados e sete novos. Cobertura Coverlet: **89,59%** (4915/5486 linhas). Build frontend, 243 assets/224 referências e teste adversarial do gate aprovados. Suíte local anterior 30/30 preservada; a suíte integral e Docker serão confrontados com o SHA definitivo no CI. O primeiro build completo precisou de uma tentativa de cópia de DLL ao encerrar o host QA; prosseguiu e terminou aprovado.
+
+CodeGraph voltou a responder nesta etapa. Foram consultados preparação, efeitos, fluxo de montagem e consumidores; parte do índice estava desatualizada. Não houve reindexação indiscriminada, instalação de skill/ferramenta, alteração de backend de domínio ou de infraestrutura. O PR permanece draft até resolver os bloqueadores; não houve merge, tag, release ou deploy.
 
 ## Apresentação preparada, sem publicação
 

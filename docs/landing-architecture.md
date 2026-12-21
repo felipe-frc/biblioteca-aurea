@@ -43,3 +43,10 @@ StoryMotion consome segundos reais, limitando deslocamento por segundo. O relóg
 Testes Linux usam Chromium completo/Xvfb/Mesa, sem reduzir DPR ou materiais. Leituras de uma pose são agregadas; velocidade usa timestamp do RAF que alterou a pose. Performance de referência é medida separadamente em Intel UHD.
 
 Brotli/Gzip atendem somente paths estáticos públicos e MIME types explícitos. HTML/API com tokens ficam fora. Cache do catálogo usa namespace atômico e busca exata. PublicSiteUrl define origem HTTPS confiável para canonical/OG/sitemap; Host recebido não define URLs públicas. Só Home/catálogo sem filtros são indexáveis; noindex não substitui autorização. Logs usam o ambiente efetivo do host e correlação existente.
+
+
+## Declaração acadêmica e fronteiras de logs
+
+A declaração acadêmica é uma partial compartilhada entre Home e layout interno, acrescentada após o conteúdo existente do rodapé. A licença do código não se estende às artes de terceiros. Não foram alterados os 35 volumes nem suas fontes gráficas.
+
+LogText.SingleLine escapa controles apenas nas propriedades registradas, preservando valores de domínio, busca e cache. Console/File usam eventos JSON compactos; correlação e ambiente efetivo permanecem. Sete regressões novas verificam controles e busca fria/quente. O CodeGraph voltou a responder no encerramento, com partes do índice ainda desatualizadas.

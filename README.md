@@ -19,7 +19,7 @@ A aplicação possui **catálogo público para visitantes**, **área administrat
 
 PR #12 integra Silver, sete Universos Literários e exposição de 35 obras com o visual aprovado. O sistema gerencia biblioteca física, catálogo, empréstimos, reservas, devoluções e acesso por perfil; a exposição gráfica não fornece leitura digital dos livros.
 
-Código `9b3c8da`: 400 testes .NET, cobertura 89,46%, 30 testes de navegador, dois de progressão e gates de assets/Docker aprovados. A [homologação consolidada](docs/intervencao1-homologacao.md) distingue testes locais, CI e limitações. **Sem aprovação para oficialização**: pausas iniciais e direitos de distribuição não comprovados. Sem merge/release/deploy nesta intervenção.
+Código `b0c51ea`: 407 testes .NET (400 preservados + sete regressões de logs), cobertura 89,59%; 30 testes locais de navegador anteriores preservados e 11 estados visuais/oito casos de rodapé revalidados. Suítes integrais do SHA definitivo são acompanhadas no PR. A [homologação consolidada](docs/intervencao1-homologacao.md) distingue testes locais, CI e limitações. **Sem aprovação para oficialização**: pausas iniciais e direitos de distribuição não comprovados. Sem merge/release/deploy nesta intervenção.
 
 Frontend local: `npm ci`, navegadores compatíveis de `npx playwright install chromium`, `npm run build`, `npm run verify:assets`, `npm run test:motion`, `npm run test:assets` e `npm test`. Build gráfico exige Python/Pillow de requirements-build.txt. Benchmarks devem rodar separados de build/carga. Configure `PublicSiteUrl` com a origem HTTPS confiável ao mudar de hospedagem; nenhuma credencial pertence ao repositório.
 
@@ -89,8 +89,8 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 - Autenticação administrativa com senha em hash e bootstrap sem credenciais fixas no código.
 - Headers de segurança e desabilitação de cache para rotas administrativas.
 - Arquivo `appsettings.example.json` como template de configuração.
-- **400 testes automatizados**.
-- **89,46% de cobertura de linhas**.
+- **407 testes automatizados**.
+- **89,59% de cobertura de linhas**.
 - Quality gate no CI: o workflow falha abaixo de **80%** (cobertura consolidada).
 - Relatório de cobertura publicado como artifact e enviado ao Codecov.
 - Health checks dedicados em `/health/live` e `/health/ready`.
@@ -788,9 +788,9 @@ O projeto possui uma suíte automatizada cobrindo regras de domínio, validaçõ
 
 | Métrica                      |  Resultado |
 | ---------------------------- | ---------: |
-| Testes automatizados         |    **400** |
+| Testes automatizados         |    **407** |
 | Testes com falha             |      **0** |
-| Cobertura de linhas          | **89,46%** |
+| Cobertura de linhas          | **89,59%** |
 | Quality gate do CI           |    **80%** |
 
 A cobertura é coletada com **Coverlet / XPlat Code Coverage** e configurada pelo arquivo `coverlet.runsettings`.
