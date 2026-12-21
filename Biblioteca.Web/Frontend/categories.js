@@ -1,6 +1,6 @@
 import {createAtmosphere,environments,prepareRaster} from './genre-atmosphere.js';
 import { CATEGORY_BOOKS } from './category-artwork.js';
-import { CATEGORY_TONES, enhanceCategoryFace, reflectFoil } from './category-effects.js';
+import { CATEGORY_TONES } from './category-tones.js';
 
 import {SIZE,pose,project} from './shelf-projection.js';
 import {prepareImages} from './assets.js';
@@ -68,7 +68,7 @@ export function mountCategories(section) {
         for (const [name, content] of Object.entries(book.faces)) {
             const face = document.createElement('div');
             face.className = `face ${name}`;
-            face.append(layers(enhanceCategoryFace(book.key, name, content)));
+            face.append(layers(content));
             volume.append(face);
         }
         for (const name of ['top', 'bottom']) {
@@ -76,14 +76,6 @@ export function mountCategories(section) {
             cap.className = `cap ${name}`;
             cap.append(layers(book.cap));
             volume.append(cap);
-        }
-        // CSSOM preserves the CSP while assigning independent timings.
-        for(const star of volume.querySelectorAll('.star-flare')){
-            for(const key of ['time','delay','low'])star.style.setProperty('--star-'+key,star.dataset['star'+key[0].toUpperCase()+key.slice(1)]);
-            const [left,top,width,height,sizeX,sizeY,x,y]=star.dataset.starSprite.split(',').map(Number);
-            Object.assign(star.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%',backgroundSize:sizeX+'% '+sizeY+'%',backgroundPosition:x+'% '+y+'%'});
-            star.style.backgroundImage=`url('/assets/home/categories/books/infantojuvenil/stars-atlas.png?v=${__CATEGORY_VERSION__}')`;
-            delete star.dataset.starSprite;
         }
         position.append(volume);
         const shadow = document.createElement('div');
@@ -95,8 +87,7 @@ export function mountCategories(section) {
         contact.hidden=index===CATEGORY_BOOKS.length-1;
         slot.append(shadow, contact, position, hit);
         scene.append(slot);
-        for (const svg of volume.querySelectorAll('svg.heat, svg[data-category-motion]')) { svg.pauseAnimations(); svg.setCurrentTime(0); }
-        return { ...book, slot, hit, position, volume, front:volume.querySelector('.front'), motion:volume.querySelectorAll('svg.heat, svg[data-category-motion]'), reflect:book.key==='aventura'?reflectFoil(volume):null, shadow, contact, url: '' };
+        return { ...book, slot, hit, position, volume, front:volume.querySelector('.front'), shadow, contact, url: '' };
     });
 
     function load(image) {
@@ -116,16 +107,6 @@ export function mountCategories(section) {
             }));
         }
         return assets.get(url).then(()=>{delete image.dataset.source;});
-    }
-
-    function effect(slot, active) {
-        const playing=active&&!reduced.matches;
-        if(Boolean(slot.playing)===playing)return;
-        slot.playing=playing;
-        for(const svg of slot.motion){
-            if(playing)svg.unpauseAnimations();
-            else svg.pauseAnimations();
-        }
     }
 
     function updateTitle() {
@@ -153,7 +134,7 @@ export function mountCategories(section) {
         link.setAttribute('aria-label',link.textContent+' · '+slots[index].name);
     }
 
-    // One clock drives the seven poses, projected controls, foil and atmosphere.
+    // One clock drives the seven poses, projected controls and atmosphere.
     // Capturing the last painted values makes reversal independent of wall time.
     const poses=slots.map(pose);
     let frame=0,start=null,elapsed=0,markerX,markerStart,viewportWidth;
@@ -173,7 +154,7 @@ export function mountCategories(section) {
             if(slot.angle!==p.angle){
                 slot.angle=p.angle;
                 slot.volume.style.transform='rotateY('+p.angle+'deg)';
-                slot.reflect?.(undefined,undefined,Math.cos(p.angle*Math.PI/180));
+
             }
             slot.shadow.style.transform='translate3d('+(center-27+193*p.open)+'px,'+(67*p.open)+'px,0) scale('+Math.max(.5,width/110*(1-.16*p.open))+','+(1-.1*p.open)+')';
             slot.shadow.style.opacity=.26+.14*p.open;
@@ -203,7 +184,6 @@ export function mountCategories(section) {
             slot.slot.classList.toggle('is-selected',active);
             slot.hit.setAttribute('aria-pressed',String(active));
             slot.hit.style.zIndex=active?'5':'4';
-            effect(slot,active);
         }
         updateTitle();
         start=immediate||reduced.matches?performance.now()-650:null;
@@ -228,11 +208,6 @@ export function mountCategories(section) {
         if(lastPointer&&Math.abs(event.clientX-lastPointer.clientX)<2&&Math.abs(event.clientY-lastPointer.clientY)<2)return;
         lastPointer=event;
         const hit = event.target.closest('.category-hit');
-        const slot=hit&&slots[Number(hit.dataset.categoryIndex)];
-        if(slot?.reflect&&!reduced.matches){
-            const rect=hit.getBoundingClientRect();
-            slot.reflect((event.clientX-rect.x)/rect.width*2-1,(event.clientY-rect.y)/rect.height*2-1,Math.cos(slot.angle*Math.PI/180));
-        }
         if(hit){
             const index=Number(hit.dataset.categoryIndex);
             if(index!==selected)void select(index);
@@ -339,7 +314,7 @@ export function mountCategories(section) {
         cancelAnimationFrame(pointerFrame);cancelAnimationFrame(frame);
         assets.clear();
         for(const canvas of scene.querySelectorAll('canvas'))canvas.width=0;
-        for(const slot of slots){effect(slot,false);slot.slot.classList.remove('is-selected');slot.hit.disabled=true;}
+        for(const slot of slots){slot.slot.classList.remove('is-selected');slot.hit.disabled=true;}
         section.classList.remove('is-in-view');
         observer.disconnect();abort.abort();
     }

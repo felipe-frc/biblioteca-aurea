@@ -43,7 +43,6 @@ for(const path of sourceFiles){
 for(const file of ['front-albedo','spine-albedo','back-albedo','head','tail','fore','folds','gutter','left-page','right-page','pearl-studio'])references.add('/assets/home/institutional/silver/'+file+'.webp');
 for(const name of ['title','letter','guide','illustration'])references.add('/assets/home/institutional/silver/editorial/'+name+'.webp');
 for(const name of ['studio-r187.bin','rig.bin','editorial/manifest.json'])references.add('/assets/home/institutional/silver/'+name);
-references.add('/assets/home/categories/books/infantojuvenil/stars-atlas.png');
 const publicFiles=await files(root);
 const expectedPublic=new Set(Object.keys(graph.outputHashes||{}).filter(path=>resolve(path).startsWith(root+sep)).map(path=>resolve(path)));
 for(const file of publicFiles){

@@ -5,7 +5,6 @@ execFileSync(process.execPath,['scripts/build-silver.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/build-collection-manifest.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/build-editorial-pages.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/build-signature.mjs'],{stdio:'inherit'});
-execFileSync(process.execPath,['scripts/build-star-atlas.mjs'],{stdio:'inherit'});
 const stylesheet=await transform(await readFile('Biblioteca.Web/Frontend/home-v4.css','utf8'),{loader:'css',minify:true,legalComments:'none'});
 await writeFile('Biblioteca.Web/wwwroot/css/home-v4.css',stylesheet.code);
 
@@ -24,7 +23,6 @@ const texturePaths=new Set(CATEGORY_BOOKS.flatMap(book=>[...Object.values(book.f
 for(const book of CATEGORY_BOOKS)texturePaths.add('/assets/home/categories/backgrounds/'+book.key+'.webp');
 const categoryCss=await readFile('Biblioteca.Web/Frontend/home-v4.css','utf8');
 for(const match of categoryCss.matchAll(/url\(['"]?(\/assets\/home\/categories\/[^)'"\s]+)['"]?\)/g))texturePaths.add(match[1]);
-texturePaths.add('/assets/home/categories/books/infantojuvenil/stars-atlas.png');
 const textureHash=createHash('sha256');
 for(const path of [...texturePaths].sort())textureHash.update(await readFile('Biblioteca.Web/wwwroot'+path));
 const categoryVersion=textureHash.digest('hex').slice(0,12);
@@ -99,9 +97,8 @@ async function fingerprintTree(directory,target,extensions){
     else if(!extensions||extensions.test(file.name))target[path]=createHash('sha256').update(await readFile(path)).digest('hex');
   }
 }
-for(const path of ['package.json','package-lock.json','requirements-build.txt','artwork-sources/categories/star-cells.json','artwork-sources/acervo/editions.json','artwork-sources/silver/reader.webp','docs/landing-bundle-manifest.json'])inputHashes[path]=createHash('sha256').update(await readFile(path)).digest('hex');
+for(const path of ['package.json','package-lock.json','requirements-build.txt','artwork-sources/acervo/editions.json','artwork-sources/silver/reader.webp','docs/landing-bundle-manifest.json'])inputHashes[path]=createHash('sha256').update(await readFile(path)).digest('hex');
 for(const directory of ['scripts','Biblioteca.Web/Frontend','Biblioteca.Web/Views'])await fingerprintTree(directory,inputHashes,/\.(?:mjs|js|css|cshtml)$/);
-await fingerprintTree('artwork-sources/categories/rasters/infantojuvenil',inputHashes,/-stars\.png$/);
 await fingerprintTree('Biblioteca.Web/wwwroot',outputHashes);
 await writeFile('docs/landing-build-graph.json',JSON.stringify({...result.metafile,inputHashes,outputHashes,stylesheet:{input:'Biblioteca.Web/Frontend/home-v4.css',output:'Biblioteca.Web/wwwroot/css/home-v4.css',bytes:Buffer.byteLength(stylesheet.code)}},null,2)+'\n');
 execFileSync(process.execPath,['scripts/audit-assets.mjs'],{stdio:'inherit'});

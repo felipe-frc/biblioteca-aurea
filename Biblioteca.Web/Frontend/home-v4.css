@@ -514,19 +514,6 @@ body[data-nav-covered="true"] .press-header { background:var(--home-paper); }
 @media (prefers-reduced-motion: reduce) {
     .category-position, .category-volume, .category-shadow, .category-contact, .category-title-strip { transition: none; }
 }
-
-/* Approved ZIP surface finishes and effects; geometry is shared by all seven books. */
-.category-slot[data-category-kind="romance"] .heart-effect{pointer-events: none; opacity: 0; transition: opacity 0.2s;}
-.category-slot[data-category-kind="romance"] .heart-effect path{fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1;}
-.category-slot[data-category-kind="romance"] .heart-effect .halo{stroke: rgb(255, 158, 34); stroke-width: 3.5; opacity: 0.8; filter: blur(1.6px);}
-.category-slot[data-category-kind="romance"] .heart-effect .gold{stroke: rgb(255, 211, 106); stroke-width: 1.65; filter: drop-shadow(rgb(255, 173, 39) 0px 0px 2px);}
-.category-slot[data-category-kind="romance"] .heart-effect .core{stroke: rgb(255, 240, 176); stroke-width: 0.65;}
-.category-slot[data-category-kind="romance"].is-selected .heart-effect{opacity: 1;}
-.category-slot[data-category-kind="romance"].is-selected .heart-effect path{animation: 1.35s ease-in-out 0s 1 normal forwards running category-romance-draw-heart;}
-@keyframes category-romance-draw-heart {
-  100% { stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce){.category-slot[data-category-kind="romance"] .heart-effect path{stroke-dashoffset: 0; animation: auto ease 0s 1 normal none running none !important;}}
 .category-slot[data-category-kind="fantasia"] .category-volume .front{box-shadow:rgba(255, 255, 255, 0.094) 0px 0px 0px 1px inset;}
 .category-slot[data-category-kind="fantasia"] .category-volume .back{box-shadow:rgba(255, 255, 255, 0.094) 0px 0px 0px 1px inset;}
 .category-slot[data-category-kind="fantasia"] .category-volume .pages{background-color:rgb(66, 16, 39);box-shadow:rgb(84, 74, 52) 2px 0px 3px 0px inset;}
@@ -535,24 +522,8 @@ body[data-nav-covered="true"] .press-header { background:var(--home-paper); }
 .category-slot[data-category-kind="fantasia"] .category-volume .pages img{border-radius:1px;width:calc(100% - 8px);height:calc(100% - 6px);top:3px;left:4px;}
 .category-slot[data-category-kind="fantasia"] .category-volume .pages::after{position:absolute;content:"";border-radius:1px;box-shadow:rgba(53, 32, 20, 0.4) 2px 0px 4px 0px inset, rgba(53, 32, 20, 0.4) -2px 0px 4px 0px inset, rgba(53, 32, 20, 0.333) 0px 2px 3px 0px inset, rgba(53, 32, 20, 0.333) 0px -2px 3px 0px inset;pointer-events:none;top:3px;right:4px;bottom:3px;left:4px;}
 .category-slot[data-category-kind="fantasia"] .category-volume .face .lettering{pointer-events: none; z-index: 3;}
-.category-slot[data-category-kind="fantasia"] .face .flame{opacity: 0; pointer-events: none; transition: opacity 0.18s ease-out; z-index: 2;}
-.category-slot[data-category-kind="fantasia"].is-selected .flame{opacity: 1;}
-.category-slot[data-category-kind="fantasia"] .flame .tongue{transform-origin: 548px 720px; animation: 0.32s ease-in-out 0s infinite alternate none paused category-fantasia-fire;}
-.category-slot[data-category-kind="fantasia"].is-selected .tongue{animation-play-state: running;}
-.category-slot[data-category-kind="fantasia"] .flame .t2{animation-delay: -0.17s;}
-.category-slot[data-category-kind="fantasia"] .flame .t3{animation-delay: -0.26s;}
-@keyframes category-fantasia-fire {
-  0% { transform: scale(0.84, 0.88) rotate(-2deg); }
-  100% { transform: scale(1.05, 1.12) rotate(2deg); }
-}
-@media (prefers-reduced-motion: reduce){.category-slot[data-category-kind="fantasia"] .flame .tongue{animation: auto ease 0s 1 normal none running none;}}
-@media (prefers-reduced-motion: reduce){.category-slot[data-category-kind="fantasia"] .face .flame{transition: none;}}
 .category-slot[data-category-kind="ficcao"] .category-volume .cap{background-color:rgb(121, 88, 64);border-color:rgb(121, 88, 64);}
-.category-slot[data-category-kind="ficcao"] .face .heat{opacity: 0; transition: opacity 0.22s; pointer-events: none;}
-.category-slot[data-category-kind="ficcao"].is-selected .heat{opacity: 1;}
 .category-slot[data-category-kind="ficcao"] .face .lettering{z-index: 2; pointer-events: none;}
-.category-slot[data-category-kind="ficcao"] .face .heat{z-index: 1;}
-@media (prefers-reduced-motion: reduce){.category-slot[data-category-kind="ficcao"] .face .heat{display: none;}}
 .category-slot[data-category-kind="aventura"] .category-volume .front{box-shadow:rgba(255, 255, 255, 0.094) 0px 0px 0px 1px inset;}
 .category-slot[data-category-kind="aventura"] .category-volume .back{box-shadow:rgba(255, 255, 255, 0.094) 0px 0px 0px 1px inset;}
 .category-slot[data-category-kind="aventura"] .category-volume .pages{background-color:rgb(217, 196, 160);box-shadow:rgb(84, 74, 52) 2px 0px 3px 0px inset;overflow:visible;}
@@ -560,10 +531,7 @@ body[data-nav-covered="true"] .press-header { background:var(--home-paper); }
 .category-slot[data-category-kind="aventura"] .category-volume .cap img{border-radius:1px;box-shadow:rgba(56, 37, 27, 0.6) 0px 0px 2px 0px;width:calc(var(--book-depth) - 8px);height:calc(var(--book-width) - 5px);}
 .category-slot[data-category-kind="aventura"] .category-volume .pages img{border-radius:1px;box-shadow:rgba(0, 0, 0, 0.2) 0px 0px 3px 0px inset;width:calc(100% - 8px);height:calc(100% - 6px);top:3px;left:4px;}
 .category-slot[data-category-kind="aventura"] .category-volume .pages::after{position:absolute;content:"";border-radius:1px;box-shadow:rgba(56, 37, 27, 0.6) 3px 0px 5px -2px inset, rgba(56, 37, 27, 0.6) -3px 0px 5px -2px inset, rgba(56, 37, 27, 0.6) 0px 2px 3px -2px inset;pointer-events:none;top:3px;right:4px;bottom:3px;left:4px;}
-.category-slot[data-category-kind="aventura"] .face .foil{position: absolute; inset: 0px; pointer-events: none; opacity: 0; transition: opacity 0.65s;}
-.category-slot[data-category-kind="aventura"].is-selected .foil{opacity: 1;}
 .category-slot[data-category-kind="aventura"] .face .lettering{z-index: 2;}
-@media (prefers-reduced-motion: reduce){.category-slot[data-category-kind="aventura"] .face .foil{transition: none;}}
 .category-slot[data-category-kind="classicos"] .category-volume .front{box-shadow:rgba(255, 255, 255, 0.094) 0px 0px 0px 1px inset;}
 .category-slot[data-category-kind="classicos"] .category-volume .back{box-shadow:rgba(255, 255, 255, 0.094) 0px 0px 0px 1px inset;}
 .category-slot[data-category-kind="classicos"] .category-volume .pages{background-color:rgb(217, 196, 160);box-shadow:rgb(84, 74, 52) 2px 0px 3px 0px inset;overflow:visible;}
@@ -579,12 +547,7 @@ body[data-nav-covered="true"] .press-header { background:var(--home-paper); }
 .category-slot[data-category-kind="infantojuvenil"] .category-volume .cap img{border-radius:1px;box-shadow:rgba(23, 35, 53, 0.4) 0px 0px 1px 0px;width:calc(var(--book-depth) - 4px);height:calc(var(--book-width) - 4px);}
 .category-slot[data-category-kind="infantojuvenil"] .category-volume .pages img{border-radius:1px;width:calc(100% - 4px);height:calc(100% - 4px);top:2px;left:2px;}
 .category-slot[data-category-kind="infantojuvenil"] .category-volume .pages::after{position:absolute;content:"";border-radius:1px;box-shadow:rgba(23, 35, 53, 0.314) 2px 0px 3px 0px inset, rgba(23, 35, 53, 0.314) -2px 0px 3px 0px inset, rgba(23, 35, 53, 0.2) 0px 1px 2px 0px inset;pointer-events:none;top:2px;right:2px;bottom:2px;left:2px;}
-.category-slot[data-category-kind="infantojuvenil"] .face .stars{opacity: 0; pointer-events: none; transition: opacity 0.2s ease-out; mix-blend-mode: screen;}
-.category-slot[data-category-kind="infantojuvenil"].is-selected .stars{opacity: 1;}
 .category-slot[data-category-kind="infantojuvenil"] .face .lettering{z-index: 2;}
-@media (prefers-reduced-motion: reduce){.category-slot[data-category-kind="infantojuvenil"] .face .stars{transition: none;}}
-.category-slot[data-category-kind="infantojuvenil"] .category-volume .pages img:not(.stars){inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: 1px; box-shadow: none;}
-.category-slot[data-category-kind="infantojuvenil"] .category-volume .pages .stars{inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: 1px; box-shadow: none;}
 .category-slot[data-category-kind="infantojuvenil"] .category-volume .face .lettering{pointer-events: none;}
 .category-slot[data-category-kind="terror-suspense"] .category-volume .front{background-color:rgb(62, 20, 26);box-shadow:rgba(255, 255, 255, 0.094) 0px 0px 0px 1px inset;}
 .category-slot[data-category-kind="terror-suspense"] .category-volume .back{background-color:rgb(62, 20, 26);box-shadow:rgba(255, 255, 255, 0.094) 0px 0px 0px 1px inset;}
@@ -595,120 +558,10 @@ body[data-nav-covered="true"] .press-header { background:var(--home-paper); }
 .category-slot[data-category-kind="terror-suspense"] .category-volume .front>:is(img,.genre-raster){object-fit:contain;}
 .category-slot[data-category-kind="terror-suspense"] .category-volume .back>img{object-fit:contain;}
 .category-slot[data-category-kind="terror-suspense"] .category-volume .pages::after{position:absolute;content:"";border-radius:1px;box-shadow:rgba(56, 37, 27, 0.6) 3px 0px 5px -2px inset, rgba(56, 37, 27, 0.6) -3px 0px 5px -2px inset, rgba(56, 37, 27, 0.6) 0px 2px 3px -2px inset;pointer-events:none;top:3px;right:4px;bottom:3px;left:4px;}
-.category-slot[data-category-kind="terror-suspense"] .face .lights{opacity: 0; pointer-events: none; transition: opacity 0.18s;}
-.category-slot[data-category-kind="terror-suspense"].is-selected .lights{opacity: 1;}
-@media (prefers-reduced-motion: reduce){.category-slot[data-category-kind="terror-suspense"].is-selected .lamp{animation: auto ease 0s 1 normal none running none; opacity: 0.7;}}
-.category-slot[data-category-kind="terror-suspense"] .face .mist{position: absolute; inset: 48% 0px 15%; pointer-events: none; opacity: 0; overflow: hidden; transition: opacity 0.25s; mask-image: linear-gradient(transparent, rgb(0, 0, 0) 25%, rgb(0, 0, 0) 75%, transparent);}
-.category-slot[data-category-kind="terror-suspense"] .face .mist::before, .category-slot[data-category-kind="terror-suspense"] .face .mist::after{content: ""; position: absolute; inset: -10% -35%; background: radial-gradient(at 25% 55%, rgba(225, 209, 196, 0.34) 0%, transparent 32%), radial-gradient(at 65% 70%, rgba(216, 206, 198, 0.29) 0%, transparent 28%), radial-gradient(at 85% 35%, rgba(192, 182, 184, 0.28) 0%, transparent 30%); filter: blur(9px); animation: 17s ease-in-out 0s infinite alternate none paused category-terror-suspense-mist-drift;}
-.category-slot[data-category-kind="terror-suspense"] .face .mist::after{animation-duration: 23s; animation-direction: alternate-reverse; transform: translateY(12%);}
-.category-slot[data-category-kind="terror-suspense"].is-selected .mist{opacity: .94;}
-.category-slot[data-category-kind="terror-suspense"].is-selected .mist::before, .category-slot[data-category-kind="terror-suspense"].is-selected .mist::after{animation-play-state: running;}
-@keyframes category-terror-suspense-mist-drift {
-  0% { transform: translate3d(-8%, 2%, 0); }
-  50% { transform: translate3d(0, -2%, 0); }
-  100% { transform: translate3d(8%, 3%, 0); }
-}
-.category-slot[data-category-kind="terror-suspense"].is-selected .lamp{animation: category-terror-suspense-gentle-flicker 2.8s var(--delay) infinite;}
-@keyframes category-terror-suspense-gentle-flicker {
-  0%, 100% { opacity: 0.8; }
-  20% { opacity: 0.22; }
-  36% { opacity: 0.72; }
-  55% { opacity: 0.38; }
-  75% { opacity: 1; }
-  90% { opacity: 0.55; }
-}
-@media (prefers-reduced-motion: reduce){.category-slot[data-category-kind="terror-suspense"].is-selected .mist::before, .category-slot[data-category-kind="terror-suspense"].is-selected .mist::after, .category-slot[data-category-kind="terror-suspense"].is-selected .lamp{animation: auto ease 0s 1 normal none running none;}}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-0{--delay:-0.00s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-1{--delay:-0.21s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-2{--delay:-0.42s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-3{--delay:-0.63s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-4{--delay:-0.84s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-5{--delay:-1.05s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-6{--delay:-1.26s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-7{--delay:-1.47s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-8{--delay:-0.00s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-9{--delay:-0.21s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-10{--delay:-0.42s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-11{--delay:-0.63s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-12{--delay:-0.84s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-13{--delay:-1.05s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-14{--delay:-1.26s;}
-.category-slot[data-category-kind="terror-suspense"] .lamp-delay-15{--delay:-1.47s;}
 
 
 /* Localized finishes: all motion is clipped to the approved artwork's own masks. */
 .category-slot[data-category-kind] .category-volume :is(.front, .back) { box-shadow: none; }
-.category-slot[data-category-kind="aventura"] .front .aurora {
-    position:absolute;inset:0;width:100%;height:100%;z-index:1;
-    opacity:0;pointer-events:none;mix-blend-mode:overlay;
-    mask:url('/assets/home/categories/books/aventura/front-aurora-mask.svg') center/100% 100% no-repeat;
-    transition:opacity .24s;
-}
-.category-slot[data-category-kind="aventura"].is-selected .front .aurora {opacity:.86;}
-.category-slot[data-category-kind="aventura"].is-selected .front .foil {opacity:.18;}
-.category-slot[data-category-kind="classicos"] .gold-flow {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0;
-    mask-size: 100% 100%;
-    mask-repeat: no-repeat;
-    mask-mode: alpha;
-    transition: opacity 200ms ease-out;
-}
-.category-slot[data-category-kind="classicos"] .front .gold-flow { mask-image: url('/assets/home/categories/books/classicos/front-gold.png'); }
-.category-slot[data-category-kind="classicos"] .back .gold-flow { mask-image: url('/assets/home/categories/books/classicos/back-gold.png'); }
-.category-slot[data-category-kind="classicos"] .spine .gold-flow { mask-image: url('/assets/home/categories/books/classicos/spine-gold.png'); }
-.category-slot .gold-flow::before {
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(110deg,#b47722 10%,#fff0a6 25%,#c89436 40%,#fff6c8 55%,#b97c20 75%,#f3ce73);
-    animation:category-gold-growth 7.2s ease-in-out infinite paused;
-}
-.category-slot .gold-flow::after {
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(120deg,transparent 32%,#fff7d6 46%,#fff 49%,transparent 62%);
-    animation:category-gold-reflection 7.2s ease-in-out infinite paused;
-}
-.category-slot.is-selected .gold-flow { opacity:1; }
-.category-slot.is-selected .gold-flow::before, .category-slot.is-selected .gold-flow::after { animation-play-state:running; }
-@keyframes category-gold-growth {
-    0% { clip-path:inset(0 0 100%); opacity:.25; }
-    63%,87% { clip-path:inset(0); opacity:1; }
-    100% { clip-path:inset(0); opacity:0; }
-}
-@keyframes category-gold-reflection {
-    0%,40% { transform:translateY(-110%); opacity:0; }
-    65% { opacity:.85; }
-    95%,100% { transform:translateY(110%); opacity:0; }
-}
-.category-slot[data-category-kind="infantojuvenil"] .front .stars {mix-blend-mode:normal;}
-.category-slot[data-category-kind="infantojuvenil"] .front .stars::before {
-    content:"";position:absolute;inset:0;background:#071d42a6;
-    mask:url('/assets/home/categories/books/infantojuvenil/front-stars.png') center/100% 100% no-repeat;
-}
-.category-slot .star-flare { position:absolute;background-repeat:no-repeat;animation:category-star-twinkle var(--star-time,3.3s) ease-in-out var(--star-delay,0s) infinite paused; }
-.category-slot.is-selected .front .star-flare { animation-play-state:running; }
-@keyframes category-star-twinkle {
-    0%, 100% { opacity:.16; }
-    32% { opacity: var(--star-low, .5); }
-    62% { opacity:.92; }
-    72%,92% { opacity:var(--star-low,.4);  }
-}
-@media (prefers-reduced-motion: reduce) {
-    .category-slot .gold-flow::before, .category-slot .star-flare { animation: none; }
-    .category-slot .star-flare { opacity: 1; }
-    .category-title-strip > .category-title, .category-slot .aurora, .category-slot .gold-flow { transition: none; }
-}
-
-
-
-.categories-chapter:not(.is-in-view) .category-slot *, .categories-chapter:not(.is-in-view) .category-slot *::before, .categories-chapter:not(.is-in-view) .category-slot *::after { animation-play-state:paused !important; }
-@media(prefers-reduced-motion:reduce) {
-    .category-slot .gold-flow::before, .category-slot .gold-flow::after { animation:none; clip-path:none; }
-}
-
-.category-volume .face .stars { position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
 .genre-label { display:block; }
 /* ── Access Dialog (Preserved) ─────────────────────────────────────────── */
 

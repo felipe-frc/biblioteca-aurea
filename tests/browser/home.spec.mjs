@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {STAR_ATLAS} from '../../Biblioteca.Web/Frontend/star-atlas.js';
 
 const out = process.env.EVIDENCE_DIR || 'TestResults/home-v4';
 
@@ -198,7 +197,7 @@ test('estante: teclado, trocas rápidas, cenários e links com IDs reais', async
     }
 });
 
-test('Categorias CSS 3D: sete efeitos isolados e trajetórias sem colisões', async ({ page }) => {
+test('Categorias CSS 3D: sete artes estáticas e trajetórias sem colisões', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/');
@@ -236,33 +235,15 @@ test('Categorias CSS 3D: sete efeitos isolados e trajetórias sem colisões', as
         await expect(page.locator('.category-slot.is-selected')).toHaveCount(1);
         expect(await page.locator('.category-slot:not(.is-selected)').evaluateAll(slots =>
             slots.flatMap(slot => slot.getAnimations({ subtree: true })).filter(a => a.playState === 'running').length)).toBe(0);
-        const opacity = await page.locator('.category-slot').nth(index).locator('.front .heart-effect, .front .flame, .front .heat, .front .aurora, .front .gold-flow, .front .stars, .front .lights')
-            .evaluate(element => getComputedStyle(element).opacity);
-        expect(opacity).toBe(index===3?'0.86':'1');
+        await expect(page.locator('.category-volume .heart-effect, .category-volume .flame, .category-volume .heat, .category-volume .aurora, .category-volume .gold-flow, .category-volume .stars, .category-volume .lights, .category-volume .mist, .category-volume animate')).toHaveCount(0);
+        expect(await page.locator('.category-volume').evaluateAll(volumes =>
+            volumes.flatMap(v => v.getAnimations({subtree:true})).filter(a => a.playState === 'running').length)).toBe(0);
         const activeTitle = page.locator('.category-title-strip .is-active').first();
         expect(await activeTitle.evaluate(e => getComputedStyle(e).color)).not.toBe('rgb(25, 23, 21)');
-        if (index === 3) {
-            await expect(page.locator('canvas.aurora')).toHaveAttribute('width','614');
-        }
-        if (index === 4) {
-            const flow = page.locator('[data-category-kind="classicos"] .front .gold-flow');
-            expect(await flow.evaluate(e => getComputedStyle(e).maskImage)).toContain('front-gold.png');
-            expect(await flow.evaluate(e => getComputedStyle(e, '::before').animationPlayState)).toBe('running');
-        }
-        if (index === 5) {
-            const flares = page.locator('[data-category-kind="infantojuvenil"] .front .star-flare');
-            await expect(flares).toHaveCount(STAR_ATLAS.faces.front.length);
-            expect(await flares.evaluateAll(es => new Set(es.map(e => getComputedStyle(e).opacity)).size)).toBeGreaterThan(3);
-        }
-        if (index === 6) {
-            expect(await page.locator('[data-category-kind="terror-suspense"] .front .mist')
-                .evaluate(e => getComputedStyle(e, '::before').animationPlayState)).toBe('running');
-        }
+
     }
     await page.keyboard.press('Escape');
     await expect(page.locator('.category-slot.is-selected')).toHaveCount(0);
-    expect(await page.locator('svg.heat').first().evaluate(svg => svg.animationsPaused())).toBe(true);
-    expect(await page.locator('svg.aurora').evaluateAll(es => es.every(e => e.animationsPaused()))).toBe(true);
     await expect(page.locator('.category-title-strip .is-active')).toHaveCount(0);
     expect(errors).toEqual([]);
 });
