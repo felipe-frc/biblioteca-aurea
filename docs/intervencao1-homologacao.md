@@ -151,3 +151,28 @@ About: **Academic physical-library management system with ASP.NET Core MVC, a ve
 Topics: `aspnet-core`, `dotnet`, `csharp`, `entity-framework-core`, `library-management`, `physical-library`, `rest-api`, `razor`, `threejs`, `webgl`, `playwright`, `azure`, `docker`, `academic-project`.
 
 Pendências: direitos/capturas públicas, telefones/tablets/Safari/leitores de tela físicos, métricas de campo e infraestrutura equivalente à produção sem custo autorizado. Pausas iniciais continuam caracterizadas e impedem aprovação de fluidez. Versão sem autorização para oficialização.
+
+
+## Aceitação final das capas estáticas e consolidação da candidata alpha.3
+
+Esta seção substitui o parecer visual anterior: o proprietário aprovou a página pública e as sete capas estáticas e encerrou o desenvolvimento gráfico. A aprovação visual não afirma eliminação das pausas.
+
+Eliminados os overlays SVG/CSS, SMIL, holografia responsiva, estrelas, dourado dinâmico, luzes e neblina das capas. Permanecem os movimentos físicos, projeção, sombras, lettering, diamante, títulos e transições dos fundos. Sete pares de capturas estáveis foram idênticos, com zero animações WAAPI/CSS ativas ou SMIL. Sete seleções por toque sem overflow e sem erros JavaScript. Dois testes de movimento e cinco de navegador direcionados passaram; o teste das sete capas foi repetido após a conferência do lettering.
+
+Intel UHD 0xA7A8/D3D11, Chrome 159, viewport 1440x900, DPR1, processos independentes, janela de 1600 ms após prontidão. Baseline: 36 medições válidas anteriores. Capas estáticas: 14 válidas, uma imediata e uma por ponteiro real em cada gênero. Séries não contemporâneas e com amostras diferentes, sem descarte de resultado válido: comparação descritiva, sem garantia causal ou universal.
+
+| Gênero | N antes/depois | Mediana P95 antes/depois (ms) | Mediana do pico antes/depois (ms) |
+|---|---:|---:|---:|
+| Romance | 6/2 | 100,0 / 41,6 | 583,3 / 274,9 |
+| Fantasia | 5/2 | 50,1 / 99,8 | 633,4 / 374,9 |
+| Ficção científica | 5/2 | 166,7 / 66,8 | 850,0 / 416,7 |
+| Aventura | 5/2 | 116,6 / 33,3 | 449,9 / 291,7 |
+| Clássicos | 5/2 | 99,9 / 58,3 | 466,7 / 291,7 |
+| Infantojuvenil | 5/2 | 100,0 / 75,0 | 583,1 / 400,0 |
+| Terror e suspense | 5/2 | 66,8 / 66,7 | 449,8 / 441,7 |
+
+34/36 execuções anteriores e 14/14 estáticas tiveram pausa >100 ms. Limitação conhecida preservada; nenhuma nova investigação GPU nesta consolidação.
+
+Favicon: pena original quill.webp sem redesenho, bordô canônico #800E1B, SVG/PNG/ICO e partial global nos dois layouts. ZIP de transferência e favicon anterior removidos; fontes canônicas e receitas necessárias preservadas. Não há implementação Ofélia/Feather ativa.
+
+O proprietário confirmou finalidade acadêmica, educacional, não comercial e ausência de autorização expressa comprovada dos titulares. Declaração de direitos mantida integralmente no README, sem nova auditoria jurídica. A oficialização permanece suspensa: há direitos de redistribuição não comprovados e o workflow main_biblioteca-aurea.yml dispara migração/deploy em main. Não houve merge, tag, release ou deploy. Resultados dos oito checks do SHA final devem ser consultados no PR #12.

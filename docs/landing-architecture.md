@@ -26,7 +26,7 @@ A densidade considera área real, DPR, memória, núcleos e limite de textura We
 
 `category-artwork.js` continua sendo a fonte artística. `categories.js` controla seleção, foco, toque, rolagem lateral, perspectiva, sombra e marcador. Cada interrupção parte das sete aberturas efetivamente apresentadas. `shelf-projection.js` inverte a projeção dos quatro cantos para determinar a posição horizontal que respeita a distância entre silhuetas. A posição do diamante vem dos dois cantos da face frontal. As dimensões do palco são lidas no redimensionamento.
 
-`genre-atmosphere.js` mantém cada imagem decodificada em sua camada. Para peso w, a opacidade é w dividido pela soma dos pesos até essa camada, incluindo o fundo neutro. A regra de composição source-over recupera assim a contribuição desejada mesmo em reversões com três ou mais imagens. `category-effects.js` mantém os efeitos individuais e pinta uma única vez o espectro da lâmina de Aventura. O movimento altera a transformação da faixa. Os controles são liberados após preparar as faces e as atmosferas.
+`genre-atmosphere.js` mantém cada imagem decodificada em sua camada. Para peso w, a opacidade é w dividido pela soma dos pesos até essa camada, incluindo o fundo neutro. A regra de composição source-over recupera assim a contribuição desejada mesmo em reversões com três ou mais imagens. As capas são artes impressas estáticas; os tons físicos ficam em category-tones.js. Não há overlays animados, controladores SMIL ou atualização de holografia. O relógio da estante controla projeção física e ambientes. Os controles são liberados após preparar as faces e as atmosferas.
 
 ## Capítulo IV
 
@@ -50,3 +50,9 @@ Brotli/Gzip atendem somente paths estáticos públicos e MIME types explícitos.
 A declaração acadêmica é uma partial compartilhada entre Home e layout interno, acrescentada após o conteúdo existente do rodapé. A licença do código não se estende às artes de terceiros. Não foram alterados os 35 volumes nem suas fontes gráficas.
 
 LogText.SingleLine escapa controles apenas nas propriedades registradas, preservando valores de domínio, busca e cache. Console/File usam eventos JSON compactos; correlação e ambiente efetivo permanecem. Sete regressões novas verificam controles e busca fria/quente. O CodeGraph voltou a responder no encerramento, com partes do índice ainda desatualizadas.
+
+## Identidade e consolidação
+
+_Favicon.cshtml atende aos dois layouts globais. SVG autossuficiente incorpora exatamente images/quill.webp; PNG e ICO usam o mesmo arquivo. O fundo é o bordô canônico #800E1B de identity.css. Navbar e rodapés permanecem preservados.
+
+livros.zip foi removido após comparação das entradas com fontes canônicas e validação do build sem dependência do ZIP. Fontes artísticas utilizadas e receitas permanecem; máscaras, atlas e metadados exclusivos dos efeitos saíram da árvore ativa. Medições anteriores são registros históricos, não contratos do visual estático atual.
