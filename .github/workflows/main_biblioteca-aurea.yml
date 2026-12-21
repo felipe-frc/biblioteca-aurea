@@ -6,9 +6,6 @@
 name: Build, test and deploy ASP.NET Core app to Azure Web App - biblioteca-aurea
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 concurrency:
