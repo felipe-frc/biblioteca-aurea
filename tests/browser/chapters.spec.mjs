@@ -79,7 +79,14 @@ test('capítulos, exposição, gemas e navegação',async({page,browser})=>{
     await page.locator('.main-nav [href="#acervo"]').click();
     await expect(page.locator('.shelf-row a')).toHaveCount(35,{timeout:7000});
     await page.waitForTimeout(2500);await shot('collection');await sample('collection');
-    await page.locator('.shelf-row').first().locator('a').nth(3).hover({timeout:4000});
+    const movingBook=page.locator('.shelf-row').first().locator('a').nth(3);
+    // A real pointer can enter a moving target; hover() waits for stationary bounds.
+    await expect(async()=>{
+        const box=await movingBook.boundingBox();
+        expect(box).not.toBeNull();
+        await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+        expect(await movingBook.evaluate(e=>e.matches(':hover'))).toBe(true);
+    }).toPass({timeout:4000});
     await page.waitForTimeout(750);await shot('raised');
     await page.locator('.collection-actions button').click();
     await expect(page.locator('.collection-actions button')).toHaveAttribute('aria-pressed','true');

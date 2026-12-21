@@ -6,8 +6,10 @@ import {STAR_ATLAS} from '../../Biblioteca.Web/Frontend/star-atlas.js';
 const out = process.env.EVIDENCE_DIR || 'TestResults/home-v4';
 
 async function settle(page) {
-    await expect(page.locator('.books-canvas')).toHaveCSS('opacity','1');
-    await expect(page.locator('.books-canvas')).toHaveAttribute('data-motion', 'settled', { timeout: 45000 });
+    await Promise.all([
+        expect(page.locator('.books-canvas')).toHaveCSS('opacity','1'),
+        expect(page.locator('.books-canvas')).toHaveAttribute('data-motion', 'settled', { timeout: 45000 })
+    ]);
 }
 
 async function scrollTo(page, y) {
@@ -52,15 +54,43 @@ async function identity(page) {
             scale:model.parent.scale.toArray(),dimensions:model.userData.dimensions,geometries:renderer.info.memory.geometries};
     });
 }
-async function actualBounds(page){
-    return page.evaluate(()=>{
-        const {scene,camera}=window.__studio,book=scene.getObjectByName('InstitutionalBook'),rect=document.querySelector('.books-canvas').getBoundingClientRect();
-        scene.updateMatrixWorld(true);let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
-        const vector=camera.position.clone();
-        book.traverseVisible(node=>{if(!node.isMesh)return;const p=node.geometry.attributes.position;
-            for(let i=0;i<p.count;i++){node.getVertexPosition(i,vector).applyMatrix4(node.matrixWorld).project(camera);const x=rect.left+(vector.x+1)*rect.width/2,y=rect.top+(1-vector.y)*rect.height/2;left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}
-        });return {left,right,top,bottom,navHeight:document.querySelector('.press-header').getBoundingClientRect().height};
-    });
+async function actualBounds(page,flags={}) {
+    return page.evaluate(flags=>{
+        const {scene,camera}=window.__studio,book=scene.getObjectByName('InstitutionalBook');
+        let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+        if(flags.bounds!==false){
+            const rect=document.querySelector('.books-canvas').getBoundingClientRect();
+            scene.updateMatrixWorld(true);
+            const vector=camera.position.clone();
+            book.traverseVisible(node=>{if(!node.isMesh)return;const p=node.geometry.attributes.position;
+                for(let i=0;i<p.count;i++){node.getVertexPosition(i,vector).applyMatrix4(node.matrixWorld).project(camera);const x=rect.left+(vector.x+1)*rect.width/2,y=rect.top+(1-vector.y)*rect.height/2;left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}
+            });
+        }
+        const result={left,right,top,bottom,navHeight:document.querySelector('.press-header').getBoundingClientRect().height,noOverflow:document.documentElement.scrollWidth<=innerWidth};
+        if(flags.story){
+            const data=document.querySelector('.books-canvas').dataset;
+            result.story={p:+data.progress,cover:+data.cover,leaf:+data.leaf,...window.__aureaMetrics};
+            const wrapper=document.querySelector('.institutional-scene'),a=wrapper.getBoundingClientRect(),b=document.querySelector('#categorias').getBoundingClientRect();
+            result.boundary={delta:a.bottom-b.top,overflow:getComputedStyle(wrapper).overflowY};
+        }
+        if(flags.leaf){
+            const page=book.getObjectByName('leaf-recto'),p=page.geometry.attributes.position,n=page.geometry.attributes.normal;
+            let length=0;const stride=page.geometry.parameters.widthSegments+1,row=Math.floor(page.geometry.parameters.heightSegments/2),first=row*stride;
+            for(let i=first+1;i<first+stride;i++)length+=Math.hypot(p.getX(i)-p.getX(i-1),p.getY(i)-p.getY(i-1),p.getZ(i)-p.getZ(i-1));
+            result.leaf={length,width:book.userData.dimensions.pageWidth,normalDelta:Math.abs(n.getX(first)-n.getX(first+Math.floor(stride/2))),depth:book.userData.dimensions.thickness};
+        }
+        if(flags.clearance){
+            const letter=book.getObjectByName('leaf-verso'),guard=book.getObjectByName('left-guard'),v=camera.position.clone();
+            let gap=Infinity;
+            const count=letter.geometry.parameters.widthSegments;for(let i=0;i<=count;i++){
+                const z=v.fromBufferAttribute(letter.geometry.attributes.position,i).applyMatrix4(letter.matrixWorld).z;
+                guard.getVertexPosition(Math.round(i/count*guard.geometry.parameters.widthSegments),v);
+                gap=Math.min(gap,z-v.applyMatrix4(guard.matrixWorld).z);
+            }
+            result.clearance=gap;
+        }
+        return result;
+    },flags);
 }
 
 test('Prata: arte fixa, PBR seletivo, UV e microinteração na superfície',async({page,request})=>{
@@ -106,23 +136,12 @@ test('Prata: uma folha flexível, faces permanentes e limite estrutural antes da
     const errors=[];page.on('pageerror',e=>errors.push(e.message));await captureStudio(page);await page.goto('/');await expect(page.locator('body')).toHaveClass(/webgl-ready/);await settle(page);
     const initial=await identity(page),samples=[];
     for(const p of [0,.09,.27,.36,.43,.54,.565,.60,.70,.80,.88,.95,1,.80,.54,.27,0]){
-        await atStory(page,p);const result=await page.evaluate(()=>({p:+document.querySelector('.books-canvas').dataset.progress,cover:+document.querySelector('.books-canvas').dataset.cover,leaf:+document.querySelector('.books-canvas').dataset.leaf,...window.__aureaMetrics}));samples.push(result);
-        if(p<=.80){const bounds=await actualBounds(page);expect(bounds.top).toBeGreaterThan(bounds.navHeight+8);expect(bounds.bottom).toBeLessThan(900-14);expect(bounds.left).toBeGreaterThan(16);expect(bounds.right).toBeLessThan(1440-16);}
-        const boundary=await page.evaluate(()=>{const wrapper=document.querySelector('.institutional-scene'),a=wrapper.getBoundingClientRect(),b=document.querySelector('#categorias').getBoundingClientRect();return {delta:a.bottom-b.top,overflow:getComputedStyle(wrapper).overflowY};});expect(Math.abs(boundary.delta)).toBeLessThan(1);expect(boundary.overflow).toBe('clip');
-        if(p===.565){const leaf=await page.evaluate(()=>{const book=window.__studio.scene.getObjectByName('InstitutionalBook'),page=book.getObjectByName('leaf-recto'),p=page.geometry.attributes.position,n=page.geometry.attributes.normal;let length=0;const stride=page.geometry.parameters.widthSegments+1,row=Math.floor(page.geometry.parameters.heightSegments/2),first=row*stride;for(let i=first+1;i<first+stride;i++)length+=Math.hypot(p.getX(i)-p.getX(i-1),p.getY(i)-p.getY(i-1),p.getZ(i)-p.getZ(i-1));return {length,width:book.userData.dimensions.pageWidth,normalDelta:Math.abs(n.getX(first)-n.getX(first+Math.floor(stride/2))),depth:book.userData.dimensions.thickness};});expect(Math.abs(leaf.length-leaf.width)).toBeLessThan(.012);expect(leaf.normalDelta).toBeGreaterThan(.04);expect(leaf.depth).toBeCloseTo(.14);}
+        await atStory(page,p);const measured=await actualBounds(page,{bounds:p<=.80,story:true,leaf:p===.565,clearance:p===.80});const result=measured.story;samples.push(result);
+        if(p<=.80){const bounds=measured;expect(bounds.top).toBeGreaterThan(bounds.navHeight+8);expect(bounds.bottom).toBeLessThan(900-14);expect(bounds.left).toBeGreaterThan(16);expect(bounds.right).toBeLessThan(1440-16);}
+        const boundary=measured.boundary;expect(Math.abs(boundary.delta)).toBeLessThan(1);expect(boundary.overflow).toBe('clip');
+        if(p===.565){const leaf=measured.leaf;expect(Math.abs(leaf.length-leaf.width)).toBeLessThan(.012);expect(leaf.normalDelta).toBeGreaterThan(.04);expect(leaf.depth).toBeCloseTo(.14);}
         if(p===.80) {
-            const clearance=await page.evaluate(()=>{
-                const book=window.__studio.scene.getObjectByName('InstitutionalBook');
-                const letter=book.getObjectByName('leaf-verso'),guard=book.getObjectByName('left-guard');
-                const v=window.__studio.camera.position.clone();
-                let gap=Infinity;
-                const count=letter.geometry.parameters.widthSegments;for(let i=0;i<=count;i++){
-                    const z=v.fromBufferAttribute(letter.geometry.attributes.position,i).applyMatrix4(letter.matrixWorld).z;
-                    guard.getVertexPosition(Math.round(i/count*guard.geometry.parameters.widthSegments),v);
-                    gap=Math.min(gap,z-v.applyMatrix4(guard.matrixWorld).z);
-                }
-                return gap;
-            });
+            const clearance=measured.clearance;
             expect(clearance).toBeGreaterThan(0);
         }
         if([.36,.54,.60,.80,.95,1].includes(p))await page.screenshot({path:`${out}/story-${p}.png`});
@@ -131,7 +150,13 @@ test('Prata: uma folha flexível, faces permanentes e limite estrutural antes da
     expect(samples[10].editorial.letterEnd).toBeLessThan(.92);expect(samples[10].editorial.guideEnd).toBeLessThan(.92);
     await expect(page.locator('[data-paper="letter"]')).toContainText('Que cada página seja o início de uma nova descoberta.');await expect(page.locator('.reading-steps li')).toHaveCount(4);
     await page.locator('#categorias').scrollIntoViewIfNeeded();await expect(page.locator('.category-hit')).toHaveCount(7);await settle(page);
-    const outside=await page.evaluate(()=>({bottom:document.querySelector('.institutional-scene').getBoundingClientRect().bottom,visible:window.__studio.scene.getObjectByName('InstitutionalBook').parent.visible,drawCalls:window.__aureaMetrics.drawCalls}));expect(outside.bottom).toBeLessThan(1);expect(outside.visible).toBe(false);expect(outside.drawCalls).toBe(0);
+    let outside;
+    // Scroll completion precedes the renderer's culling frame on software backends.
+    await expect.poll(async()=>{
+        outside=await page.evaluate(()=>({bottom:document.querySelector('.institutional-scene').getBoundingClientRect().bottom,visible:window.__studio.scene.getObjectByName('InstitutionalBook').parent.visible,drawCalls:window.__aureaMetrics.drawCalls}));
+        return {visible:outside.visible,drawCalls:outside.drawCalls};
+    }).toEqual({visible:false,drawCalls:0});
+    expect(outside.bottom).toBeLessThan(1);expect(outside.visible).toBe(false);expect(outside.drawCalls).toBe(0);
     await writeFile(`${out}/framing.json`,JSON.stringify(samples,null,2));expect(errors).toEqual([]);
 });
 
@@ -295,7 +320,7 @@ test('Prata: enquadramento integral nas quatro resoluções solicitadas',async({
             await atStory(page,p);const bounds=await actualBounds(page);records.push({width,height,p,...bounds});
             // At .88 the sticky scene is leaving its clipped chapter; it may pass behind the opaque navbar.
             if(p<=.80){expect(bounds.top).toBeGreaterThan(bounds.navHeight+8);expect(bounds.bottom).toBeLessThan(height-10);expect(bounds.left).toBeGreaterThan(10);expect(bounds.right).toBeLessThan(width-10);}
-            expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+            expect(bounds.noOverflow).toBe(true);
             if(p===0||p===.54||p===.80)await page.screenshot({path:`${out}/${width}x${height}-${p}.png`});
         }
     }await writeFile(`${out}/responsive-framing.json`,JSON.stringify(records,null,2));

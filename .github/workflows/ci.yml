@@ -224,7 +224,12 @@ jobs:
       - name: Verify committed browser assets
         run: git diff --exit-code -- Biblioteca.Web/wwwroot/js/home
       - run: npm run test:motion
-      - run: npm test
+      - name: Validate browsers with Mesa software rendering
+        run: xvfb-run -a -s "-screen 0 2560x1440x24" npm test
+        env:
+          AUREA_TEST_RENDERER: mesa
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          GALLIUM_DRIVER: llvmpipe
       - uses: actions/upload-artifact@v4
         if: always()
         with:
