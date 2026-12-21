@@ -964,6 +964,10 @@ O projeto possui pipeline para restore, build, testes, cobertura, quality gate, 
 
 ---
 
+## Finalidade acadêmica e recursos gráficos
+
+A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.
+
 ## 📄 Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE.txt](LICENSE.txt) para mais detalhes.

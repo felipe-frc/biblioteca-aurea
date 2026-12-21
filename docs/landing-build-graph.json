@@ -610,7 +610,7 @@
     "Biblioteca.Web/Frontend/collection-model.js": "a90784a412862e8bc8d32e273cd21aef4fbdc4e219dd34a06ce1bf06bcceb7d2",
     "Biblioteca.Web/Frontend/collection.js": "06f2ebe12c7009b9adf1c5c53dd18f1a7523f9e6731e975e06be0527f695ba3e",
     "Biblioteca.Web/Frontend/home.js": "09e07d9fd60a3538c2f8e62be82ea82dc3d095545ceeaa4c82251a1013300f5c",
-    "Biblioteca.Web/Frontend/home-v4.css": "4bea0d12b7e5a724b8c2153285616bba1c51651fa07fe1dc3f682471025a20f8",
+    "Biblioteca.Web/Frontend/home-v4.css": "97ab8ef8ea4b6e01f40734a78a4760a91a701604a95a0a6a0d1b6bebe809f510",
     "package.json": "44e378e1c6637f84104bd903164a32f4d1abb62ad5c495be9a25d1161a1455d9",
     "package-lock.json": "4e2032652d443f906f38fa74b44b8b859f831a2721551e6ebabdac42a595857a",
     "requirements-build.txt": "2209d80df397d22ef41740851fa373f2d3835f52efc8cbe9fc76161a5888d6b9",
@@ -638,7 +638,7 @@
     "Biblioteca.Web/Views/Dashboard/Index.cshtml": "54b82bfd37a7f286710e0c59948c51d0c403f0273b1d078b1a02a425334c5e4a",
     "Biblioteca.Web/Views/Emprestimos/Create.cshtml": "4ca0b2069af837004d471f0377e06743644dddac14f46b0046de8d0228d8864f",
     "Biblioteca.Web/Views/Emprestimos/Index.cshtml": "178abf065ed49dfd4264f8227a15d59a17cbc0cdda65bb707a15a48d11f8662f",
-    "Biblioteca.Web/Views/Home/Index.cshtml": "8746c67e28f7d2ba80315937e1cdbe84211fec1bf0659c9d61bd319d540573cb",
+    "Biblioteca.Web/Views/Home/Index.cshtml": "cab842148b10b820acad898a09360d547dc5a48f510244e27b312a1c19cf1d66",
     "Biblioteca.Web/Views/Home/_BookPreloads.cshtml": "7d19273096b424bec66d00ea840d63a3f6380334d5419b5b4871606660a01ecf",
     "Biblioteca.Web/Views/Home/_CollectionLinks.cshtml": "676531158c3b86c87a2dba490e7ffd6bb66de1355c67ad967392eadc11da75de",
     "Biblioteca.Web/Views/Home/_GenreShelf.cshtml": "4df0a3f607436773ba8bb3a43503c464495e1dbc21e65f169eb422efeceb567e",
@@ -648,8 +648,9 @@
     "Biblioteca.Web/Views/Livros/Edit.cshtml": "bac631c2369daca2f6742fc4690118fc2a47b7a76c81428ac029c292c5c2f9e2",
     "Biblioteca.Web/Views/Livros/Index.cshtml": "f934a099c6f2dbd32b60ad01576df9b6f1ea39ee5bffbf4b7a4965a08d4e4ecd",
     "Biblioteca.Web/Views/Shared/Error.cshtml": "5dbf98b6b9394ad78206edce40cab1d7a238aa69cfefa41bab0ebc6aa22488aa",
+    "Biblioteca.Web/Views/Shared/_AcademicNotice.cshtml": "4d7c4de2749700e3c09b609da6b07eb3b6a80403cb707a89f4e88d7ea0c211dd",
     "Biblioteca.Web/Views/Shared/_LayoutHome.cshtml": "c436869383d35d4c65d851724d4ae348d3c78890218b686248ad96383af46c11",
-    "Biblioteca.Web/Views/Shared/_LayoutInner.cshtml": "3bbd55377ba0cca832f07d6316f8f2f3fdb763beca91cfa90ab16b2efb62dbd8",
+    "Biblioteca.Web/Views/Shared/_LayoutInner.cshtml": "6449e8d8cda316dd60fb374a027a9454638289011957deddef0ac91320cb6878",
     "Biblioteca.Web/Views/Shared/_PublicMetadata.cshtml": "4f9953f77a247695862119941dd6c631544cddcdbbbc61228ec34d684c6f152c",
     "Biblioteca.Web/Views/Shared/_ValidationScriptsPartial.cshtml": "89183ee85460a13b485342023b8cc6fbc1d99f2767e7c5b0d9e0d8b24cb3d310",
     "Biblioteca.Web/Views/Usuarios/Create.cshtml": "c42d7a62e4b6a69fc7063ce7ca5c841804d1ff62740f8d2bf64e1105d11f1307",
@@ -671,7 +672,7 @@
     "Biblioteca.Web/wwwroot/js/home/chunk-2AGQWIAI.js": "43f3e90ca1af6852ce0fef81f6aa56bfc6924c6b425b593ae85ccac2d2b91dd4",
     "Biblioteca.Web/wwwroot/js/home/chunk-QRGFIBLU.js": "6c2e8a8e820211494ed6a0e68a0ab9a7dbf75492bcef547f9a12eda6824a56d2",
     "Biblioteca.Web/wwwroot/js/home/chunk-IJRM4ZTR.js": "4907aa3a6a5added891aaf610679d1fe32568e8018d2ea3bc203c0830659fe20",
-    "Biblioteca.Web/wwwroot/css/home-v4.css": "a6f4ca21613411a8060ad45fd091d6f6e2343e9f5007de5136389361c0b2c88d",
+    "Biblioteca.Web/wwwroot/css/home-v4.css": "98f1429bfa08590ab6064529a48c47f81e43c85c922e1d5cd093b38529791fc1",
     "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/back.webp": "ddd3adcea67608a42ac73b7cc1155429d79faabd74b5d72cb97606b0832290bc",
     "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/front.webp": "dff168adf172ebe64d88fc59dad620517a068e6f6f12629599cb8e0f338a6c19",
     "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/spine.webp": "93937a61acf03722150ad763d832e5e69340d51243ad3620a5c0dac9fc55c762",
@@ -875,7 +876,7 @@
     "Biblioteca.Web/wwwroot/assets/home/institutional/silver/tail.webp": "d6b8551d1b5487ad0ef77bd61bc1c76f533afd7f96fa38045b58a4c21a6371a2",
     "Biblioteca.Web/wwwroot/css/home-nojs.css": "7cf5f199556c2ba7937691355f5be0562794092f72dcb97ae2cbcfb86c2800ef",
     "Biblioteca.Web/wwwroot/css/identity.css": "c30ce608edb70962269e05c17932bff21cd3eea1f51b1ef594c90df818d56632",
-    "Biblioteca.Web/wwwroot/css/site.css": "2cc95be53734c62f209faedfdd05d34d0973ecc1693a214a71b4ed5102ede48d",
+    "Biblioteca.Web/wwwroot/css/site.css": "6bba46938b95cdaa65d9c760e064d2cdfddfbdeb3e454cd31cdcbab619220c1d",
     "Biblioteca.Web/wwwroot/fonts/allura-OFL.txt": "71b58f55dc055090f288f963aef9708f4c6b8d1e28bfa4e8b588d810ea320f69",
     "Biblioteca.Web/wwwroot/fonts/Allura.woff2": "203583457d9c8cc90309f580dbf27a5fa9ed2893f06b8404ebb4c05e909c18e5",
     "Biblioteca.Web/wwwroot/fonts/brygada1918-OFL.txt": "733ac89b598ee093fe094927a8e66a988423a61b745c62233a2b0d6e2a159e58",
@@ -910,6 +911,6 @@
   "stylesheet": {
     "input": "Biblioteca.Web/Frontend/home-v4.css",
     "output": "Biblioteca.Web/wwwroot/css/home-v4.css",
-    "bytes": 61092
+    "bytes": 61184
   }
 }

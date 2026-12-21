@@ -1326,3 +1326,5 @@ html { scroll-padding-top:0; }
 .categories-chapter[data-genre-contrast="light"] .chapter-label {
     color: #6e1425;
 }
+
+#epilogo .academic-notice {max-width:65rem;margin:12px auto 0;font-size:14px;line-height:1.6;}

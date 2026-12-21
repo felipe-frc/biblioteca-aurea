@@ -1433,3 +1433,5 @@ button {
     flex-wrap: wrap;
     gap: 0.25rem;
 }
+
+.inner-footer .academic-notice {max-width:65rem;margin:12px auto 0;font-size:14px;line-height:1.6;}
