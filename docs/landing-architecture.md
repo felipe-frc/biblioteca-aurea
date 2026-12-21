@@ -1,10 +1,10 @@
 # Engenharia gráfica da Biblioteca Áurea
 
-Candidata de 20 de dezembro de 2026. Consulte [a homologação e os limites medidos](homologacao-grafica.md). Os documentos de saneamento de 19 de dezembro descrevem o estado anterior.
+Motor aprovado integrado no repositório original. Consulte [a homologação consolidada e os limites medidos](intervencao1-homologacao.md). Os documentos de saneamento de 19 de dezembro descrevem o estado anterior.
 
 ## Construção
 
-Na raiz da candidata, execute `npm.cmd run build`. A receita exige as dependências já fixadas, Chrome ou Chromium e Python com Pillow. `scripts/build-home.mjs` produz o CSS, as entradas ESM, os links Razor, as versões das texturas e os manifests. O grafo em `docs/landing-build-graph.json` inclui os hashes das receitas, fontes, arquivos gerados e da raiz pública. O build remove os chunks que saíram do grafo. Execute `npm.cmd run verify:assets` e `npm.cmd run test:assets` para verificar a distribuição e a rejeição de artefatos alterados.
+Na raiz do repositório original, execute `npm.cmd run build`. A receita exige as dependências já fixadas, Chrome ou Chromium e Python com Pillow. `scripts/build-home.mjs` produz o CSS, as entradas ESM, os links Razor, as versões das texturas e os manifests. O grafo em `docs/landing-build-graph.json` inclui os hashes das receitas, fontes, arquivos gerados e da raiz pública. O build remove os chunks que saíram do grafo. Execute `npm.cmd run verify:assets` e `npm.cmd run test:assets` para verificar a distribuição e a rejeição de artefatos alterados.
 
 O gate de empacotamento também verifica as entradas no estágio Node do Docker e antes de gerar o pacote .NET. Para conferir cada arquivo público e descomprimir as variantes .br e .gz, execute `node scripts/audit-publish.mjs DIRETORIO_LOCAL`. A compressão aplicada pelo servidor deve ser medida separadamente.
 
@@ -35,3 +35,11 @@ A densidade considera área real, DPR, memória, núcleos e limite de textura We
 ## Verificação
 
 Os testes em `tests/browser` cobrem a página real. `native-graphics.spec.mjs` também isola o Silver e os Universos. `reload.spec.mjs` mede a recarga comum e com cache ignorado no Chrome. `scripts/audit-graphics.mjs` registra métricas da integração e `scripts/load-home.mjs` envia somente leituras para o endereço de loopback na porta 5140. Passe a este último um caminho de saída JSON. Não execute carga simultaneamente com medições gráficas.
+
+## Progressão temporal e distribuição
+
+StoryMotion consome segundos reais, limitando deslocamento por segundo. O relógio reinicia na retomada de visibilidade. Fixture a 60 Hz preserva a trajetória aprovada. Readiness dos Universos depende das decodificações efetivas, sem RAF final obrigatório, com filas independentes e limitadas. Só fundos usam canvas com memória CPU; faces preservam bitmaprenderer. Pausas iniciais continuam bloqueantes.
+
+Testes Linux usam Chromium completo/Xvfb/Mesa, sem reduzir DPR ou materiais. Leituras de uma pose são agregadas; velocidade usa timestamp do RAF que alterou a pose. Performance de referência é medida separadamente em Intel UHD.
+
+Brotli/Gzip atendem somente paths estáticos públicos e MIME types explícitos. HTML/API com tokens ficam fora. Cache do catálogo usa namespace atômico e busca exata. PublicSiteUrl define origem HTTPS confiável para canonical/OG/sitemap; Host recebido não define URLs públicas. Só Home/catálogo sem filtros são indexáveis; noindex não substitui autorização. Logs usam o ambiente efetivo do host e correlação existente.

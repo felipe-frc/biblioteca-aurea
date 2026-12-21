@@ -7,13 +7,21 @@
 
 # 📚 Biblioteca Áurea
 
-Sistema completo de gerenciamento de biblioteca desenvolvido com **ASP.NET Core MVC**, **API REST versionada**, **Entity Framework Core** e **Azure SQL Server**, com foco em arquitetura em camadas, regras de negócio, autenticação administrativa, contratos HTTP com DTOs, testes automatizados, cobertura de código com quality gate, CI/CD e deploy em nuvem.
+Projeto acadêmico e institucional de gerenciamento e empréstimo de **livros físicos**, desenvolvido com **ASP.NET Core MVC**, **API REST versionada**, **Entity Framework Core** e **Azure SQL Server**, com foco em arquitetura em camadas, regras de negócio, autenticação administrativa, contratos HTTP com DTOs, testes automatizados, cobertura de código com quality gate, CI/CD e deploy em nuvem.
 
 O projeto combina uma aplicação web MVC/Razor com uma **API REST `/api/v1` documentada por OpenAPI/Swagger**, permitindo demonstrar tanto desenvolvimento web tradicional com .NET quanto construção de back-end para consumo por aplicações externas.
 
 A aplicação possui **catálogo público para visitantes**, **área administrativa protegida por login**, **dashboard com indicadores**, cadastro de livros e usuários, controle de empréstimos, devoluções, atrasos e histórico de movimentações.
 
 ---
+
+## Estado da integração gráfica
+
+PR #12 integra Silver, sete Universos Literários e exposição de 35 obras com o visual aprovado. O sistema gerencia biblioteca física, catálogo, empréstimos, reservas, devoluções e acesso por perfil; a exposição gráfica não fornece leitura digital dos livros.
+
+Código `9b3c8da`: 400 testes .NET, cobertura 89,46%, 30 testes de navegador, dois de progressão e gates de assets/Docker aprovados. A [homologação consolidada](docs/intervencao1-homologacao.md) distingue testes locais, CI e limitações. **Sem aprovação para oficialização**: pausas iniciais e direitos de distribuição não comprovados. Sem merge/release/deploy nesta intervenção.
+
+Frontend local: `npm ci`, navegadores compatíveis de `npx playwright install chromium`, `npm run build`, `npm run verify:assets`, `npm run test:motion`, `npm run test:assets` e `npm test`. Build gráfico exige Python/Pillow de requirements-build.txt. Benchmarks devem rodar separados de build/carga. Configure `PublicSiteUrl` com a origem HTTPS confiável ao mudar de hospedagem; nenhuma credencial pertence ao repositório.
 
 ## 🔗 Links Rápidos
 
@@ -81,8 +89,8 @@ O projeto cobre desde regras de domínio até publicação em nuvem, incluindo:
 - Autenticação administrativa com senha em hash e bootstrap sem credenciais fixas no código.
 - Headers de segurança e desabilitação de cache para rotas administrativas.
 - Arquivo `appsettings.example.json` como template de configuração.
-- **381 testes automatizados**.
-- **89,37% de cobertura de linhas**.
+- **400 testes automatizados**.
+- **89,46% de cobertura de linhas**.
 - Quality gate no CI: o workflow falha abaixo de **80%** (cobertura consolidada).
 - Relatório de cobertura publicado como artifact e enviado ao Codecov.
 - Health checks dedicados em `/health/live` e `/health/ready`.
@@ -526,6 +534,9 @@ Essa separação permite que MVC e REST possuam contratos diferentes enquanto re
 
 ## 📸 Interface do Sistema
 
+As capturas abaixo são históricas e não representam a Home gráfica atual. As 11 capturas atuais estão nas evidências da [homologação técnica](docs/intervencao1-homologacao.md); publicação aguarda comprovação dos direitos das artes e capas.
+
+
 ### 🏠 Home
 
 ![Home](docs/images/home.png)
@@ -777,9 +788,9 @@ O projeto possui uma suíte automatizada cobrindo regras de domínio, validaçõ
 
 | Métrica                      |  Resultado |
 | ---------------------------- | ---------: |
-| Testes automatizados         |    **381** |
+| Testes automatizados         |    **400** |
 | Testes com falha             |      **0** |
-| Cobertura de linhas          | **89,37%** |
+| Cobertura de linhas          | **89,46%** |
 | Quality gate do CI           |    **80%** |
 
 A cobertura é coletada com **Coverlet / XPlat Code Coverage** e configurada pelo arquivo `coverlet.runsettings`.
