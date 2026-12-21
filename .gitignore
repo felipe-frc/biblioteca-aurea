@@ -73,3 +73,14 @@ docker-compose.override.yml
 *.pfx
 *.key
 DataProtection-Keys/
+
+# Local agent indexes and workstation configuration
+.agents/
+.codegraph/
+.codex/
+.aws/
+# Additional local database and configuration artifacts
+*.sqlite
+*.sqlite3
+*.db-journal
+appsettings.Local.json
