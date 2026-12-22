@@ -140,6 +140,22 @@ jobs:
           dotnet restore Biblioteca.sln
           dotnet build Biblioteca.sln --no-restore --configuration Release
 
+      - name: Publish Production regression artifact
+        run: dotnet publish Biblioteca.Web -c Release --no-build -o "${{ runner.temp }}/production-artifact"
+
+      - name: Deployment orchestration regression
+        shell: pwsh
+        run: ./scripts/test-deploy-migrations.ps1 -Artifact "${{ runner.temp }}/production-artifact"
+
+      - name: Create isolated regression database
+        run: docker exec ${{ job.services.sqlserver.id }} /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'CiSqlServer!2026#Test' -C -b -Q 'CREATE DATABASE BibliotecaArtifactRegression'
+
+      - name: Published Production startup and migrations regression
+        shell: pwsh
+        env:
+          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=BibliotecaArtifactRegression;User Id=sa;Password=CiSqlServer!2026#Test;TrustServerCertificate=True;Encrypt=True;"
+        run: ./scripts/test-published-production.ps1 -Artifact "${{ runner.temp }}/production-artifact"
+
       - name: Validate controlled migrations CLI (--migrate-only)
         env:
           ASPNETCORE_ENVIRONMENT: "Production"
