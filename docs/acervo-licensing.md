@@ -1,5 +1,7 @@
 # Procedência do acervo vigente
 
+> **Nota de contextualização (`v4.0.0-alpha.3`):** O acervo consolidado foi integrado em `main` (`5f52f90`) e acompanha a release [`v4.0.0-alpha.3`](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v4.0.0-alpha.3) no GitHub, mantendo integralmente as ressalvas de licenciamento e procedência registradas abaixo.
+
 O acervo público aprovado contém 35 obras, cinco por gênero, e 105 WebP. O inventário bibliográfico vigente é `artwork-sources/acervo/editions.json`; a aplicação consome somente sua projeção em `wwwroot/assets/home/acervo/manifest.json`. ISBNs não confirmados permanecem nulos. As dimensões físicas e os parâmetros do modelo demonstrativo foram preservados.
 
 As fontes e seus comprovantes estão em `artwork-sources/acervo/provenance/`: `licencas.json`, `comprovantes.json`, `texturas.json`, documentos e imagens de origem. Os caminhos relativos nos inventários são relativos a essa pasta. A CC0 das contribuições editoriais de Standard Ebooks não constitui autorização geral sobre toda obra subjacente.
