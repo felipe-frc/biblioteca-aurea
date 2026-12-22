@@ -1,0 +1,25 @@
+# Encerramento técnico da área pública
+
+O projeto oficial recebeu exclusivamente o acervo aprovado em `Biblioteca-candidata-acervo/previa`: 35 obras, cinco por gênero, 105 WebP e 23,469,680 bytes. O commit de integração é `2ab7c9b`; a base foi sincronizada por avanço simples até `31a0e77`. Não houve reconstrução ou ajuste do motor. O hash de cada arquivo aprovado confere com a candidata. Os 92 arquivos gráficos protegidos e os fontes de backend/testes conferem byte a byte; somente quatro documentos da base protegida foram atualizados conforme a tarefa. As medições homologadas da candidata são reutilizadas por essa equivalência, com seus limites em `acervo-acceptance/relatorio.md`.
+
+Foram retirados 144 arquivos: 105 texturas antigas, 37 originais exclusivos, um chunk substituído e uma galeria obsoleta. Remoção bruta: 57,646,676 bytes. As novas texturas ocupam 2.669.796 bytes a menos que as antigas. O inventário exato está em `consolidation-integrity.json`. Não há diretórios antigos por ISBN, fallback antigo nem segundo manifesto bibliográfico ativo. Foram corrigidos os 37 registros de migração invalidados pela retirada dos originais; testes não foram editados.
+
+Foram liberados 554,014,217.0 bytes adicionais de `node_modules`, `bin` e `obj` regeneráveis das auxiliares `Biblioteca-candidata` e `Biblioteca-referencia-62af36e`. Nenhum fonte, skill, índice CodeGraph ou evidência única foi excluído. O número é a soma dos tamanhos lógicos removidos, não uma medição líquida do disco após novos comprovantes, pacotes e evidências de teste.
+
+## Validação
+
+Build Release: zero erros e avisos. .NET: 407/407. Movimento: 2/2. Gate de assets/empacotamento: 1/1. Integridade pública: 236 arquivos e 214 referências resolvidas. Pacote local: 430 arquivos, 94 variantes comprimidas e nenhuma divergência. Playwright: 29 aprovações e uma falha na rodada completa; a falha de inventário obsoleto foi corrigida e o único cenário afetado passou na repetição dirigida. Isso cobre os 30 cenários, sem declarar uma execução única 30/30. Os cenários gráficos e de navegação não registraram novos erros JS/WebGL/404; o teste de capítulos mediu aproximadamente 60 FPS e P95 de 16,9 ms no acervo desktop. Evidências em `TestResults/consolidation-final`, logs `TestResults/consolidation-*` e auditoria em `TestResults/sanitation/publish-audit.json`.
+
+npm (incluindo desenvolvimento) e NuGet transitivo: nenhuma vulnerabilidade reportada. Gitleaks bruto: 79 ocorrências, todas revisadas como 42 hashes SHA-256 de arquivos e 37 chaves públicas `wgConfirmEditHCaptchaSiteKey` de páginas de procedência. O comando bruto retorna falha; não foi aplicado allowlist nem alterada regra para mascarar o resultado. A classificação é documental e não equivale a um gate automático verde. CodeQL não executado localmente. Docker não validado porque o daemon `dockerDesktopLinuxEngine` está indisponível. Os testes .NET incluem segurança; testes externos de SQL Server/concorrência do CI não foram reproduzidos sem o serviço correspondente.
+
+## Git, histórico e publicação
+
+A reescrita oficial não foi executada. O plano seletivo validado, seus mapas e comandos estão em `history-regularization/README.md`: 148 blobs removidos no clone, 112 arquivos aprovados preservados, 31 commits reescritos apenas no intervalo afetado e 41 referências não afetadas intactas. Todas as tags e releases existentes permanecem com seus SHAs. Antes de qualquer envio, regenerar o mapa para incluir os commits finais de documentação. A substituição da branch remota, o tratamento das referências internas do PR #12 e a coordenação com o GitHub exigem autorização específica. Cópias externas não têm eliminação garantida.
+
+A release `v4.0.0-alpha.3 — A Nova Experiência Áurea` está preparada em `releases/v4.0.0-alpha.3.md`. Não houve push, force push, merge remoto, tag, release, migração ou deploy. Azure permanece exclusivamente `workflow_dispatch`.
+
+## Ambientes restantes
+
+O inventário `history-regularization/auxiliary-inventory.json` registra sete diretórios e arquivos não encontrados no conjunto atual. As contagens são por conteúdo em relação ao oficial e à candidata; não provam que um arquivo seja irrecuperável em todo histórico. A candidata aprovada e o checkpoint permanecem para recuperação até a regularização remota. As demais pastas retêm evidências, versões históricas ou skills e não foram excluídas integralmente. Os comandos de limpeza final estão em `history-regularization/cleanup-after-officialization.ps1`; revisar e integrar os arquivos únicos listados antes de executá-los. O worktree deve ser retirado pelo Git, sem `--force`.
+
+Conferência local ativa: [http://127.0.0.1:5291/#acervo](http://127.0.0.1:5291/#acervo), com banco sintético isolado. As pendências efetivas são a regularização remota autorizada, o tratamento automático dos falsos positivos documentados, a verificação Docker/CodeQL/SQL Server no ambiente aplicável e a decisão sobre as evidências únicas auxiliares. A entrega não declara todos os gates remotos aprovados.

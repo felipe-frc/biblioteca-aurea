@@ -1,0 +1,9 @@
+{
+  "oldBlobsAbsent": 148,
+  "approvedFilesPreserved": 112,
+  "commitsTotal": 31,
+  "commitsRewritten": 31,
+  "integratedTip": "d3a985863b973e6c724337d9d10d3eedb5ccca2c",
+  "refMap": "old                                      new                                      ref\nfebcb9ae2788d6b5dbb2d458b3fd6c61167ecc37 5d9d7d3965023f7be493798e88ff884f849114d8 refs/heads/archive/graphics-before-integration-20261220\n2ab7c9bf944c61b38928ec317a5563054654abb6 d3a985863b973e6c724337d9d10d3eedb5ccca2c refs/heads/feat/graphics-engine-reconstruction\n2ab7c9bf944c61b38928ec317a5563054654abb6 d3a985863b973e6c724337d9d10d3eedb5ccca2c refs/heads/validation-integrated\n31a0e7704e353f4e0e12ebd6113c8bc8795b4e35 41d9ff430c335052f2cfc90e0933c6b22bd488bf refs/remotes/origin/feat/graphics-engine-reconstruction\n",
+  "unaffectedRefsPreserved": 41
+}

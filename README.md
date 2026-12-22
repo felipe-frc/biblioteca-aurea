@@ -75,3 +75,10 @@ A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclu
 ## Licença e autoria
 
 Código sob [MIT](LICENSE.txt). Marcos Felipe França — [GitHub](https://github.com/felipe-frc).
+
+
+## Acervo definitivo e release preparada
+
+A área pública usa exclusivamente o acervo aprovado de 35 obras e 105 texturas (23.469.680 bytes), preservando o motor gráfico homologado. Consulte [procedência e ressalvas](docs/acervo-licensing.md), [consolidação final](docs/public-area-closure.md) e [plano histórico](docs/history-regularization/README.md). A versão preparada é **v4.0.0-alpha.3 — A Nova Experiência Áurea**, sem tag ou publicação.
+
+Para execução local, use `dotnet run --project Biblioteca.Web --configuration Release --no-launch-profile -- --urls http://127.0.0.1:5291 --environment Development`, com conexão SQLite sintética e credenciais de desenvolvimento definidas por variáveis de ambiente. Abra `http://127.0.0.1:5291/#acervo`. O deploy Azure permanece exclusivamente manual por `workflow_dispatch`.

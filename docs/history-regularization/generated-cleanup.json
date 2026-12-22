@@ -1,0 +1,62 @@
+[
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-candidata\\node_modules",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 52597835.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-candidata\\Biblioteca\\bin",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 64696.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-candidata\\Biblioteca\\obj",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 143534.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-candidata\\Biblioteca.Web\\bin",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 146830475.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-candidata\\Biblioteca.Web\\obj",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 6656831.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-candidata\\Biblioteca.Tests\\bin",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 141057909.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-candidata\\Biblioteca.Tests\\obj",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 1124023.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-referencia-62af36e\\node_modules",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 52597963.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-referencia-62af36e\\Biblioteca\\bin",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 69552.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-referencia-62af36e\\Biblioteca\\obj",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 150004.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-referencia-62af36e\\Biblioteca.Web\\bin",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 146922167.0
+  },
+  {
+    "path": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Biblioteca-referencia-62af36e\\Biblioteca.Web\\obj",
+    "reason": "Rebuildable dependency or compiler output; source and evidence retained",
+    "bytes": 5799228.0
+  }
+]

@@ -1,0 +1,3454 @@
+{
+  "checkpoint": "../Checkpoint-20261219-saneamento/repository.tar",
+  "records": [
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/head.webp",
+      "destination": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/head.webp",
+      "bytes": 136208,
+      "sha256": "6c5653e51336049ff9e91bdaca4db61a12be879a209b99f7d6f8374e8aab710e",
+      "reason": "Neutral paper/cut map required by current binding; same bytes, definitive Silver ownership.",
+      "destinationSha256": "6c5653e51336049ff9e91bdaca4db61a12be879a209b99f7d6f8374e8aab710e"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/tail.webp",
+      "destination": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/tail.webp",
+      "bytes": 24610,
+      "sha256": "d6b8551d1b5487ad0ef77bd61bc1c76f533afd7f96fa38045b58a4c21a6371a2",
+      "reason": "Neutral paper/cut map required by current binding; same bytes, definitive Silver ownership.",
+      "destinationSha256": "d6b8551d1b5487ad0ef77bd61bc1c76f533afd7f96fa38045b58a4c21a6371a2"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/fore.webp",
+      "destination": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/fore.webp",
+      "bytes": 477340,
+      "sha256": "591d2c8e159540d8cd0486af1757edf1e7709a8efc7a3fe258385b9d996670a3",
+      "reason": "Neutral paper/cut map required by current binding; same bytes, definitive Silver ownership.",
+      "destinationSha256": "591d2c8e159540d8cd0486af1757edf1e7709a8efc7a3fe258385b9d996670a3"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/folds.webp",
+      "destination": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/folds.webp",
+      "bytes": 131038,
+      "sha256": "6b8830e1f4b9420aafc6e0917c85cafe90f0cfcd42b57dad2b1a9bf2869d7273",
+      "reason": "Neutral paper/cut map required by current binding; same bytes, definitive Silver ownership.",
+      "destinationSha256": "6b8830e1f4b9420aafc6e0917c85cafe90f0cfcd42b57dad2b1a9bf2869d7273"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/gutter.webp",
+      "destination": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/gutter.webp",
+      "bytes": 10506,
+      "sha256": "6d927fad3005d3314418c1738ff42af62fc42be62d47e74261ca5dadeea6ded5",
+      "reason": "Neutral paper/cut map required by current binding; same bytes, definitive Silver ownership.",
+      "destinationSha256": "6d927fad3005d3314418c1738ff42af62fc42be62d47e74261ca5dadeea6ded5"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/artwork.json",
+      "bytes": 2900,
+      "sha256": "749386015533dcd508f79170c53c34371df01c5b260380b1fd9f1190adce31fa",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/back-albedo.png",
+      "bytes": 2971609,
+      "sha256": "a4357d880e50c97bdabd9cc6f3ff9a61a944f46130ccc864d9e1b682f09eb203",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/background-hero.png",
+      "bytes": 2001112,
+      "sha256": "a62043373dc3bd31ab633f13be44ed043e5034fa599a3a4ca7350452f0a49858",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/folds.png",
+      "bytes": 841734,
+      "sha256": "79e6ec82c9686e2a41bc582e2055f4356ab78b2f88aab9bbe35ac9245c6e7d16",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/fore.png",
+      "bytes": 2059589,
+      "sha256": "b2ce38cdf405db507813b40584fc6b54b2a43aff5a0f7d85721db43a06bb2b3c",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/front-albedo.png",
+      "bytes": 2724452,
+      "sha256": "7104d6194aac72e5dd3717715ea1dd5decd5eb45ac64f511649a39bddf713820",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/guard.png",
+      "bytes": 957370,
+      "sha256": "0f152757518c7edfef150c674caa1f6424ed8da2710045993c528b4a5a2ac70b",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/guide.png",
+      "bytes": 937353,
+      "sha256": "486dcb392c39b5e0d743c5c6a4b31bb8b14cb828579355204f22fd663c0f7bc9",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/gutter.png",
+      "bytes": 84781,
+      "sha256": "4b3cd7e0db5936f58736e53f1fbd67072c74abdd433c2ccc36cd17caf8a8f971",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/head.png",
+      "bytes": 671378,
+      "sha256": "1849b31270bb767e2efa71ee16b480814c2095b5a6f782e025b54f4b994a5553",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/letter.png",
+      "bytes": 941919,
+      "sha256": "1d890b9639bace1b82dd2db66b0d1a404029223bbfecd98b903b10971e3408cf",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/spine-albedo.png",
+      "bytes": 926532,
+      "sha256": "29fe70e5a040be88b6c226538412dc185298b7cd6dcfed053c8b02347bed184e",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/tail.png",
+      "bytes": 195723,
+      "sha256": "557213f9bdb566c82a69a69f450ed0f5964f308748b42aaa2646bec64bfdcf29",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/ophelia/title.png",
+      "bytes": 983804,
+      "sha256": "de57727770e2a72df3c2ca7b4b1949358cdfe52002dbba00c3080a16076d60fd",
+      "reason": "Exclusive superseded Ofelia art or unused PNG intermediate; current Silver materials do not reference it after neutral-map migration."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/Frontend/front-star-cells.js",
+      "bytes": 2106,
+      "sha256": "71fb34f441f47a002ad33da81bb199280a7feb4b8cbcd9f4a4093f4f7ebe8b4a",
+      "reason": "Current polygons consolidated in artwork-sources/categories/star-cells.json; old runtime module had only a build consumer."
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/back-neutral.png",
+      "destination": "artwork-sources/categories/rasters/aventura/back-neutral.png",
+      "bytes": 2387808,
+      "sha256": "5aa67c6eb69b29e9b96dd9e1c545f66e75b32203b33a78211b2a51b01e06aa3a",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "5aa67c6eb69b29e9b96dd9e1c545f66e75b32203b33a78211b2a51b01e06aa3a"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/back.png",
+      "destination": "artwork-sources/categories/rasters/aventura/back.png",
+      "bytes": 2638980,
+      "sha256": "bae744b106acae8d2e8e0c9536759cd2b7c0e6951c15a47f58aac6f5a233b3c4",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "bae744b106acae8d2e8e0c9536759cd2b7c0e6951c15a47f58aac6f5a233b3c4"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/front-neutral.png",
+      "destination": "artwork-sources/categories/rasters/aventura/front-neutral.png",
+      "bytes": 3099157,
+      "sha256": "8ed7983d2451ef4e494eb829b31605e83410b3ac50d386d630b371b779cd0798",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "8ed7983d2451ef4e494eb829b31605e83410b3ac50d386d630b371b779cd0798"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/front.png",
+      "destination": "artwork-sources/categories/rasters/aventura/front.png",
+      "bytes": 2656144,
+      "sha256": "bb2701dbf5df159268e0af5652e4efe9c960898a52639937092ea1b5d216f831",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "bb2701dbf5df159268e0af5652e4efe9c960898a52639937092ea1b5d216f831"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/pages.png",
+      "destination": "artwork-sources/categories/rasters/aventura/pages.png",
+      "bytes": 1604310,
+      "sha256": "49502c4af5cca5674b4861301171e90b70574d120ba7220bce84388bcf028ec7",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "49502c4af5cca5674b4861301171e90b70574d120ba7220bce84388bcf028ec7"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/spine-neutral.png",
+      "destination": "artwork-sources/categories/rasters/aventura/spine-neutral.png",
+      "bytes": 1281385,
+      "sha256": "7361d9ec8a20607eb2360c11892e8cebdbfdfe5ed33e25f6ea08913214c84a13",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "7361d9ec8a20607eb2360c11892e8cebdbfdfe5ed33e25f6ea08913214c84a13"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/spine.png",
+      "destination": "artwork-sources/categories/rasters/aventura/spine.png",
+      "bytes": 1484745,
+      "sha256": "9f96b69562de6baa6900e698cfe990e3b144227bce83df6f3fab2364e6a9473a",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "9f96b69562de6baa6900e698cfe990e3b144227bce83df6f3fab2364e6a9473a"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/back.png",
+      "destination": "artwork-sources/categories/rasters/classicos/back.png",
+      "bytes": 3368801,
+      "sha256": "9c7f7c03c5d0b82c5e8c3b7c4253609c1ff4c8ecb29d35bc0dfc87dbaa37510f",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "9c7f7c03c5d0b82c5e8c3b7c4253609c1ff4c8ecb29d35bc0dfc87dbaa37510f"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/front.png",
+      "destination": "artwork-sources/categories/rasters/classicos/front.png",
+      "bytes": 3455286,
+      "sha256": "04da30f04f1a48c224345763f9706dc79bdb687748371a02a96d8dcc935ee40f",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "04da30f04f1a48c224345763f9706dc79bdb687748371a02a96d8dcc935ee40f"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/pages.png",
+      "destination": "artwork-sources/categories/rasters/classicos/pages.png",
+      "bytes": 431975,
+      "sha256": "79db22746408d51b999ded5071028cddc2781da93f60cb6d34d36aa2d165d662",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "79db22746408d51b999ded5071028cddc2781da93f60cb6d34d36aa2d165d662"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/spine.png",
+      "destination": "artwork-sources/categories/rasters/classicos/spine.png",
+      "bytes": 714304,
+      "sha256": "30e2543b06ce2ebb45d7f94b954b2dbef9f9f4f32a85ae595fba86779ccdd781",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "30e2543b06ce2ebb45d7f94b954b2dbef9f9f4f32a85ae595fba86779ccdd781"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/back-editorial.png",
+      "destination": "artwork-sources/categories/rasters/fantasia/back-editorial.png",
+      "bytes": 3091977,
+      "sha256": "1500959df4465e2e600eed0d2814ba18f5eb2aaaa672d7eba20ec0b8a9ee02ca",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "1500959df4465e2e600eed0d2814ba18f5eb2aaaa672d7eba20ec0b8a9ee02ca"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/back.png",
+      "bytes": 3094770,
+      "sha256": "7925e9231fe5eae4f3cf997a93e68e7aacf690d7629e2c01ab294760a32ab904",
+      "reason": "Superseded raster is absent from canonical approved layers, CSS, and current build inputs; approved source ZIP retained."
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/front-editorial.png",
+      "destination": "artwork-sources/categories/rasters/fantasia/front-editorial.png",
+      "bytes": 3353653,
+      "sha256": "39d1806479e87dd8312f79ef1e0c0967cd97615ac5383a3c0c588b409eae3f93",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "39d1806479e87dd8312f79ef1e0c0967cd97615ac5383a3c0c588b409eae3f93"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/front.png",
+      "bytes": 3355248,
+      "sha256": "9233a2ab55413e5630ba0625f5c40ff6055fa01ed52c76913855f70f61c6a952",
+      "reason": "Superseded raster is absent from canonical approved layers, CSS, and current build inputs; approved source ZIP retained."
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/pages.png",
+      "destination": "artwork-sources/categories/rasters/fantasia/pages.png",
+      "bytes": 658580,
+      "sha256": "0f988eecbffcf72a98d18a7b70848262bdffb333e22a6183ba09b1433746b7c3",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "0f988eecbffcf72a98d18a7b70848262bdffb333e22a6183ba09b1433746b7c3"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/spine.png",
+      "destination": "artwork-sources/categories/rasters/fantasia/spine.png",
+      "bytes": 1486715,
+      "sha256": "3331c753891c05d216b39030e541b6d6b1e279b3980b91cc87ba4c6be1007bde",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "3331c753891c05d216b39030e541b6d6b1e279b3980b91cc87ba4c6be1007bde"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/back.png",
+      "destination": "artwork-sources/categories/rasters/ficcao/back.png",
+      "bytes": 1593271,
+      "sha256": "e342e69e63dff1fd94179be14c22295be6d9a434a70884b22f461df406ff4b66",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "e342e69e63dff1fd94179be14c22295be6d9a434a70884b22f461df406ff4b66"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/front.png",
+      "destination": "artwork-sources/categories/rasters/ficcao/front.png",
+      "bytes": 2240146,
+      "sha256": "be9b83d777c52107444ba9e1b3717acd78067e3201e52e55a9bdb11b62ffef3e",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "be9b83d777c52107444ba9e1b3717acd78067e3201e52e55a9bdb11b62ffef3e"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/pages.png",
+      "destination": "artwork-sources/categories/rasters/ficcao/pages.png",
+      "bytes": 1001233,
+      "sha256": "432515dbb0a983d287b31e713c47d652711f1fea00487f01862fb15f71d7586e",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "432515dbb0a983d287b31e713c47d652711f1fea00487f01862fb15f71d7586e"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/paper.png",
+      "destination": "artwork-sources/categories/rasters/ficcao/paper.png",
+      "bytes": 454822,
+      "sha256": "82e073bb8affe2bf2ee3f3d3d23fc64969f1ba1459b631b9f95af795a557b312",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "82e073bb8affe2bf2ee3f3d3d23fc64969f1ba1459b631b9f95af795a557b312"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/spine.png",
+      "destination": "artwork-sources/categories/rasters/ficcao/spine.png",
+      "bytes": 252831,
+      "sha256": "bd2e2fa7cc22fe6ca9a659afd900d00e60c1f3dfb8b15e773f9cd7a965bb347e",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "bd2e2fa7cc22fe6ca9a659afd900d00e60c1f3dfb8b15e773f9cd7a965bb347e"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/back-stars.png",
+      "destination": "artwork-sources/categories/rasters/infantojuvenil/back-stars.png",
+      "bytes": 47553,
+      "sha256": "527259fb600471785debe8fdb36661bb3ee45012d4478a6bd39362940b14d52d",
+      "reason": "Exclusive animated star map removed after owner approval of static printed covers; canonical artwork retained.",
+      "destinationSha256": "527259fb600471785debe8fdb36661bb3ee45012d4478a6bd39362940b14d52d"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/back.png",
+      "destination": "artwork-sources/categories/rasters/infantojuvenil/back.png",
+      "bytes": 2873012,
+      "sha256": "5b23ea2c91ed0430104610bc3e98e6ca08cb19325a9262c4a79ed7ab72e72afc",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "5b23ea2c91ed0430104610bc3e98e6ca08cb19325a9262c4a79ed7ab72e72afc"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/front.png",
+      "destination": "artwork-sources/categories/rasters/infantojuvenil/front.png",
+      "bytes": 2461914,
+      "sha256": "820a0b412cd64215544ec25fdf78cf2ca4e32f66b2797949c508b3079e28e735",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "820a0b412cd64215544ec25fdf78cf2ca4e32f66b2797949c508b3079e28e735"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/pages-stars.png",
+      "destination": "artwork-sources/categories/rasters/infantojuvenil/pages-stars.png",
+      "bytes": 39300,
+      "sha256": "8eb38b3ab19b74a1d53cdefb0645e9f0481dae8604b219cb484361fc0be9c955",
+      "reason": "Exclusive animated star map removed after owner approval of static printed covers; canonical artwork retained.",
+      "destinationSha256": "8eb38b3ab19b74a1d53cdefb0645e9f0481dae8604b219cb484361fc0be9c955"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/pages.png",
+      "destination": "artwork-sources/categories/rasters/infantojuvenil/pages.png",
+      "bytes": 725167,
+      "sha256": "6859d160dfe61f13d8c8e7d2dc92738258bd4249567d35a8d19f845e8f6ebb37",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "6859d160dfe61f13d8c8e7d2dc92738258bd4249567d35a8d19f845e8f6ebb37"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/paper-head-tail.png",
+      "destination": "artwork-sources/categories/rasters/infantojuvenil/paper-head-tail.png",
+      "bytes": 264777,
+      "sha256": "5b4a11ad0996c1c732f6f46cebbf0f50a8c0c8de98c18ef0f91d235aaa5a095d",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "5b4a11ad0996c1c732f6f46cebbf0f50a8c0c8de98c18ef0f91d235aaa5a095d"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/spine-stars.png",
+      "destination": "artwork-sources/categories/rasters/infantojuvenil/spine-stars.png",
+      "bytes": 23414,
+      "sha256": "512f492dde8be5b49faa2413d42417ed23bad1f4e73643b402ccecf2fd33ac3b",
+      "reason": "Exclusive animated star map removed after owner approval of static printed covers; canonical artwork retained.",
+      "destinationSha256": "512f492dde8be5b49faa2413d42417ed23bad1f4e73643b402ccecf2fd33ac3b"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/spine.png",
+      "destination": "artwork-sources/categories/rasters/infantojuvenil/spine.png",
+      "bytes": 703306,
+      "sha256": "7e999fcfc4588fe79d11dd8b8c31fdd68864f3526008d85ea6d942f803676a95",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "7e999fcfc4588fe79d11dd8b8c31fdd68864f3526008d85ea6d942f803676a95"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/back.png",
+      "destination": "artwork-sources/categories/rasters/romance/back.png",
+      "bytes": 2990296,
+      "sha256": "c4fbfc10e4f00952a68d29e37b3c86bd6309c5c6b6e668bf7e263d1f3dcd07dc",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "c4fbfc10e4f00952a68d29e37b3c86bd6309c5c6b6e668bf7e263d1f3dcd07dc"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/front-editorial.png",
+      "destination": "artwork-sources/categories/rasters/romance/front-editorial.png",
+      "bytes": 3515610,
+      "sha256": "962d7c2f44112bec2793275dc9951adbab268b472cd341cb4cb8b1f187f8c1af",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "962d7c2f44112bec2793275dc9951adbab268b472cd341cb4cb8b1f187f8c1af"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/front.png",
+      "bytes": 3041957,
+      "sha256": "464a54d54c8c8520f3d37f827a8608bef8365b9e306aa0aff2d66e3a05a38094",
+      "reason": "Superseded raster is absent from canonical approved layers, CSS, and current build inputs; approved source ZIP retained."
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/pages.png",
+      "destination": "artwork-sources/categories/rasters/romance/pages.png",
+      "bytes": 1055597,
+      "sha256": "cb92062eebd3667c77b36cce0c3a73e8785bc0a278129d3d70777cec0746c7d1",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "cb92062eebd3667c77b36cce0c3a73e8785bc0a278129d3d70777cec0746c7d1"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/paper.png",
+      "destination": "artwork-sources/categories/rasters/romance/paper.png",
+      "bytes": 448517,
+      "sha256": "865e25d895fb3afcc020b8500b061b1ba49faa7841753e10f609851c3fd37a82",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "865e25d895fb3afcc020b8500b061b1ba49faa7841753e10f609851c3fd37a82"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/spine.png",
+      "destination": "artwork-sources/categories/rasters/romance/spine.png",
+      "bytes": 1902770,
+      "sha256": "9ee4c0198e7f327c8e8680e1b3b3251c8af870f76bb3dea21472546c4d8954df",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "9ee4c0198e7f327c8e8680e1b3b3251c8af870f76bb3dea21472546c4d8954df"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/back.png",
+      "destination": "artwork-sources/categories/rasters/terror-suspense/back.png",
+      "bytes": 2800664,
+      "sha256": "e78cfb77ca82b71d14c67db0f7984e0249b040069d34c489fb627a1008220aad",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "e78cfb77ca82b71d14c67db0f7984e0249b040069d34c489fb627a1008220aad"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/front.png",
+      "destination": "artwork-sources/categories/rasters/terror-suspense/front.png",
+      "bytes": 2947363,
+      "sha256": "9f9f4bb45ac87d200d0b1aad1bdbc7c2455635fed9b94bf25984fb996000798c",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "9f9f4bb45ac87d200d0b1aad1bdbc7c2455635fed9b94bf25984fb996000798c"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/pages.png",
+      "destination": "artwork-sources/categories/rasters/terror-suspense/pages.png",
+      "bytes": 1505577,
+      "sha256": "2fb8b501879e1588f9907417b63dfe81c4b1972dbc6be054353d3cf7e07e3722",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "2fb8b501879e1588f9907417b63dfe81c4b1972dbc6be054353d3cf7e07e3722"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/paper-head-tail.png",
+      "destination": "artwork-sources/categories/rasters/terror-suspense/paper-head-tail.png",
+      "bytes": 1029613,
+      "sha256": "41a5df656f6c9ba1f679015fa976a4dce341e6718febd6b6817d1b293f4c518d",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "41a5df656f6c9ba1f679015fa976a4dce341e6718febd6b6817d1b293f4c518d"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/spine.png",
+      "destination": "artwork-sources/categories/rasters/terror-suspense/spine.png",
+      "bytes": 3096355,
+      "sha256": "69874f81b6a90666f7f2719a585f4d6321f42a5f94411d491da28d43493b0bfd",
+      "reason": "Lossless approved source retained outside public assets; browser uses WebP or generated star atlas.",
+      "destinationSha256": "69874f81b6a90666f7f2719a585f4d6321f42a5f94411d491da28d43493b0bfd"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/back-aurora-mask.svg",
+      "bytes": 5856,
+      "sha256": "616b14508d1aaf8e23cc0ee7db037e180698a91fe1789eba53f3e223af96ed4c",
+      "reason": "Only front-aurora-mask.svg is used by current Canvas finish; no source/CSS/manifest consumer for this mask."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/spine-aurora-mask.svg",
+      "bytes": 29772,
+      "sha256": "1b4ffa2c92cc3f1b95faaa1f572ace6549cd20e8a045862ce60d6171e320ade7",
+      "reason": "Only front-aurora-mask.svg is used by current Canvas finish; no source/CSS/manifest consumer for this mask."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/front-type.svg",
+      "bytes": 12664,
+      "sha256": "47a4106866cd80a4803628ae7b9b88b70a0b9ce58fc6257198ad3f36be27f6e1",
+      "reason": "Approved Romance lettering is baked into current artwork; no canonical markup, CSS, or build reference."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/back-type.svg",
+      "bytes": 66905,
+      "sha256": "fe60fec909a95784cdd6002d4bb840db3757bfdc73e5a98e2535c9c7b967b5a5",
+      "reason": "Approved Romance lettering is baked into current artwork; no canonical markup, CSS, or build reference."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/spine-type.svg",
+      "bytes": 12690,
+      "sha256": "645e738d5b4d53f08e98796ceb58ab5d73f6e13346390f43d45b541f01270526",
+      "reason": "Approved Romance lettering is baked into current artwork; no canonical markup, CSS, or build reference."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/front-text.svg",
+      "bytes": 16024,
+      "sha256": "39d9d7c32f1534ba92ff074b8326956303f95a49d9c7276a0fcbe03d29499872",
+      "reason": "Approved Stellar front lettering is baked into current front image; old overlay was stripped before mounting."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/original/front.jpg",
+      "destination": "artwork-sources/acervo/terror-suspense/9786555655063/original/front.jpg",
+      "bytes": 288971,
+      "sha256": "321954453c9f5425787db841be50eddb8e7a4c6a4833d237fa5c8c44e4e0968f",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "321954453c9f5425787db841be50eddb8e7a4c6a4833d237fa5c8c44e4e0968f"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/original/front.jpg",
+      "destination": "artwork-sources/acervo/terror-suspense/9788501116437/original/front.jpg",
+      "bytes": 737879,
+      "sha256": "03329bdc9b4dd5e27aee4d7944e950f1ca6f7cdde732c064b7920ac9d39b9f99",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "03329bdc9b4dd5e27aee4d7944e950f1ca6f7cdde732c064b7920ac9d39b9f99"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/original/front.jpg",
+      "destination": "artwork-sources/acervo/terror-suspense/9788537816196/original/front.jpg",
+      "bytes": 1357244,
+      "sha256": "c185e441b48cf004d5c3e9d77a60b4dd6e12dfb27ab4e64a13549b827c7a8a10",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "c185e441b48cf004d5c3e9d77a60b4dd6e12dfb27ab4e64a13549b827c7a8a10"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/original/front.png",
+      "destination": "artwork-sources/acervo/terror-suspense/9788537818589/original/front.png",
+      "bytes": 2186452,
+      "sha256": "9cb0ec2229dbac559b736e7748517117d7fec744a66a6ebb75aa4400f3c43036",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "9cb0ec2229dbac559b736e7748517117d7fec744a66a6ebb75aa4400f3c43036"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/original/front.jpg",
+      "destination": "artwork-sources/acervo/terror-suspense/9788556510464/original/front.jpg",
+      "bytes": 466000,
+      "sha256": "dce5435f2c69b76140f5af986326d776a6eaf15dc42fc98b035c66dc997dad9c",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "dce5435f2c69b76140f5af986326d776a6eaf15dc42fc98b035c66dc997dad9c"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/original/front.png",
+      "destination": "artwork-sources/acervo/romance/9786555656862/original/front.png",
+      "bytes": 437262,
+      "sha256": "301ee3da18a63a53414ea1e011533a3a440d8e7850d4ce78ec69d2af844ace06",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "301ee3da18a63a53414ea1e011533a3a440d8e7850d4ce78ec69d2af844ace06"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/original/front.jpg",
+      "destination": "artwork-sources/acervo/romance/9786559812738/original/front.jpg",
+      "bytes": 178380,
+      "sha256": "f957f493b8b5044e96489a1da029fe737c0e95cd99b010f8aa153e2d567e4f7a",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "f957f493b8b5044e96489a1da029fe737c0e95cd99b010f8aa153e2d567e4f7a"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/original/front.webp",
+      "destination": "artwork-sources/acervo/romance/9786559812738/original/front.webp",
+      "bytes": 7932,
+      "sha256": "8bd2de53486bdac3c30ffbba655e945f816898bef05ba668e8774ad28b0244a4",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "8bd2de53486bdac3c30ffbba655e945f816898bef05ba668e8774ad28b0244a4"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/original/front.png",
+      "destination": "artwork-sources/acervo/romance/9786584952065/original/front.png",
+      "bytes": 2778655,
+      "sha256": "4c24d3f81b35a9d8b07d4b1e1fb7db20f7e27f611b3953e4377e188c9aa319ed",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "4c24d3f81b35a9d8b07d4b1e1fb7db20f7e27f611b3953e4377e188c9aa319ed"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/original/front.jpg",
+      "destination": "artwork-sources/acervo/romance/9788551004449/original/front.jpg",
+      "bytes": 3888924,
+      "sha256": "2d2ec7ec7041aaa673364491271c9ead779759d16f8857530cb94794236e5ad9",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "2d2ec7ec7041aaa673364491271c9ead779759d16f8857530cb94794236e5ad9"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/original/front.jpg",
+      "destination": "artwork-sources/acervo/romance/9788584395712/original/front.jpg",
+      "bytes": 327385,
+      "sha256": "0e1c7956bec607b79db491103bf372615ffb049748068eea73a1c801e0c77211",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "0e1c7956bec607b79db491103bf372615ffb049748068eea73a1c801e0c77211"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/original/front.avif",
+      "destination": "artwork-sources/acervo/infantojuvenil/9786555114744/original/front.avif",
+      "bytes": 1027628,
+      "sha256": "33a751eb94151ef066de834c15b677022f8826f738b96f7755d9fa5971b6daab",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "33a751eb94151ef066de834c15b677022f8826f738b96f7755d9fa5971b6daab"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/original/front.jpg",
+      "destination": "artwork-sources/acervo/infantojuvenil/9786559803002/original/front.jpg",
+      "bytes": 213478,
+      "sha256": "15df0d0e65a524f03dfbd3ac963a2bc75a1d02ec610e1f099f0204f0f8466f63",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "15df0d0e65a524f03dfbd3ac963a2bc75a1d02ec610e1f099f0204f0f8466f63"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/original/front.jpg",
+      "destination": "artwork-sources/acervo/infantojuvenil/9788524306600/original/front.jpg",
+      "bytes": 103101,
+      "sha256": "5056f8e930ea31b27e932601c6ed413bf652522bbc04bd63d93a61a1bd247a75",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "5056f8e930ea31b27e932601c6ed413bf652522bbc04bd63d93a61a1bd247a75"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/original/front.jpg",
+      "destination": "artwork-sources/acervo/infantojuvenil/9788580573015/original/front.jpg",
+      "bytes": 84750,
+      "sha256": "c71efabb5ec5c418e0262a4a13b0a6c3b56cc3cca8eae1d89dc5c9d8f8cf468a",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "c71efabb5ec5c418e0262a4a13b0a6c3b56cc3cca8eae1d89dc5c9d8f8cf468a"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/original/front.jpg",
+      "destination": "artwork-sources/acervo/infantojuvenil/9788580575392/original/front.jpg",
+      "bytes": 1136064,
+      "sha256": "aa142d0b59255d92c2d2b42ed4329c40fc1901aa34f837b77345bce6a8f0bc53",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "aa142d0b59255d92c2d2b42ed4329c40fc1901aa34f837b77345bce6a8f0bc53"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/original/front.jpg",
+      "destination": "artwork-sources/acervo/ficcao/9788535932966/original/front.jpg",
+      "bytes": 148652,
+      "sha256": "d814b3b4ecfc8da3998c96a6221440cb51099419dcb6057bf96df42d6b264c0b",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "d814b3b4ecfc8da3998c96a6221440cb51099419dcb6057bf96df42d6b264c0b"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/original/front.jpg",
+      "destination": "artwork-sources/acervo/ficcao/9788556510204/original/front.jpg",
+      "bytes": 1487016,
+      "sha256": "6128f647c90ca4dcd9c16b7076b2be81021a03b5a9a8561ae71a4bc7007746bb",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "6128f647c90ca4dcd9c16b7076b2be81021a03b5a9a8561ae71a4bc7007746bb"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/original/front.jpg",
+      "destination": "artwork-sources/acervo/ficcao/9788556511218/original/front.jpg",
+      "bytes": 251767,
+      "sha256": "3588d2db47d3aeb89103dade1d38004ffe0a0c955285bef9bb3855be39e0a4aa",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "3588d2db47d3aeb89103dade1d38004ffe0a0c955285bef9bb3855be39e0a4aa"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/original/back.avif",
+      "destination": "artwork-sources/acervo/ficcao/9788576574835/original/back.avif",
+      "bytes": 89396,
+      "sha256": "3bbca6345157085dd4602defc8c17b677f42c3ddf7635cc46ff55996270b80c1",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "3bbca6345157085dd4602defc8c17b677f42c3ddf7635cc46ff55996270b80c1"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/original/front.jpg",
+      "destination": "artwork-sources/acervo/ficcao/9788576574835/original/front.jpg",
+      "bytes": 155032,
+      "sha256": "e379c660af5cef2b400d4a913188f1ab83c55d50b64b3f7161048639d0efd97d",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "e379c660af5cef2b400d4a913188f1ab83c55d50b64b3f7161048639d0efd97d"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/original/front.jpg",
+      "destination": "artwork-sources/acervo/ficcao/9788576578970/original/front.jpg",
+      "bytes": 154035,
+      "sha256": "b7e6af29ddadf91a632f13b516ad657583e3f7f551f064f67358b81d77f013a4",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "b7e6af29ddadf91a632f13b516ad657583e3f7f551f064f67358b81d77f013a4"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/original/front.avif",
+      "destination": "artwork-sources/acervo/fantasia/9786555113631/original/front.avif",
+      "bytes": 493161,
+      "sha256": "5eb4e38c5ac5674c93e3d35643365b0aee2e3d1275e8de0e390e806260d6f5a7",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "5eb4e38c5ac5674c93e3d35643365b0aee2e3d1275e8de0e390e806260d6f5a7"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/original/front.jpg",
+      "destination": "artwork-sources/acervo/fantasia/9786555327557/original/front.jpg",
+      "bytes": 2831376,
+      "sha256": "265a187bdcbe0d2de6a4471919b84522e40f3bcec00a4295b57402062e706fb5",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "265a187bdcbe0d2de6a4471919b84522e40f3bcec00a4295b57402062e706fb5"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/original/front.jpg",
+      "destination": "artwork-sources/acervo/fantasia/9786559810727/original/front.jpg",
+      "bytes": 511543,
+      "sha256": "eeedf7e75932c98e5395c9a5f5183de619da178636354189f009de453e18b3c1",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "eeedf7e75932c98e5395c9a5f5183de619da178636354189f009de453e18b3c1"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/original/front.jpg",
+      "destination": "artwork-sources/acervo/fantasia/9788542243109/original/front.jpg",
+      "bytes": 453920,
+      "sha256": "0094182c488a491e59c450562f6dcacf5e3f77f639ac523adaf316d9d99b27e6",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "0094182c488a491e59c450562f6dcacf5e3f77f639ac523adaf316d9d99b27e6"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/original/front.jpg",
+      "destination": "artwork-sources/acervo/fantasia/9788595084742/original/front.jpg",
+      "bytes": 939440,
+      "sha256": "7824a29d7e045aaeec19b387427874a36571d7cad879ad32ff41bd5d369fbba1",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "7824a29d7e045aaeec19b387427874a36571d7cad879ad32ff41bd5d369fbba1"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/original/front.jpg",
+      "destination": "artwork-sources/acervo/classicos/9786555326741/original/front.jpg",
+      "bytes": 1116352,
+      "sha256": "04ba6ec5d1be4d4e383963447225008e4c01b239a5ce8a9b82e30be7a33696de",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "04ba6ec5d1be4d4e383963447225008e4c01b239a5ce8a9b82e30be7a33696de"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/original/front.jpg",
+      "destination": "artwork-sources/acervo/classicos/9786556926247/original/front.jpg",
+      "bytes": 853666,
+      "sha256": "f56a90d35fcc7304e54d6bcadfb4d660edd52f6282eb7d080c76c9cde3c55b6a",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "f56a90d35fcc7304e54d6bcadfb4d660edd52f6282eb7d080c76c9cde3c55b6a"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/original/front.jpg",
+      "destination": "artwork-sources/acervo/classicos/9788526819023/original/front.jpg",
+      "bytes": 480261,
+      "sha256": "c0c3fdc3385bb952389469d9f7e4ca1220bc35fb640ad07784ea046617782e95",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "c0c3fdc3385bb952389469d9f7e4ca1220bc35fb640ad07784ea046617782e95"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/original/front.jpg",
+      "destination": "artwork-sources/acervo/classicos/9788542822168/original/front.jpg",
+      "bytes": 426499,
+      "sha256": "bdccf5b8290a5d089791eeaaf897dc9a3616ce5728540b5782eabd30ea12b7bc",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "bdccf5b8290a5d089791eeaaf897dc9a3616ce5728540b5782eabd30ea12b7bc"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/original/front.jpg",
+      "destination": "artwork-sources/acervo/classicos/9788573266467/original/front.jpg",
+      "bytes": 483774,
+      "sha256": "bd75b9e695ba96e562aa76e550f0ad2df401e7def34bfbd01de18aa02bc68ed8",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "bd75b9e695ba96e562aa76e550f0ad2df401e7def34bfbd01de18aa02bc68ed8"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/original/front.jpg",
+      "destination": "artwork-sources/acervo/aventura/9786555326192/original/front.jpg",
+      "bytes": 1155866,
+      "sha256": "d4bedc793f9134d06bf6541ba00bf2c6f69820976cfbcc16db4a9de05e6c0795",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "d4bedc793f9134d06bf6541ba00bf2c6f69820976cfbcc16db4a9de05e6c0795"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/original/front.jpg",
+      "destination": "artwork-sources/acervo/aventura/9786584952621/original/front.jpg",
+      "bytes": 2045437,
+      "sha256": "1dc965c96298dd8b0dc322b8e262d6e9ca575f8c2792906a20ccad591162b780",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "1dc965c96298dd8b0dc322b8e262d6e9ca575f8c2792906a20ccad591162b780"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/original/front.png",
+      "destination": "artwork-sources/acervo/aventura/9788537815519/original/front.png",
+      "bytes": 1616547,
+      "sha256": "c520091b811688f882be327b983e61ebed2b706176216dcee23b60ff0768ef16",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "c520091b811688f882be327b983e61ebed2b706176216dcee23b60ff0768ef16"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/original/front.webp",
+      "destination": "artwork-sources/acervo/aventura/9788543113258/original/front.webp",
+      "bytes": 453828,
+      "sha256": "3b5d74c112cc710d199b215d8d503564ad3465bf32efdb601465627e8352e649",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "3b5d74c112cc710d199b215d8d503564ad3465bf32efdb601465627e8352e649"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/original/front.jpg",
+      "destination": "artwork-sources/acervo/aventura/9788576832478/original/front.jpg",
+      "bytes": 114157,
+      "sha256": "ca04e66706fe0e9dc369c37329dcdf5fa7d1945c577be15a187380aec7e27420",
+      "reason": "Original of the previous collection retired after integration of the approved 35 editions; historical migration superseded.",
+      "destinationSha256": "ca04e66706fe0e9dc369c37329dcdf5fa7d1945c577be15a187380aec7e27420"
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/galeria-aprovacao.html",
+      "destination": "docs/acervo-galeria.html",
+      "bytes": 152968,
+      "sha256": "cfb1e0ec1ea2d815528844cbb9692c445fea7b3ddcd6334c36f9ed5c4e610e21",
+      "reason": "Development approval gallery removed from public distribution; documentation preserved.",
+      "destinationSha256": "5abbc14fcd36c432df1ea59d9d55db47d81ea70e7693b9984f2e285e63e7a989",
+      "regeneratedAfterMigration": true
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/reader.png",
+      "destination": "artwork-sources/silver/reader.png",
+      "bytes": 3179929,
+      "sha256": "67d4ee4427afa5ba0d26daaa709f619a9b8e3ff9d65980bf6e13e809b9f430d9",
+      "reason": "Lossless original retained; editorial build reads reader.webp.",
+      "destinationSha256": "67d4ee4427afa5ba0d26daaa709f619a9b8e3ff9d65980bf6e13e809b9f430d9"
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/images/azul.png",
+      "bytes": 221044,
+      "sha256": "590fce62a151ec05af974c2ab9e7726bfca621ef3f34e176f01741305754186a",
+      "reason": "No Razor, controller, JS, CSS or build consumer; current identity, WebP logo, acervo and gem assets retained."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/images/bordo.png",
+      "bytes": 207823,
+      "sha256": "3c56297aaf4e4b384dffebb847e23a4326c6d134a8c8a596312baa7eed993d81",
+      "reason": "No Razor, controller, JS, CSS or build consumer; current identity, WebP logo, acervo and gem assets retained."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/images/bookmark.svg",
+      "bytes": 658,
+      "sha256": "09eac6a2dfae001dadfa4238d4740e4fb000c62af3035a0673daeafebe45bfc0",
+      "reason": "No Razor, controller, JS, CSS or build consumer; current identity, WebP logo, acervo and gem assets retained."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/images/bookmark-light.svg",
+      "bytes": 658,
+      "sha256": "097a4411d76427d7c42ac2b25b4d9f77ee09cf36de21c4bb70e84d93ac357bec",
+      "reason": "No Razor, controller, JS, CSS or build consumer; current identity, WebP logo, acervo and gem assets retained."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/images/colecao-livros.png",
+      "bytes": 2728432,
+      "sha256": "45f2935f0a11ecca3eca688209c5318cf9635d84b90559a36506320217cbfb89",
+      "reason": "No Razor, controller, JS, CSS or build consumer; current identity, WebP logo, acervo and gem assets retained."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/images/logo-biblioteca-completa.png",
+      "bytes": 1686133,
+      "sha256": "b859c462fe53bf7a38c2d69ccdb727d1e09a75b3845f37ef27dbec8648dd65b3",
+      "reason": "No Razor, controller, JS, CSS or build consumer; current identity, WebP logo, acervo and gem assets retained."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/shared/page-texture.webp",
+      "bytes": 5128,
+      "sha256": "878dc9553dbcee30bedec73f599500409ca1f505c3d6083f9c0180aa06818c67",
+      "reason": "No runtime or build consumer; current papers belong to Silver/category/collection materials."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
+      "bytes": 19385,
+      "sha256": "c0941a2745f29c11367eae827b15d78712aeedfb2d56641ced5d8c1cd4e8f964",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/jquery-validation/dist/additional-methods.js",
+      "bytes": 52977,
+      "sha256": "e23adc2c1b22d14826f222ca76a0ec0326820e392c71865da06b8d1ffceab381",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/jquery-validation/dist/additional-methods.min.js",
+      "bytes": 22177,
+      "sha256": "375d48c89a474e00dc4826f701f5f856b067a4641e7a6d4da0dcf381c5d5c827",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
+      "bytes": 51171,
+      "sha256": "9b497cd560cf886ec2706ec20ec4ee673bdc1afc859ab418e432c8c71dda446c",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/jquery/dist/jquery.js",
+      "bytes": 288580,
+      "sha256": "1fe2bb5390a75e5d61e72c107cab528fc3c29a837d69aab7d200e1dbb5dcd239",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/jquery/dist/jquery.min.map",
+      "bytes": 137972,
+      "sha256": "399548fb0e7b146c12f5ba18099a47d594a970fee96212eee0ab4852f3e56782",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
+      "bytes": 70538,
+      "sha256": "26d92d822b9001df805deac29cf32b1c20f3d61e40b641f9b686efa6e1bbc59e",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map",
+      "bytes": 196535,
+      "sha256": "40ef1c31b5642e292d517d5c1de5d25127b99d7317520c8bf5c8f09cccb13ea7",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css",
+      "bytes": 51319,
+      "sha256": "cac053fc96311fd81c327c314f8f8c078b0fc4ec7f24c83dc22efb140d774fd0",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
+      "bytes": 117439,
+      "sha256": "ef60bfa83086bbe3b059e540d376dff4a7b44fca08a330ae6f495f26487386f1",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
+      "bytes": 70612,
+      "sha256": "def5099194a928bff31bbc7a18dbc38ecd13c58528f7332de9d01cf21a7d095a",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
+      "bytes": 196539,
+      "sha256": "aaf037f4e32512ce778da7b0a9516613c0d042b8a8e3b6d9b654ecf96bba53c8",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
+      "bytes": 51394,
+      "sha256": "3ba95bda45daac6815c38fd10c3e36c983e1648c1112d85385014a1a60fede3d",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
+      "bytes": 117516,
+      "sha256": "3434998c888c3d12283bbff0efe8c779ff2b7ad3f8ae241af0f323e015511a89",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css",
+      "bytes": 5850,
+      "sha256": "e336d6af440d161a54c06927e16746597b7cd0a9e1445bf4a97919c959e16a36",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map",
+      "bytes": 105138,
+      "sha256": "1591b42b16cda884d48b8418ed0bcf1514bf4dc727b4c7c559f49374737fa70b",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css",
+      "bytes": 4646,
+      "sha256": "cf4380a51f3c504a1c6174d71d4ed47b271a8a26fd5db0d499e97d1b1d206f1e",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
+      "bytes": 35330,
+      "sha256": "d816d1b04ffe7335f5b9f9833c6a67122782f6ee88de6e4128d0d25f5a1bde58",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
+      "bytes": 5827,
+      "sha256": "f0d5f0de4178f4591054f31d8e7183aa85d7454d13c33b0b7c219b2bd53c8279",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
+      "bytes": 105151,
+      "sha256": "fc47561cdeade5760fa650bcf2f8b119fac1bdf1228b5f6402cb1bfb4601554f",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
+      "bytes": 4718,
+      "sha256": "6b92a5832b19e1f417c38af322f5c31c4ac50cf7874522dc70fee45fa1eebd24",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
+      "bytes": 41570,
+      "sha256": "18c0e4e6903974590e8a69010167848d867eee58073d2d236259faa7f589558b",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css",
+      "bytes": 71584,
+      "sha256": "35b159c592e605534bcdbffb07459d15f6fafbc8d71c65fa5d8d7dd2ec206de7",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css.map",
+      "bytes": 192271,
+      "sha256": "e1622a3e87ffbeb5d83bf8de2787c33902946162307bae15dddfbdfea363bb6d",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css",
+      "bytes": 53479,
+      "sha256": "e7e13198c922688de47984112e13626c9e595e736e5916f0ad73806684d73058",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
+      "bytes": 111875,
+      "sha256": "a75768a78b2579f6612f8cc6da96bafb61d4ace63551402b1895e67adf0c77d7",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
+      "bytes": 71451,
+      "sha256": "a5e0061fc1aefd92fd5676d419230debd262e4cc706ef39be778035d4d9c3da4",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
+      "bytes": 192214,
+      "sha256": "a6e0e02b0be5140a2b77d47c1bca1ff4fd825582095054a821b8c32c4b0a107d",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
+      "bytes": 53407,
+      "sha256": "5a2e59b854872dfc7a7651208ef5b7058f530bfd4da9d0638fe5c589f492a8de",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
+      "bytes": 111710,
+      "sha256": "d3691ae329a8139c8479c2d49dc2c6dff4a8b9340c9d324e92d5fef7a3edffcf",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.css",
+      "bytes": 204136,
+      "sha256": "c657b1aa3f7f937ba86d5c067dc899723fde0dda2868d81c7f83852ed2d4ca03",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.css.map",
+      "bytes": 536547,
+      "sha256": "0d1bd6af481a9e08f9ff94370d19fab6dce97160f39773a91e80300333434794",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map",
+      "bytes": 449111,
+      "sha256": "801c20dad980d028b6bb9e20305d63342564bbabf39daae42d2e83efa86d34d4",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css",
+      "bytes": 203803,
+      "sha256": "499da629a0f803e6fe1c8bedb7097e4ef2c59d5cbca3cfd7e348fe10a570caf6",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css.map",
+      "bytes": 536461,
+      "sha256": "545be68bf652c101668d2e8faf2f41f335de67f180d7af135cbcb290384d3191",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css",
+      "bytes": 162825,
+      "sha256": "db6c11e904e27687a24595e9eb391143231251bfc507e02fd758ea999245eae5",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
+      "bytes": 661035,
+      "sha256": "8fbbaa2b95684d3e2b50732bf75d50114e526bde25477ba1f44dbc5c1325ceb3",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js",
+      "bytes": 208492,
+      "sha256": "bd04dfe1ddd6262f6f99640d0389099e3a1e7601213055c50c4317aad1ed8339",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map",
+      "bytes": 425643,
+      "sha256": "80ee2e8717c6b8ad0e3634651eec1f82119f1174f96b39b5a075a74c41464df9",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
+      "bytes": 327261,
+      "sha256": "c48041c433ef5a193cfc975a1446687a369d7da28551f645c114b50f8264baba",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js",
+      "bytes": 139019,
+      "sha256": "12e0d750960a9df66e3bc7522cdd1fe6255b55ab33dfa0113ae014dcd277241a",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js.map",
+      "bytes": 288320,
+      "sha256": "0a5942fec6cbbf22c4f5c4258e61519484dfa9d6519c1bf6cac5f92c9b65fdd8",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js",
+      "bytes": 72016,
+      "sha256": "2a3e22ad058fc1f49be4d15ea2cfe1d08ae8239fe7220d07b408d0fb0e2fe931",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
+      "bytes": 222508,
+      "sha256": "b0fab359c492f5a45ada0a564d5350cde99a8e7f21ac58e05cf8f78fd408b50a",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.js",
+      "bytes": 148168,
+      "sha256": "e884ad4507ab05c8584b0e89d8659339618e9c346b59799a1b4afa9c2c0de6ce",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.js.map",
+      "bytes": 289522,
+      "sha256": "424979999519eb869805a39144c3fd8df0f5933f09e85c2257633ce890c991d4",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
+      "bytes": 59511,
+      "sha256": "7382e5e9e48883a128b6193ca4258017c684f76dc4bed535d69aa3072f8d8cd3",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map",
+      "bytes": 217145,
+      "sha256": "ba2fc5408fb2d0852c63c3db8bcd1bf2cdc67842fe3ecbdd68b4ce3686e99fcf",
+      "reason": "Unused vendor development variant, RTL/grid/reboot bundle, additional-methods plugin or sourcemap; layouts require only retained minified files and licenses."
+    },
+    {
+      "action": "removed",
+      "path": "scripts/prepare-binding.mjs",
+      "bytes": 2832,
+      "sha256": "badaab8e39ee78910236181ca9ba8f68205058916a2458fc7e122d2bdabedd72",
+      "reason": "Superseded Ofelia extraction, external-reference observation or one-shot PNG repair; no consumer in definitive build."
+    },
+    {
+      "action": "removed",
+      "path": "scripts/inspect-reference.mjs",
+      "bytes": 2089,
+      "sha256": "d7b5c1bc20e6dea62cbaaf7fe82e39c920e5221f1c812fd766122d48584cf5c6",
+      "reason": "Superseded Ofelia extraction, external-reference observation or one-shot PNG repair; no consumer in definitive build."
+    },
+    {
+      "action": "removed",
+      "path": "scripts/repair-category-edges.mjs",
+      "bytes": 2428,
+      "sha256": "9390d612645f1cd08b1d215a92556a893e8ac96842b4f37d61a17a24ec8f45f9",
+      "reason": "Superseded Ofelia extraction, external-reference observation or one-shot PNG repair; no consumer in definitive build."
+    },
+    {
+      "action": "removed",
+      "path": "artwork-sources/fonts/source-serif-4-italic.woff2",
+      "bytes": 51576,
+      "sha256": "b4f56ddc9873487f1c9a3ad5bbce31982fe89b951f57e4604f62b4c8a540fb19",
+      "reason": "Source Serif was replaced by approved local typefaces; no CSS, Razor, build or test consumer."
+    },
+    {
+      "action": "removed",
+      "path": "artwork-sources/fonts/source-serif-4-normal.woff2",
+      "bytes": 50936,
+      "sha256": "382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a",
+      "reason": "Source Serif was replaced by approved local typefaces; no CSS, Razor, build or test consumer."
+    },
+    {
+      "action": "removed",
+      "path": "artwork-sources/fonts/SourceSerif4-OFL.txt",
+      "bytes": 4400,
+      "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9",
+      "reason": "Source Serif was replaced by approved local typefaces; no CSS, Razor, build or test consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/papel-miolo-branco/albedo.webp",
+      "bytes": 2970,
+      "sha256": "c9ea160e4c5b18e78667d4264cf4e2dff0bd47bd7d90f751637bcdab95625e5c",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/papel-miolo-branco/normal.webp",
+      "bytes": 254588,
+      "sha256": "7408af88ab56c6c5e87244c5e2b5086cc76313d61b3d2b8b9c7d3a4b9a501b0c",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/papel-miolo-branco/roughness.webp",
+      "bytes": 7802,
+      "sha256": "dc7a6e83e22173f0ea678b8918f8b043d339b73ac2d3935777ab15e78d8fb39a",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/capa-papel-laminado/normal.webp",
+      "bytes": 160722,
+      "sha256": "3bad2d9e1b37dd7e410b1f2c67e02a8fd98754452ae9a57003cdf50a7d665f7a",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/capa-papel-laminado/roughness.webp",
+      "bytes": 14522,
+      "sha256": "c519cd6e5b679210f1b474c6bb2876ffe590d17fcf0f9ef2b47ff6519417a476",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/hot-stamping-metalico/albedo.webp",
+      "bytes": 5890,
+      "sha256": "2a77515869a2c8fbc3c58e6ad3a1112ba45c5fb2561f8074866f4edae53194b8",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/hot-stamping-metalico/normal.webp",
+      "bytes": 322804,
+      "sha256": "4ec41047173e97fcd980c5afc8ba1ab075a48b01f9b3c999e7010ffea42097fb",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/hot-stamping-metalico/roughness.webp",
+      "bytes": 29934,
+      "sha256": "a6205fedcaf1f47df6dd2e85b6b53e91ab141f25858d7047db44dde1216f0243",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/hot-stamping-metalico/metalness.webp",
+      "bytes": 10514,
+      "sha256": "c2244a25b132ec342e54b7e6fd1174486b6791787b72b4a06a1287e8c9afcb95",
+      "reason": "Material not selected by any of the 35 approved editions after binding overrides in collectionBook; no other build or runtime consumer."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/favicon.ico",
+      "bytes": 5430,
+      "sha256": "26dc5ff4bfb9213291735808465e156d4a4691135f3815e3613761243e1f69c3",
+      "reason": "Unused ASP.NET template icon; both approved layouts explicitly use images/logo-biblioteca.png."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/bordas-folhas/height.webp",
+      "bytes": 72770,
+      "sha256": "ded501b1428f6144f04f037902870c51238c9fd2956b0b6df89d01c9316caa86",
+      "reason": "Channel never sampled by collectionMaterial: height has no loader, and every tecido cover supplies its own artwork in both runtime and preview factory."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/tecido-encadernacao/albedo.webp",
+      "bytes": 40864,
+      "sha256": "50e07b25cb2705b9ebed8903f10a77f6022feb96af0f67962ad9850ba5e3c167",
+      "reason": "Channel never sampled by collectionMaterial: height has no loader, and every tecido cover supplies its own artwork in both runtime and preview factory."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/tecido-encadernacao/height.webp",
+      "bytes": 154388,
+      "sha256": "2773f9f9a22d926ebf7702b6bc4f8ba9724c8fc01fe0320fdfd07ccaee1ba457",
+      "reason": "Channel never sampled by collectionMaterial: height has no loader, and every tecido cover supplies its own artwork in both runtime and preview factory."
+    },
+    {
+      "action": "consolidated",
+      "path": "Biblioteca.Web/wwwroot/css/site.css",
+      "bytesBefore": 49711,
+      "bytesAfter": 33047,
+      "sha256Before": "7984b6ec28990f180ac4bebd2bbbfbfd785d27bc21abc1ba8bbe88e64f111b47",
+      "sha256After": "cbfd0514ab847bf76a09c8006ba4b69ba9cd8f702badb3ec13547366810aa5e0",
+      "reason": "No current Razor/controller/frontend consumer for prior static landing classes and anchors; shared inner-page selector branches and declarations preserved.",
+      "removedSelectors": [
+        ".site-main",
+        ".site-navbar",
+        ".site-navbar-container",
+        ".site-brand",
+        ".site-logo",
+        ".site-logo:hover",
+        ".site-nav-list",
+        ".site-nav-link",
+        ".site-nav-link:hover",
+        ".site-nav-link:focus",
+        ".site-nav-link.active",
+        ".site-nav-link::after",
+        ".site-nav-link:hover::after",
+        ".site-nav-link:focus::after",
+        ".site-nav-link.active::after",
+        ".site-navbar-toggler",
+        ".site-navbar-toggler:hover",
+        ".site-navbar-toggler:focus",
+        ".hero-section",
+        ".hero-section",
+        ".hero-content",
+        ".section-line",
+        "@keyframes slideInLeft",
+        ".hero-title",
+        "@keyframes slideInUp",
+        ".hero-text",
+        ".hero-actions",
+        ".btn-hero-primary",
+        ".btn-hero-secondary",
+        ".btn-cta",
+        ".btn-hero-primary",
+        ".btn-hero-primary:hover",
+        ".btn-hero-primary:focus",
+        ".btn-hero-secondary",
+        ".btn-hero-secondary:hover",
+        ".btn-hero-secondary:focus",
+        ".section-heading-center",
+        ".section-title-center",
+        ".section-line-center",
+        ".features-section",
+        ".feature-card",
+        ".feature-card:hover",
+        ".feature-icon",
+        ".feature-icon-blue-gold",
+        ".feature-icon-gold-red",
+        ".feature-card-title",
+        ".feature-card-text",
+        ".collection-section",
+        ".collection-image-wrap",
+        ".collection-image",
+        ".collection-image-wrap:hover .collection-image",
+        ".collection-title",
+        ".collection-text",
+        ".collection-list",
+        ".collection-list li",
+        ".collection-list li::before",
+        ".cta-section",
+        ".cta-content",
+        ".cta-title",
+        ".cta-text",
+        ".btn-cta",
+        ".btn-cta:hover",
+        ".btn-cta:focus",
+        ".site-footer",
+        ".site-footer-top",
+        ".site-footer-top .row",
+        ".site-footer-top .col-lg-3",
+        ".site-footer-top .col-md-6",
+        ".site-footer-title",
+        ".site-footer-links",
+        ".site-footer-links li",
+        ".site-footer-links a",
+        ".site-footer-links a:hover",
+        ".site-footer-links a:focus",
+        ".site-footer-bottom",
+        ".site-footer-bottom p",
+        "#funcionalidades",
+        "#colecao",
+        ".site-footer-top .row",
+        ".site-footer-top .col-lg-3",
+        ".site-footer-top .col-md-6",
+        ".site-navbar-toggler .navbar-toggler-icon",
+        ".site-navbar-toggler .navbar-toggler-icon::before",
+        ".site-navbar-toggler .navbar-toggler-icon::after",
+        ".site-navbar-toggler .navbar-toggler-icon::before",
+        ".site-navbar-toggler .navbar-toggler-icon::after",
+        ".hero-title",
+        ".collection-title",
+        ".section-title-center",
+        ".cta-title",
+        ".site-main",
+        ".site-logo",
+        ".site-navbar .navbar-collapse",
+        ".site-nav-list",
+        ".site-nav-link",
+        ".site-nav-link:hover",
+        ".site-nav-link:focus",
+        ".site-nav-link.active",
+        ".hero-section",
+        ".hero-content",
+        ".feature-card",
+        ".features-section",
+        ".cta-section",
+        ".site-main",
+        ".site-logo",
+        ".site-navbar-toggler",
+        ".site-navbar-toggler .navbar-toggler-icon",
+        ".site-navbar-toggler .navbar-toggler-icon::before",
+        ".site-navbar-toggler .navbar-toggler-icon::after",
+        ".site-navbar-toggler .navbar-toggler-icon::before",
+        ".site-navbar-toggler .navbar-toggler-icon::after",
+        ".hero-content",
+        ".hero-title",
+        ".hero-text",
+        ".hero-actions",
+        ".btn-hero-primary",
+        ".btn-hero-secondary",
+        ".btn-cta",
+        ".section-title-center",
+        ".collection-title",
+        ".cta-title",
+        ".feature-card-title",
+        ".site-footer-brand",
+        ".site-navbar",
+        ".site-logo",
+        ".site-navbar-toggler",
+        ".site-navbar-toggler .navbar-toggler-icon",
+        ".site-navbar-toggler .navbar-toggler-icon::before",
+        ".site-navbar-toggler .navbar-toggler-icon::after",
+        ".site-navbar-toggler .navbar-toggler-icon::before",
+        ".site-navbar-toggler .navbar-toggler-icon::after",
+        ".site-nav-link",
+        ".feature-card",
+        ".feature-icon",
+        ".site-footer-top .col-lg-3",
+        ".site-footer-top .col-lg-2",
+        ".site-footer-top .col-md-6",
+        ".hero-section",
+        ".hero-title",
+        ".site-navbar"
+      ]
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/paper-grain.png",
+      "bytes": 26337,
+      "sha256": "fc03e137d854d7dd3b36d4bba34f2a7f96cb81a1207cc8adc2a07ac1e3fabcb7",
+      "reason": "No CSS, Razor, module, manifest or build consumer; current paper maps are defined per component."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/js/home/categories-ATTVVTJ2.js",
+      "bytes": 42314,
+      "sha256": "0493f3dc1bb4c6da5cb1cc62955a4c6eade87e603aa0f7756f841a99ef0de640",
+      "reason": "Generated bundle replaced by the current esbuild import graph and manifest; removed by build-home."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/js/home/collection-AI57ZNRK.js",
+      "bytes": 9156,
+      "sha256": "de046d003b0a1a0b8816e9f05b52e274ae2bfda47e1fe89b11ffa56ba941abc5",
+      "reason": "Generated bundle replaced by the current esbuild import graph and manifest; removed by build-home."
+    },
+    {
+      "action": "removed",
+      "path": "Biblioteca.Web/wwwroot/js/home/scene-XP7LI65V.js",
+      "bytes": 30360,
+      "sha256": "2ff4c834c95d1d843e961aee82d5640d7837e5e449bf849c4d0ae5f51c86a7bb",
+      "reason": "Generated bundle replaced by the current esbuild import graph and manifest; removed by build-home."
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/js/home/manifest.json",
+      "destination": "docs/landing-bundle-manifest.json",
+      "bytes": 252,
+      "sha256": "3dd15957ab93930ea87369ff30f18a0b68083ea6f3bf26c1f72a8dc2b9d4df1a",
+      "reason": "Current bundle inventory is packaging/build metadata, not a browser dependency.",
+      "destinationSha256": "6ad68e1c2100264c0ea35e7324ead689d39ee639bbd15977aa8ac8af432ef5db",
+      "regeneratedAfterMigration": true
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/manifest.json",
+      "destination": "docs/landing-preview-manifest.json",
+      "bytes": 3716,
+      "sha256": "a6a8376540c98ec1cad7cf018eff6c7e23fd10adb29940fcd6d772105f1a8257",
+      "reason": "Preview cache metadata is used only by the offline generator.",
+      "destinationSha256": "358f141aa84b2493ff52d211b077dc4547c1f29ed1bb6fc456e4c32202535e5c",
+      "regeneratedAfterMigration": true
+    },
+    {
+      "action": "migrated",
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/reader.webp",
+      "destination": "artwork-sources/silver/reader.webp",
+      "bytes": 789732,
+      "sha256": "2df491e9f0d104401325cb83e22337f1c4fada2aa46da40de7b7921d6661c57b",
+      "reason": "Editorial source illustration is read only by the offline page generator, not by the browser runtime.",
+      "destinationSha256": "2df491e9f0d104401325cb83e22337f1c4fada2aa46da40de7b7921d6661c57b"
+    }
+  ],
+  "regenerated": [
+    "Biblioteca.Web/wwwroot/css/home-v4.css",
+    "Biblioteca.Web/wwwroot/css/site.css",
+    "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+    "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+    "Biblioteca.Web/wwwroot/js/home/home.js",
+    "Biblioteca.Web/wwwroot/assets/home/acervo/manifest.json",
+    "Biblioteca.Web/wwwroot/assets/home/previews/hero-desktop.webp",
+    "Biblioteca.Web/wwwroot/assets/home/previews/hero-mobile.webp",
+    "Biblioteca.Web/wwwroot/assets/home/previews/hero-tablet.webp",
+    "Biblioteca.Web/wwwroot/assets/home/previews/hero-wide.webp",
+    "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/guide.webp",
+    "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/letter.webp",
+    "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/manifest.json",
+    "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/title.webp",
+    "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/materials-manifest.json"
+  ],
+  "preservedPublic": [
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/back.webp",
+      "bytes": 66632,
+      "sha256": "ddd3adcea67608a42ac73b7cc1155429d79faabd74b5d72cb97606b0832290bc",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/front.webp",
+      "bytes": 294064,
+      "sha256": "dff168adf172ebe64d88fc59dad620517a068e6f6f12629599cb8e0f338a6c19",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/spine.webp",
+      "bytes": 49356,
+      "sha256": "93937a61acf03722150ad763d832e5e69340d51243ad3620a5c0dac9fc55c762",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/back.webp",
+      "bytes": 44404,
+      "sha256": "0c0a4b9a18f55467110a81b518f14fef3d552cc73b13e7d6f617a758970115fe",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/front.webp",
+      "bytes": 592734,
+      "sha256": "830bfc026a007a2b2f1d24529bac844e484f2ea036d0155c501940bf3c1a1c3e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/spine.webp",
+      "bytes": 50562,
+      "sha256": "5cc1b22f1c6f7a3bf8f5f8a5ec93afd7c3786d94d9e704e669c427e540ad10d8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/back.webp",
+      "bytes": 66736,
+      "sha256": "c549d4dac30a14ee9c9b7d8eee7a8fc8e8859e7f3248031423e2346a0d126cbd",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/front.webp",
+      "bytes": 2053364,
+      "sha256": "4dfa3aebda958e4acd73ae844d7c0038580c177574fb68bb2f1efff3b1a41b89",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/spine.webp",
+      "bytes": 50996,
+      "sha256": "28c7fe39bb6c0c970f599347667148af5b37567e6deaf3bec44334182f1cad64",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/back.webp",
+      "bytes": 33458,
+      "sha256": "e06b99c165d101d02ec21f1734fdde283804a3a83c85316f1f3cefe6ab57105a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/front.webp",
+      "bytes": 524978,
+      "sha256": "19ad39b29fb86f82f5d4ad26c879e84f0f18254490fdf8b71d50e65ebc9ff526",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/spine.webp",
+      "bytes": 61216,
+      "sha256": "42d2ec121465ed43135f9de3e55d1cacfc22021b914608492f534c929c15b969",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/back.webp",
+      "bytes": 32950,
+      "sha256": "dd8dc89c18e3c4ef1c806ada46f80bf58a62f932c622c2b6d92da660995e7526",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/front.webp",
+      "bytes": 139570,
+      "sha256": "ccd23961bddf395c628188db012adf930c6143da3f18d852d24c0ba674496fa8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/spine.webp",
+      "bytes": 52408,
+      "sha256": "1b147753d1ee7681c5cf0645c025b406c8f6287b8a2bf498be17b71f6c5f78bc",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/back.webp",
+      "bytes": 42236,
+      "sha256": "8e89b4ef025d6edace0767e9fd49f9504d436febb258f07e9029dbfa0f707413",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/front.webp",
+      "bytes": 262230,
+      "sha256": "5e2effde56c2260e9d5c3dc32b529df98919bfbb1ccae27ac07750f44ad92932",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/spine.webp",
+      "bytes": 30122,
+      "sha256": "2a0d7bfe8432b9737a04ce78eb4b99f23dfce1514e8f03ae5ecf3359b24b5f39",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/back.webp",
+      "bytes": 34248,
+      "sha256": "601bb3fbd22f2fb901567531daf5a9219b4fe698a6231126c43ad6edde8128b9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/front.webp",
+      "bytes": 137442,
+      "sha256": "ceeaebed14c688e7eac8454af56b9d0e7663fc95f6ef184c6f37c258d5667f8b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/spine.webp",
+      "bytes": 42782,
+      "sha256": "5c247087a78fccdc9d279756bef8339dd561cb1e1ade36263b777dc198510b8a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/back.webp",
+      "bytes": 60490,
+      "sha256": "2a0f0d93e716ce99ede366ae3468b2b5dd1a403a71faa1e35876570e4ea792d5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/front.webp",
+      "bytes": 112164,
+      "sha256": "66b722dc4a7e167fb0dbe52c0b8c3523cff836298c71dd342032f2564c7f5fa3",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/spine.webp",
+      "bytes": 76034,
+      "sha256": "beaf151542f56a16ba90287109c4cc9d04ca17e436fd5b25c2e4625876bf583e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/back.webp",
+      "bytes": 65880,
+      "sha256": "13eadc9bd5cb495bb3b285f3bea0616797d38bfd9053e29e0f35020fd15fbc33",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/front.webp",
+      "bytes": 706566,
+      "sha256": "f1af8a8a33ee0e902ec455e5aae60a997883c21bf5614cc605b04efcad358960",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/spine.webp",
+      "bytes": 59714,
+      "sha256": "57723b1c05734c747b921f1f7f13d1d050c97be4a22997ef6b844908441fd369",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/back.webp",
+      "bytes": 53638,
+      "sha256": "7d541d967d83ab98d25b025bd737799931fdfc80a797af342fa75d3358162ee5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/front.webp",
+      "bytes": 604402,
+      "sha256": "2db5c5a819c368df9cf621b70dde2762304a9bec94844fd0b6d241f9de19901e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/spine.webp",
+      "bytes": 48360,
+      "sha256": "b0af4a2bd9b2d4a53d4d96da24f8b8cc8fd53e2f3a935e189b4d361acad9552e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/back.webp",
+      "bytes": 80262,
+      "sha256": "7e1cbef4490fdbd3a59658882aaf0de9fc75813dcfc83db750ab30ecb062092f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/front.webp",
+      "bytes": 784168,
+      "sha256": "b4e2b91b27711890544c085ba52056b769993db4e56d680f0c858844bff0989a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/spine.webp",
+      "bytes": 71992,
+      "sha256": "fab3dec87afb9202c9fa5db7b881396bc8d38fbc836548fed3151fbba675e7ea",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/back.webp",
+      "bytes": 64740,
+      "sha256": "29d47746b651f61206222b9c593fadc3197b1077c677ff5ce78fd757846d9dcd",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/front.webp",
+      "bytes": 734594,
+      "sha256": "0fa29f4eaf461245ac8c724d2b9af35e5e19a240bdea50b4a37838390f72fc5d",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/spine.webp",
+      "bytes": 47008,
+      "sha256": "5d2bd33f34216bae1d4fd908a06131fae7c65806f1de55b49470165dc31767a8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/back.webp",
+      "bytes": 43062,
+      "sha256": "b20515d1347da64ead6852402b603f60f9be15bc2a920d87817fdffac43fc654",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/front.webp",
+      "bytes": 787876,
+      "sha256": "bfac2201a0e56f14c1c98bb987b644791ab3340430824ac0d9ecb58837305d19",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/spine.webp",
+      "bytes": 57032,
+      "sha256": "533cf55943acaefbf65395ce06ce18e64bba1013eb6e097c1a7d3d34b46dc009",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/back.webp",
+      "bytes": 73208,
+      "sha256": "44a8614330193bc57ec799a10883435081e705013cb9359f79ec2f083e08a781",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/front.webp",
+      "bytes": 666522,
+      "sha256": "825fe42d94a0f84c506bee44ff3d1cc9a279fdc80c7999792239aeac62c959fe",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/spine.webp",
+      "bytes": 76456,
+      "sha256": "89b381bc69054df19b38342c6ea6a506a65b05d0e3022cb7300d0cd260047da2",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/back.webp",
+      "bytes": 65736,
+      "sha256": "31a1adc871933d328587f08135509a46c3174dcb9b1f52ecdaa4cdf57e1fcbc8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/front.webp",
+      "bytes": 1593338,
+      "sha256": "51947cb18b8b21cec4baef19b9b06d3dae301428840a0cf974ac3685b980c270",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/spine.webp",
+      "bytes": 49788,
+      "sha256": "65d478c1c42fce494d603e53a91ddc29dc792ef47d8c83db99180a879a030593",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/back.webp",
+      "bytes": 30626,
+      "sha256": "036dbe3bab45d2ea2cdcce0fff57c2617d8fea3341d04ad573fd27aa2fbeb4cd",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/front.webp",
+      "bytes": 88752,
+      "sha256": "590b1d0b118f8d7d1da2c30828b32e045885844a55ce0d39e7a19e4fa682cbb3",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/spine.webp",
+      "bytes": 26976,
+      "sha256": "6e45891ad0a13d35f925d81699d23e1f4588bafc6087f460de54bce8bb34a3f1",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/back.webp",
+      "bytes": 94086,
+      "sha256": "d53ba5d3cfb05a8ae31f074b582f736aa7e9667bd259f0a2c951b73fb61c6fe4",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/front.webp",
+      "bytes": 670714,
+      "sha256": "6f55d94022fa48bee897688c3f3566c0c0e830b2cd09a3269b46dc7228a3c4e8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/spine.webp",
+      "bytes": 101120,
+      "sha256": "5d7231ce49d25470afb79cb1f65a7e6402514264c5032826a851d1106a52832f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/back.webp",
+      "bytes": 47552,
+      "sha256": "6e4ca7ccb3fad5c09f4a0597aac77fc050f2f4d998e914a24c1f28200ad4ec6b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/front.webp",
+      "bytes": 324970,
+      "sha256": "845c934b3303fd1c1eebe0b71365925ca9c2ad32ac0044268779ee8e6449787f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/spine.webp",
+      "bytes": 67052,
+      "sha256": "9b262428bf7f9a9cfb43d761a08087b2a46094e2d85a08c74ca6f42850ea8954",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/back.webp",
+      "bytes": 136842,
+      "sha256": "b9e3256d308eea2dbd8e5aba1bbca3fb145ac52b7691e71811fcbb7571269c20",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/front.webp",
+      "bytes": 219110,
+      "sha256": "d12be1d9fa596fab4b4f4da8dd6f478e45c48cb2d25a5c10f3116d040669a6bc",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/spine.webp",
+      "bytes": 43366,
+      "sha256": "2bd4e0d242e2ddd683f841b52a1779fc607df2bf33ee10efe7bdef72f1ac5c04",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/back.webp",
+      "bytes": 22456,
+      "sha256": "518acb09357e6c072d23bda16f8ab01fdf9ea58ec88def36f675ceffabb6bc79",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/front.webp",
+      "bytes": 209454,
+      "sha256": "18b6132fb3e4fbd6d4aea63a767cb95113e09379adc69411285355fdaa748bc8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/spine.webp",
+      "bytes": 45096,
+      "sha256": "be9acc5e4974745c901a6be85f7857d94188705a8db188709f89f391f55326d5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/back.webp",
+      "bytes": 44884,
+      "sha256": "eb2ce9b76aab920aa7581800703daba0e748f09ddd5a346d18fd82b1b9feb86b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/front.webp",
+      "bytes": 1968718,
+      "sha256": "d85781a547d1e7aa2dfc88c9d7337a7a857e2a8f7dbe62955392756df4b1e0e9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/spine.webp",
+      "bytes": 39354,
+      "sha256": "8c8af7bb2881363fa73f94f342a509b40e645f6a9401451c5b90e7430b401ac8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/back.webp",
+      "bytes": 23924,
+      "sha256": "12f927134e462f1383755c17d1e7a12ed8c3ebb1431c73ce41176015b029f00e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/front.webp",
+      "bytes": 312184,
+      "sha256": "04fb59a8d48973d3307a2edf15b8594677c87bbde2849e8b4111dead49997b4c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/spine.webp",
+      "bytes": 39300,
+      "sha256": "07e9a6359eff22415309ec6314a5a223caf691e978f68432b349b566888ccc40",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/back.webp",
+      "bytes": 24770,
+      "sha256": "06e2094bce60cc0d6b52689560b4be9ffcaa04b272934f1a39e2c0a269a77049",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/front.webp",
+      "bytes": 122634,
+      "sha256": "5621648b49e5338f058ab9dc212a5ae04202947990942f860fd76cf18f93d7c5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/spine.webp",
+      "bytes": 35334,
+      "sha256": "0323f22188c00c75b008131feef1afc8f2d74db1618d2a9f58ec5922e8a649d9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/back.webp",
+      "bytes": 31016,
+      "sha256": "8c26af26530147d0851ea31a654994eef0f156c8d127a8f9cbb77c6809050d6d",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/front.webp",
+      "bytes": 96914,
+      "sha256": "19b73947f5bda01784b69edc1ca8091674ed18015bbf547540de5f1132cea380",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/spine.webp",
+      "bytes": 43426,
+      "sha256": "c1e1a0cadb9408a9e67fb3e3d7e8943c4ee5b2545a84ab4c7fd57d51c11f9890",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/back.webp",
+      "bytes": 64396,
+      "sha256": "75a157eebba1d0868da91a7e5dc532c18fc2fe783a79a54f8e7a52eab711eed4",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/front.webp",
+      "bytes": 1650844,
+      "sha256": "9d0bce5327729a75749733f674b18fd5243784854ba98f26163c221591c365a1",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/spine.webp",
+      "bytes": 72414,
+      "sha256": "e445f33b4eb507894bf891b8dc43464340d148579a21c30c23c0f1a0fc9d8175",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/manifest.json",
+      "bytes": 72498,
+      "sha256": "84ca5b72174ab90157936cf3f4df62f0469d900570d3c6d8c455b37f3f4d178e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/bordas-folhas/albedo.webp",
+      "bytes": 3296,
+      "sha256": "a0d952e5b6bc3293c42395246c92805bdfe0b1caf16798e441695fe914163588",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/bordas-folhas/normal.webp",
+      "bytes": 408858,
+      "sha256": "71b490cc59cbf145d6ee2090663774fcf4df55315bb2a8488a9230fe6236395e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/bordas-folhas/roughness.webp",
+      "bytes": 2032,
+      "sha256": "c58508f14f1f7ac2595fe46f7236730d878811dacdf9e80a3784fd274d27f43f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/capa-dura-revestida/normal.webp",
+      "bytes": 277322,
+      "sha256": "4976688cb647d6be5febd70acb3a60e4b0622cd71cb66b7b4c5e686ac7027487",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/capa-dura-revestida/roughness.webp",
+      "bytes": 15164,
+      "sha256": "25199e3970a75a8fc30fa2480de50661422ff184f972b494313ca85f3d40f4b1",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/capa-papel-fosco/normal.webp",
+      "bytes": 339862,
+      "sha256": "1fd36b659e62388e37eba72baf31dd7521412b575eb1700ade21e4237b0d4e91",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/capa-papel-fosco/roughness.webp",
+      "bytes": 29944,
+      "sha256": "a91ad388f5558d64d42b5623f42bff41a17c54f5d1240a5de04fb0fc383d7608",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/materials-manifest.json",
+      "bytes": 9026,
+      "sha256": "cfcdd6a80af6f1f055e083e9c6be5a5bcf3637c4a15af2574d4e8af4f066a958",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/microtextura-acabamento/normal.webp",
+      "bytes": 308192,
+      "sha256": "7ae862eda0bb31bb54ecce6b9b01d8ea7d3948e41014a0c9acb85251586bff32",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/microtextura-acabamento/roughness.webp",
+      "bytes": 32460,
+      "sha256": "1e6dd9328f2ae810e3a3e6ea87325de1115cd1242da5b5d9efc3028e77d2e74a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/papel-miolo-marfim/albedo.webp",
+      "bytes": 3544,
+      "sha256": "3a989d7fb5cfc17adf2608e3e9c40ad8ce47562ba8ef306a45b1899f0285d27d",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/papel-miolo-marfim/normal.webp",
+      "bytes": 253000,
+      "sha256": "61107b7a94b5644b50f897e9c8dc5506711bbf255b779d067b87121f4efb46d7",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/papel-miolo-marfim/roughness.webp",
+      "bytes": 8116,
+      "sha256": "dbe2f500a934903fb6fe94b066e552ba8ea53c163af7447226e434781bd66a87",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/superficie-acetinada/normal.webp",
+      "bytes": 265848,
+      "sha256": "b8b9af1ca97e43025c7a545f88791a0c48907640a5cd78c02df82d5da4737ec2",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/superficie-acetinada/roughness.webp",
+      "bytes": 20510,
+      "sha256": "792cc122ffc58509d6324d410c33d5b006b5011156ea29c5a2f4b1f11e10c20a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/tecido-encadernacao/normal.webp",
+      "bytes": 596982,
+      "sha256": "16953a3dd890865cb8a060ab667d60195290300bd50192f671b6c9f347136885",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/materiais/tecido-encadernacao/roughness.webp",
+      "bytes": 23918,
+      "sha256": "cc2b213b05a3fde86ba50b01577bd53432429cd982b681ad49419e59238209a5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/back.webp",
+      "bytes": 48298,
+      "sha256": "daa803c624725e9b616a87d46e42d9e97bceb2d5b091185c40d61483044663ff",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/front.webp",
+      "bytes": 220950,
+      "sha256": "d86927115ef55a9c3d8f2149a888f31716f8ed12701015d586478302ce785345",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/spine.webp",
+      "bytes": 51838,
+      "sha256": "77cc9d514eb0642b4e0fa4029a64190a13da2b200bb083e27fd53b2ff1fd2cd4",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/back.webp",
+      "bytes": 47222,
+      "sha256": "930ec6af9565e204b664a5a58a995fe631f5b763f14876e94f584272ac920116",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/front.webp",
+      "bytes": 211694,
+      "sha256": "91afe82392625145909ca1b990f64713ebe33d803cd5960d34a8ac9d7c6a2901",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/spine.webp",
+      "bytes": 56054,
+      "sha256": "b2eaa11afc43dd7c731fcc8e0af929bb184f3d205ebf7e9205573672bd213401",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/back.webp",
+      "bytes": 43170,
+      "sha256": "2dcc1d18d19e02ccea6a8f96509a8144d30ae5ecba90dd28b60c6f84a882f38b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/front.webp",
+      "bytes": 760730,
+      "sha256": "988e8c1f2a31f95ebf48d5d26ad459fa4c12221590ae4048c211a04c807b6144",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/spine.webp",
+      "bytes": 40654,
+      "sha256": "778ae3b1d524be197623b50c66223731bf1e24dfc5ef0747fcd03fb3683e0ad6",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/back.webp",
+      "bytes": 62656,
+      "sha256": "ebcb57b04cc4374e900bee810874b9592507db18bfbebda1c1d1c087a1427941",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/front.webp",
+      "bytes": 1039182,
+      "sha256": "9d091c47d6fc040540de1775c2c5e402413537466d0fa3cf05c45cac3b9a8aaa",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/spine.webp",
+      "bytes": 51558,
+      "sha256": "5f089b795df825547a435878ed0530fbe3e69e261fe3d7407f2f3fdc1a85865e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/back.webp",
+      "bytes": 70456,
+      "sha256": "13ba2ce3f5be795728ad0074817ef8c7dd1ed1f469db1f8f942472e01eb0b814",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/front.webp",
+      "bytes": 343164,
+      "sha256": "ba56c9d889a2b5f4283a4930c87e3913299ea8571956fb8aceaa03314c26f740",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/spine.webp",
+      "bytes": 51900,
+      "sha256": "9530da87d2b3a7e3d092027b710dbed93e50eb964899a935232d6befda4ada71",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/back.webp",
+      "bytes": 64998,
+      "sha256": "58a847394a95d6cb1d9b800463c512e6015f93185373579aada73bd8665a74e8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/front.webp",
+      "bytes": 443442,
+      "sha256": "0eafbe2c8d61548d7931e917c670d6ea4f2d6de30a40dfa1e61bfd9c2cfa8cc9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/spine.webp",
+      "bytes": 53816,
+      "sha256": "b10823b257d042224767f46aaa9e3977c42eb247218b89803f5ac0541d7f4162",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/back.webp",
+      "bytes": 107794,
+      "sha256": "655d97f68ed7e34b210e94b1dce49f62022865aab6cc8c181749e562c02e0d76",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/front.webp",
+      "bytes": 1457286,
+      "sha256": "464ad9b9625da15f4320d51e3b4646b1fb63bae95d2e25439f87e039353ebf93",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/spine.webp",
+      "bytes": 64646,
+      "sha256": "cc1475ced8909eab1eae431aba3927fb575ab53832ff9bc703467d5c9130e434",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/back.webp",
+      "bytes": 47100,
+      "sha256": "aee1fef0e0f75bdf1c938dd535c095d168ef78f051c04990b0a98ef9461db107",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/front.webp",
+      "bytes": 389266,
+      "sha256": "2efddc78bbfc4f47583b91ea3507cf5d0ddedf02c382b216fb24f10a58aac633",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/spine.webp",
+      "bytes": 31286,
+      "sha256": "446dad5a6491b95df40e2e1500ed5e65fa8c3344b3264ae45e5dc8f3a34ca707",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/back.webp",
+      "bytes": 39222,
+      "sha256": "fd0958bc45eb69d35cf8c62514e5f79ea17a73942c5d00efeda1c4812a624609",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/front.webp",
+      "bytes": 1018252,
+      "sha256": "effd2577e1de1eee9f290d5c83b40102e926b9e7a387783e02d21e820b7c3ce6",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/spine.webp",
+      "bytes": 32756,
+      "sha256": "c5941c452c1451e36d054356b7dd83ef17ac6a901570492bc0544ee25859439f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/back.webp",
+      "bytes": 89378,
+      "sha256": "809ca39f80b4e75dbaa7e718fa50595f6856f00e39f28bb967c1179075200069",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/front.webp",
+      "bytes": 782374,
+      "sha256": "313e4a3b0fd761ef7caed7c2910b33757c56464339b42ade2f4d11b2c60560e9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/spine.webp",
+      "bytes": 74532,
+      "sha256": "5ac36ef09ac10f22e03b97e94039ed091dce1328cc73fdf7b8956562a978b283",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/backgrounds/aventura.webp",
+      "bytes": 188560,
+      "sha256": "25554f2b4afaac1f01df116ac19c0ec1221be918afb858b4dd997569d933dc02",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/backgrounds/classicos.webp",
+      "bytes": 354016,
+      "sha256": "fe4995c3509a3393284b002d15e7e5742ce74b1974dfb19372e9fbd672d2127c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/backgrounds/fantasia.webp",
+      "bytes": 218728,
+      "sha256": "3763c563d29440b4cd3cd587ece7ec7dfc314e987b5611d06433bb87bd8d6eac",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/backgrounds/ficcao.webp",
+      "bytes": 143054,
+      "sha256": "0a11deb1581304c7cdeced5bcfc85db4c79858347f5f09a09ed0e456da8e2c2b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/backgrounds/infantojuvenil.webp",
+      "bytes": 121660,
+      "sha256": "c63d5a9d0995f5dbe649db5502f99136fe51fbd542af741b2f8c07021640aee5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/backgrounds/romance.webp",
+      "bytes": 224248,
+      "sha256": "e53852d299b0e23a2411025feaccf10d52b6c145c01727f8057e0355a5fefb3f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/backgrounds/terror-suspense.webp",
+      "bytes": 125354,
+      "sha256": "7480a32d0dad4f86676054c1a1ba61224a6a37a2bddfddf6d94076a21b9324ee",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/back-neutral.webp",
+      "bytes": 480462,
+      "sha256": "b7f58e8204bc829f5c1437f1619f0bfe665c2140ab2ca495da2017f4be83f9eb",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/back-text.svg",
+      "bytes": 93978,
+      "sha256": "87ed286c874e8958c1507f6c8aab6c0b93bad2d4eb57e3645771c37760a93811",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/back.webp",
+      "bytes": 502810,
+      "sha256": "b61b9cc3b3cdb4de8f54be85d442f9d8f18b58e4e2873e78cf29a493612dee6f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/front-aurora-mask.svg",
+      "bytes": 21081,
+      "sha256": "1c0d390c850dd650b31928774cc4fe79c27a8f898c3b722ea7487b13367434d8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/front-neutral.webp",
+      "bytes": 479248,
+      "sha256": "3ca8c6d49ea1b16082c29f1fafc958a1b4c0343879e37c6c7a6f39b65eb3b2e1",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/front-text.svg",
+      "bytes": 12611,
+      "sha256": "5f77e2eff0e07e5dda01d87a5eef7cfa7409deb9882702a7d22382cfe8f048bf",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/front.webp",
+      "bytes": 476164,
+      "sha256": "8f357ae419f2347d25015250493b0ec22c28cf2db99ea58fbccee2f0edc8cee4",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/pages.webp",
+      "bytes": 203338,
+      "sha256": "76874aa8f1b16a8a6a2053716becb20b1a96a0bdf0d63cd25a0f1fe97e2b0b5b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/spine-neutral.webp",
+      "bytes": 281994,
+      "sha256": "70b8097b8599f115a0a69a74e9525ed27674d8e60b61b4b1f1f30d7b52d1d475",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/spine-text.svg",
+      "bytes": 12806,
+      "sha256": "9bb42748038b1365be046c2035beabefe54ad79c239ed9f4a06ff000e30c82cf",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/aventura/spine.webp",
+      "bytes": 326468,
+      "sha256": "cb7267edebf151a47313933c9a1705936b903b4603947eae329861ea6b37b34d",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/back-gold.png",
+      "bytes": 392795,
+      "sha256": "d290d08072c4d3c116dad6d848efc901761bfadc3513b8bd386d40d51d99b4aa",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/back-text.svg",
+      "bytes": 70525,
+      "sha256": "5f390adc7d6a8e6d2604fb6066da10ac21cb9b617f864f8203f2cfedd950794c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/back.webp",
+      "bytes": 526478,
+      "sha256": "ebd99bd859928ca2bfb74f4e348811db1e62ec02dd7dfd53b7dbfc1e762022fd",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/front-gold.png",
+      "bytes": 356871,
+      "sha256": "324152e206c842541ea70e7971b71ed0b0dfdd7efa7dca7aae79900e74a01bd0",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/front-text.svg",
+      "bytes": 19809,
+      "sha256": "f4d78f9028c6beac44f9999fb55f3525e7008cffdf010feadb96a7d81135b965",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/front.webp",
+      "bytes": 565512,
+      "sha256": "f50af3aaf3e0bb31fd03b91de2b40b9e5de52ce7a9229a27b717f07b07c62a74",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/pages.webp",
+      "bytes": 64138,
+      "sha256": "5011aebe7cfb722bae044b52716017e680f8319fc026755dcaa459f47862913e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/spine-gold.png",
+      "bytes": 109061,
+      "sha256": "07b77a9ddfd2875dab63dc6ba203627b343db0cd14d7173432e8d7cbb4e8744e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/spine-text.svg",
+      "bytes": 19821,
+      "sha256": "46581d90be39b747fd6ef978bce36ca1fcc6887f7f0ac3e3785efa299302c4d8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/classicos/spine.webp",
+      "bytes": 83158,
+      "sha256": "233617e1c465aa69686bd64777b3ea1babfeb914838a83ba1bd30285ed03b47d",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/back-editorial.webp",
+      "bytes": 547164,
+      "sha256": "92350a478025f556b54129c662e5be79522fb369c099419416b76a7842ea037a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/back-text.svg",
+      "bytes": 94809,
+      "sha256": "c094adae58b9c8132010e8f85e48404dac949a69d208b644e7ef2441ecbd5cef",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/front-editorial.webp",
+      "bytes": 658246,
+      "sha256": "70b0fd1dc68e141c7cf484edee4109b252095253011aaa5aa1cca49ea13ad65b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/pages.webp",
+      "bytes": 128872,
+      "sha256": "82415fa1e4f77ab5e5518f8a131514f39f68449377b12b9049377e13ce963943",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/spine-text.svg",
+      "bytes": 13290,
+      "sha256": "01732d5cd96d4b6c0f29ce63a0b2efc4d31f296361c820df664bbf8275541a2e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/fantasia/spine.webp",
+      "bytes": 242406,
+      "sha256": "708f42181a117df5fb5d497d8cfd51a3b584987c2d0e5ee2bdc4e14316912fec",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/back.svg",
+      "bytes": 179160,
+      "sha256": "48db2a72e141d1bdd3e44a3c4ec568ee61fc9037d129a8c841bf970ca0438b09",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/back.webp",
+      "bytes": 259506,
+      "sha256": "9d6f6068a268924bfb26c39892132406a02d48a2fd07c5f900b28e2c1efdd92a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/front.webp",
+      "bytes": 343948,
+      "sha256": "eeef023c5b0c6c7993d4dd7ee01735631c4bcc727d3a7aa793b8d4c76a78a1f7",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/pages.webp",
+      "bytes": 135060,
+      "sha256": "622b167a5b76fcd688a396a7a714df25054fffd94591160af6004e2d08ff2f5b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/paper.webp",
+      "bytes": 47516,
+      "sha256": "ba78b2ceda8fd08a6192e4dd00c1cab4336147389783c2e916134bb876783421",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/spine.svg",
+      "bytes": 30581,
+      "sha256": "a66c1d2c81835457cded6ec0b5fc26b6572307bee341267354a14b90ed2f50bb",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/ficcao/spine.webp",
+      "bytes": 46370,
+      "sha256": "9bbd85c730ab070cca269aa73f2e8e7bc796c141a71fcb739a36db2b884e3269",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/back-text.svg",
+      "bytes": 78974,
+      "sha256": "559b2b07674c782a806adb95bf7bd237f43a83e428ce3f6ac13f5b862c6269cc",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/back.webp",
+      "bytes": 598338,
+      "sha256": "0fa7abef20eeb37660289f0d869e53b68ef1bd61ee706ba83ed9e79da7f52f1e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/front-stars.png",
+      "bytes": 40228,
+      "sha256": "47d04b60f3049b263070b37fa5f495c344a2326ab0ece120f8cfbf561040d1eb",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/front.webp",
+      "bytes": 533196,
+      "sha256": "c65b383c43df54cea5788443b64f91c82240bcdd83385ba22f6498a89806322a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/pages.webp",
+      "bytes": 144746,
+      "sha256": "625ea8c4047f43a26aa0ffadc5b4a1b67a24144970130e5a4646441c8708ff4e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/paper-head-tail.webp",
+      "bytes": 73946,
+      "sha256": "6fa8988183b646e48ae525f2bf309fd4848f02130052387ae19820de9c804b07",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/spine-text.svg",
+      "bytes": 16256,
+      "sha256": "5d6a6c8ba5234fe426e2d90419dbcdc6ad389783a7390245160a056ee7e64127",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/spine.webp",
+      "bytes": 117916,
+      "sha256": "dd290e42d546da7cd4b761e3da30559e9dd34bed2f87f8027b56b064d8f8200c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/infantojuvenil/stars-atlas.png",
+      "bytes": 154084,
+      "sha256": "5c3091b1ee40554badf274a3912e2e42c783f37c2d887e13743fd4ad67117778",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/back.webp",
+      "bytes": 532436,
+      "sha256": "4f02bf6f0f49c55e67643011f956da1d8bffb87f52ac47233cb43350336622fd",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/front-editorial.webp",
+      "bytes": 656860,
+      "sha256": "6f5c7fd52f334a89714312c1342e01d05d329c761f78cae907ee347b9e1de111",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/pages.webp",
+      "bytes": 146132,
+      "sha256": "8d2884386ddd0e409e8bc964bd6ac4ea612ff105e3a082af73869e8370ceb687",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/paper.webp",
+      "bytes": 46232,
+      "sha256": "3f902166519b5674bf638fd75be9b4d1e1638dac4343931ae99426cfec2b5804",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/romance/spine.webp",
+      "bytes": 369758,
+      "sha256": "6c82c4f2f706c07ed4c9247743e318d97d2456df2c5d928b1348cc378565673a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/back.webp",
+      "bytes": 577398,
+      "sha256": "39f07943e46b39e1356afda2df90b7b1d4fbb2fd9af98e1d7b8a2c9187701f3d",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/front.webp",
+      "bytes": 648636,
+      "sha256": "9c803c030b5a29346a63236ad559d8bbf44e7bcb1569c7f069ff5e71ad32123c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/pages.webp",
+      "bytes": 291998,
+      "sha256": "9b7aed54a5a281a1e12456aadcf73e2187a876dcd19bd7b738cb2cd198f1d157",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/paper-head-tail.webp",
+      "bytes": 190704,
+      "sha256": "2db4c48b0f8a710bb834467c9ca27ac244d55524bb197d0bd8f526afaf97cedd",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/categories/books/terror-suspense/spine.webp",
+      "bytes": 649022,
+      "sha256": "8ba601c5b99397dbc75c842ef12dd3d7e9cdfcc6900eef0aa7420cf11c53c79c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/back-albedo.webp",
+      "bytes": 621116,
+      "sha256": "190de58a5e420fbf867f5efd5bba8f11f3aba5e62ba094f593970503364a2195",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/guide.webp",
+      "bytes": 1556080,
+      "sha256": "cf4d3f1588358cdce2cb8f437bac364bf1bd9913b4fc7ac5866b359cf44ade23",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/illustration.webp",
+      "bytes": 2079656,
+      "sha256": "7adeecde6c29b7b2dc49c36d3d98f1276f97af44d22d9fcf0d514ad06209e5a8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/letter.webp",
+      "bytes": 1637870,
+      "sha256": "d6eff6f85272ab6658c03f53426e14caf5b3e890fb5c3a1fd69d3b2a293734ff",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/manifest.json",
+      "bytes": 210,
+      "sha256": "0f480361c2258d89e5f655569f8722c4a2f932a6d41c675d7b56f6d2a9ac0f71",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/editorial/title.webp",
+      "bytes": 1447888,
+      "sha256": "cb91881a5adc6d4aaceaf5e2c4864e7a3b132d907d9d667fd81a1c7da76f7ee2",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/folds.webp",
+      "bytes": 131038,
+      "sha256": "6b8830e1f4b9420aafc6e0917c85cafe90f0cfcd42b57dad2b1a9bf2869d7273",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/fore.webp",
+      "bytes": 477340,
+      "sha256": "591d2c8e159540d8cd0486af1757edf1e7709a8efc7a3fe258385b9d996670a3",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/front-albedo.webp",
+      "bytes": 672716,
+      "sha256": "cd0dbd14e358e86524fffdf050ac9f7122836ecefe84ada0b5f547d71eb2278a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/gutter.webp",
+      "bytes": 10506,
+      "sha256": "6d927fad3005d3314418c1738ff42af62fc42be62d47e74261ca5dadeea6ded5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/head.webp",
+      "bytes": 136208,
+      "sha256": "6c5653e51336049ff9e91bdaca4db61a12be879a209b99f7d6f8374e8aab710e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/left-page.webp",
+      "bytes": 79916,
+      "sha256": "df26d32570550d2b5e175bd5bf63ecc5f4c5b1c45aabd8dc6c9ec9d1902b2b79",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/pearl-studio.webp",
+      "bytes": 365930,
+      "sha256": "f86b272dfb8c49a319b4c22261537955e9e86b5277a307b9fbae082a46af9165",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/right-page.webp",
+      "bytes": 79834,
+      "sha256": "db466f648f99c33feffe74724a520297cc033d7a171af5463cf347aa65822ca8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/spine-albedo.webp",
+      "bytes": 74540,
+      "sha256": "c3826a26094b6af80d588bdbf2a4714902878288ca883276a7f3a164837a2771",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/studio-r187.bin",
+      "bytes": 1068507,
+      "sha256": "466d709e1d8ea5666513938f25f2e1e888c1c1905558ad78ed47b6d053a8e39d",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/tail.webp",
+      "bytes": 24610,
+      "sha256": "d6b8551d1b5487ad0ef77bd61bc1c76f533afd7f96fa38045b58a4c21a6371a2",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-0.webp",
+      "bytes": 146588,
+      "sha256": "2e8e6c0eee30475085f623fea37306d67e01503ab9da5e06c09297ecacde9df0",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-1.webp",
+      "bytes": 93978,
+      "sha256": "89127be34b056fe29f9dd4a9f490a889bbe59beac9c6ae1485e44a4bb029ebd0",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-10.webp",
+      "bytes": 202014,
+      "sha256": "e12fd4692a70fddb6df08e9260a7e962e62d9ea20a389d2a2d4636b6baf19aaf",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-11.webp",
+      "bytes": 54350,
+      "sha256": "99e6e00b2a06dda72fa029df570e2bf546511c7a3dd8d70cf3860e399cf5633a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-12.webp",
+      "bytes": 155204,
+      "sha256": "bbdbd5c14975e523f14692d1512e210743b259d25eb458fee0f7104c8c1a6075",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-13.webp",
+      "bytes": 205374,
+      "sha256": "eea35cceaff276c5f5b401e12d03e59f68a656f4c0031888bc7838da26b90171",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-14.webp",
+      "bytes": 268384,
+      "sha256": "163e63ed9ee2e07a82f14862a3f622ef9c940b01ad933d1fb1c19dde2d03646c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-15.webp",
+      "bytes": 303460,
+      "sha256": "339f725d52c7d3fb523bb5a79ff85bceff12b0c59103e27821497ac7d315c878",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-16.webp",
+      "bytes": 96814,
+      "sha256": "af1ca511a9378b4e9d96ffb40ef0111159e53638e7ee8fa8543ff90e5caa62e8",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-17.webp",
+      "bytes": 193922,
+      "sha256": "3656dd96c4ce1c484a6b6b6a39db6b93555948797d97a13bb3d7e322d2d56ccc",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-18.webp",
+      "bytes": 136908,
+      "sha256": "7051fda4173883d1a946c75af9bd9508678601d227778920603a74f8ea18e6e2",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-19.webp",
+      "bytes": 279250,
+      "sha256": "719d790105cbe187b04f58680ef17a7d55630851d70299618946f984cc497304",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-2.webp",
+      "bytes": 163986,
+      "sha256": "4af225a52478282277ffaa2b9cd0903553fbcddee39f1462b85042c40af418f1",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-20.webp",
+      "bytes": 68838,
+      "sha256": "f4e0c8b4b708a09a7b66479bd52566c0b7e5a19b677ed4b32d19f87fdea8c249",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-21.webp",
+      "bytes": 69684,
+      "sha256": "53e21050d2d48b44355990fe036d75182a2ec254ab1e5dd09b7415bee82d4119",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-22.webp",
+      "bytes": 97702,
+      "sha256": "eba61ad4e4254433f86df384550f6e38e8b16060b87cfa94d5bd085395ba482f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-23.webp",
+      "bytes": 254508,
+      "sha256": "1808d64371307e8bbe2883b2e6c4aac2f24cbedd5b4bc68f0c07b199eb8454fb",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-24.webp",
+      "bytes": 158660,
+      "sha256": "d464ed8af2e355e76a9b13f82aad9a4ccac575b9df7ac553d1f5ae49a2641bd3",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-25.webp",
+      "bytes": 162670,
+      "sha256": "53dee77c5704aa47c702000039bc7ffae68979a4efc51428dfe95dda5fb34306",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-26.webp",
+      "bytes": 234436,
+      "sha256": "5dee6bcf7aeb16210e215bbf3d98acef525b0c98d5d26ee2f313668c330f2338",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-27.webp",
+      "bytes": 283646,
+      "sha256": "e16163bfe48b027c407f9bbd5caebecd9622ae049abb9d7d1a1e22c670ed1ba9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-28.webp",
+      "bytes": 146870,
+      "sha256": "aeee6442f517911c5cbf0e60efeb02eb7a536e05efae9a0a080d616adbb7e107",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-29.webp",
+      "bytes": 253998,
+      "sha256": "6f9dc11dbe5ae6a25a4512dbb2907b2f89a49906cff93b58bc4bcc3eddf2674a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-3.webp",
+      "bytes": 218580,
+      "sha256": "a3669b318243e05b63bd7bf15ad51db26851689497eabbde2400787e3fafce2c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-30.webp",
+      "bytes": 199160,
+      "sha256": "68b9ee85a3c56748d6a5a34adc70f678d6ccc814a58ff424120f12f9db3f18ed",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-31.webp",
+      "bytes": 194224,
+      "sha256": "37f4c1b67620b42d0011423d1f90deb352fe3a7b859424eca9381412dc1deeae",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-32.webp",
+      "bytes": 237018,
+      "sha256": "5e949d33b4c495dd52e86bc69ea1e03b2b7f52d11cce9d4afd0be7688406834a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-33.webp",
+      "bytes": 120976,
+      "sha256": "be8cdf7faec8c77f3860a93b98c87840696fc4bf04493474cb5287e26071b38c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-34.webp",
+      "bytes": 135908,
+      "sha256": "34fd7fcecdf0530d968bd57d970bbbb09200f2df966cbb9fa74329aa4d5b8448",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-4.webp",
+      "bytes": 164536,
+      "sha256": "ee104d1ffdd58bd9047cc4328bc6e3cac4ba02c7dfedc451ca727067f062e9bd",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-5.webp",
+      "bytes": 198132,
+      "sha256": "88dd4445ad3d634e97951a785396854a48647895f20510bb9eabaaf7abccdbb3",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-6.webp",
+      "bytes": 212310,
+      "sha256": "9acf2e92704909205d3f6b9c2b6aa5951768daedee208da8ab65f988748f4a85",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-7.webp",
+      "bytes": 194426,
+      "sha256": "7e8bfda77590c9d7e3e17be47d3277ca3a9040c6c877d229575ac7974ec682ec",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-8.webp",
+      "bytes": 225036,
+      "sha256": "d8e3e60139b35145f47c6872587558eb45227ee1f14299140e854228754290b6",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/book-9.webp",
+      "bytes": 263204,
+      "sha256": "55c6008e8416bb61d17f87b3be26de3f5b3d5ff934516be53844e27727582d17",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/books.css",
+      "bytes": 4682,
+      "sha256": "dfb548dfdb6363c5246b61971561b005de4538002916bd22203e10c0a79532c3",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/genres-desktop.webp",
+      "bytes": 585882,
+      "sha256": "6b68b2292fef26460ce3f86b8c08c718b6265fd0103f92b2e1f667942baceeb5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/genres-mobile.webp",
+      "bytes": 169038,
+      "sha256": "96d1146f19fffdb4ef6a804062b25e0bd716de5073694a7fee285b178af5e8e1",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/genres-tablet.webp",
+      "bytes": 213254,
+      "sha256": "0b6bd7e3ef4cec081efe1d28f53b037adf76ccdae69b7bd9d78252702b3d1654",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/genres-wide.webp",
+      "bytes": 985054,
+      "sha256": "3f20b2d86167baba389154f957fadfd22463667efe69d12e8772bf2841567d3f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/hero-desktop.webp",
+      "bytes": 401738,
+      "sha256": "290173ffdf4f8013bb90d913d270a1890190b0b62f0ef187a760ec56ca796ef9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/hero-mobile.webp",
+      "bytes": 152258,
+      "sha256": "db608fb8cb6705912074a3af4936b1fc93da25a1aea2a02d3448fd407199e704",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/hero-tablet.webp",
+      "bytes": 431898,
+      "sha256": "57af0fd70a9d6af49069ce5715e5a17d78178a185d3647e0692541a0e7bea5c5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/assets/home/previews/hero-wide.webp",
+      "bytes": 918876,
+      "sha256": "214eba7a993cdb6282906dd9960732e0496a24228d8b5b0350f461583c6175a7",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/css/home-nojs.css",
+      "bytes": 414,
+      "sha256": "81f4368ec1196deb4f0d91c9a57c3eade84f486683d1add66788d6733e436712",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/css/home-v4.css",
+      "bytes": 61691,
+      "sha256": "c8e6a78bbec87ed4cfc6c7b3270d9b02eeeec56ce4fe84b9069c2e87e9074962",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/css/identity.css",
+      "bytes": 1862,
+      "sha256": "c30ce608edb70962269e05c17932bff21cd3eea1f51b1ef594c90df818d56632",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/css/site.css",
+      "bytes": 33047,
+      "sha256": "cbfd0514ab847bf76a09c8006ba4b69ba9cd8f702badb3ec13547366810aa5e0",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/allura-OFL.txt",
+      "bytes": 4478,
+      "sha256": "c8cb4c94a558b6cb82ac5dc981a73a0b8aee35a5c52c8a7832fc0280c289ad49",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/Allura.woff2",
+      "bytes": 26488,
+      "sha256": "203583457d9c8cc90309f580dbf27a5fa9ed2893f06b8404ebb4c05e909c18e5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/brygada1918-OFL.txt",
+      "bytes": 4396,
+      "sha256": "733ac89b598ee093fe094927a8e66a988423a61b745c62233a2b0d6e2a159e58",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/Brygada1918.woff2",
+      "bytes": 23520,
+      "sha256": "e5f15ca62eaa091871d03ff1e60574883a9a9099e9544df7e6eadd33345a3d7a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/CormorantGaramond-Italic.ttf",
+      "bytes": 715644,
+      "sha256": "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/CormorantGaramond-OFL.txt",
+      "bytes": 4387,
+      "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/CormorantGaramond-Regular.ttf",
+      "bytes": 1195560,
+      "sha256": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/IBMPlexMono-Medium.ttf",
+      "bytes": 136704,
+      "sha256": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/IBMPlexMono-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/fonts/IBMPlexMono-Regular.ttf",
+      "bytes": 135580,
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/champagne.png",
+      "bytes": 27491,
+      "sha256": "5d518693343e5311f92afc6e058fccde2b2f0596a0d85cf8fc3ccdb38550438a",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/home-open-book.svg",
+      "bytes": 284,
+      "sha256": "37c778b6bea64e9a014551a830062b9b18b34478a47c9f984388b752f18877df",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/home-pause.svg",
+      "bytes": 104,
+      "sha256": "7a4794a7f191a3aebe23b212fb79122a32328620bf00a2dfe5d6079a8e14ffc0",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/home-play.svg",
+      "bytes": 94,
+      "sha256": "08a14e91c6cfec38adaf41d8172a7effcd64108f088ef25a75f9cdb946b1b883",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/home-turn-page.svg",
+      "bytes": 224,
+      "sha256": "ca16122d1fcdb4f1a6e6a3aa11e9f6d5b5d8cef0edea2f17bef153a1b7b3717c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/logo-biblioteca-completa.webp",
+      "bytes": 94958,
+      "sha256": "f1e386127242ea777bd42740bd688352069eacc542ea50165156710a7dee86ee",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/logo-biblioteca.png",
+      "bytes": 889098,
+      "sha256": "374b303a52d0136ebbe82e7a8b57015cb7850289d5278bdf2333f7d273739734",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/quill.webp",
+      "bytes": 24610,
+      "sha256": "8855a652a9f06933c39283e8591744c3c9064c928535ae4c7479c6b9e88861f5",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/images/rubi.png",
+      "bytes": 24971,
+      "sha256": "0d8da18537c5bbf1e993bc8408acce8c56da20d9a8a96e4f8598a1587c5447f9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/home/categories-CZQZABFI.js",
+      "bytes": 41285,
+      "sha256": "a4f8d7bd58822d212278822f028a53e311e40b16fb2d9df9c1ec90850d8e12e3",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/home/chunk-2RDGAI4Z.js",
+      "bytes": 1647,
+      "sha256": "4aff950da2bc5d3a05d39593af79ed5bdf43373a02cce941e57c68158d9e405f",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/home/chunk-NMG7NM7E.js",
+      "bytes": 547855,
+      "sha256": "14f525cdce867c89b1b3284c1117bd3592dd5fb96c1273b9033ca66b13787caf",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/home/chunk-NMG7NM7E.js.LEGAL.txt",
+      "bytes": 188,
+      "sha256": "cc7cc7e2f53d5db0235ab2226e85fc6e91655161573b39813b41bb00e5919674",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/home/collection-NJ74ZHR7.js",
+      "bytes": 9156,
+      "sha256": "6f60a8032b2a2735b54e864d18bc4d2f79e48b33ed190b6f05a1dde34cdd1bb9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/home/home.js",
+      "bytes": 120854,
+      "sha256": "a4b1e19dc90231462133c3423eebcf0606259607f248cecd1fd156db98bcf655",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/home/scene-MSAQMWG6.js",
+      "bytes": 30288,
+      "sha256": "c4e24e427a30e54d555a403329cc219e13dd690e00870067e49093d4c7858391",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/home/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/js/site.js",
+      "bytes": 843,
+      "sha256": "18a78a0a9f4827c542ca5af60d0d1d5875868e750298b8bf0422ffa42f9d9832",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+      "bytes": 162675,
+      "sha256": "457d42dfc58373e2b07655f896ed685ba9729c2111684fd6eb02bf3697634939",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+      "bytes": 78419,
+      "sha256": "3e5bcbef6de2733340d0a5a46e17adefa2f86fa89f5275c05c63831b011b88cc",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/bootstrap/LICENSE",
+      "bytes": 1153,
+      "sha256": "647ea903a052c7a7ee1d9bdd68aa61d43c1427e55262294888442ef22967bea9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/jquery/dist/jquery.min.js",
+      "bytes": 89501,
+      "sha256": "ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/jquery/LICENSE.txt",
+      "bytes": 1117,
+      "sha256": "86320192f9a0c505db3572b707d610dedd3a4702ee4124330bf769bee07f94c9",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
+      "bytes": 24601,
+      "sha256": "270524b0d27afd1d3b6622d1a176c678daed94564c143297e217a63e21ce9820",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/jquery-validation/LICENSE.md",
+      "bytes": 1117,
+      "sha256": "81e1c4930fd618f75a1d0311ab91ee358f6c9e588dcd4ff2d8e5bcc9c9e1197c",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
+      "bytes": 5824,
+      "sha256": "6096bb5bc12241d429924f778861238e72d25164694496d27f37d4461d64c73e",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    },
+    {
+      "path": "Biblioteca.Web/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt",
+      "bytes": 1139,
+      "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+      "reason": "Current runtime resource, generated fallback, vendor distribution or required license."
+    }
+  ],
+  "preservedDevelopment": [
+    ".agents/skills (graphics and Three.js tools)",
+    "tests/ and Biblioteca.Tests/ (regressions)",
+    "scripts/build-*.mjs (current generators)",
+    "scripts/prepare-stellar-front.mjs (approved-art preparation)",
+    "scripts/profile-category-effects.mjs (measurement)",
+    "artwork-sources/categories/livros.zip (approved source archive)",
+    "artwork-sources/categories/rasters/ (lossless sources)",
+    "artwork-sources/acervo/ (cover provenance and originals)",
+    "artwork-sources/silver/reader.png (lossless illustration source)",
+    "docs/ (architecture, provenance and validation)"
+  ],
+  "dependencyAudit": {
+    "npm": {
+      "runtime": {
+        "three": "0.187.0"
+      },
+      "development": {
+        "@playwright/test": "1.65.2",
+        "esbuild": "0.28.2",
+        "pngjs": "7.0.0"
+      }
+    },
+    "vendorRuntime": [
+      "bootstrap.min.css",
+      "bootstrap.bundle.min.js",
+      "jquery.min.js",
+      "jquery.validate.min.js",
+      "jquery.validate.unobtrusive.min.js"
+    ],
+    "dotnet": "Backend packages preserved: functional usage and integration tests require them. No backend dependency removed."
+  },
+  "summary": {
+    "removed": 102,
+    "migrated": 85,
+    "consolidatedGroups": 1,
+    "publicFiles": 285,
+    "publicBytesBefore": 210248397,
+    "publicBytesAfter": 69128787
+  },
+  "neutralMapOrigins": {
+    "head": {
+      "map": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/head.webp",
+      "sourcePhoto": {
+        "name": "Imagem do ChatGPT 14 de dez. de 2026, 17_50_20.png",
+        "role": "corte superior",
+        "sha256": "1c3a6d91b914159aee301105de4170c1397d0352b7804f13a75329f380071dcc"
+      },
+      "migration": "Neutral paper/cut sample retained unchanged; no Ofelia geometry, shaders, motion or botanical cover is used."
+    },
+    "tail": {
+      "map": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/tail.webp",
+      "sourcePhoto": {
+        "name": "Detalhes Dourados de um Livro Floral.png",
+        "role": "corte inferior",
+        "sha256": "b3274b77f09e6de85a7c1eb40f24afe67d5f30aeb616cdaa70b6baf78c5978cc"
+      },
+      "migration": "Neutral paper/cut sample retained unchanged; no Ofelia geometry, shaders, motion or botanical cover is used."
+    },
+    "fore": {
+      "map": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/fore.webp",
+      "sourcePhoto": {
+        "name": "Imagem do ChatGPT 14 de dez. de 2026, 17_50_34.png",
+        "role": "corte lateral",
+        "sha256": "7a15579526bff97ef9cc0e5062c636b1e1fe5902879652ec223a73d826e22969"
+      },
+      "migration": "Neutral paper/cut sample retained unchanged; no Ofelia geometry, shaders, motion or botanical cover is used."
+    },
+    "folds": {
+      "map": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/folds.webp",
+      "sourcePhoto": {
+        "name": "Close-up do livro de páginas onduladas.png",
+        "role": "cadernos",
+        "sha256": "e3fd6505076ba3e21f699dbc2d6c5d609e5368beb00ef1982d8c4945f7e283f6"
+      },
+      "migration": "Neutral paper/cut sample retained unchanged; no Ofelia geometry, shaders, motion or botanical cover is used."
+    },
+    "gutter": {
+      "map": "Biblioteca.Web/wwwroot/assets/home/institutional/silver/gutter.webp",
+      "sourcePhoto": {
+        "name": "Livro Antigo Aberto com Páginas em Branco-1.png",
+        "role": "vinco",
+        "sha256": "f337bd62629686b24d038c41acea2dc5f4aca58c09e5eb2bb3f51a79afb7c6e8"
+      },
+      "migration": "Neutral paper/cut sample retained unchanged; no Ofelia geometry, shaders, motion or botanical cover is used."
+    }
+  }
+}

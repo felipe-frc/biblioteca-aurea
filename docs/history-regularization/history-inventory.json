@@ -1,0 +1,397 @@
+{
+  "objects": 3050,
+  "blobsScanned": 1525,
+  "strippedBlobs": 148,
+  "paths": {
+    "780b859466fe16ec813216951f0e276a406072de": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/back.webp",
+    "157b95d23e89793a9eb44ad2736268dc2dab7c99": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/front.webp",
+    "10544e6a62de22e4fbb9f6d52eb29a29bed78c34": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/spine.webp",
+    "1655834e0a3b93a366bd0539466fb72de7e9a2bc": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/back.webp",
+    "675916a65a215cf7e06135a978c8dd7422986f7c": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/front.webp",
+    "d6b90eb9413a8aec8c4d9b42e3896de10fdfe9b1": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/spine.webp",
+    "2c9fdbf7899824362e0d221c7bc9211ef55ea301": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/back.webp",
+    "b4b3f283c8faed4f569bbd962eab5bceca3b89c5": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/front.webp",
+    "8a3525bdeb769ed8b6efa94485fa1f41e3272898": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/spine.webp",
+    "bf93858fee7a0c370fd51f46c729c5599e2e9f99": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/back.webp",
+    "ae6c308e9895707faf36e08d6bb76fc924893558": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/front.webp",
+    "4504ae05e4b6121b4dcad77c2c85d40527528ddf": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/spine.webp",
+    "3da7ad658234e65016b7e4ce239aec36d52a6d10": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/back.webp",
+    "f36fdd5bc344c36bb0fedb1d3da2b61ab8a0680c": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/front.webp",
+    "d376d8cbbbca1dda36821a859b8d17e166512c52": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/spine.webp",
+    "28086cc38631731459a3d22b16edb4be1ee91a46": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/back.webp",
+    "a92a9e9478f64256157cdcf66f641c3a6aa71967": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/front.webp",
+    "424bdab320eb0906c576484be06a0d9fd6b87ffa": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/spine.webp",
+    "301721007d730a8aab00e7d19392aa9c5be042c4": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/back.webp",
+    "3330c9410713f093dc467a11457eab01a27cb3a6": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/front.webp",
+    "4e7e86bd26def890aa0d761d923ec1fc2a72e66f": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/spine.webp",
+    "d4e8158dfb3eb41f630b6ce34350dbdca9cfeb46": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/back.webp",
+    "7277143639d99ef03f3a41c69679a550ab230bb2": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/front.webp",
+    "a72e3185246a2ec5de89c97d637205274a3fa455": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/spine.webp",
+    "28b9f72d6d57682d93dd4747537c60918a96a8b9": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/back.webp",
+    "82f4462e1cf8333ead7f32e98d064d299fa341c0": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/front.webp",
+    "49d118c1d789672b546cb18c7493895bab8bddad": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/spine.webp",
+    "3ae9a784213cac5cc6ed443ecc7a9bacdad9c603": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/back.webp",
+    "48112b8e245ebd6f0072b52e982841f74b820864": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/front.webp",
+    "f7c97bd66e7950fdf0e2f49df6e5a8e7b72e7754": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/spine.webp",
+    "c42fbae9698ae5b452a1b41bd826df2b50683e67": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/back.webp",
+    "f6b7089ac379a570f6975515790e9a7751c8b8d2": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/front.webp",
+    "8b65a7c210f4fd98ca9c407057a6044cd0ad0c83": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/spine.webp",
+    "a110b78b0ca2601c63c309bcccd1f10c97ba5b92": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/back.webp",
+    "8eb6af167691e9efd6381d8b45d89c6e7b684438": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/front.webp",
+    "87fac5dca5bb25e938654a46053cd65b7bc4dd15": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/spine.webp",
+    "6b3b84be94af0b1b326668e195c9466071f2918c": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/back.webp",
+    "c725eb8aa34ba3741cde0255b124f8411a1971ea": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/front.webp",
+    "c05bf1ed2856f342cbc77c3ebca29f758cafe400": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/spine.webp",
+    "a360b8fcd78a6e5412dce4d5748db0d3f3dfdb7f": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/back.webp",
+    "a531d4c659721282013ec3db89ff5a2c35583041": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/front.webp",
+    "6961ac882ac319a4b7cc21672f44f44a0696581f": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/spine.webp",
+    "bb547aeb011ba625060cafb612f020aa73bd5547": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/back.webp",
+    "24b97f74155ab50e91c354a3569f6d322199ed0f": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/front.webp",
+    "8e6dd250f2cffe0f47c826b568c17010376a1da5": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/spine.webp",
+    "ab711d11f962788cc54e63cba0357fcc1003b5b4": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/back.webp",
+    "0b321e3e22411b6419bf768b322d7959b44e6ef4": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/front.webp",
+    "70f7a14f6e8afda7b21e582ca35b3b559e7de15f": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/spine.webp",
+    "1c89e04a46aeae839d21997c6ea6ea306a99afe6": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/back.webp",
+    "9b8e7113d562e287e5770fbdf9263f0455be88f7": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/front.webp",
+    "f13cff616c1feeed11de17de42a85b806e6f265e": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/spine.webp",
+    "d37340ae1be2a2a83471a0cffb84ca3a8f3249f3": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/back.webp",
+    "91ff6cd0e9b3c8eed80ecb5922de181c81b84428": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/front.webp",
+    "009c5823f57e54828c9888117ce7566ca94314db": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/spine.webp",
+    "a403471100bd85628a27071f1934ed26794ed768": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/back.webp",
+    "a6f4950029fd2ea3730888ac962ed34fbcdd1fd9": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/front.webp",
+    "75d15a5f447ab72307988f8d1d98eb1cf3b9bc8a": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/spine.webp",
+    "1c0889d0ea18a58996845f9b231e52016e46ae86": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/back.webp",
+    "63ddbde73153d8fe5a23f558009f538e2b3ae94c": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/front.webp",
+    "448e4cbca19afc77c6d29881bed3817dc4728102": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/spine.webp",
+    "63242f827355132030dfcbd1de056034f2210974": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/back.webp",
+    "bcf63b5f93e29a8da8ac762dc79f141c3d784486": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/front.webp",
+    "3c76b04b19c229c29cade336b0c2b2273085f5a0": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/spine.webp",
+    "31773be46f97285a01ee27db085a7ab10674bc85": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/back.webp",
+    "31b15222d942d313a2ae35468887ea5f0f220e4b": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/front.webp",
+    "ef63ef7e4924efc79c45a102a26959fd805bda87": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/spine.webp",
+    "8f5a6ce0410af2633da42ff11baf0e48849b3c2b": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/back.webp",
+    "8601abf20f3850346a79aa03c02eab1d0779f6b6": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/front.webp",
+    "2311f26d3154f86fc14090d24e39dcf38e30cca9": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/spine.webp",
+    "efe56ac6131e6bab8709b28bc046357cd3b1ac6f": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/back.webp",
+    "ed443ecb60126f4e607ef579ad29ee65e017fc44": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/front.webp",
+    "bdad5749e24d2343e4670aedb226947015828811": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/spine.webp",
+    "56e425c1899757a34ae12346befe03d56ea618a3": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/back.webp",
+    "1dfc16340160e233f6d6dda98cf77bf37b13978e": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/front.webp",
+    "d8a0f9b1e57ca9b4d931ae3dc1d69da2f11f5372": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/spine.webp",
+    "b01308bb5e1651dd7a10e1dcbfe320befb828f39": "Biblioteca.Web/wwwroot/assets/home/acervo/manifest.json",
+    "57f26fef01175242a63181a8375e4e5d6546b014": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/back.webp",
+    "dba9bffc9a256582546e927cde75fc0ff76b8f7e": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/front.webp",
+    "a91b64a2b96bd403564dcf99b8650ba006638dd5": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/spine.webp",
+    "6b7ca5cb4933be6addd6ff70d59760bd3d0ecbec": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/back.webp",
+    "99b1e9b7f346564ac9987c7b41438b83e8297ca4": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/front.webp",
+    "c8601188bf8e2edbc8ce1a0e73b956e8fad1c54e": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/spine.webp",
+    "3312c3aba024491f39617cdc231f4559e6a690d0": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/back.webp",
+    "b86a6d6b02285423f3a9300d69eda82951d19fb3": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/front.webp",
+    "d54bb2017c76dcaf0ff0e290f4efa316f1870fc6": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/spine.webp",
+    "2e5d7fb827afe833805dd118e087463f58515b44": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/back.webp",
+    "76f818eb3f950a48dd56c04c4d07c15c6509aeeb": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/front.webp",
+    "be9730c4a4d2076639cc54a7e8b5f718cef18ef3": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/spine.webp",
+    "02837d12ee61fd67251c5c9b0f107cf96650630a": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/back.webp",
+    "649559928bf10ab3c7ec6889cd17a8aea734ea40": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/front.webp",
+    "b96cb0cdd4727f158e1e1b8c8a614c3063c0f515": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/spine.webp",
+    "008f855e5d8384772ae942e66de75036965623cb": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/back.webp",
+    "7df818384c022ac954cf1780d39248e8c89892a7": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/front.webp",
+    "b9324ed9a7bfcedfa25e70f89d64008891648cbf": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/spine.webp",
+    "3a6597f5d365e94c7c747e7a1b7aea1357911f14": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/back.webp",
+    "3cf6635d47a95c97c09787088e79f806691a0f9d": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/front.webp",
+    "317dc3d73f4e535abc186ca411a9c3904ce53452": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/spine.webp",
+    "f1824d1bdad0c9c88c9ce4941ed6e1160e4aad45": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/back.webp",
+    "e0d7fd280def5dd09b716a219694b35e46685b58": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/front.webp",
+    "8318d9b53bf04b7872517308a238f8ed2f5f19b8": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/spine.webp",
+    "f55fc2b9f431d92414cd7fc0b5a45523d8adfda9": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/back.webp",
+    "71ac5ffc013c33047f38c20c5762942f0a3bcc0a": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/front.webp",
+    "915f9cd177cf4629f71d47ed79c378ab272b2eba": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/spine.webp",
+    "3b2d382ef5a721a55732a35a9cedc0f81efc84e3": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/back.webp",
+    "b6bbb0e817f44d2f01bd8b27122d20bc13199246": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/front.webp",
+    "1ce4577870018d98cea2511abcbbb40964c89346": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/spine.webp",
+    "f10254045b9af5c2396643fe0d8dfeb60161f325": "artwork-sources/acervo/aventura/9786555326192/original/front.jpg",
+    "363857d4f210e0517c507e9c755d239722bf5ed7": "artwork-sources/acervo/aventura/9786584952621/original/front.jpg",
+    "b809e763251605e044f2bcce52350920039c6b85": "artwork-sources/acervo/aventura/9788537815519/original/front.png",
+    "d9886a263bec67dbce5f60f3d7fbedb2b549bc5c": "artwork-sources/acervo/aventura/9788543113258/original/front.webp",
+    "8326fcef90ac9c477c154d4d617ca36cef712dce": "artwork-sources/acervo/aventura/9788576832478/original/front.jpg",
+    "5f7eb847f92fdc30a37c0a3679358ffaadf0d564": "artwork-sources/acervo/classicos/9786555326741/original/front.jpg",
+    "c702488d42723c20aa666e4067c0cd03d1cfb225": "artwork-sources/acervo/classicos/9786556926247/original/front.jpg",
+    "298ef4ed005f6bb4b297dd1a5e6176c56373ba3f": "artwork-sources/acervo/classicos/9788526819023/original/front.jpg",
+    "5a95793e580dc046bff1ec8f5bb12529374bec3f": "artwork-sources/acervo/classicos/9788542822168/original/front.jpg",
+    "e9cdc4821fb15634b75e4395c5308823ef987060": "artwork-sources/acervo/classicos/9788573266467/original/front.jpg",
+    "e763693e6068182a79a12f23e765855003b64be1": "artwork-sources/acervo/editions.json",
+    "8cbe0d4b3667c09a3b1aa5894c602a4d2a9348b6": "artwork-sources/acervo/fantasia/9786555113631/original/front.avif",
+    "a630aa44ec5abe2519d67fb71d86b3610f0f35cd": "artwork-sources/acervo/fantasia/9786555327557/original/front.jpg",
+    "d9404d3183edc60927dbef78150aa9e45ec850e1": "artwork-sources/acervo/fantasia/9786559810727/original/front.jpg",
+    "9b20cfac0e368ff96dc5414f335cb19d9e260303": "artwork-sources/acervo/fantasia/9788542243109/original/front.jpg",
+    "62c7501774ea8cc75c83c5e8d76fde216ef3b455": "artwork-sources/acervo/fantasia/9788595084742/original/front.jpg",
+    "b877257b2a970dc12938617e7c2b0d8ae01bb216": "artwork-sources/acervo/ficcao/9788535932966/original/front.jpg",
+    "db87b29a03d997d7d312722d1b1da575df1c8d7c": "artwork-sources/acervo/ficcao/9788556510204/original/front.jpg",
+    "4dff1adedd601ab28737f02c36fab1c04f72a8d0": "artwork-sources/acervo/ficcao/9788556511218/original/front.jpg",
+    "598a4f64e789589be99ed0b8ec306acb830774fa": "artwork-sources/acervo/ficcao/9788576574835/original/back.avif",
+    "c2902383df1230e58443ab06694d52190c612454": "artwork-sources/acervo/ficcao/9788576574835/original/front.jpg",
+    "f6abccbcc9f8c33cc838dd21dbb6e2f2058c1a3a": "artwork-sources/acervo/ficcao/9788576578970/original/front.jpg",
+    "8a1fe925def4ff176cab992852c072383288fd66": "artwork-sources/acervo/infantojuvenil/9786555114744/original/front.avif",
+    "dd275f19e36ad4eac169822f02a1d81ef894787b": "artwork-sources/acervo/infantojuvenil/9786559803002/original/front.jpg",
+    "945718c5fcfe933ae4706673e6c3efa51096ce74": "artwork-sources/acervo/infantojuvenil/9788524306600/original/front.jpg",
+    "415c985ad0b6dde6002a299a7e37078917ff111d": "artwork-sources/acervo/infantojuvenil/9788580573015/original/front.jpg",
+    "7c5de58b50c946ddbe8df77b57e9013b00fd7b52": "artwork-sources/acervo/infantojuvenil/9788580575392/original/front.jpg",
+    "856ed37507c065bdda265d3202473697656c774f": "artwork-sources/acervo/romance/9786555656862/original/front.png",
+    "8f648f1cd4348e5efb2dac9d6fdecb07b85bab82": "artwork-sources/acervo/romance/9786559812738/original/front.jpg",
+    "c86db3ec7a89456c8d44f4f8d903406fe8a98353": "artwork-sources/acervo/romance/9786559812738/original/front.webp",
+    "bc964c590eba4fbccbf3035c23fda8d0cc7c1a85": "artwork-sources/acervo/romance/9786584952065/original/front.png",
+    "69c938ca34b0c95c2e27a2ba2441ef71432e60df": "artwork-sources/acervo/romance/9788551004449/original/front.jpg",
+    "bd228c5ddb32c84266d2224ee7e3ca227c3b0734": "artwork-sources/acervo/romance/9788584395712/original/front.jpg",
+    "e7aefc4293f9e0a31dfcf0ad7c3dd98547756418": "artwork-sources/acervo/terror-suspense/9786555655063/original/front.jpg",
+    "66487d788da4dc2f925411aea7b950f8503b69d1": "artwork-sources/acervo/terror-suspense/9788501116437/original/front.jpg",
+    "83fd88d7cdc15a5bc96a08e00b8a79c751285426": "artwork-sources/acervo/terror-suspense/9788537816196/original/front.jpg",
+    "d5e52bba68b5c7b38a69224e98a310c7d9e477cc": "artwork-sources/acervo/terror-suspense/9788537818589/original/front.png",
+    "a92e842507e82898985158cbfc0d28809a3e9ee9": "artwork-sources/acervo/terror-suspense/9788556510464/original/front.jpg",
+    "b797e5777e7e8ce01f0ae2a2cd5631fbef489e74": "docs/acervo-galeria.html",
+    "bf069703adb7ebee2bd00e1861aedae9c6739183": "docs/resource-sanitation-inventory.json",
+    "e9d83f6e5d1d8ebaae3a481d0a082d247a560335": "docs/resource-sanitation-inventory.json",
+    "b8ab9eee4eac9ee8090601281502301da3320b90": "Biblioteca.Web/wwwroot/assets/home/acervo/manifest.json"
+  },
+  "archives": [
+    {
+      "blob": "51f79136878af7b56f953e5e73b2ae0444c5cb05",
+      "path": "artwork-sources/categories/livros.zip",
+      "containsOldPaths": false,
+      "members": 72
+    },
+    {
+      "blob": "7fa46964c0eb84b4aab2abd30f9fb8d2d8df2813",
+      "path": "Biblioteca.zip",
+      "containsOldPaths": false,
+      "members": 13
+    },
+    {
+      "blob": "f7d0360d0b6e05ec7301acfd1051d5608fc3010c",
+      "path": "Biblioteca.Web.zip",
+      "containsOldPaths": false,
+      "members": 123
+    }
+  ],
+  "refs": [
+    {
+      "ref": "refs/heads/archive/graphics-before-integration-20261220",
+      "old": "febcb9ae2788d6b5dbb2d458b3fd6c61167ecc37",
+      "blobs": 143
+    },
+    {
+      "ref": "refs/heads/backup/history-before-cleanup-20260729",
+      "old": "ddbe74c0b8c451d08ae7c5e65b083f1b8ec6f422",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/chore/improve-github-actions",
+      "old": "9afa03a7452fda957946c3e506c7907a67f8277d",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/feat/graphics-engine-reconstruction",
+      "old": "15281b448594804dbcf15de63206c9b961f25354",
+      "blobs": 148
+    },
+    {
+      "ref": "refs/heads/feat/v4-backend",
+      "old": "f8ff1e0287cd82a67c6e3ea0692f4e3bc8a88d04",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/feat/v4-foundation",
+      "old": "5497adddff7b16af5f39431ed916562ccbf4181d",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/feat/v4-stripe-press-home",
+      "old": "62af36e7e3d933657515c0189227fe3d865386e5",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/feature/buscas-e-filtros",
+      "old": "89d955a0b2c02debf8c0e4d578c5d18d1cff3a16",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/feature/catalogo-publico-login-admin",
+      "old": "bde17928a3aadf8d017a9c88011c80872dc26ab3",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/feature/dashboard-administrativo",
+      "old": "94469a3f6c4fc763a470190710aa4a7106b5821e",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/feature/prazo-atraso-emprestimos",
+      "old": "773719cc7af829310718be015f398bde5d33e88d",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/fix/public-home-links",
+      "old": "c8ee5c087da9df7ff76ecbf729231f6775a0106b",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/heads/main",
+      "old": "f52cfe8605a281a9fbc30e04a3a0fbb8bf64cd91",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "old": "f52cfe8605a281a9fbc30e04a3a0fbb8bf64cd91",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/chore/improve-github-actions",
+      "old": "9afa03a7452fda957946c3e506c7907a67f8277d",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/feat/graphics-engine-reconstruction",
+      "old": "31a0e7704e353f4e0e12ebd6113c8bc8795b4e35",
+      "blobs": 148
+    },
+    {
+      "ref": "refs/remotes/origin/feat/v4-backend",
+      "old": "f8ff1e0287cd82a67c6e3ea0692f4e3bc8a88d04",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/feat/v4-foundation",
+      "old": "5497adddff7b16af5f39431ed916562ccbf4181d",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/feat/v4-stripe-press-home",
+      "old": "7eb843dc2fb1f89073cd4f864be5328140cc8620",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/feature/buscas-e-filtros",
+      "old": "89d955a0b2c02debf8c0e4d578c5d18d1cff3a16",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/fix/deploy-firewall-exit-code",
+      "old": "20ce833f59c77561fea0ae61636285626eb92f69",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/fix/public-home-links",
+      "old": "c8ee5c087da9df7ff76ecbf729231f6775a0106b",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "old": "f52cfe8605a281a9fbc30e04a3a0fbb8bf64cd91",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/remotes/origin/master",
+      "old": "2711f2e5ab7d9fb2c6432181414da1cb2c3c83d2",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v1.0.0",
+      "old": "31327fe5f361b7f06ce4299d865ef8da1dde528e",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v1.0.1",
+      "old": "26f3e462053780668105bca32caec094040bcfac",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v2.0.0",
+      "old": "3b6b6f238f79397f429bf7656c46016d8a884bbf",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v2.0.1",
+      "old": "6cb9d4603f31c600e47f0fa8e0baf7696dfd3b35",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v2.1.0",
+      "old": "6cb9d4603f31c600e47f0fa8e0baf7696dfd3b35",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v2.2.0",
+      "old": "175f5f361e012845ce58f766c158684b1149680a",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v2.3.0",
+      "old": "cb2c52e1d11b38606e747de66821be6823b48eb6",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v2.4.0",
+      "old": "2a9482f16803698d658a9c8e51d593a7c8777b12",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.0.0",
+      "old": "bde17928a3aadf8d017a9c88011c80872dc26ab3",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.1.0",
+      "old": "94469a3f6c4fc763a470190710aa4a7106b5821e",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.2.0",
+      "old": "769ed36478a088bb1fd4b34c9083ef40c42a5e8f",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.3.0",
+      "old": "9a4db0716e1429b2058d911ab51191e695534edc",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.4.0",
+      "old": "e3b3ec55d88fe575df780003b69402556e6f920b",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.5.0",
+      "old": "93780ddc6f8151ba1582307789374aec4d86f9ad",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.6.0",
+      "old": "4033631b0636ad30a4ed7f90183daf833d8b2918",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.7.0",
+      "old": "c26482807f18e66a02bd471ee2f607168ddba0a7",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.8.0",
+      "old": "3efd00a86179122ffd2a5cbf669b6691b63e0022",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v3.9.0",
+      "old": "a1029e7e16d1d7f7097de8d3450c2adbef1486bf",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v4.0.0-alpha.1",
+      "old": "4a792db533671c15ad4c65d35b1531592238c9df",
+      "blobs": 0
+    },
+    {
+      "ref": "refs/tags/v4.0.0-alpha.2",
+      "old": "c21d66ce1f68b362f4bd9891601c7aa2ab080af8",
+      "blobs": 0
+    }
+  ]
+}

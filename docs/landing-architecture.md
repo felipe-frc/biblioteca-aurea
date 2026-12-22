@@ -56,3 +56,8 @@ LogText.SingleLine escapa controles apenas nas propriedades registradas, preserv
 _Favicon.cshtml atende aos dois layouts globais. SVG autossuficiente incorpora exatamente images/quill.webp; PNG e ICO usam o mesmo arquivo. O fundo é o bordô canônico #800E1B de identity.css. Navbar e rodapés permanecem preservados.
 
 livros.zip foi removido após comparação das entradas com fontes canônicas e validação do build sem dependência do ZIP. Fontes artísticas utilizadas e receitas permanecem; máscaras, atlas e metadados exclusivos dos efeitos saíram da árvore ativa. Medições anteriores são registros históricos, não contratos do visual estático atual.
+
+
+## Acervo consolidado
+
+O capítulo IV consome somente as 35 edições aprovadas em `editions.json`, projetadas no manifesto público, com 105 WebP. As lombadas e contracapas aprovadas estão preservadas; os originais e comprovantes ficam fora de `wwwroot`, em `artwork-sources/acervo/provenance`. A substituição alterou dados, links e identificadores gerados; os fontes gráficos foram preservados byte a byte conforme `consolidation-integrity.json`. Evidências anteriores e ressalvas: [acervo-licensing.md](acervo-licensing.md).
