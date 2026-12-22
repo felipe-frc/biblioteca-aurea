@@ -1,5 +1,7 @@
 # Biblioteca Áurea — homologação consolidada
 
+> **Nota de contextualização (`v4.0.0-alpha.3`):** Este documento preserva integralmente as medições e o diagnóstico da etapa de homologação local (commit `9b3c8da`). Após os ajustes finais de acervo, segurança e CI, o PR [#12](https://github.com/felipe-frc/biblioteca-aurea/pull/12) foi integrado em `main` (`5f52f90`) com oito verificações aprovadas e a release [`v4.0.0-alpha.3`](https://github.com/felipe-frc/biblioteca-aurea/releases/tag/v4.0.0-alpha.3) foi publicada no GitHub. As ressalvas técnicas sobre pausas iniciais em alguns gêneros e procedência das artes de terceiros permanecem válidas.
+
 **NÃO APROVADA PARA OFICIALIZAÇÃO.** Visual aprovado preservado; permanecem pausas >100 ms na primeira seleção de alguns gêneros e direitos de distribuição das artes/35 capas não comprovados. PR em draft. Sem merge, tag, release, deploy ou alteração faturável Azure.
 
 Código homologado localmente: §9b3c8da§; o commit seguinte altera somente documentação. [Medições estruturadas](intervencao1-medicoes.json), seção §definitive§; seções anteriores conservam resultados históricos. Dados brutos, traces e capturas: sessão externa §01a29321-b584-76f0-ac65-63c3e860dc9a§, sem grandes artefatos novos no Git.
