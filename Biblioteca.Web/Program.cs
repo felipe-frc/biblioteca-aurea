@@ -304,6 +304,33 @@ try
 
     var app = builder.Build();
 
+    // Read-only deployment gate: validate the same configuration/provider as startup,
+    // then authenticate and execute SQL before any schema-changing operation.
+    if (args.Contains("--validate-deployment", StringComparer.OrdinalIgnoreCase))
+    {
+        if (builder.Configuration.GetValue<bool>("Deployment:RequireSqlServer") && usarSqlite)
+            throw new InvalidOperationException("Deployment requires SQL Server.");
+        var expectedConnection = builder.Configuration["Deployment:ExpectedConnection"];
+        if (!string.IsNullOrWhiteSpace(expectedConnection))
+        {
+            var expected = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(expectedConnection);
+            var actual = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString);
+            if (!string.Equals(expected.DataSource, actual.DataSource, StringComparison.OrdinalIgnoreCase) ||
+                !string.Equals(expected.InitialCatalog, actual.InitialCatalog, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Migration and production connections must target the same SQL database.");
+        }
+        using var validationScope = app.Services.CreateScope();
+        var database = validationScope.ServiceProvider.GetRequiredService<BibliotecaDbContext>();
+        await database.Database.OpenConnectionAsync();
+        await using var command = database.Database.GetDbConnection().CreateCommand();
+        command.CommandText = "SELECT 1";
+        command.CommandTimeout = 30;
+        if (Convert.ToInt32(await command.ExecuteScalarAsync()) != 1)
+            throw new InvalidOperationException("Deployment SQL connectivity validation failed.");
+        Log.Information("Deployment configuration and SQL connectivity validated without migrations.");
+        return;
+    }
+
     var migrateOnly = args.Any(arg =>
         string.Equals(arg, "--migrate-only", StringComparison.OrdinalIgnoreCase));
 
