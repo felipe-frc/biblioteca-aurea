@@ -1,0 +1,6308 @@
+{
+  "recovered": {
+    "history": {
+      "cold": 2222,
+      "warm": 1169.3,
+      "transfer": 87.15,
+      "tasks": 11,
+      "duration": 1065,
+      "maxTask": 503,
+      "compile": 417,
+      "upload": 0,
+      "errors": 0,
+      "gpu": [
+        "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      ],
+      "heapMiB": [
+        9.03,
+        9.19,
+        9.16,
+        10.98,
+        11.78,
+        10.43,
+        9.2,
+        9.18,
+        9.15,
+        8.99,
+        9.11,
+        11.35,
+        9.12,
+        10.38,
+        11.29
+      ],
+      "samples": {
+        "hero": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 56.36,
+          "max": 133.3,
+          "count": 103,
+          "worst": 216.8,
+          "lost": 30,
+          "over100": 3
+        },
+        "rotation": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.28,
+          "max": 16.9,
+          "count": 58,
+          "worst": 33.2,
+          "lost": 1,
+          "over100": 0
+        },
+        "opening": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.53,
+          "max": 16.8,
+          "count": 57,
+          "worst": 17.2,
+          "lost": 0,
+          "over100": 0
+        },
+        "page-turn": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.58,
+          "max": 16.9,
+          "count": 52,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        },
+        "finish": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "fps": 51.15,
+          "max": 133.5,
+          "count": 44,
+          "worst": 150,
+          "lost": 36,
+          "over100": 4
+        },
+        "reverse": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 59.99,
+          "max": 17.1,
+          "count": 63,
+          "worst": 49.9,
+          "lost": 3,
+          "over100": 0
+        },
+        "shelf": {
+          "median": 16.7,
+          "p95": 16.7,
+          "p99": 16.7,
+          "fps": 44.5,
+          "max": 83.2,
+          "count": 10,
+          "worst": 133.3,
+          "lost": 20,
+          "over100": 1
+        },
+        "universe-0": {
+          "median": 33.3,
+          "p95": 83.4,
+          "p99": 183.3,
+          "fps": 17.58,
+          "max": 450.9,
+          "count": 22,
+          "worst": 675.8,
+          "lost": 251,
+          "over100": 5
+        },
+        "universe-1": {
+          "median": 16.7,
+          "p95": 33.3,
+          "p99": 83.3,
+          "fps": 48.37,
+          "max": 116.6,
+          "count": 61,
+          "worst": 149.9,
+          "lost": 64,
+          "over100": 3
+        },
+        "universe-2": {
+          "median": 16.7,
+          "p95": 49.9,
+          "p99": 50.1,
+          "fps": 39.7,
+          "max": 199.9,
+          "count": 49,
+          "worst": 250,
+          "lost": 112,
+          "over100": 4
+        },
+        "universe-3": {
+          "median": 16.7,
+          "p95": 50,
+          "p99": 116.7,
+          "fps": 42.6,
+          "max": 133.4,
+          "count": 54,
+          "worst": 166.7,
+          "lost": 104,
+          "over100": 4
+        },
+        "universe-4": {
+          "median": 16.7,
+          "p95": 50,
+          "p99": 66.7,
+          "fps": 46.01,
+          "max": 99.9,
+          "count": 59,
+          "worst": 133.5,
+          "lost": 74,
+          "over100": 2
+        },
+        "universe-5": {
+          "median": 16.7,
+          "p95": 133.3,
+          "p99": 150,
+          "fps": 25.03,
+          "max": 233.3,
+          "count": 32,
+          "worst": 466.6,
+          "lost": 216,
+          "over100": 4
+        },
+        "universe-6": {
+          "median": 16.7,
+          "p95": 16.9,
+          "p99": 50.1,
+          "fps": 54.07,
+          "max": 83.4,
+          "count": 67,
+          "worst": 150.2,
+          "lost": 49,
+          "over100": 2
+        },
+        "interrupt": {
+          "median": 16.7,
+          "p95": 50,
+          "p99": 66.9,
+          "fps": 45.17,
+          "max": 83.4,
+          "count": 72,
+          "worst": 149.9,
+          "lost": 123,
+          "over100": 2
+        }
+      }
+    },
+    "before": {
+      "cold": 1752.6,
+      "warm": 948.2,
+      "transfer": 44.07,
+      "tasks": 6,
+      "duration": 978,
+      "maxTask": 638,
+      "compile": 288.3,
+      "upload": 245.8,
+      "errors": 0,
+      "gpu": [
+        "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      ],
+      "heapMiB": [
+        14.31,
+        14.98,
+        15.55,
+        14.74,
+        15.4,
+        15.93,
+        15.22,
+        15.28,
+        15.55,
+        14.27,
+        16.36,
+        15.79,
+        15.97,
+        14.95,
+        15.09
+      ],
+      "samples": {
+        "hero": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.24,
+          "max": 16.9,
+          "count": 109,
+          "worst": 17,
+          "lost": 0,
+          "over100": 0
+        },
+        "rotation": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.53,
+          "max": 16.9,
+          "count": 65,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        },
+        "opening": {
+          "median": 16.7,
+          "p95": 33.2,
+          "p99": 33.4,
+          "fps": 55.04,
+          "max": 33.5,
+          "count": 59,
+          "worst": 33.6,
+          "lost": 23,
+          "over100": 0
+        },
+        "page-turn": {
+          "median": 16.7,
+          "p95": 33.2,
+          "p99": 33.4,
+          "fps": 54.16,
+          "max": 66.7,
+          "count": 53,
+          "worst": 116.7,
+          "lost": 31,
+          "over100": 1
+        },
+        "finish": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "fps": 57.63,
+          "max": 50,
+          "count": 51,
+          "worst": 66.7,
+          "lost": 12,
+          "over100": 0
+        },
+        "reverse": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.67,
+          "max": 16.8,
+          "count": 72,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        },
+        "shelf": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 56.26,
+          "max": 33.3,
+          "count": 5,
+          "worst": 33.4,
+          "lost": 3,
+          "over100": 0
+        },
+        "universe-0": {
+          "median": 16.7,
+          "p95": 120.0,
+          "p99": 231.5,
+          "fps": 21.93,
+          "max": 266.9,
+          "count": 27,
+          "worst": 500,
+          "lost": 213,
+          "over100": 5
+        },
+        "universe-1": {
+          "median": 16.7,
+          "p95": 33.3,
+          "p99": 49.9,
+          "fps": 49.01,
+          "max": 183.4,
+          "count": 60,
+          "worst": 250.1,
+          "lost": 85,
+          "over100": 5
+        },
+        "universe-2": {
+          "median": 16.7,
+          "p95": 16.9,
+          "p99": 33.4,
+          "fps": 52.44,
+          "max": 150,
+          "count": 65,
+          "worst": 183.2,
+          "lost": 51,
+          "over100": 4
+        },
+        "universe-3": {
+          "median": 16.7,
+          "p95": 33.2,
+          "p99": 66.6,
+          "fps": 51.81,
+          "max": 83.2,
+          "count": 65,
+          "worst": 99.8,
+          "lost": 47,
+          "over100": 0
+        },
+        "universe-4": {
+          "median": 16.7,
+          "p95": 33.3,
+          "p99": 33.4,
+          "fps": 54.24,
+          "max": 83.3,
+          "count": 67,
+          "worst": 116.6,
+          "lost": 40,
+          "over100": 1
+        },
+        "universe-5": {
+          "median": 16.7,
+          "p95": 17,
+          "p99": 50,
+          "fps": 52.48,
+          "max": 66.6,
+          "count": 66,
+          "worst": 116.8,
+          "lost": 44,
+          "over100": 2
+        },
+        "universe-6": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 53.58,
+          "max": 149.8,
+          "count": 66,
+          "worst": 183.3,
+          "lost": 38,
+          "over100": 3
+        },
+        "interrupt": {
+          "median": 16.7,
+          "p95": 33.4,
+          "p99": 50,
+          "fps": 52.14,
+          "max": 66.7,
+          "count": 73,
+          "worst": 83.4,
+          "lost": 65,
+          "over100": 0
+        },
+        "arrival": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 42.76,
+          "max": 116.8,
+          "count": 16,
+          "worst": 183.4,
+          "lost": 33,
+          "over100": 4
+        },
+        "collection": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 59.97,
+          "max": 33.4,
+          "count": 75,
+          "worst": 50,
+          "lost": 5,
+          "over100": 0
+        }
+      }
+    },
+    "verified": {
+      "cold": 870,
+      "warm": 541.8,
+      "transfer": 34.79,
+      "tasks": 3,
+      "duration": 383,
+      "maxTask": 314,
+      "compile": 140.3,
+      "upload": 178.9,
+      "errors": 0,
+      "gpu": [
+        "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      ],
+      "heapMiB": [
+        15.17,
+        14.78,
+        15.75,
+        14.82,
+        14.46,
+        15.36,
+        14.69,
+        15.93,
+        15.31,
+        15.09,
+        16.06,
+        15.41,
+        14.65,
+        14.94,
+        15.37
+      ],
+      "samples": {
+        "hero": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.43,
+          "max": 16.9,
+          "count": 109,
+          "worst": 17.1,
+          "lost": 0,
+          "over100": 0
+        },
+        "rotation": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.83,
+          "max": 16.8,
+          "count": 53,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        },
+        "opening": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.67,
+          "max": 16.9,
+          "count": 54,
+          "worst": 17.2,
+          "lost": 0,
+          "over100": 0
+        },
+        "page-turn": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.64,
+          "max": 16.9,
+          "count": 50,
+          "worst": 17.3,
+          "lost": 0,
+          "over100": 0
+        },
+        "finish": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 57.25,
+          "max": 66.6,
+          "count": 44,
+          "worst": 100,
+          "lost": 16,
+          "over100": 0
+        },
+        "reverse": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 60.5,
+          "max": 16.9,
+          "count": 73,
+          "worst": 17.3,
+          "lost": 0,
+          "over100": 0
+        },
+        "shelf": {
+          "median": 16.7,
+          "p95": 16.7,
+          "p99": 16.7,
+          "fps": 68.34,
+          "max": 16.7,
+          "count": 4,
+          "worst": 216.6,
+          "lost": 12,
+          "over100": 1
+        },
+        "universe-0": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "fps": 53.07,
+          "max": 133.2,
+          "count": 65,
+          "worst": 166.7,
+          "lost": 42,
+          "over100": 5
+        },
+        "universe-1": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 17,
+          "fps": 56.39,
+          "max": 100.1,
+          "count": 68,
+          "worst": 149.9,
+          "lost": 30,
+          "over100": 3
+        },
+        "universe-2": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 58.34,
+          "max": 66.5,
+          "count": 71,
+          "worst": 83.1,
+          "lost": 14,
+          "over100": 0
+        },
+        "universe-3": {
+          "median": 16.7,
+          "p95": 16.9,
+          "p99": 33.2,
+          "fps": 58.98,
+          "max": 33.4,
+          "count": 72,
+          "worst": 83.7,
+          "lost": 17,
+          "over100": 0
+        },
+        "universe-4": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 17,
+          "fps": 59.77,
+          "max": 33.3,
+          "count": 73,
+          "worst": 50.1,
+          "lost": 5,
+          "over100": 0
+        },
+        "universe-5": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 59.67,
+          "max": 33.4,
+          "count": 73,
+          "worst": 49.9,
+          "lost": 8,
+          "over100": 0
+        },
+        "universe-6": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.9,
+          "fps": 59.41,
+          "max": 33.5,
+          "count": 72,
+          "worst": 66.7,
+          "lost": 8,
+          "over100": 0
+        },
+        "interrupt": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "fps": 59.1,
+          "max": 33.4,
+          "count": 77,
+          "worst": 49.8,
+          "lost": 7,
+          "over100": 0
+        },
+        "arrival": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.34,
+          "max": 16.8,
+          "count": 44,
+          "worst": 66.7,
+          "lost": 4,
+          "over100": 0
+        },
+        "collection": {
+          "median": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "fps": 60.34,
+          "max": 16.8,
+          "count": 75,
+          "worst": 16.9,
+          "lost": 0,
+          "over100": 0
+        }
+      }
+    }
+  },
+  "supplement": [
+    {
+      "name": "rotation",
+      "count": 102,
+      "p50": 16.699999999999818,
+      "p95": 16.799999999999955,
+      "p99": 16.800000000000182,
+      "max": 33.399999999999864,
+      "fpsMean": 59.154439484324485,
+      "fpsMedian": 59.88023952095874,
+      "over16.67": 64,
+      "over33.33": 1,
+      "over50": 0,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "opening",
+      "count": 78,
+      "p50": 16.699999999999818,
+      "p95": 33.5,
+      "p99": 50,
+      "max": 50,
+      "fpsMean": 44.673539521340444,
+      "fpsMedian": 59.88023952095874,
+      "over16.67": 51,
+      "over33.33": 12,
+      "over50": 0,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "finish",
+      "count": 99,
+      "p50": 16.699999999999818,
+      "p95": 16.899999999999636,
+      "p99": 33.5,
+      "max": 166.69999999999982,
+      "fpsMean": 53.59172846857575,
+      "fpsMedian": 59.88023952095874,
+      "over16.67": 53,
+      "over33.33": 3,
+      "over50": 1,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "reverse",
+      "count": 246,
+      "p50": 0,
+      "p95": 16.800000000000182,
+      "p99": 16.900000000000546,
+      "max": 17.199999999999818,
+      "fpsMean": 120.94989921692415,
+      "fpsMedian": 0,
+      "over16.67": 68,
+      "over33.33": 0,
+      "over50": 0,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "shelf",
+      "count": 54,
+      "p50": 0,
+      "p95": 16.899999999999636,
+      "p99": 50,
+      "max": 700,
+      "fpsMean": 53.97301349582568,
+      "fpsMedian": 0,
+      "over16.67": 10,
+      "over33.33": 2,
+      "over50": 1,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "genre-0",
+      "count": 80,
+      "p50": 0,
+      "p95": 50.100000000000364,
+      "p99": 66.70000000000073,
+      "max": 433.39999999999964,
+      "fpsMean": 82.80716281958387,
+      "fpsMedian": 0,
+      "over16.67": 12,
+      "over33.33": 7,
+      "over50": 5,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "genre-1",
+      "count": 180,
+      "p50": 0,
+      "p95": 16.799999999999272,
+      "p99": 50,
+      "max": 250.10000000000036,
+      "fpsMean": 193.0087926326437,
+      "fpsMedian": 0,
+      "over16.67": 23,
+      "over33.33": 3,
+      "over50": 2,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "genre-2",
+      "count": 234,
+      "p50": 0,
+      "p95": 16.700000000000728,
+      "p99": 16.899999999999636,
+      "max": 233.3000000000011,
+      "fpsMean": 254.18205523406633,
+      "fpsMedian": 0,
+      "over16.67": 22,
+      "over33.33": 3,
+      "over50": 2,
+      "over100": 1,
+      "events": []
+    },
+    {
+      "name": "genre-3",
+      "count": 41,
+      "p50": 16.700000000000728,
+      "p95": 66.59999999999854,
+      "p99": 66.70000000000073,
+      "max": 83.40000000000146,
+      "fpsMean": 44.03866810558514,
+      "fpsMedian": 59.88023952095548,
+      "over16.67": 24,
+      "over33.33": 6,
+      "over50": 3,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "genre-4",
+      "count": 86,
+      "p50": 0,
+      "p95": 33.30000000000109,
+      "p99": 66.40000000000146,
+      "max": 66.89999999999964,
+      "fpsMean": 93.13406976149432,
+      "fpsMedian": 0,
+      "over16.67": 28,
+      "over33.33": 5,
+      "over50": 3,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "genre-5",
+      "count": 132,
+      "p50": 0,
+      "p95": 18,
+      "p99": 50.399999999999636,
+      "max": 83.19999999999891,
+      "fpsMean": 140.78498294947346,
+      "fpsMedian": 0,
+      "over16.67": 27,
+      "over33.33": 5,
+      "over50": 3,
+      "over100": 0,
+      "events": []
+    },
+    {
+      "name": "genre-6",
+      "count": 140,
+      "p50": 0,
+      "p95": 33.399999999999636,
+      "p99": 49.899999999999636,
+      "max": 216.79999999999927,
+      "fpsMean": 144.6729358486057,
+      "fpsMedian": 0,
+      "over16.67": 22,
+      "over33.33": 9,
+      "over50": 1,
+      "over100": 1,
+      "events": []
+    }
+  ],
+  "matrix": [
+    {
+      "width": 360,
+      "height": 640,
+      "dpr": 2,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 105.4532524924286,
+            "right": 260.09114719765836,
+            "top": 144.22301319634545,
+            "bottom": 359.7631506624193
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 23.84571083283697,
+            "right": 323.3506248886559,
+            "top": 189.55391704428038,
+            "bottom": 432.17086791671676
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 20.08238776310951,
+            "right": 339.9176122368905,
+            "top": 237.15026560714745,
+            "bottom": 475.8497343928525
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 60.76842759734164,
+            "right": 340.9788962731095,
+            "top": 158.24932910295163,
+            "bottom": 548.4706840196048
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 23.263705274947334,
+            "right": 354.4998925047466,
+            "top": 280.0291968090949,
+            "bottom": 546.2290081559105
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 19.70371261645844,
+            "right": 370.29628738354154,
+            "top": 327.6402694472879,
+            "bottom": 589.3597305527121
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 2,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 55.566159712014375,
+            "right": 389.0338503663456,
+            "top": 164.9686252965483,
+            "bottom": 629.1687221200835
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 24.134592616734064,
+            "right": 392.1959418554346,
+            "top": 309.1195116308681,
+            "bottom": 605.0547865119328
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 20.144795956310627,
+            "right": 409.85520404368935,
+            "top": 357.040601897298,
+            "bottom": 647.959398102702
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 158.85556777605026,
+            "right": 633.619924131999,
+            "top": 178.206499922156,
+            "bottom": 837.8512402127958
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 57.1531851402498,
+            "right": 677.7877376618942,
+            "top": 269.89858105407643,
+            "bottom": 779.1497902099306
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 47.38747697307116,
+            "right": 720.6125230269288,
+            "top": 286.9025377276155,
+            "bottom": 789.0974622723845
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 1,
+      "touch": true,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 340.67879089982637,
+            "right": 699.0928521832728,
+            "top": 127.50204684985066,
+            "bottom": 626.4024304482557
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 179.8025103855009,
+            "right": 809.3186344379405,
+            "top": 133.2891071749936,
+            "bottom": 651.4163377756306
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 152.19156042557518,
+            "right": 871.8084395744248,
+            "top": 137.67767024943208,
+            "bottom": 674.3223297505679
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 511.6787908998263,
+            "right": 870.0928521832728,
+            "top": 127.50204684985066,
+            "bottom": 626.4024304482557
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 350.8025103855009,
+            "right": 980.3186344379407,
+            "top": 133.2891071749936,
+            "bottom": 651.4163377756306
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 323.1915604255752,
+            "right": 1042.8084395744247,
+            "top": 137.67767024943208,
+            "bottom": 674.3223297505679
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 713.0329658664247,
+            "right": 1230.072958150457,
+            "top": 176.4325941842176,
+            "bottom": 896.0184504493915
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 450.1099987626349,
+            "right": 1412.5578474031927,
+            "top": 152.88607585230437,
+            "bottom": 948.8368401939791
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 405.40677806062985,
+            "right": 1514.5932219393703,
+            "top": 152.54471747726967,
+            "bottom": 979.4552825227304
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 950.710621155233,
+            "right": 1640.0972775339426,
+            "top": 235.74345891229012,
+            "bottom": 1195.1912672658552
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 564.1848919314845,
+            "right": 1911.9700466024913,
+            "top": 169.9008123320387,
+            "bottom": 1288.3270251768067
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 495.18241527698603,
+            "right": 2064.817584723014,
+            "top": 161.03386745914105,
+            "bottom": 1330.966132540859
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 1426.0659317328493,
+            "right": 2460.145916300914,
+            "top": 354.3651883684353,
+            "bottom": 1793.5369008987832
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 846.4105183646587,
+            "right": 2867.8358114199136,
+            "top": 247.9040054902815,
+            "bottom": 1925.459374783771
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 675.0668567197964,
+            "right": 3164.933143280204,
+            "top": 178.28088287582625,
+            "bottom": 2033.7191171241736
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    },
+    {
+      "width": 3440,
+      "height": 1440,
+      "dpr": 1,
+      "touch": false,
+      "states": [
+        {
+          "name": "hero",
+          "box": {
+            "left": 1390.710621155233,
+            "right": 2080.0972775339424,
+            "top": 235.74345891229012,
+            "bottom": 1195.1912672658552
+          },
+          "overflow": false,
+          "phase": "hero"
+        },
+        {
+          "name": "opening",
+          "box": {
+            "left": 1004.1848919314846,
+            "right": 2351.970046602491,
+            "top": 169.9008123320387,
+            "bottom": 1288.3270251768067
+          },
+          "overflow": false,
+          "phase": "leaf"
+        },
+        {
+          "name": "reading",
+          "box": {
+            "left": 935.1824152769861,
+            "right": 2504.8175847230136,
+            "top": 161.03386745914105,
+            "bottom": 1330.966132540859
+          },
+          "overflow": false,
+          "phase": "reading"
+        }
+      ],
+      "works": 35,
+      "overflow": false
+    }
+  ],
+  "works": [
+    "O Acordo — Elle Kennedy · Consultar catálogo",
+    "O Verão que Mudou Minha Vida — Jenny Han · Consultar catálogo",
+    "Orgulho e Preconceito — Jane Austen · Consultar catálogo",
+    "A Sociedade do Anel — J. R. R. Tolkien · Consultar catálogo",
+    "Corte de Espinhos e Rosas — Sarah J. Maas · Consultar catálogo",
+    "Duna — Frank Herbert · Consultar catálogo",
+    "O Problema dos Três Corpos — Liu Cixin · Consultar catálogo",
+    "Fundação — Isaac Asimov · Consultar catálogo",
+    "Amanhecer na colheita — Suzanne Collins · Consultar catálogo",
+    "A Ilha do Tesouro — Robert Louis Stevenson · Consultar catálogo",
+    "Dom Casmurro — Machado de Assis · Consultar catálogo",
+    "A Hora da Estrela — Clarice Lispector · Consultar catálogo",
+    "Crime e Castigo — Fiódor Dostoiévski · Consultar catálogo",
+    "O Ladrão de Raios — Rick Riordan · Consultar catálogo",
+    "Extraordinário — R. J. Palacio · Consultar catálogo",
+    "A Empregada — Freida McFadden · Consultar catálogo",
+    "O Paciente Silencioso (A Paciente Silenciosa) — Alex Michaelides · Consultar catálogo",
+    "Frankenstein — Mary Shelley · Consultar catálogo",
+    "A Hipótese do Amor — Ali Hazelwood · Consultar catálogo",
+    "É Assim que Acaba — Colleen Hoover · Consultar catálogo",
+    "Harry Potter e a Pedra Filosofal — J. K. Rowling · Consultar catálogo",
+    "Quarta Asa — Rebecca Yarros · Consultar catálogo",
+    "O Hobbit — J. R. R. Tolkien · Consultar catálogo",
+    "1984 — George Orwell · Consultar catálogo",
+    "Devoradores de Estrelas — Andy Weir · Consultar catálogo",
+    "Vinte Mil Léguas Submarinas — Júlio Verne · Consultar catálogo",
+    "Maze Runner: Correr ou Morrer — James Dashner · Consultar catálogo",
+    "Viagem ao Centro da Terra — Júlio Verne · Consultar catálogo",
+    "Memórias Póstumas de Brás Cubas — Machado de Assis · Consultar catálogo",
+    "O Morro dos Ventos Uivantes — Emily Brontë · Consultar catálogo",
+    "O Pequeno Príncipe — Antoine de Saint-Exupéry · Consultar catálogo",
+    "Alice no País das Maravilhas — Lewis Carroll · Consultar catálogo",
+    "O Leão, a Feiticeira e o Guarda-Roupa — C. S. Lewis · Consultar catálogo",
+    "O Iluminado — Stephen King · Consultar catálogo",
+    "Drácula — Bram Stoker · Consultar catálogo"
+  ],
+  "sequences": [
+    {
+      "p": 0,
+      "phase": "hero",
+      "progress": "0.0000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.1,
+      "phase": "rotation",
+      "progress": "0.1001",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.2,
+      "phase": "rotation",
+      "progress": "0.2000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.3,
+      "phase": "rotation",
+      "progress": "0.3000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.4,
+      "phase": "opening",
+      "progress": "0.3999",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.49,
+      "phase": "leaf",
+      "progress": "0.4899",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.54,
+      "phase": "leaf",
+      "progress": "0.5400",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.58,
+      "phase": "leaf",
+      "progress": "0.5800",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.6,
+      "phase": "leaf",
+      "progress": "0.6001",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.65,
+      "phase": "leaf",
+      "progress": "0.6499",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.69,
+      "phase": "leaf",
+      "progress": "0.6899",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.704,
+      "phase": "reading",
+      "progress": "0.7040",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.74,
+      "phase": "reading",
+      "progress": "0.7399",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.8,
+      "phase": "reading",
+      "progress": "0.8000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.6,
+      "phase": "leaf",
+      "progress": "0.6001",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.4,
+      "phase": "opening",
+      "progress": "0.3999",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0.2,
+      "phase": "rotation",
+      "progress": "0.2000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    },
+    {
+      "p": 0,
+      "phase": "hero",
+      "progress": "0.0000",
+      "model": "31ebc61f-a7be-49ec-8e17-d133d9a375db"
+    }
+  ],
+  "diagnostics": {
+    "tasks": [
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 200.20000004768372,
+        "duration": 91,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 352.60000014305115,
+        "duration": 80,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 614.4000000953674,
+        "duration": 65,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 862.4000000953674,
+        "duration": 127,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 4542.5,
+        "duration": 158,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "entryType": "longtask",
+        "startTime": 8546.600000143051,
+        "duration": 705,
+        "navigationId": 6010,
+        "attribution": [
+          {
+            "name": "unknown",
+            "entryType": "taskattribution",
+            "startTime": 0,
+            "duration": 0,
+            "navigationId": 6010,
+            "containerType": "window",
+            "containerSrc": "",
+            "containerId": "",
+            "containerName": ""
+          }
+        ]
+      }
+    ],
+    "gl": [],
+    "decodes": [
+      {
+        "start": 467.2000000476837,
+        "duration": 51.90000009536743,
+        "width": 642,
+        "height": 960
+      },
+      {
+        "start": 495.5,
+        "duration": 29.5,
+        "width": 131,
+        "height": 1242
+      },
+      {
+        "start": 528.4000000953674,
+        "duration": 34.200000047683716,
+        "width": 1536,
+        "height": 2304
+      },
+      {
+        "start": 504.2000000476837,
+        "duration": 179,
+        "width": 962,
+        "height": 1463
+      },
+      {
+        "start": 586.2000000476837,
+        "duration": 106.60000014305115,
+        "width": 1536,
+        "height": 2304
+      },
+      {
+        "start": 715.9000000953674,
+        "duration": 14,
+        "width": 642,
+        "height": 960
+      },
+      {
+        "start": 724.3000001907349,
+        "duration": 14,
+        "width": 895,
+        "height": 385
+      },
+      {
+        "start": 721.8000001907349,
+        "duration": 42.69999980926514,
+        "width": 1536,
+        "height": 2304
+      },
+      {
+        "start": 722,
+        "duration": 53.200000047683716,
+        "width": 1536,
+        "height": 2304
+      },
+      {
+        "start": 791.5,
+        "duration": 2.4000000953674316,
+        "width": 68,
+        "height": 948
+      },
+      {
+        "start": 788.7000000476837,
+        "duration": 6.700000047683716,
+        "width": 815,
+        "height": 148
+      },
+      {
+        "start": 790.2000000476837,
+        "duration": 17.799999952316284,
+        "width": 550,
+        "height": 1310
+      },
+      {
+        "start": 802.7000000476837,
+        "duration": 41.90000009536743,
+        "width": 1080,
+        "height": 938
+      },
+      {
+        "start": 5262.400000095367,
+        "duration": 50.5,
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "start": 5264.5,
+        "duration": 54.700000047683716,
+        "width": 1671,
+        "height": 941
+      },
+      {
+        "start": 5264.200000047684,
+        "duration": 60.200000047683716,
+        "width": 1671,
+        "height": 941
+      },
+      {
+        "start": 5263,
+        "duration": 73.70000004768372,
+        "width": 1671,
+        "height": 941
+      },
+      {
+        "start": 5344.700000047684,
+        "duration": 56,
+        "width": 1670,
+        "height": 941
+      },
+      {
+        "start": 5344.200000047684,
+        "duration": 62.40000009536743,
+        "width": 1670,
+        "height": 941
+      },
+      {
+        "start": 5264.700000047684,
+        "duration": 148.70000004768372,
+        "width": 1086,
+        "height": 1448
+      },
+      {
+        "start": 5343.600000143051,
+        "duration": 102.79999995231628,
+        "width": 1671,
+        "height": 941
+      },
+      {
+        "start": 5460.700000047684,
+        "duration": 129.5,
+        "width": 975,
+        "height": 1448
+      },
+      {
+        "start": 5712.200000047684,
+        "duration": 103.60000014305115,
+        "width": 1024,
+        "height": 1535
+      },
+      {
+        "start": 6017.700000047684,
+        "duration": 86.29999995231628,
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "start": 6170.200000047684,
+        "duration": 117.60000014305115,
+        "width": 896,
+        "height": 1284
+      },
+      {
+        "start": 6311.5,
+        "duration": 123.40000009536743,
+        "width": 1024,
+        "height": 1536
+      }
+    ],
+    "lcp": [
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 292,
+        "duration": 0,
+        "navigationId": 6010,
+        "paintTime": 178.10000014305115,
+        "presentationTime": 292,
+        "size": 62835,
+        "renderTime": 292,
+        "loadTime": 0,
+        "id": "hero-title",
+        "url": ""
+      },
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 12472,
+        "duration": 0,
+        "navigationId": 6010,
+        "paintTime": 12339.900000095367,
+        "presentationTime": 12472,
+        "size": 230840,
+        "renderTime": 12472,
+        "loadTime": 5579.700000047684,
+        "id": "",
+        "url": "http://127.0.0.1:5140/assets/home/categories/books/ficcao/front.webp?v=5fa8f2be3a64"
+      }
+    ],
+    "cls": 0.0010815101817802147,
+    "renderers": [
+      {
+        "memory": {
+          "geometries": 35,
+          "textures": 28
+        },
+        "render": {
+          "frame": 373,
+          "calls": 0,
+          "triangles": 0,
+          "points": 0,
+          "lines": 0
+        },
+        "programs": 12
+      },
+      {
+        "memory": {
+          "geometries": 0,
+          "textures": 0
+        },
+        "render": {
+          "frame": 0,
+          "calls": 0,
+          "triangles": 0,
+          "points": 0,
+          "lines": 0
+        },
+        "programs": 0
+      }
+    ]
+  },
+  "operational": {
+    "database": "fresh local SQLite",
+    "profiles": [
+      {
+        "name": "smoke",
+        "users": 5,
+        "peak": 5,
+        "duration": 2.0801385,
+        "requests": 54,
+        "rps": 25.959809887658924,
+        "errors": 0,
+        "codes": {
+          "200": 54
+        },
+        "bytes": 460707,
+        "p50": 5.774800000000141,
+        "p95": 188.5550000000003,
+        "p99": 291.2966999999999,
+        "max": 291.2966999999999,
+        "before": {
+          "CPU": 3.375,
+          "WorkingSet64": 125800448,
+          "PrivateMemorySize64": 43913216,
+          "HandleCount": 511,
+          "Threads": 29
+        },
+        "after": {
+          "CPU": 5.6875,
+          "WorkingSet64": 144347136,
+          "PrivateMemorySize64": 56492032,
+          "HandleCount": 566,
+          "Threads": 35
+        }
+      },
+      {
+        "name": "load",
+        "users": 10,
+        "peak": 4,
+        "duration": 3.1355935,
+        "requests": 185,
+        "rps": 58.99999473783831,
+        "errors": 0,
+        "codes": {
+          "200": 185
+        },
+        "bytes": 1603257,
+        "p50": 3.9337999999988824,
+        "p95": 8.01549999999952,
+        "p99": 10.751500000000306,
+        "max": 12.676100000000588,
+        "before": {
+          "CPU": 6.078125,
+          "WorkingSet64": 145072128,
+          "PrivateMemorySize64": 56569856,
+          "HandleCount": 566,
+          "Threads": 35
+        },
+        "after": {
+          "CPU": 8.390625,
+          "WorkingSet64": 171429888,
+          "PrivateMemorySize64": 78835712,
+          "HandleCount": 571,
+          "Threads": 35
+        }
+      },
+      {
+        "name": "load",
+        "users": 20,
+        "peak": 11,
+        "duration": 3.1507805000000007,
+        "requests": 373,
+        "rps": 118.3833656454329,
+        "errors": 0,
+        "codes": {
+          "200": 373
+        },
+        "bytes": 3232980,
+        "p50": 3.5385999999998603,
+        "p95": 8.335900000000038,
+        "p99": 46.9346000000005,
+        "max": 60.44869999999901,
+        "before": {
+          "CPU": 8.859375,
+          "WorkingSet64": 172408832,
+          "PrivateMemorySize64": 78995456,
+          "HandleCount": 571,
+          "Threads": 35
+        },
+        "after": {
+          "CPU": 11.125,
+          "WorkingSet64": 190410752,
+          "PrivateMemorySize64": 93216768,
+          "HandleCount": 579,
+          "Threads": 36
+        }
+      },
+      {
+        "name": "stress",
+        "users": 50,
+        "peak": 24,
+        "duration": 3.1211795,
+        "requests": 927,
+        "rps": 297.0031041149668,
+        "errors": 0,
+        "codes": {
+          "200": 927
+        },
+        "bytes": 8054079,
+        "p50": 3.350399999999354,
+        "p95": 9.407599999998638,
+        "p99": 14.872200000001612,
+        "max": 17.580299999997806,
+        "before": {
+          "CPU": 11.4375,
+          "WorkingSet64": 193110016,
+          "PrivateMemorySize64": 95457280,
+          "HandleCount": 579,
+          "Threads": 36
+        },
+        "after": {
+          "CPU": 16.8125,
+          "WorkingSet64": 205561856,
+          "PrivateMemorySize64": 106344448,
+          "HandleCount": 600,
+          "Threads": 38
+        }
+      },
+      {
+        "name": "stress",
+        "users": 100,
+        "peak": 54,
+        "duration": 3.0997530999999983,
+        "requests": 1800,
+        "rps": 580.6914105513762,
+        "errors": 0,
+        "codes": {
+          "200": 1800
+        },
+        "bytes": 15552874,
+        "p50": 4.9703000000008615,
+        "p95": 16.690699999999197,
+        "p99": 21.765300000002753,
+        "max": 29.128199999999197,
+        "before": {
+          "CPU": 17.140625,
+          "WorkingSet64": 205905920,
+          "PrivateMemorySize64": 106348544,
+          "HandleCount": 600,
+          "Threads": 38
+        },
+        "after": {
+          "CPU": 23.140625,
+          "WorkingSet64": 205119488,
+          "PrivateMemorySize64": 103550976,
+          "HandleCount": 656,
+          "Threads": 47
+        }
+      },
+      {
+        "name": "stress",
+        "users": 200,
+        "peak": 162,
+        "duration": 3.159932700000001,
+        "requests": 3612,
+        "rps": 1143.0623190171104,
+        "errors": 0,
+        "codes": {
+          "200": 3612
+        },
+        "bytes": 31349998,
+        "p50": 5.256999999997788,
+        "p95": 45.40490000000136,
+        "p99": 55.056399999997666,
+        "max": 61.29249999999956,
+        "before": {
+          "CPU": 23.359375,
+          "WorkingSet64": 205975552,
+          "PrivateMemorySize64": 104165376,
+          "HandleCount": 656,
+          "Threads": 47
+        },
+        "after": {
+          "CPU": 30.0625,
+          "WorkingSet64": 200450048,
+          "PrivateMemorySize64": 101347328,
+          "HandleCount": 729,
+          "Threads": 51
+        }
+      },
+      {
+        "name": "stress",
+        "users": 500,
+        "peak": 500,
+        "duration": 3.325394700000001,
+        "requests": 6463,
+        "rps": 1943.5286884892187,
+        "errors": 0,
+        "codes": {
+          "200": 6463
+        },
+        "bytes": 55934192,
+        "p50": 30.668399999998655,
+        "p95": 267.42719999999827,
+        "p99": 434.54759999999806,
+        "max": 529.4223999999995,
+        "before": {
+          "CPU": 30.0625,
+          "WorkingSet64": 200450048,
+          "PrivateMemorySize64": 101347328,
+          "HandleCount": 729,
+          "Threads": 51
+        },
+        "after": {
+          "CPU": 39.09375,
+          "WorkingSet64": 228528128,
+          "PrivateMemorySize64": 130863104,
+          "HandleCount": 800,
+          "Threads": 52
+        }
+      },
+      {
+        "name": "stress",
+        "users": 1000,
+        "peak": 1000,
+        "duration": 3.3101563999999963,
+        "requests": 7150,
+        "rps": 2160.018783402503,
+        "errors": 1929,
+        "codes": {
+          "200": 5221,
+          "network-error": 1929
+        },
+        "bytes": 44967783,
+        "p50": 172.13379999999597,
+        "p95": 627.9852000000028,
+        "p99": 649.7777999999998,
+        "max": 682.0088000000032,
+        "before": {
+          "CPU": 39.09375,
+          "WorkingSet64": 228528128,
+          "PrivateMemorySize64": 130863104,
+          "HandleCount": 800,
+          "Threads": 52
+        },
+        "after": {
+          "CPU": 47.921875,
+          "WorkingSet64": 265158656,
+          "PrivateMemorySize64": 166330368,
+          "HandleCount": 1109,
+          "Threads": 52
+        }
+      },
+      {
+        "name": "recovery",
+        "users": 5,
+        "peak": 1,
+        "duration": 3.141938900000001,
+        "requests": 94,
+        "rps": 29.91783194765499,
+        "errors": 0,
+        "codes": {
+          "200": 94
+        },
+        "bytes": 830235,
+        "p50": 1.6103000000002794,
+        "p95": 3.314700000002631,
+        "p99": 8.23399999999674,
+        "max": 8.23399999999674,
+        "before": {
+          "CPU": 47.921875,
+          "WorkingSet64": 265158656,
+          "PrivateMemorySize64": 166330368,
+          "HandleCount": 1109,
+          "Threads": 52
+        },
+        "after": {
+          "CPU": 47.96875,
+          "WorkingSet64": 265162752,
+          "PrivateMemorySize64": 166977536,
+          "HandleCount": 1109,
+          "Threads": 52
+        }
+      },
+      {
+        "name": "spike",
+        "users": 1000,
+        "peak": 929,
+        "duration": 2.572373599999999,
+        "requests": 4630,
+        "rps": 1799.8940744843603,
+        "errors": 1133,
+        "codes": {
+          "200": 3497,
+          "network-error": 1133
+        },
+        "bytes": 30305853,
+        "p50": 155.33250000000407,
+        "p95": 1052.8488999999972,
+        "p99": 1123.0975000000035,
+        "max": 1155.134699999995,
+        "before": {
+          "CPU": 47.96875,
+          "WorkingSet64": 265162752,
+          "PrivateMemorySize64": 166977536,
+          "HandleCount": 1109,
+          "Threads": 52
+        },
+        "after": {
+          "CPU": 53.90625,
+          "WorkingSet64": 296394752,
+          "PrivateMemorySize64": 200499200,
+          "HandleCount": 946,
+          "Threads": 56
+        }
+      },
+      {
+        "name": "recovery",
+        "users": 5,
+        "peak": 2,
+        "duration": 5.1329217999999965,
+        "requests": 158,
+        "rps": 30.781688511210145,
+        "errors": 0,
+        "codes": {
+          "200": 158
+        },
+        "bytes": 1358292,
+        "p50": 1.6656999999977415,
+        "p95": 3.135999999998603,
+        "p99": 3.989500000003318,
+        "max": 7.660600000002887,
+        "before": {
+          "CPU": 53.90625,
+          "WorkingSet64": 296394752,
+          "PrivateMemorySize64": 200499200,
+          "HandleCount": 946,
+          "Threads": 56
+        },
+        "after": {
+          "CPU": 54.1875,
+          "WorkingSet64": 298184704,
+          "PrivateMemorySize64": 201990144,
+          "HandleCount": 943,
+          "Threads": 55
+        }
+      },
+      {
+        "name": "soak-short",
+        "users": 20,
+        "peak": 20,
+        "duration": 60.318435799999996,
+        "requests": 5668,
+        "rps": 93.96795398994747,
+        "errors": 0,
+        "codes": {
+          "200": 5668
+        },
+        "bytes": 49133279,
+        "p50": 3.3245999999926426,
+        "p95": 506.2155999999959,
+        "p99": 1259.3608999999997,
+        "max": 1551.1970000000001,
+        "before": {
+          "CPU": 54.1875,
+          "WorkingSet64": 298184704,
+          "PrivateMemorySize64": 201990144,
+          "HandleCount": 943,
+          "Threads": 55
+        },
+        "after": {
+          "CPU": 65.375,
+          "WorkingSet64": 230445056,
+          "PrivateMemorySize64": 134750208,
+          "HandleCount": 703,
+          "Threads": 51
+        }
+      },
+      {
+        "name": "recovery-final",
+        "users": 5,
+        "peak": 1,
+        "duration": 3.1304066999999924,
+        "requests": 94,
+        "rps": 30.028047154384197,
+        "errors": 0,
+        "codes": {
+          "200": 94
+        },
+        "bytes": 830235,
+        "p50": 2.0185999999957858,
+        "p95": 3.714700000011362,
+        "p99": 6.485599999999977,
+        "max": 6.485599999999977,
+        "before": {
+          "CPU": 65.375,
+          "WorkingSet64": 230445056,
+          "PrivateMemorySize64": 134750208,
+          "HandleCount": 703,
+          "Threads": 51
+        },
+        "after": {
+          "CPU": 65.65625,
+          "WorkingSet64": 230420480,
+          "PrivateMemorySize64": 134709248,
+          "HandleCount": 701,
+          "Threads": 50
+        }
+      }
+    ],
+    "limitations": [
+      "Server and generator share CPU",
+      "Process CPU and memory sampled at phase boundaries",
+      "GC and exact SQLite connection counts unavailable",
+      "Short soak does not certify hours of operation"
+    ],
+    "auth": {
+      "status": 200,
+      "synthetic": true,
+      "session": true
+    },
+    "books": 0,
+    "stressStoppedAt": 1000,
+    "databaseBytes": 4096,
+    "routes": [
+      "/",
+      "/Catalogo",
+      "/Catalogo?busca=historia&disponibilidade=disponiveis",
+      "/api/v1/livros/paginado?page=1&pageSize=12",
+      "/api/v1/auth/session",
+      "/Dashboard"
+    ]
+  },
+  "technicalCorrection": [
+    {
+      "run": 1,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 149.5
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 289.7000000476837
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 772.7000000476837
+          },
+          {
+            "name": "aurea:ready",
+            "time": 852.3000001907349
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5188/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 218.30000019073486,
+          "navigationId": 1681,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 1.6000001430511475,
+          "domainLookupStart": 1.6000001430511475,
+          "domainLookupEnd": 1.6000001430511475,
+          "connectStart": 1.6000001430511475,
+          "secureConnectionStart": 0,
+          "connectEnd": 1.6000001430511475,
+          "requestStart": 3.1000001430511475,
+          "responseStart": 6.800000190734863,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 6.800000190734863,
+          "responseEnd": 7.700000047683716,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 25,
+          "domContentLoadedEventStart": 216.30000019073486,
+          "domContentLoadedEventEnd": 216.5,
+          "domComplete": 218.20000004768372,
+          "loadEventStart": 218.30000019073486,
+          "loadEventEnd": 218.30000019073486,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 33.5,
+          "lost": 1,
+          "count": 109,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999977,
+          "p99": 16.90000000000009,
+          "fps": 59.86050853659798
+        },
+        {
+          "name": "rotation",
+          "max": 17,
+          "lost": 0,
+          "count": 54,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 60.58566138050511
+        },
+        {
+          "name": "opening",
+          "max": 33.30000000000018,
+          "lost": 2,
+          "count": 51,
+          "median": 16.699999999999818,
+          "p95": 16.90000000000009,
+          "p99": 33.19999999999982,
+          "fps": 58.42593652381956
+        },
+        {
+          "name": "page-turn",
+          "max": 16.900000000000546,
+          "lost": 0,
+          "count": 51,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.900000000000546,
+          "fps": 59.98588567395908
+        },
+        {
+          "name": "finish",
+          "max": 50.399999999999636,
+          "lost": 2,
+          "count": 44,
+          "median": 16.600000000000364,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 57.87189266305586
+        },
+        {
+          "name": "reverse",
+          "max": 17,
+          "lost": 0,
+          "count": 74,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999636,
+          "p99": 17,
+          "fps": 60.324447698190674
+        },
+        {
+          "name": "shelf",
+          "max": 17,
+          "lost": 0,
+          "count": 5,
+          "median": 16.700000000000728,
+          "p95": 16.899999999999636,
+          "p99": 16.899999999999636,
+          "fps": 65.96306060302501
+        },
+        {
+          "name": "universe-0",
+          "max": 183.10000000000036,
+          "lost": 23,
+          "count": 51,
+          "median": 16.700000000000728,
+          "p95": 50.20000000000073,
+          "p99": 94.60000004768335,
+          "fps": 41.52756290043142
+        },
+        {
+          "name": "universe-1",
+          "max": 99.79999999999927,
+          "lost": 7,
+          "count": 67,
+          "median": 16.69999999999891,
+          "p95": 17,
+          "p99": 33.399999999999636,
+          "fps": 54.5735928909287
+        },
+        {
+          "name": "universe-2",
+          "max": 100.10000000000036,
+          "lost": 5,
+          "count": 69,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 16.899999999999636,
+          "fps": 56.28058727350438
+        },
+        {
+          "name": "universe-3",
+          "max": 66.5,
+          "lost": 5,
+          "count": 68,
+          "median": 16.600000000000364,
+          "p95": 16.899999999999636,
+          "p99": 50.100000000000364,
+          "fps": 56.05473579863747
+        },
+        {
+          "name": "universe-4",
+          "max": 33.30000000000109,
+          "lost": 2,
+          "count": 72,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 33.19999999999891,
+          "fps": 58.87644124621794
+        },
+        {
+          "name": "universe-5",
+          "max": 33.29999999999927,
+          "lost": 1,
+          "count": 73,
+          "median": 16.700000000000728,
+          "p95": 16.899999999997817,
+          "p99": 16.900000000001455,
+          "fps": 59.61130164719698
+        },
+        {
+          "name": "universe-6",
+          "max": 49.89999999999782,
+          "lost": 2,
+          "count": 72,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 17,
+          "fps": 59.045432175142686
+        },
+        {
+          "name": "interrupt",
+          "max": 49.900000000001455,
+          "lost": 4,
+          "count": 76,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 33.39999999999782,
+          "fps": 57.427837388544596
+        },
+        {
+          "name": "arrival",
+          "max": 16.900000000001455,
+          "lost": 0,
+          "count": 50,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 16.799999999999272,
+          "fps": 60.85686464726898
+        },
+        {
+          "name": "collection",
+          "max": 17.600000000002183,
+          "lost": 0,
+          "count": 75,
+          "median": 16.69999999999709,
+          "p95": 17,
+          "p99": 17.200000000000728,
+          "fps": 60.6697945222683
+        }
+      ],
+      "tasks": [
+        {
+          "start": 266.09999990463257,
+          "duration": 67
+        },
+        {
+          "start": 532.3999998569489,
+          "duration": 55
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 14463927,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            },
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 16190233,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 16845384,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 15155126,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 15158880,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 14
+            },
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 120,
+              "triangles": 240,
+              "programs": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 2,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 12611.799999952316
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 13204.099999904633
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 17218.200000047684
+          },
+          {
+            "name": "aurea:ready",
+            "time": 17548.799999952316
+          },
+          {
+            "name": "aurea:first-frame",
+            "time": 17681.200000047684
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 12658.799999952316,
+          "navigationId": 540,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 1.0999999046325684,
+          "domainLookupStart": 7715,
+          "domainLookupEnd": 7715,
+          "connectStart": 7715,
+          "secureConnectionStart": 0,
+          "connectEnd": 7717.599999904633,
+          "requestStart": 7725.400000095367,
+          "responseStart": 11280.700000047684,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 11280.700000047684,
+          "responseEnd": 11500.200000047684,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 11503.900000095367,
+          "domContentLoadedEventStart": 12653.5,
+          "domContentLoadedEventEnd": 12653.900000095367,
+          "domComplete": 12658.599999904633,
+          "loadEventStart": 12658.799999952316,
+          "loadEventEnd": 12658.799999952316,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 33.400000000000546,
+          "lost": 1,
+          "count": 121,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.899999999999636,
+          "fps": 59.51209915404289
+        },
+        {
+          "name": "rotation",
+          "max": 16.800000000000182,
+          "lost": 0,
+          "count": 57,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 60.27281380088414
+        },
+        {
+          "name": "opening",
+          "max": 33.400000000001455,
+          "lost": 14,
+          "count": 44,
+          "median": 16.700000000000728,
+          "p95": 33.399999999999636,
+          "p99": 33.400000000001455,
+          "fps": 45.99142887236653
+        },
+        {
+          "name": "page-turn",
+          "max": 100.09999999999854,
+          "lost": 17,
+          "count": 39,
+          "median": 16.700000000000728,
+          "p95": 33.400000000001455,
+          "p99": 50.099999999998545,
+          "fps": 42.16672073308682
+        },
+        {
+          "name": "finish",
+          "max": 166.60000000000036,
+          "lost": 9,
+          "count": 60,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 16.899999999999636,
+          "fps": 52.872752908001445
+        },
+        {
+          "name": "reverse",
+          "max": 33.5,
+          "lost": 6,
+          "count": 77,
+          "median": 16.69999999999891,
+          "p95": 33.29999999999927,
+          "p99": 33.5,
+          "fps": 56.04891542487295
+        },
+        {
+          "name": "shelf",
+          "max": 466.7999999999993,
+          "lost": 74,
+          "count": 555,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 50,
+          "fps": 53.01011490324724
+        },
+        {
+          "name": "universe-0",
+          "max": 783.1999999999971,
+          "lost": 64,
+          "count": 15,
+          "median": 16.799999999999272,
+          "p95": 133.40000000000146,
+          "p99": 133.40000000000146,
+          "fps": 11.4968958381237
+        },
+        {
+          "name": "universe-1",
+          "max": 466.40000000000146,
+          "lost": 50,
+          "count": 43,
+          "median": 16.799999999995634,
+          "p95": 66.60000000000582,
+          "p99": 133.40000000000146,
+          "fps": 27.923891165222507
+        },
+        {
+          "name": "universe-2",
+          "max": 516.8000000000029,
+          "lost": 46,
+          "count": 35,
+          "median": 16.700000000004366,
+          "p95": 66.69999999999709,
+          "p99": 116.60000000000582,
+          "fps": 26.15453594473704
+        },
+        {
+          "name": "universe-3",
+          "max": 266.59999999999854,
+          "lost": 45,
+          "count": 41,
+          "median": 16.700000000004366,
+          "p95": 100.09999999999854,
+          "p99": 150.09999999999854,
+          "fps": 28.850890158417588
+        },
+        {
+          "name": "universe-4",
+          "max": 383,
+          "lost": 49,
+          "count": 36,
+          "median": 16.69999999999709,
+          "p95": 66.5,
+          "p99": 350.20000000000437,
+          "fps": 25.712449114280567
+        },
+        {
+          "name": "universe-5",
+          "max": 149.89999999999418,
+          "lost": 38,
+          "count": 48,
+          "median": 16.69999999999709,
+          "p95": 83.5,
+          "p99": 133.3000000000029,
+          "fps": 33.78616175351738
+        },
+        {
+          "name": "universe-6",
+          "max": 250.09999999999854,
+          "lost": 31,
+          "count": 53,
+          "median": 16.69999999999709,
+          "p95": 49.900000000001455,
+          "p99": 99.90000000000146,
+          "fps": 38.02554168850591
+        },
+        {
+          "name": "interrupt",
+          "max": 133.3000000000029,
+          "lost": 70,
+          "count": 53,
+          "median": 33.30000000000291,
+          "p95": 99.79999999999563,
+          "p99": 116.70000000000437,
+          "fps": 25.913068989851155
+        },
+        {
+          "name": "arrival",
+          "max": 133.40000000000146,
+          "lost": 62,
+          "count": 271,
+          "median": 16.69999999999709,
+          "p95": 50,
+          "p99": 83.5,
+          "fps": 48.94170338967978
+        },
+        {
+          "name": "collection",
+          "max": 100,
+          "lost": 13,
+          "count": 67,
+          "median": 16.69999999999709,
+          "p95": 33.5,
+          "p99": 66.70000000000437,
+          "fps": 50.807613562482345
+        }
+      ],
+      "tasks": [
+        {
+          "start": 1679.9000000953674,
+          "duration": 70
+        },
+        {
+          "start": 1787,
+          "duration": 68
+        },
+        {
+          "start": 1985.2000000476837,
+          "duration": 209
+        },
+        {
+          "start": 2205.100000143051,
+          "duration": 65
+        },
+        {
+          "start": 3277.300000190735,
+          "duration": 84
+        },
+        {
+          "start": 3443.5,
+          "duration": 191
+        },
+        {
+          "start": 4733.200000047684,
+          "duration": 198
+        },
+        {
+          "start": 12876.700000047684,
+          "duration": 141
+        },
+        {
+          "start": 29410.60000014305,
+          "duration": 52
+        },
+        {
+          "start": 33359.90000009537,
+          "duration": 55
+        },
+        {
+          "start": 36204.60000014305,
+          "duration": 63
+        },
+        {
+          "start": 48190.60000014305,
+          "duration": 68
+        },
+        {
+          "start": 48418.40000009537,
+          "duration": 65
+        },
+        {
+          "start": 49359.5,
+          "duration": 66
+        },
+        {
+          "start": 49916.800000190735,
+          "duration": 69
+        },
+        {
+          "start": 50134.90000009537,
+          "duration": 66
+        },
+        {
+          "start": 50521.200000047684,
+          "duration": 80
+        },
+        {
+          "start": 51010.800000190735,
+          "duration": 86
+        },
+        {
+          "start": 51105.800000190735,
+          "duration": 70
+        },
+        {
+          "start": 51916.40000009537,
+          "duration": 76
+        },
+        {
+          "start": 52316.60000014305,
+          "duration": 73
+        },
+        {
+          "start": 52536.700000047684,
+          "duration": 86
+        },
+        {
+          "start": 52829,
+          "duration": 89
+        },
+        {
+          "start": 53055.700000047684,
+          "duration": 80
+        },
+        {
+          "start": 53136,
+          "duration": 54
+        },
+        {
+          "start": 53681.5,
+          "duration": 64
+        },
+        {
+          "start": 53987.40000009537,
+          "duration": 54
+        },
+        {
+          "start": 54054.60000014305,
+          "duration": 68
+        },
+        {
+          "start": 54456.60000014305,
+          "duration": 53
+        },
+        {
+          "start": 55002.200000047684,
+          "duration": 73
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 13734518,
+          "renderers": [
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15076103,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 14812458,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 15260175,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 16338111,
+          "renderers": [
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 144,
+              "triangles": 288,
+              "programs": 2
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 3,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 2648.5
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 3406
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 4933
+          },
+          {
+            "name": "aurea:ready",
+            "time": 5038.200000047684
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 2813.5,
+          "navigationId": 5117,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.9000000953674316,
+          "domainLookupStart": 0.9000000953674316,
+          "domainLookupEnd": 0.9000000953674316,
+          "connectStart": 0.9000000953674316,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.9000000953674316,
+          "requestStart": 2.4000000953674316,
+          "responseStart": 1683.4000000953674,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 1683.4000000953674,
+          "responseEnd": 1691.4000000953674,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 1702.7999999523163,
+          "domContentLoadedEventStart": 2658.5,
+          "domContentLoadedEventEnd": 2658.7000000476837,
+          "domComplete": 2813.4000000953674,
+          "loadEventStart": 2813.4000000953674,
+          "loadEventEnd": 2813.5,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 16.90000000000009,
+          "lost": 0,
+          "count": 111,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999864,
+          "p99": 16.90000000000009,
+          "fps": 60.53004689715344
+        },
+        {
+          "name": "rotation",
+          "max": 17,
+          "lost": 0,
+          "count": 53,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 60.45397513073723
+        },
+        {
+          "name": "opening",
+          "max": 17,
+          "lost": 0,
+          "count": 54,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999636,
+          "p99": 16.900000000000546,
+          "fps": 60.98249576838835
+        },
+        {
+          "name": "page-turn",
+          "max": 33.400000000000546,
+          "lost": 1,
+          "count": 50,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.900000000000546,
+          "fps": 59.94485073389477
+        },
+        {
+          "name": "finish",
+          "max": 33.30000000000018,
+          "lost": 1,
+          "count": 46,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 59.86465382241728
+        },
+        {
+          "name": "reverse",
+          "max": 16.899999999999636,
+          "lost": 0,
+          "count": 73,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.899999999999636,
+          "fps": 60.6866738738829
+        },
+        {
+          "name": "shelf",
+          "max": 16.700000000000728,
+          "lost": 0,
+          "count": 4,
+          "median": 16.599999999998545,
+          "p95": 16.700000000000728,
+          "p99": 16.700000000000728,
+          "fps": 76.92307699361389
+        },
+        {
+          "name": "universe-0",
+          "max": 233.39999999999964,
+          "lost": 21,
+          "count": 53,
+          "median": 16.69999999999891,
+          "p95": 33.400000000001455,
+          "p99": 83.19999999999891,
+          "fps": 43.07192197959555
+        },
+        {
+          "name": "universe-1",
+          "max": 149.89999999999964,
+          "lost": 11,
+          "count": 63,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 66.5,
+          "fps": 51.157125450817645
+        },
+        {
+          "name": "universe-2",
+          "max": 116.69999999999891,
+          "lost": 6,
+          "count": 68,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 16.80000000000109,
+          "fps": 55.49208421523902
+        },
+        {
+          "name": "universe-3",
+          "max": 66.79999999999927,
+          "lost": 8,
+          "count": 67,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 66.5,
+          "fps": 54.07586763727078
+        },
+        {
+          "name": "universe-4",
+          "max": 33.29999999999927,
+          "lost": 1,
+          "count": 72,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 17,
+          "fps": 59.415745174808684
+        },
+        {
+          "name": "universe-5",
+          "max": 83.40000000000146,
+          "lost": 9,
+          "count": 65,
+          "median": 16.69999999999709,
+          "p95": 16.900000000001455,
+          "p99": 83.29999999999927,
+          "fps": 52.704127138571344
+        },
+        {
+          "name": "universe-6",
+          "max": 66.5,
+          "lost": 3,
+          "count": 72,
+          "median": 16.700000000000728,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 58.3232077764277
+        },
+        {
+          "name": "interrupt",
+          "max": 50.099999999998545,
+          "lost": 8,
+          "count": 79,
+          "median": 16.700000000000728,
+          "p95": 33.39999999999782,
+          "p99": 50,
+          "fps": 54.983296213808494
+        },
+        {
+          "name": "arrival",
+          "max": 49.900000000001455,
+          "lost": 3,
+          "count": 51,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 33.29999999999927,
+          "fps": 57.51014884979707
+        },
+        {
+          "name": "collection",
+          "max": 16.900000000001455,
+          "lost": 0,
+          "count": 75,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 60.333038367183775
+        }
+      ],
+      "tasks": [
+        {
+          "start": 425.59999990463257,
+          "duration": 62
+        },
+        {
+          "start": 545.2000000476837,
+          "duration": 71
+        },
+        {
+          "start": 827.8999998569489,
+          "duration": 56
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 20092916,
+          "renderers": [
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15264854,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 17086643,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 14
+              }
+            ]
+          },
+          {
+            "heap": 16508158,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 14
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 15235300,
+          "renderers": [
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 120,
+              "triangles": 240,
+              "programs": 2
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 14
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 4,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 406.89999985694885
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 565.5
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 1027.3999998569489
+          },
+          {
+            "name": "aurea:ready",
+            "time": 1120.5
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 473.2000000476837,
+          "navigationId": 1527,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.7999999523162842,
+          "domainLookupStart": 0.7999999523162842,
+          "domainLookupEnd": 0.7999999523162842,
+          "connectStart": 0.7999999523162842,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.7999999523162842,
+          "requestStart": 2.299999952316284,
+          "responseStart": 270.7000000476837,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 270.7000000476837,
+          "responseEnd": 278.7999999523163,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 287.2000000476837,
+          "domContentLoadedEventStart": 471.39999985694885,
+          "domContentLoadedEventEnd": 471.5,
+          "domComplete": 473.2000000476837,
+          "loadEventStart": 473.2000000476837,
+          "loadEventEnd": 473.2000000476837,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 17,
+          "lost": 0,
+          "count": 109,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999864,
+          "p99": 16.90000000000009,
+          "fps": 60.30095153795088
+        },
+        {
+          "name": "rotation",
+          "max": 16.90000000000009,
+          "lost": 0,
+          "count": 53,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.90000000000009,
+          "fps": 60.33010812904918
+        },
+        {
+          "name": "opening",
+          "max": 33.5,
+          "lost": 10,
+          "count": 44,
+          "median": 16.699999999999818,
+          "p95": 33.40000000000009,
+          "p99": 33.5,
+          "fps": 49.58305160079194
+        },
+        {
+          "name": "page-turn",
+          "max": 33.599999999999454,
+          "lost": 9,
+          "count": 42,
+          "median": 16.699999999999818,
+          "p95": 33.399999999999636,
+          "p99": 33.400000000000546,
+          "fps": 50.371791787951864
+        },
+        {
+          "name": "finish",
+          "max": 116.69999999999982,
+          "lost": 6,
+          "count": 43,
+          "median": 16.699999999999818,
+          "p95": 16.700000000000728,
+          "p99": 16.799999999999272,
+          "fps": 52.66380894060012
+        },
+        {
+          "name": "reverse",
+          "max": 17,
+          "lost": 0,
+          "count": 73,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.900000000000546,
+          "fps": 60.470510266926006
+        },
+        {
+          "name": "shelf",
+          "max": 16.799999999999272,
+          "lost": 0,
+          "count": 7,
+          "median": 16.600000000000364,
+          "p95": 16.700000000000728,
+          "p99": 16.700000000000728,
+          "fps": 63.98537468781412
+        },
+        {
+          "name": "universe-0",
+          "max": 300.10000000000036,
+          "lost": 40,
+          "count": 35,
+          "median": 16.700000000000728,
+          "p95": 116.60000000000036,
+          "p99": 254.5000000953678,
+          "fps": 27.897337794786772
+        },
+        {
+          "name": "universe-1",
+          "max": 116.60000000000036,
+          "lost": 9,
+          "count": 65,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 49.899999999999636,
+          "fps": 53.03957567926702
+        },
+        {
+          "name": "universe-2",
+          "max": 100.09999999999854,
+          "lost": 5,
+          "count": 69,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 17,
+          "fps": 56.04743724906788
+        },
+        {
+          "name": "universe-3",
+          "max": 66.69999999999891,
+          "lost": 8,
+          "count": 67,
+          "median": 16.69999999999891,
+          "p95": 16.900000000001455,
+          "p99": 49.900000000001455,
+          "fps": 54.17205691690958
+        },
+        {
+          "name": "universe-4",
+          "max": 49.900000000001455,
+          "lost": 2,
+          "count": 72,
+          "median": 16.69999999999709,
+          "p95": 16.899999999997817,
+          "p99": 17,
+          "fps": 59.001884777819434
+        },
+        {
+          "name": "universe-5",
+          "max": 50.10000000000218,
+          "lost": 6,
+          "count": 69,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 49.79999999999927,
+          "fps": 55.62721702676549
+        },
+        {
+          "name": "universe-6",
+          "max": 66.69999999999709,
+          "lost": 3,
+          "count": 71,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 58.096718753718164
+        },
+        {
+          "name": "interrupt",
+          "max": 50,
+          "lost": 10,
+          "count": 76,
+          "median": 16.700000000000728,
+          "p95": 33.30000000000291,
+          "p99": 33.5,
+          "fps": 53.585278148096265
+        },
+        {
+          "name": "arrival",
+          "max": 66.70000000000073,
+          "lost": 4,
+          "count": 50,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 33.29999999999927,
+          "fps": 55.64830272086037
+        },
+        {
+          "name": "collection",
+          "max": 16.80000000000291,
+          "lost": 0,
+          "count": 75,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 16.80000000000291,
+          "fps": 60.40592783041173
+        }
+      ],
+      "tasks": [
+        {
+          "start": 420.59999990463257,
+          "duration": 78
+        },
+        {
+          "start": 632.8999998569489,
+          "duration": 59
+        },
+        {
+          "start": 5941.699999809265,
+          "duration": 80
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 13986908,
+          "renderers": [
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15966672,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 16351599,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 15776169,
+            "renderers": [
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              },
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 15780448,
+          "renderers": [
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 120,
+              "triangles": 240,
+              "programs": 2
+            },
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 5,
+      "role": "diagnostic after technical correction; not a replacement for the recovered comparative series",
+      "cold": {
+        "marks": [
+          {
+            "name": "aurea:loading",
+            "time": 420.5
+          },
+          {
+            "name": "aurea:module-ready",
+            "time": 650
+          },
+          {
+            "name": "aurea:resources-ready",
+            "time": 1130.1999998092651
+          },
+          {
+            "name": "aurea:ready",
+            "time": 1223.0999999046326
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:5187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 482.5,
+          "navigationId": 1314,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.6999998092651367,
+          "domainLookupStart": 0.6999998092651367,
+          "domainLookupEnd": 0.6999998092651367,
+          "connectStart": 0.6999998092651367,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.6999998092651367,
+          "requestStart": 2.0999999046325684,
+          "responseStart": 288.19999980926514,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 288.19999980926514,
+          "responseEnd": 294.19999980926514,
+          "transferSize": 27663,
+          "encodedBodySize": 27363,
+          "decodedBodySize": 27363,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 304.09999990463257,
+          "domContentLoadedEventStart": 480.69999980926514,
+          "domContentLoadedEventEnd": 480.7999999523163,
+          "domComplete": 482.5,
+          "loadEventStart": 482.5,
+          "loadEventEnd": 482.5,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "backend": {
+          "api": "WebGL2",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Intel)"
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 12,
+        "memory": 16
+      },
+      "samples": [
+        {
+          "name": "hero",
+          "max": 17.700000000000045,
+          "lost": 0,
+          "count": 109,
+          "median": 16.699999999999932,
+          "p95": 16.800000000000182,
+          "p99": 16.90000000000009,
+          "fps": 60.264278214047245
+        },
+        {
+          "name": "rotation",
+          "max": 16.90000000000009,
+          "lost": 0,
+          "count": 55,
+          "median": 16.600000000000364,
+          "p95": 16.90000000000009,
+          "p99": 16.90000000000009,
+          "fps": 61.09753389106872
+        },
+        {
+          "name": "opening",
+          "max": 33.40000000000009,
+          "lost": 8,
+          "count": 45,
+          "median": 16.699999999999818,
+          "p95": 33.30000000000018,
+          "p99": 33.40000000000009,
+          "fps": 51.42857143697931
+        },
+        {
+          "name": "page-turn",
+          "max": 33.5,
+          "lost": 15,
+          "count": 36,
+          "median": 16.800000000000182,
+          "p95": 33.5,
+          "p99": 33.5,
+          "fps": 42.85714285957571
+        },
+        {
+          "name": "finish",
+          "max": 83.19999999999982,
+          "lost": 4,
+          "count": 44,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "fps": 55.33895108861161
+        },
+        {
+          "name": "reverse",
+          "max": 16.899999999999636,
+          "lost": 0,
+          "count": 73,
+          "median": 16.69999999999891,
+          "p95": 16.800000000000182,
+          "p99": 16.80000000000109,
+          "fps": 60.092196248654446
+        },
+        {
+          "name": "shelf",
+          "max": 16.700000000000728,
+          "lost": 0,
+          "count": 7,
+          "median": 16.600000000000364,
+          "p95": 16.69999999999891,
+          "p99": 16.69999999999891,
+          "fps": 67.50241083142517
+        },
+        {
+          "name": "universe-0",
+          "max": 266.6999999999989,
+          "lost": 31,
+          "count": 43,
+          "median": 16.69999999999891,
+          "p95": 50,
+          "p99": 216.89999990463184,
+          "fps": 34.85450271810324
+        },
+        {
+          "name": "universe-1",
+          "max": 216.60000000000036,
+          "lost": 13,
+          "count": 62,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 33.29999999999927,
+          "fps": 49.85525893334606
+        },
+        {
+          "name": "universe-2",
+          "max": 100,
+          "lost": 6,
+          "count": 67,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 33.29999999999927,
+          "fps": 55.23495466004432
+        },
+        {
+          "name": "universe-3",
+          "max": 83.39999999999964,
+          "lost": 10,
+          "count": 65,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 83.39999999999964,
+          "fps": 52.31388330180643
+        },
+        {
+          "name": "universe-4",
+          "max": 133.20000000000073,
+          "lost": 12,
+          "count": 62,
+          "median": 16.700000000000728,
+          "p95": 16.799999999999272,
+          "p99": 66.60000000000218,
+          "fps": 50.30425963683461
+        },
+        {
+          "name": "universe-5",
+          "max": 166.79999999999927,
+          "lost": 12,
+          "count": 64,
+          "median": 16.700000000000728,
+          "p95": 17,
+          "p99": 33.5,
+          "fps": 51.081490944905056
+        },
+        {
+          "name": "universe-6",
+          "max": 66.5,
+          "lost": 5,
+          "count": 70,
+          "median": 16.69999999999709,
+          "p95": 16.900000000001455,
+          "p99": 33.29999999999927,
+          "fps": 56.961510298179114
+        },
+        {
+          "name": "interrupt",
+          "max": 49.89999999999782,
+          "lost": 8,
+          "count": 76,
+          "median": 16.700000000000728,
+          "p95": 33.20000000000073,
+          "p99": 33.5,
+          "fps": 54.61339466112144
+        },
+        {
+          "name": "arrival",
+          "max": 50.099999999998545,
+          "lost": 4,
+          "count": 52,
+          "median": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "p99": 50.099999999998545,
+          "fps": 55.950075317408995
+        },
+        {
+          "name": "collection",
+          "max": 16.900000000001455,
+          "lost": 0,
+          "count": 76,
+          "median": 16.69999999999709,
+          "p95": 16.899999999997817,
+          "p99": 16.900000000001455,
+          "fps": 60.43256997455478
+        }
+      ],
+      "tasks": [
+        {
+          "start": 266.5,
+          "duration": 70
+        },
+        {
+          "start": 408.2000000476837,
+          "duration": 64
+        },
+        {
+          "start": 693.8000001907349,
+          "duration": 70
+        },
+        {
+          "start": 6490.300000190735,
+          "duration": 80
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 14621093,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            },
+            {
+              "textures": 0,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 0
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15182764,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 16208067,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 15479511,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 47,
+                "geometries": 1,
+                "calls": 264,
+                "triangles": 528,
+                "programs": 2
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 15576262,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 30,
+              "triangles": 13990,
+              "programs": 12
+            },
+            {
+              "textures": 47,
+              "geometries": 1,
+              "calls": 120,
+              "triangles": 240,
+              "programs": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "visualDiff": [
+    {
+      "state": "hero",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    },
+    {
+      "state": "opening",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    },
+    {
+      "state": "reading",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    },
+    {
+      "state": "genres",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    },
+    {
+      "state": "collection",
+      "changedPercent": 0,
+      "max": 0,
+      "mean": 0,
+      "tolerance": {
+        "channel": 8,
+        "percent": 0.1
+      }
+    }
+  ],
+  "integration": {
+    "branch": "feat/graphics-engine-reconstruction",
+    "preservation_branch": "archive/graphics-before-integration-20261220",
+    "preservation_commit": "febcb9ae2788d6b5dbb2d458b3fd6c61167ecc37",
+    "base": "62af36e7e3d933657515c0189227fe3d865386e5",
+    "copied": 157,
+    "removed": 238,
+    "mismatch": []
+  },
+  "definitive": {
+    "codeCommit": "9b3c8da",
+    "evidenceSession": "01a29321-b584-76f0-ac65-63c3e860dc9a",
+    "earlierSectionsAreHistorical": true,
+    "overall": "NOT APPROVED FOR OFFICIAL RELEASE",
+    "graphics": {
+      "device": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "firstInteractions": [
+        {
+          "name": "Romance",
+          "p50Ms": 16.7,
+          "p95Ms": 50,
+          "p99Ms": 283.3,
+          "maxMs": 283.3,
+          "over100": 1,
+          "distribution": {
+            "upTo20": 48,
+            "20to33_4": 1,
+            "33_4to50": 1,
+            "50to100": 1,
+            "over100": 1
+          }
+        },
+        {
+          "name": "Fantasia",
+          "p50Ms": 16.7,
+          "p95Ms": 33.4,
+          "p99Ms": 233.4,
+          "maxMs": 233.4,
+          "over100": 1,
+          "distribution": {
+            "upTo20": 53,
+            "20to33_4": 1,
+            "33_4to50": 0,
+            "50to100": 1,
+            "over100": 1
+          }
+        },
+        {
+          "name": "Ficção científica",
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "p99Ms": 216.6,
+          "maxMs": 216.6,
+          "over100": 1,
+          "distribution": {
+            "upTo20": 60,
+            "20to33_4": 0,
+            "33_4to50": 0,
+            "50to100": 0,
+            "over100": 1
+          }
+        },
+        {
+          "name": "Aventura",
+          "p50Ms": 16.7,
+          "p95Ms": 33.4,
+          "p99Ms": 83.3,
+          "maxMs": 83.3,
+          "over100": 0,
+          "distribution": {
+            "upTo20": 58,
+            "20to33_4": 0,
+            "33_4to50": 2,
+            "50to100": 2,
+            "over100": 0
+          }
+        },
+        {
+          "name": "Clássicos",
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "p99Ms": 133.3,
+          "maxMs": 133.3,
+          "over100": 1,
+          "distribution": {
+            "upTo20": 60,
+            "20to33_4": 1,
+            "33_4to50": 0,
+            "50to100": 1,
+            "over100": 1
+          }
+        },
+        {
+          "name": "Infantojuvenil",
+          "p50Ms": 16.7,
+          "p95Ms": 33.4,
+          "p99Ms": 66.6,
+          "maxMs": 66.6,
+          "over100": 0,
+          "distribution": {
+            "upTo20": 57,
+            "20to33_4": 3,
+            "33_4to50": 1,
+            "50to100": 2,
+            "over100": 0
+          }
+        },
+        {
+          "name": "Terror e suspense",
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "p99Ms": 83.3,
+          "maxMs": 83.3,
+          "over100": 0,
+          "distribution": {
+            "upTo20": 64,
+            "20to33_4": 2,
+            "33_4to50": 0,
+            "50to100": 1,
+            "over100": 0
+          }
+        }
+      ],
+      "heroReadyMs": 1273.5,
+      "collectionArrivalMaxMs": 50.20000000000073,
+      "visualStates": [
+        {
+          "state": "hero",
+          "changedPercent": 0,
+          "max": 0
+        },
+        {
+          "state": "opening",
+          "changedPercent": 0,
+          "max": 0
+        },
+        {
+          "state": "reading",
+          "changedPercent": 0,
+          "max": 0
+        },
+        {
+          "state": "genre-0",
+          "changedPercent": 0,
+          "max": 1
+        },
+        {
+          "state": "genre-1",
+          "changedPercent": 0,
+          "max": 1
+        },
+        {
+          "state": "genre-2",
+          "changedPercent": 0,
+          "max": 1
+        },
+        {
+          "state": "genre-3",
+          "changedPercent": 0,
+          "max": 1
+        },
+        {
+          "state": "genre-4",
+          "changedPercent": 0,
+          "max": 1
+        },
+        {
+          "state": "genre-5",
+          "changedPercent": 0,
+          "max": 1
+        },
+        {
+          "state": "genre-6",
+          "changedPercent": 0,
+          "max": 1
+        },
+        {
+          "state": "collection",
+          "changedPercent": 0,
+          "max": 0
+        }
+      ],
+      "lowRateMotion": {
+        "elapsedMs": 2084,
+        "engine": "three.js r187",
+        "design": "silver",
+        "phase": "reading",
+        "progress": "0.8000",
+        "cover": "1.0000",
+        "leaf": "1.0000",
+        "boundary": "institutional-scene",
+        "motion": "settled"
+      },
+      "opaqueBitmapExperiment": "Discarded: independent GPU processes did not reproduce the apparent gain",
+      "limits": [
+        "GPU driver and OS caches were not cleared",
+        "Earlier pre-fix maxima were console-only; baseline raw frame write failed",
+        "Initial GPU raster flushes still exceed 100 ms"
+      ],
+      "integratedSuiteObservation": {
+        "report": {
+          "runtime": {
+            "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "parallelShaderCompile": true,
+            "cores": 12,
+            "dpr": 1
+          },
+          "fonts": [
+            [
+              "Allura",
+              "normal",
+              "normal"
+            ],
+            [
+              "Brygada 1918",
+              "400 700",
+              "normal"
+            ]
+          ],
+          "indices": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "hero": {
+            "focus": true,
+            "fps": 60,
+            "p95": 16.80000000000109
+          },
+          "genre0": [
+            1030.328125,
+            0,
+            "rgb(229, 229, 233)"
+          ],
+          "genre1": [
+            1030.328125,
+            0,
+            "rgb(229, 229, 233)"
+          ],
+          "genre2": [
+            1030.328125,
+            0,
+            "rgb(229, 229, 233)"
+          ],
+          "genre3": [
+            1030.328125,
+            0,
+            "rgb(229, 229, 233)"
+          ],
+          "genre4": [
+            1030.328125,
+            6.103515625e-05,
+            "rgb(229, 229, 233)"
+          ],
+          "stars": {
+            "focus": true,
+            "fps": 54.544552982595405,
+            "p95": 33.39999999999418
+          },
+          "genre5": [
+            1030.328125,
+            0,
+            "rgb(229, 229, 233)"
+          ],
+          "genre6": [
+            1030.328125,
+            -6.103515625e-05,
+            "rgb(229, 229, 233)"
+          ],
+          "collection": {
+            "focus": true,
+            "fps": 60.00600060005992,
+            "p95": 16.80000000000291
+          },
+          "missing": null,
+          "compact": {
+            "x": 57.359375,
+            "y": 919.28125,
+            "width": 1251.28125,
+            "height": 62
+          }
+        },
+        "errors": []
+      },
+      "opaqueBitmapIndependentTrials": [
+        {
+          "opaque": false,
+          "heroReadyMs": 916.7000000476837,
+          "firstInteractions": [
+            {
+              "i": 0,
+              "max": 149.89999999999964,
+              "p50": 16.699999999999818,
+              "p95": 33.30000000000018,
+              "p99": 149.89999999999964,
+              "over100": 1
+            },
+            {
+              "i": 1,
+              "max": 116.59999999999991,
+              "p50": 16.699999999999818,
+              "p95": 16.90000000000009,
+              "p99": 116.59999999999991,
+              "over100": 1
+            },
+            {
+              "i": 2,
+              "max": 99.79999999999927,
+              "p50": 16.699999999999818,
+              "p95": 16.900000000000546,
+              "p99": 99.79999999999927,
+              "over100": 0
+            },
+            {
+              "i": 3,
+              "max": 50,
+              "p50": 16.699999999999818,
+              "p95": 17,
+              "p99": 50,
+              "over100": 0
+            },
+            {
+              "i": 4,
+              "max": 49.899999999999636,
+              "p50": 16.699999999999818,
+              "p95": 17,
+              "p99": 49.899999999999636,
+              "over100": 0
+            },
+            {
+              "i": 5,
+              "max": 33.399999999999636,
+              "p50": 16.69999999999891,
+              "p95": 16.899999999999636,
+              "p99": 33.399999999999636,
+              "over100": 0
+            },
+            {
+              "i": 6,
+              "max": 50,
+              "p50": 16.69999999999891,
+              "p95": 16.900000000001455,
+              "p99": 50,
+              "over100": 0
+            }
+          ]
+        },
+        {
+          "opaque": true,
+          "heroReadyMs": 891.5,
+          "firstInteractions": [
+            {
+              "i": 0,
+              "max": 166.5999999999999,
+              "p50": 16.699999999999818,
+              "p95": 33.40000000000009,
+              "p99": 166.5999999999999,
+              "over100": 1
+            },
+            {
+              "i": 1,
+              "max": 149.80000000000018,
+              "p50": 16.699999999999818,
+              "p95": 16.90000000000009,
+              "p99": 149.80000000000018,
+              "over100": 1
+            },
+            {
+              "i": 2,
+              "max": 116.69999999999982,
+              "p50": 16.699999999999818,
+              "p95": 16.800000000000182,
+              "p99": 116.69999999999982,
+              "over100": 1
+            },
+            {
+              "i": 3,
+              "max": 49.899999999999636,
+              "p50": 16.699999999999818,
+              "p95": 16.900000000000546,
+              "p99": 49.899999999999636,
+              "over100": 0
+            },
+            {
+              "i": 4,
+              "max": 49.900000000000546,
+              "p50": 16.699999999999818,
+              "p95": 16.900000000000546,
+              "p99": 49.900000000000546,
+              "over100": 0
+            },
+            {
+              "i": 5,
+              "max": 33.29999999999927,
+              "p50": 16.700000000000728,
+              "p95": 16.899999999999636,
+              "p99": 33.29999999999927,
+              "over100": 0
+            },
+            {
+              "i": 6,
+              "max": 49.70000000000073,
+              "p50": 16.69999999999891,
+              "p95": 16.899999999999636,
+              "p99": 49.70000000000073,
+              "over100": 0
+            }
+          ]
+        },
+        {
+          "opaque": false,
+          "heroReadyMs": 933.0999999046326,
+          "firstInteractions": [
+            {
+              "i": 0,
+              "max": 149.9000000000001,
+              "p50": 16.699999999999818,
+              "p95": 16.90000000000009,
+              "p99": 149.9000000000001,
+              "over100": 1
+            },
+            {
+              "i": 1,
+              "max": 116.69999999999982,
+              "p50": 16.699999999999818,
+              "p95": 16.900000000000546,
+              "p99": 116.69999999999982,
+              "over100": 1
+            },
+            {
+              "i": 2,
+              "max": 116.80000000000018,
+              "p50": 16.699999999999818,
+              "p95": 16.899999999999636,
+              "p99": 116.80000000000018,
+              "over100": 1
+            },
+            {
+              "i": 3,
+              "max": 50,
+              "p50": 16.699999999999818,
+              "p95": 17,
+              "p99": 50,
+              "over100": 0
+            },
+            {
+              "i": 4,
+              "max": 50,
+              "p50": 16.699999999999818,
+              "p95": 16.899999999999636,
+              "p99": 50,
+              "over100": 0
+            },
+            {
+              "i": 5,
+              "max": 33.19999999999891,
+              "p50": 16.69999999999891,
+              "p95": 16.900000000001455,
+              "p99": 33.19999999999891,
+              "over100": 0
+            },
+            {
+              "i": 6,
+              "max": 50.100000000000364,
+              "p50": 16.69999999999891,
+              "p95": 16.899999999999636,
+              "p99": 50.100000000000364,
+              "over100": 0
+            }
+          ]
+        },
+        {
+          "opaque": true,
+          "heroReadyMs": 881.3999998569489,
+          "firstInteractions": [
+            {
+              "i": 0,
+              "max": 149.9000000000001,
+              "p50": 16.699999999999818,
+              "p95": 16.90000000000009,
+              "p99": 149.9000000000001,
+              "over100": 1
+            },
+            {
+              "i": 1,
+              "max": 150.0999999999999,
+              "p50": 16.699999999999818,
+              "p95": 16.899999999999636,
+              "p99": 150.0999999999999,
+              "over100": 1
+            },
+            {
+              "i": 2,
+              "max": 83.30000000000018,
+              "p50": 16.699999999999818,
+              "p95": 16.899999999999636,
+              "p99": 83.30000000000018,
+              "over100": 0
+            },
+            {
+              "i": 3,
+              "max": 66.60000000000036,
+              "p50": 16.699999999999818,
+              "p95": 17,
+              "p99": 66.60000000000036,
+              "over100": 0
+            },
+            {
+              "i": 4,
+              "max": 50,
+              "p50": 16.699999999999818,
+              "p95": 16.800000000000182,
+              "p99": 50,
+              "over100": 0
+            },
+            {
+              "i": 5,
+              "max": 33.5,
+              "p50": 16.69999999999891,
+              "p95": 16.900000000001455,
+              "p99": 33.5,
+              "over100": 0
+            },
+            {
+              "i": 6,
+              "max": 49.900000000001455,
+              "p50": 16.69999999999891,
+              "p95": 16.899999999999636,
+              "p99": 49.900000000001455,
+              "over100": 0
+            }
+          ]
+        }
+      ]
+    },
+    "responsiveness": {
+      "priorEmptyCases": 90,
+      "populatedCases": {
+        "cases": 40,
+        "overflows": 0,
+        "clipped": 0,
+        "unlabeled": 0,
+        "errors": 0
+      },
+      "pagination": [
+        {
+          "route": "/Catalogo",
+          "url": "/Catalogo?page=2&disponibilidade=todos",
+          "contentChanged": true
+        },
+        {
+          "route": "/Livros",
+          "url": "/Livros?page=2&disponibilidade=todos",
+          "contentChanged": true
+        },
+        {
+          "route": "/Usuarios",
+          "url": "/Usuarios?page=2",
+          "contentChanged": true
+        },
+        {
+          "route": "/Emprestimos",
+          "url": "/Emprestimos?page=2&filtroStatus=todos",
+          "contentChanged": true
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chromium",
+          "version": "159.0.8154.6",
+          "error": null,
+          "errors": [],
+          "works": 35,
+          "overflow": false
+        },
+        {
+          "name": "Chromium full headless",
+          "version": "159.0.8154.6",
+          "error": null,
+          "errors": [],
+          "works": 35,
+          "overflow": false
+        },
+        {
+          "name": "Google Chrome",
+          "version": "159.0.8154.107",
+          "error": null,
+          "errors": [],
+          "works": 35,
+          "overflow": false
+        },
+        {
+          "name": "Microsoft Edge",
+          "version": "159.0.4402.72",
+          "error": null,
+          "errors": [],
+          "works": 35,
+          "overflow": false
+        },
+        {
+          "name": "Firefox",
+          "version": "159.0",
+          "error": null,
+          "errors": [],
+          "works": 35,
+          "overflow": false
+        },
+        {
+          "name": "WebKit",
+          "version": "27.2",
+          "error": null,
+          "errors": [],
+          "works": 35,
+          "overflow": false
+        },
+        {
+          "name": "Chromium software",
+          "version": "159.0.8154.6",
+          "error": "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n",
+          "errors": [],
+          "works": 35,
+          "overflow": false
+        }
+      ],
+      "physicalDevices": false,
+      "screenReaderCertification": false
+    },
+    "delivery": {
+      "compression": [
+        {
+          "path": "/css/site.css?v=final-check",
+          "accepted": "br",
+          "status": 200,
+          "actual": "br",
+          "wireBytes": 9098,
+          "originalBytes": 33848,
+          "same": true,
+          "cache": "public, max-age=31536000, immutable",
+          "vary": "Accept-Encoding"
+        },
+        {
+          "path": "/css/site.css?v=final-check",
+          "accepted": "gzip",
+          "status": 200,
+          "actual": "gzip",
+          "wireBytes": 9738,
+          "originalBytes": 33848,
+          "same": true,
+          "cache": "public, max-age=31536000, immutable",
+          "vary": "Accept-Encoding"
+        },
+        {
+          "path": "/css/site.css?v=final-check",
+          "accepted": "identity",
+          "status": 200,
+          "actual": "",
+          "wireBytes": 33848,
+          "originalBytes": 33848,
+          "same": true,
+          "cache": "public, max-age=31536000, immutable",
+          "vary": "Accept-Encoding"
+        },
+        {
+          "path": "/css/site.css?v=final-check",
+          "accepted": "br;q=0,gzip;q=0",
+          "status": 200,
+          "actual": "",
+          "wireBytes": 33848,
+          "originalBytes": 33848,
+          "same": true,
+          "cache": "public, max-age=31536000, immutable",
+          "vary": "Accept-Encoding"
+        },
+        {
+          "path": "/js/home/home.js?v=final-check",
+          "accepted": "br",
+          "status": 200,
+          "actual": "br",
+          "wireBytes": 57970,
+          "originalBytes": 120781,
+          "same": true,
+          "cache": "public, max-age=31536000, immutable",
+          "vary": "Accept-Encoding"
+        },
+        {
+          "path": "/js/home/home.js?v=final-check",
+          "accepted": "gzip",
+          "status": 200,
+          "actual": "gzip",
+          "wireBytes": 77479,
+          "originalBytes": 120781,
+          "same": true,
+          "cache": "public, max-age=31536000, immutable",
+          "vary": "Accept-Encoding"
+        },
+        {
+          "path": "/js/home/home.js?v=final-check",
+          "accepted": "identity",
+          "status": 200,
+          "actual": "",
+          "wireBytes": 120781,
+          "originalBytes": 120781,
+          "same": true,
+          "cache": "public, max-age=31536000, immutable",
+          "vary": "Accept-Encoding"
+        },
+        {
+          "path": "/js/home/home.js?v=final-check",
+          "accepted": "br;q=0,gzip;q=0",
+          "status": 200,
+          "actual": "",
+          "wireBytes": 120781,
+          "originalBytes": 120781,
+          "same": true,
+          "cache": "public, max-age=31536000, immutable",
+          "vary": "Accept-Encoding"
+        }
+      ],
+      "labVitals": [
+        {
+          "mode": "cold",
+          "lcp": {
+            "time": 648,
+            "size": 62835,
+            "element": "H1"
+          },
+          "clsSessionMax": 0.0007608024691358025,
+          "eventTimingMax": 656
+        },
+        {
+          "mode": "warm",
+          "lcp": {
+            "time": 496,
+            "size": 47412,
+            "element": "IMG"
+          },
+          "clsSessionMax": 0.0003207077126444122,
+          "eventTimingMax": 144
+        }
+      ],
+      "fieldINP": false
+    },
+    "capacity": {
+      "dataset": {
+        "books": 120,
+        "people": 42,
+        "categories": 7,
+        "initialLoans": 12,
+        "physicalCopies": 120
+      },
+      "integrity": {
+        "borrowStatuses": [
+          201,
+          409
+        ],
+        "activeLoansForSingleCopy": 1,
+        "reservationStatuses": [
+          201,
+          409
+        ],
+        "searchKeysIndependent": true
+      },
+      "host": {
+        "cores": 12,
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13420H"
+      },
+      "profiles": [
+        {
+          "name": "legacy-connection-burst",
+          "users": 1000,
+          "peak": 968,
+          "seconds": 3.2148928000000003,
+          "requests": 7871,
+          "rps": 2448.2931437091775,
+          "p50": 174.26870000000054,
+          "p95": 460.72360000000026,
+          "p99": 514.549,
+          "max": 544.1266999999989,
+          "statuses": {
+            "200": 7871
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 6903,
+            "new": 968
+          }
+        },
+        {
+          "name": "recovery-after-burst",
+          "users": 5,
+          "peak": 3,
+          "seconds": 10.1190898,
+          "requests": 306,
+          "rps": 30.239873945974868,
+          "p50": 2.7304999999996653,
+          "p95": 8.128000000000611,
+          "p99": 11.56579999999849,
+          "max": 18.353000000000975,
+          "statuses": {
+            "200": 306
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 303,
+            "new": 3
+          }
+        },
+        {
+          "name": "smoke",
+          "users": 5,
+          "peak": 5,
+          "seconds": 20.0769892,
+          "requests": 635,
+          "rps": 31.628248323209736,
+          "p50": 3.216499999994994,
+          "p95": 7.6745000000009895,
+          "p99": 9.343300000000454,
+          "max": 12.843799999998737,
+          "statuses": {
+            "200": 635
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 633,
+            "new": 2
+          }
+        },
+        {
+          "name": "pooled-load",
+          "users": 10,
+          "peak": 10,
+          "seconds": 20.131080299999994,
+          "requests": 1260,
+          "rps": 62.58978560628962,
+          "p50": 4.04210000000603,
+          "p95": 8.444000000003143,
+          "p99": 10.213999999999942,
+          "max": 14.254099999998289,
+          "statuses": {
+            "200": 1260
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 1255,
+            "new": 5
+          }
+        },
+        {
+          "name": "pooled-load",
+          "users": 20,
+          "peak": 20,
+          "seconds": 20.150042199999998,
+          "requests": 2500,
+          "rps": 124.0692190709159,
+          "p50": 4.8232999999963795,
+          "p95": 8.946300000010524,
+          "p99": 11.128100000001723,
+          "max": 15.01020000000426,
+          "statuses": {
+            "200": 2500
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 2490,
+            "new": 10
+          }
+        },
+        {
+          "name": "pooled-load",
+          "users": 50,
+          "peak": 50,
+          "seconds": 20.10594799999999,
+          "requests": 6179,
+          "rps": 307.3219924770522,
+          "p50": 5.5570000000006985,
+          "p95": 12.162200000006123,
+          "p99": 14.841499999994994,
+          "max": 18.107199999998556,
+          "statuses": {
+            "200": 6179
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 6149,
+            "new": 30
+          }
+        },
+        {
+          "name": "pooled-load",
+          "users": 100,
+          "peak": 98,
+          "seconds": 20.17252170000001,
+          "requests": 12288,
+          "rps": 609.1454594890828,
+          "p50": 6.891799999997602,
+          "p95": 16.668600000004517,
+          "p99": 24.848299999997835,
+          "max": 39.616600000008475,
+          "statuses": {
+            "200": 12288
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 12240,
+            "new": 48
+          }
+        },
+        {
+          "name": "pooled-load",
+          "users": 200,
+          "peak": 176,
+          "seconds": 20.16619069999999,
+          "requests": 23489,
+          "rps": 1164.7712921806303,
+          "p50": 10.099099999992177,
+          "p95": 25.78880000000936,
+          "p99": 32.72239999999874,
+          "max": 81.37030000000959,
+          "statuses": {
+            "200": 23489
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 23411,
+            "new": 78
+          }
+        },
+        {
+          "name": "pooled-load",
+          "users": 500,
+          "peak": 353,
+          "seconds": 20.15736660000001,
+          "requests": 55219,
+          "rps": 2739.3955319540587,
+          "p50": 12.455000000016298,
+          "p95": 42.587300000013784,
+          "p99": 62.21410000001197,
+          "max": 99.44159999999101,
+          "statuses": {
+            "200": 55219
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 55042,
+            "new": 177
+          }
+        },
+        {
+          "name": "pooled-load",
+          "users": 1000,
+          "peak": 924,
+          "seconds": 20.22564910000001,
+          "requests": 72463,
+          "rps": 3582.7280321994695,
+          "p50": 61.85670000000391,
+          "p95": 134.80310000001919,
+          "p99": 194.9667999999947,
+          "max": 237.2709999999788,
+          "statuses": {
+            "200": 72463
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 71892,
+            "new": 571
+          }
+        },
+        {
+          "name": "recovery",
+          "users": 5,
+          "peak": 4,
+          "seconds": 10.0992966,
+          "requests": 306,
+          "rps": 30.299139843065902,
+          "p50": 3.576999999990221,
+          "p95": 7.190899999986868,
+          "p99": 8.888799999986077,
+          "max": 9.47829999998794,
+          "statuses": {
+            "200": 306
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 306,
+            "new": 0
+          }
+        },
+        {
+          "name": "warm-connection-spike",
+          "users": 1000,
+          "peak": 871,
+          "seconds": 5.168946800000005,
+          "requests": 19120,
+          "rps": 3699.0127273122607,
+          "p50": 80.41039999999339,
+          "p95": 118.86739999998827,
+          "p99": 128.2850000000035,
+          "max": 178.13490000000456,
+          "statuses": {
+            "200": 19120
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 19120,
+            "new": 0
+          }
+        },
+        {
+          "name": "recovery-after-spike",
+          "users": 5,
+          "peak": 3,
+          "seconds": 10.093821099999971,
+          "requests": 306,
+          "rps": 30.315575931893708,
+          "p50": 3.646999999997206,
+          "p95": 7.435499999992317,
+          "p99": 9.204999999987194,
+          "max": 9.998500000016065,
+          "statuses": {
+            "200": 306
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 306,
+            "new": 0
+          }
+        },
+        {
+          "name": "soak",
+          "users": 200,
+          "peak": 200,
+          "seconds": 180.15976409999996,
+          "requests": 204598,
+          "rps": 1135.6475793698048,
+          "p50": 12.42160000000149,
+          "p95": 56.96140000002924,
+          "p99": 80.77160000003641,
+          "max": 308.7427000000025,
+          "statuses": {
+            "200": 204598
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 204598,
+            "new": 0
+          }
+        },
+        {
+          "name": "final-recovery",
+          "users": 5,
+          "peak": 3,
+          "seconds": 10.148418799999986,
+          "requests": 306,
+          "rps": 30.152480502676973,
+          "p50": 3.807199999981094,
+          "p95": 6.917199999967124,
+          "p99": 8.652699999976903,
+          "max": 10.04470000002766,
+          "statuses": {
+            "200": 306
+          },
+          "errors": {},
+          "reuse": {
+            "reused": 306,
+            "new": 0
+          }
+        }
+      ],
+      "totalRequests": 406846,
+      "counterWarnings": [
+        "legacy-connection-burst used maxFreeSockets=1000, and does not exactly reproduce the old generator default of 256",
+        "No errors reproduced; old uninstrumented network failures cannot be retrospectively attributed",
+        "Server and generator share host CPU; EventCounters CPU is machine-normalized, Node CPU is one-core-normalized"
+      ],
+      "selectedCounters": [
+        {
+          "name": "legacy-connection-burst",
+          "users": 1000,
+          "client": {
+            "cpuOneCorePctMax": 74.30934027663253,
+            "rssMBMax": 206.516224
+          },
+          "server": {
+            "% Time in GC since last GC (%)": {
+              "min": 1.0,
+              "mean": 2.6666666666666665,
+              "max": 5.0
+            },
+            "CPU Usage (%)": {
+              "min": 52.34375,
+              "mean": 64.32950308041504,
+              "max": 79.03645833333333
+            },
+            "GC Heap Size (MB)": {
+              "min": 64.756776,
+              "mean": 70.50377066666667,
+              "max": 76.433992
+            },
+            "ThreadPool Queue Length": {
+              "min": 0.0,
+              "mean": 154.33333333333334,
+              "max": 310.0
+            },
+            "ThreadPool Thread Count": {
+              "min": 26.0,
+              "mean": 26.666666666666668,
+              "max": 27.0
+            },
+            "Time paused by GC (ms / 1 sec)": {
+              "min": 16.400999999999982,
+              "mean": 62.28366666666666,
+              "max": 96.01
+            },
+            "Working Set (MB)": {
+              "min": 241.303552,
+              "mean": 271.732736,
+              "max": 290.762752
+            },
+            "kestrel.active_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 1.0,
+              "mean": 645.6666666666666,
+              "max": 968.0
+            },
+            "kestrel.queued_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 0.0,
+              "mean": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        {
+          "name": "pooled-load",
+          "users": 1000,
+          "client": {
+            "cpuOneCorePctMax": 99.65530227496136,
+            "rssMBMax": 311.906304
+          },
+          "server": {
+            "% Time in GC since last GC (%)": {
+              "min": 0.0,
+              "mean": 1.95,
+              "max": 3.0
+            },
+            "CPU Usage (%)": {
+              "min": 25.925925925925927,
+              "mean": 61.848518071334304,
+              "max": 79.16666666666667
+            },
+            "GC Heap Size (MB)": {
+              "min": 40.968576,
+              "mean": 68.492918,
+              "max": 115.099448
+            },
+            "ThreadPool Queue Length": {
+              "min": 0.0,
+              "mean": 52.9,
+              "max": 320.0
+            },
+            "ThreadPool Thread Count": {
+              "min": 20.0,
+              "mean": 20.0,
+              "max": 20.0
+            },
+            "Time paused by GC (ms / 1 sec)": {
+              "min": 6.115000000000009,
+              "mean": 24.467499999999994,
+              "max": 42.54500000000007
+            },
+            "Working Set (MB)": {
+              "min": 257.409024,
+              "mean": 301.8893312,
+              "max": 332.079104
+            },
+            "kestrel.active_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 353.0,
+              "mean": 815.35,
+              "max": 924.0
+            },
+            "kestrel.queued_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 0.0,
+              "mean": 3.1,
+              "max": 62.0
+            }
+          }
+        },
+        {
+          "name": "warm-connection-spike",
+          "users": 1000,
+          "client": {
+            "cpuOneCorePctMax": 94.81108766423979,
+            "rssMBMax": 315.76064
+          },
+          "server": {
+            "% Time in GC since last GC (%)": {
+              "min": 1.0,
+              "mean": 1.8,
+              "max": 2.0
+            },
+            "CPU Usage (%)": {
+              "min": 19.312169312169313,
+              "mean": 56.34892305072316,
+              "max": 72.56176853055916
+            },
+            "GC Heap Size (MB)": {
+              "min": 69.685704,
+              "mean": 99.8740944,
+              "max": 127.638448
+            },
+            "ThreadPool Queue Length": {
+              "min": 0.0,
+              "mean": 57.4,
+              "max": 198.0
+            },
+            "ThreadPool Thread Count": {
+              "min": 20.0,
+              "mean": 20.0,
+              "max": 20.0
+            },
+            "Time paused by GC (ms / 1 sec)": {
+              "min": 5.023000000000138,
+              "mean": 19.979400000000034,
+              "max": 31.317999999999984
+            },
+            "Working Set (MB)": {
+              "min": 323.121152,
+              "mean": 323.801088,
+              "max": 324.235264
+            },
+            "kestrel.active_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 924.0,
+              "mean": 924.0,
+              "max": 924.0
+            },
+            "kestrel.queued_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 0.0,
+              "mean": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        {
+          "name": "soak",
+          "users": 200,
+          "client": {
+            "cpuOneCorePctMax": 83.23589605217154,
+            "rssMBMax": 308.752384
+          },
+          "server": {
+            "% Time in GC since last GC (%)": {
+              "min": 0.0,
+              "mean": 1.8777777777777778,
+              "max": 14.0
+            },
+            "CPU Usage (%)": {
+              "min": 6.901041666666667,
+              "mean": 30.48940944544346,
+              "max": 55.95854922279793
+            },
+            "GC Heap Size (MB)": {
+              "min": 31.795648,
+              "mean": 56.16137111111111,
+              "max": 119.606224
+            },
+            "ThreadPool Queue Length": {
+              "min": 0.0,
+              "mean": 6.611111111111111,
+              "max": 92.0
+            },
+            "ThreadPool Thread Count": {
+              "min": 17.0,
+              "mean": 19.68888888888889,
+              "max": 22.0
+            },
+            "Time paused by GC (ms / 1 sec)": {
+              "min": 3.5579999999999927,
+              "mean": 28.07273888888889,
+              "max": 264.95700000000033
+            },
+            "Working Set (MB)": {
+              "min": 234.131456,
+              "mean": 264.8231025777778,
+              "max": 325.3248
+            },
+            "kestrel.active_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 200.0,
+              "mean": 674.85,
+              "max": 924.0
+            },
+            "kestrel.queued_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 0.0,
+              "mean": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        {
+          "name": "final-recovery",
+          "users": 5,
+          "client": {
+            "cpuOneCorePctMax": 18.697227201206047,
+            "rssMBMax": 265.736192
+          },
+          "server": {
+            "% Time in GC since last GC (%)": {
+              "min": 0.0,
+              "mean": 0.0,
+              "max": 0.0
+            },
+            "CPU Usage (%)": {
+              "min": 0.0,
+              "mean": 1.116189599359217,
+              "max": 3.8666666666666667
+            },
+            "GC Heap Size (MB)": {
+              "min": 41.05064,
+              "mean": 52.63517066666667,
+              "max": 65.613096
+            },
+            "ThreadPool Queue Length": {
+              "min": 0.0,
+              "mean": 0.2222222222222222,
+              "max": 1.0
+            },
+            "ThreadPool Thread Count": {
+              "min": 18.0,
+              "mean": 18.666666666666668,
+              "max": 19.0
+            },
+            "Time paused by GC (ms / 1 sec)": {
+              "min": 0.0,
+              "mean": 0.23655555555554506,
+              "max": 2.1289999999999054
+            },
+            "Working Set (MB)": {
+              "min": 279.465984,
+              "mean": 279.5328853333333,
+              "max": 279.801856
+            },
+            "kestrel.active_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 200.0,
+              "mean": 200.0,
+              "max": 200.0
+            },
+            "kestrel.queued_connections ({connection})[network.transport=tcp;network.type=ipv4;server.address=127.0.0.1;server.port=5190]": {
+              "min": 0.0,
+              "mean": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      ],
+      "limits": [
+        "Server and generator are separate processes on the same host",
+        "Warm routes after preflight; virtual users are not unique authenticated people",
+        "No browser rendering or Azure capacity inference",
+        "A three-minute soak does not certify hours of operation",
+        "SQLite connection count and Azure SQL query plans not measured",
+        "Old uninstrumented connection failures not reproduced; origin unproven"
+      ]
+    },
+    "azure": {
+      "readOnly": true,
+      "subscriptionQuota": "AzureForStudents_2018-01-01",
+      "spendingLimit": "On",
+      "appServiceSku": "F1 Free, Windows, shared",
+      "alwaysOn": false,
+      "http2": false,
+      "minimumTLS": "1.2",
+      "httpsOnly": true,
+      "sqlStatus": "Paused",
+      "sqlTier": "GP_S_Gen5",
+      "minVcores": 0.5,
+      "maxVcores": 2,
+      "storageGiB": 32,
+      "autoPauseMinutes": 60,
+      "creditBalance": "not retrieved",
+      "billableChanges": false,
+      "sqlConnectionsOpened": false
+    },
+    "stability": {
+      "cyclesIncludingWarmup": 10,
+      "resourceCountsStable": true,
+      "errors": [],
+      "last": {
+        "cycle": 9,
+        "documents": 19,
+        "nodes": 2387,
+        "jsEventListeners": 284,
+        "heap": 14672680,
+        "rendererCount": 2,
+        "renderers": [
+          {
+            "geometries": 35,
+            "textures": 28,
+            "programs": 14
+          },
+          {
+            "geometries": 1,
+            "textures": 87,
+            "programs": 2
+          }
+        ],
+        "canvases": 16,
+        "works": 35
+      },
+      "observability": {
+        "correlatedEvents": 4,
+        "environments": [
+          "Development"
+        ],
+        "runtimeExpected": "Development",
+        "responseCorrelationMatches": true
+      },
+      "limits": [
+        "Forced GC is used only for bounded leak diagnostics",
+        "Renderer counts are not VRAM",
+        "Nine navigation cycles cannot prove absence of all leaks"
+      ]
+    },
+    "licensing": {
+      "three": "MIT notice retained",
+      "fonts": "Four OFL notices retained",
+      "graphicsAnd35Covers": "Public redistribution authorization not established; publication blocker",
+      "artArchiveBlob": "51f79136878af7b56f953e5e73b2ae0444c5cb05",
+      "artArchiveBytes": 76034531,
+      "historyRewritten": false
+    },
+    "gates": {
+      "dotnetPassed": 400,
+      "dotnetFailed": 0,
+      "linesCovered": 4902,
+      "linesValid": 5479,
+      "lineRate": 0.8946,
+      "browserStats": {
+        "startTime": "2026-12-21T00:55:12.759Z",
+        "duration": 462506.109,
+        "expected": 30,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "motionTests": 2,
+      "assetGateTests": 1,
+      "docker": {
+        "health": [],
+        "paths": [
+          {
+            "path": "/health/live",
+            "status": 200,
+            "contentType": "application/json; charset=utf-8"
+          },
+          {
+            "path": "/health/ready",
+            "status": 200,
+            "contentType": "application/json; charset=utf-8"
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8",
+            "canonical": true
+          },
+          {
+            "path": "/Catalogo",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8"
+          },
+          {
+            "path": "/robots.txt",
+            "status": 200,
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "path": "/sitemap.xml",
+            "status": 200,
+            "contentType": "application/xml; charset=utf-8"
+          }
+        ],
+        "package": {
+          "published": "C:\\Users\\mfeli\\.codex\\visualizations\\2026\\12\\20\\01a29321-b584-76f0-ac65-63c3e860dc9a\\final-docker-publish",
+          "fileCount": 434,
+          "bytes": 175573055,
+          "publicFiles": 243,
+          "compressedVariants": 92,
+          "publicBytes": 54487047,
+          "issues": []
+        },
+        "image": {
+          "id": "sha256:1b9e12f2239b244149ee06cd109e407a1a30978b627539a7b933ec40a18e2fa6",
+          "user": "1654",
+          "healthcheck": [
+            "CMD-SHELL",
+            "curl --fail --silent http://localhost:8080/health/live || exit 1"
+          ]
+        }
+      },
+      "ciReference": {
+        "sha": "9fa211c48a02ce12fe80b6defd34be10a1c61446",
+        "run": 50702784441,
+        "conclusion": "success"
+      },
+      "finalHeadChecks": "See PR #12 checks for final SHA; a prior run does not approve later commits"
+    },
+    "commitsBeforeDocumentation": [
+      "337181d fix(graphics): preserve elapsed motion time and optimize atmosphere compositing",
+      "7b231c1 fix(a11y): allow zoom and keyboard bypass on internal pages",
+      "3c069e7 fix(ci): use full Chromium and preserve isolated browser evidence",
+      "9df789e fix(a11y): improve contrast and visible navigation focus",
+      "dec0da6 perf(web): compress public static assets with Brotli and Gzip",
+      "64af8f9 fix(catalog): keep cache versions and query keys consistent",
+      "b30c35d fix(ci): validate graphics with Mesa and synchronized state reads",
+      "9fa211c fix(test): pair Silver progress with renderer frame timestamps",
+      "6776c7e fix(logging): report the actual host environment",
+      "ee0b13e fix(catalog): wrap populated pagination on narrow screens",
+      "9b3c8da feat(seo): add trusted public metadata and indexing boundaries"
+    ],
+    "skills": [
+      "biblioteca-aurea-graphics",
+      "threejs-performance",
+      "threejs-debugging",
+      "threejs-testing",
+      "threejs-accessibility",
+      "threejs-deployment"
+    ],
+    "codegraph": "Transport closed; directed sources and imports used"
+  },
+  "closure": {
+    "codeCommit": "b0c51ea",
+    "status": "NOT APPROVED FOR OFFICIAL RELEASE",
+    "preservedPriorTests": 400,
+    "newLogRegressionTests": 7,
+    "finalDotnetPassed": 407,
+    "targetedTestsPassed": 104,
+    "linesCovered": 4915,
+    "linesValid": 5486,
+    "coverletLineRatePercent": 89.59,
+    "visual": {
+      "states": [
+        {
+          "state": "hero",
+          "max": 0,
+          "changedPercent": 0
+        },
+        {
+          "state": "opening",
+          "max": 0,
+          "changedPercent": 0
+        },
+        {
+          "state": "reading",
+          "max": 0,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-0",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-1",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-2",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-3",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-4",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-5",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "genre-6",
+          "max": 1,
+          "changedPercent": 0
+        },
+        {
+          "state": "collection",
+          "max": 0,
+          "changedPercent": 0
+        }
+      ],
+      "notice": [
+        {
+          "route": "/",
+          "width": 360,
+          "height": 640,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 18,
+          "right": 342,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/",
+          "width": 768,
+          "height": 1024,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 18,
+          "right": 750,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/",
+          "width": 1440,
+          "height": 900,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 200,
+          "right": 1240,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/",
+          "width": 3840,
+          "height": 2160,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 1400,
+          "right": 2440,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/Catalogo",
+          "width": 360,
+          "height": 640,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 12,
+          "right": 348,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/Catalogo",
+          "width": 768,
+          "height": 1024,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 12,
+          "right": 756,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/Catalogo",
+          "width": 1440,
+          "height": 900,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 200,
+          "right": 1240,
+          "fontSize": "14px"
+        },
+        {
+          "route": "/Catalogo",
+          "width": 3840,
+          "height": 2160,
+          "count": 1,
+          "text": "A Biblioteca Áurea é um projeto acadêmico e demonstrativo, desenvolvido exclusivamente para fins educacionais, de estudo e apresentação de competências técnicas, sem finalidade comercial. As capas e demais elementos gráficos de obras literárias são utilizados para identificação bibliográfica e ilustração do catálogo. Os respectivos direitos pertencem aos seus titulares. A licença do código-fonte não se estende aos recursos gráficos de terceiros.",
+          "overflow": false,
+          "left": 1400,
+          "right": 2440,
+          "fontSize": "14px"
+        }
+      ],
+      "errors": []
+    },
+    "logForging": {
+      "before": {
+        "injectedPhysicalLogLines": 2,
+        "lines": [
+          "FORGED_EVENT_MARKER [INFO] fabricated, Disponibilidade: todos, P�gina: 1",
+          "FORGED_EVENT_MARKER [INFO] fabricated, Disponibilidade: todos, P�gina: 1"
+        ]
+      },
+      "after": {
+        "injectedPhysicalLogLines": 0,
+        "correlatedSearchEvents": 2,
+        "safeSearchValues": [
+          "qa-log-probe\\r\\nFORGED_EVENT_MARKER [INFO] fabricated",
+          "qa-log-probe\\r\\nFORGED_EVENT_MARKER [INFO] fabricated"
+        ]
+      },
+      "reportedCodeqlFlowsAddressed": 9,
+      "consoleFormat": "Compact JSON; event per physical line",
+      "domainSearchAndCacheValuesUnchanged": true
+    },
+    "strictFirstSelection": {
+      "protocol": "Fresh Chrome process per genre; MutationObserver selects in the same readiness microtask, 0-0.1 ms offset; 1440x900 DPR1, Intel UHD, normal motion",
+      "notDirectlyComparableToPreviousRafPollingSeries": true,
+      "results": [
+        {
+          "name": "Romance",
+          "genre": 0,
+          "readyToFocusMs": 0,
+          "preparationMs": 6947.599999999977,
+          "heroReadyMs": 7095.400000000023,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.5,
+          "p95": 816.5999999999985,
+          "p99": 816.5999999999985,
+          "max": 816.5999999999985,
+          "over100": 3,
+          "frames": [
+            12.19999999997708,
+            33.29999999999927,
+            16.80000000000109,
+            816.5999999999985,
+            33.5,
+            49.900000000001455,
+            33.399999999999636,
+            166.60000000000036,
+            16.599999999998545,
+            100.10000000000036
+          ]
+        },
+        {
+          "name": "Fantasia",
+          "genre": 1,
+          "readyToFocusMs": 0,
+          "preparationMs": 4501.5,
+          "heroReadyMs": 5071.70000000007,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.29999999999927,
+          "p95": 766.6000000000004,
+          "p99": 766.6000000000004,
+          "max": 766.6000000000004,
+          "over100": 3,
+          "frames": [
+            2.2999999999774445,
+            50,
+            16.69999999999891,
+            16.600000000000364,
+            766.6000000000004,
+            150.10000000000036,
+            33.29999999999927,
+            16.700000000000728,
+            183.29999999999927
+          ]
+        },
+        {
+          "name": "Ficção científica",
+          "genre": 2,
+          "readyToFocusMs": 0,
+          "preparationMs": 3803.9000000000233,
+          "heroReadyMs": 4684.900000000023,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 66.60000000000036,
+          "p95": 949.7999999999993,
+          "p99": 949.7999999999993,
+          "max": 949.7999999999993,
+          "over100": 1,
+          "frames": [
+            25.027999999929307,
+            16.67200000000048,
+            16.600000000000364,
+            16.700000000000728,
+            949.7999999999993,
+            83.60000000000036,
+            66.60000000000036,
+            83.29999999999927
+          ]
+        },
+        {
+          "name": "Aventura",
+          "genre": 3,
+          "readyToFocusMs": 0,
+          "preparationMs": 1062.1000000000931,
+          "heroReadyMs": 4471.099999999977,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.699999999999818,
+          "p95": 33.400000000000546,
+          "p99": 66.60000000000036,
+          "max": 66.60000000000036,
+          "over100": 0,
+          "frames": [
+            2.499999999976353,
+            16.600000000000364,
+            33.5,
+            66.60000000000036,
+            66.59999999999945,
+            16.800000000000182,
+            16.600000000000364,
+            16.599999999999454,
+            16.699999999999818,
+            16.800000000000182,
+            16.600000000000364,
+            16.800000000000182,
+            16.699999999999818,
+            16.399999999999636,
+            16.800000000000182,
+            16.699999999999818,
+            16.600000000000364,
+            16.800000000000182,
+            16.599999999999454,
+            16.800000000000182,
+            33.19999999999982,
+            16.800000000000182,
+            16.399999999999636,
+            16.700000000000728,
+            16.699999999999818,
+            16.699999999999818,
+            16.600000000000364,
+            16.699999999999818,
+            16.599999999999454,
+            16.800000000000182,
+            16.699999999999818,
+            16.600000000000364,
+            16.800000000000182,
+            16.599999999999454,
+            33.20000000000073,
+            16.599999999999454,
+            33.400000000000546,
+            16.5,
+            16.899999999999636,
+            16.600000000000364,
+            16.799999999999272,
+            16.600000000000364,
+            16.5,
+            16.699999999999818,
+            16.800000000000182,
+            16.600000000000364,
+            16.799999999999272,
+            16.600000000000364,
+            16.600000000000364,
+            16.699999999999818,
+            16.599999999999454,
+            16.600000000000364,
+            16.800000000000182,
+            16.599999999999454,
+            16.800000000000182,
+            16.5,
+            16.800000000000182,
+            16.5,
+            16.899999999999636,
+            16.800000000000182,
+            16.400000000000546,
+            16.699999999999818,
+            16.699999999999818
+          ]
+        },
+        {
+          "name": "Clássicos",
+          "genre": 4,
+          "readyToFocusMs": 0.09999999997671694,
+          "preparationMs": 3937.9000000000233,
+          "heroReadyMs": 4765.800000000047,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 17.100000000000364,
+          "p95": 566.7000000000007,
+          "p99": 566.7000000000007,
+          "max": 566.7000000000007,
+          "over100": 4,
+          "frames": [
+            12.700000000022555,
+            33.30000000000109,
+            66.69999999999891,
+            566.7000000000007,
+            116.60000000000036,
+            133.1999999999989,
+            33.30000000000109,
+            116.69999999999891,
+            17.100000000000364,
+            16.30000000000109,
+            16.69999999999891,
+            16.600000000000364,
+            16.799999999999272,
+            16.5,
+            16.900000000001455,
+            16.5
+          ]
+        },
+        {
+          "name": "Infantojuvenil",
+          "genre": 5,
+          "readyToFocusMs": 0,
+          "preparationMs": 4039.5,
+          "heroReadyMs": 4655.5,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.799999999999272,
+          "p95": 550.1000000000004,
+          "p99": 550.1000000000004,
+          "max": 550.1000000000004,
+          "over100": 3,
+          "frames": [
+            8.500000000069122,
+            33.30000000000109,
+            33.399999999999636,
+            550.1000000000004,
+            116.5,
+            116.60000000000036,
+            16.799999999999272,
+            99.89999999999964,
+            33.399999999999636,
+            33.5,
+            16.600000000000364,
+            16.600000000000364,
+            16.700000000000728,
+            16.799999999999272,
+            16.5,
+            16.600000000000364,
+            16.799999999999272,
+            16.700000000000728,
+            16.600000000000364,
+            16.599999999998545
+          ]
+        },
+        {
+          "name": "Terror e suspense",
+          "genre": 6,
+          "readyToFocusMs": 0,
+          "preparationMs": 4122,
+          "heroReadyMs": 4619.300000000047,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 83.29999999999927,
+          "p95": 783.2999999999993,
+          "p99": 783.2999999999993,
+          "max": 783.2999999999993,
+          "over100": 2,
+          "frames": [
+            8.69999999997708,
+            50,
+            16.600000000000364,
+            783.2999999999993,
+            83.29999999999927,
+            150.20000000000073,
+            49.79999999999927,
+            83.40000000000146
+          ]
+        }
+      ]
+    },
+    "discardedExperiments": {
+      "premultipliedCategoryBitmap": [
+        {
+          "genre": 0,
+          "readyToFocusMs": 0,
+          "preparationMs": 4517.70000000007,
+          "heroReadyMs": 4824.700000000012,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.700000000000728,
+          "p95": 633.2000000000007,
+          "p99": 633.2000000000007,
+          "max": 633.2000000000007,
+          "over100": 1
+        },
+        {
+          "genre": 1,
+          "readyToFocusMs": 0,
+          "preparationMs": 3691.5999999999767,
+          "heroReadyMs": 4745.5,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.399999999999636,
+          "p95": 716.7000000000007,
+          "p99": 716.7000000000007,
+          "max": 716.7000000000007,
+          "over100": 3
+        },
+        {
+          "genre": 2,
+          "readyToFocusMs": 0,
+          "preparationMs": 3784.0999999999767,
+          "heroReadyMs": 4481.400000000023,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.5,
+          "p95": 866.5,
+          "p99": 866.5,
+          "max": 866.5,
+          "over100": 3
+        },
+        {
+          "genre": 3,
+          "readyToFocusMs": 0,
+          "preparationMs": 4142.400000000023,
+          "heroReadyMs": 4286.79999999993,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.899999999999636,
+          "p95": 449.6999999999989,
+          "p99": 449.6999999999989,
+          "max": 449.6999999999989,
+          "over100": 4
+        },
+        {
+          "genre": 4,
+          "readyToFocusMs": 0,
+          "preparationMs": 4501.199999999953,
+          "heroReadyMs": 4632.20000000007,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 16.80000000000109,
+          "p95": 116.60000000000036,
+          "p99": 433.39999999999964,
+          "max": 433.39999999999964,
+          "over100": 3
+        },
+        {
+          "genre": 5,
+          "readyToFocusMs": 0,
+          "preparationMs": 1309.9000000000233,
+          "heroReadyMs": 3032.600000000093,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 33.099999999999454,
+          "p95": 600.1000000000004,
+          "p99": 600.1000000000004,
+          "max": 600.1000000000004,
+          "over100": 4
+        },
+        {
+          "genre": 6,
+          "readyToFocusMs": 0.09999999997671694,
+          "preparationMs": 3876.5999999999767,
+          "heroReadyMs": 4310.900000000023,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "p50": 49.79999999999927,
+          "p95": 750,
+          "p99": 750,
+          "max": 750,
+          "over100": 2
+        }
+      ],
+      "cpuBitmapSource": [
+        {
+          "premultiply": false,
+          "genre": 0,
+          "preparationMs": 4468.099999999977,
+          "heroReadyMs": 5598.100000000093,
+          "max": 633.2000000000007,
+          "p95": 633.2000000000007
+        },
+        {
+          "premultiply": true,
+          "genre": 0,
+          "preparationMs": 7763,
+          "heroReadyMs": 5308.29999999993,
+          "max": 683.2000000000007,
+          "p95": 683.2000000000007
+        }
+      ],
+      "rasterBackendControl": [
+        {
+          "genre": 0,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "max": 666.6999999999989,
+          "p95": 666.6999999999989,
+          "rasterBackend": "default GPU"
+        },
+        {
+          "genre": 0,
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "max": 100,
+          "p95": 66.70000000000073,
+          "rasterBackend": "CPU flag diagnostic only"
+        }
+      ],
+      "productionGraphicsChangeApplied": false
+    },
+    "physicalLimitProven": false,
+    "academicNotice": "Shared footer partial and README; does not establish third-party permissions",
+    "codegraph": "Operational again during closure; some index entries stale; current on-disk sources and callers inspected",
+    "noNewInfrastructureInvestigation": true,
+    "noNewLoadTests": true,
+    "browserReuse": "30/30 local at c080f36; changed footer covered by 11 visual states and 8 layouts; entire browser suite required on final CI SHA",
+    "codeCommitsBeforeFinalDocumentation": [
+      "337181d fix(graphics): preserve elapsed motion time and optimize atmosphere compositing",
+      "7b231c1 fix(a11y): allow zoom and keyboard bypass on internal pages",
+      "3c069e7 fix(ci): use full Chromium and preserve isolated browser evidence",
+      "9df789e fix(a11y): improve contrast and visible navigation focus",
+      "dec0da6 perf(web): compress public static assets with Brotli and Gzip",
+      "64af8f9 fix(catalog): keep cache versions and query keys consistent",
+      "b30c35d fix(ci): validate graphics with Mesa and synchronized state reads",
+      "9fa211c fix(test): pair Silver progress with renderer frame timestamps",
+      "6776c7e fix(logging): report the actual host environment",
+      "ee0b13e fix(catalog): wrap populated pagination on narrow screens",
+      "9b3c8da feat(seo): add trusted public metadata and indexing boundaries",
+      "c080f36 docs(validation): consolidate technical results and release blockers",
+      "9c0b1ce fix(security): prevent forged lines in application logs",
+      "b0c51ea docs(site): clarify academic use and third-party artwork rights"
+    ]
+  }
+}

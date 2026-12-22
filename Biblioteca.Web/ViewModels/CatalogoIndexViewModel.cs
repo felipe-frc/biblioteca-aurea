@@ -20,6 +20,10 @@ namespace Biblioteca.Web.ViewModels
 
         public int TotalEmprestados { get; set; }
 
+        public int? CategoriaId { get; set; }
+
+        public string? CategoriaNome { get; set; }
+
         public bool HasPreviousPage => CurrentPage > 1;
 
         public bool HasNextPage => CurrentPage < TotalPages;
@@ -27,6 +31,7 @@ namespace Biblioteca.Web.ViewModels
         public bool HasLivros => Livros.Any();
 
         public bool HasFiltros =>
+            CategoriaId.HasValue ||
             !string.IsNullOrWhiteSpace(Busca) ||
             !string.Equals(Disponibilidade, "todos", StringComparison.OrdinalIgnoreCase);
     }

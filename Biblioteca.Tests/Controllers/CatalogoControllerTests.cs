@@ -6,6 +6,7 @@ using Biblioteca.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
@@ -13,6 +14,59 @@ namespace Biblioteca.Tests.Controllers;
 
 public class CatalogoControllerTests
 {
+    [Fact]
+    public void Index_CategoriaFiltraRelacaoRealEIsolaCacheDeOutrasCategorias()
+    {
+        using var context = CriarContexto();
+        var romance = new Categoria("Romance");
+        var fantasia = new Categoria("Fantasia");
+        context.Categorias.AddRange(romance, fantasia);
+        var livroRomance = CriarLivro("Romance de teste");
+        var livroFantasia = CriarLivro("Fantasia de teste");
+        context.Livros.AddRange(livroRomance, livroFantasia);
+        context.SaveChanges();
+        context.LivroCategorias.AddRange(new LivroCategoria(livroRomance.Id, romance.Id), new LivroCategoria(livroFantasia.Id, fantasia.Id));
+        context.SaveChanges();
+        var controller = CriarController(context);
+
+        var primeiro = ObterIndexViewModel(controller.Index(categoriaId: romance.Id));
+        var segundo = ObterIndexViewModel(controller.Index(categoriaId: fantasia.Id));
+        var todos = ObterIndexViewModel(controller.Index());
+        var inexistente = ObterIndexViewModel(controller.Index(categoriaId: int.MaxValue));
+
+        Assert.Equal(livroRomance.Id, Assert.Single(primeiro.Livros).Id);
+        Assert.Equal("Romance", primeiro.CategoriaNome);
+        Assert.True(primeiro.HasFiltros);
+        Assert.Equal(livroFantasia.Id, Assert.Single(segundo.Livros).Id);
+        Assert.Equal(2, todos.TotalLivros);
+        Assert.Empty(inexistente.Livros);
+        Assert.True(inexistente.HasFiltros);
+    }
+
+    [Fact]
+    public void Index_CategoriaMantemBuscaDisponibilidadeEPaginacao()
+    {
+        using var context = CriarContexto();
+        var categoria = new Categoria("Romance");
+        context.Categorias.Add(categoria);
+        context.SaveChanges();
+        for (var i = 0; i < 9; i++)
+        {
+            var livro = CriarLivro($"Leitura {i}", disponivel: i != 8);
+            context.Livros.Add(livro);
+            context.SaveChanges();
+            context.LivroCategorias.Add(new LivroCategoria(livro.Id, categoria.Id));
+        }
+        context.SaveChanges();
+
+        var model = ObterIndexViewModel(CriarController(context).Index(busca: "Leitura", disponibilidade: "disponiveis", page: 2, categoriaId: categoria.Id));
+        Assert.Equal(8, model.TotalLivros);
+        Assert.Equal(2, model.CurrentPage);
+        Assert.Equal(2, model.TotalPages);
+        Assert.Equal(2, model.Livros.Count);
+        Assert.Equal(categoria.Id, model.CategoriaId);
+    }
+
     private static BibliotecaDbContext CriarContexto()
     {
         var options = new DbContextOptionsBuilder<BibliotecaDbContext>()
@@ -25,7 +79,7 @@ public class CatalogoControllerTests
     private static CatalogoController CriarController(BibliotecaDbContext context)
     {
         var cache = new MemoryCache(new MemoryCacheOptions());
-        var cacheVersionService = new CatalogoCacheVersionService(cache);
+        var cacheVersionService = new CatalogoCacheVersionService();
 
         return new CatalogoController(
             context,
@@ -586,7 +640,7 @@ public class CatalogoControllerTests
     {
         using var context = CriarContexto();
         var cache = new MemoryCache(new MemoryCacheOptions());
-        var cacheVersionService = new CatalogoCacheVersionService(cache);
+        var cacheVersionService = new CatalogoCacheVersionService();
         var controller = CriarController(context, cache, cacheVersionService);
 
         context.Livros.Add(CriarLivro("Clean Code"));
@@ -605,5 +659,56 @@ public class CatalogoControllerTests
         var segundoModel = ObterIndexViewModel(segundoResultado);
 
         Assert.Equal(2, segundoModel.TotalLivros);
+    }
+    [Fact]
+    public void Index_SearchMatchingOldEmptyMarker_MustNotReuseTheUnfilteredCatalog()
+    {
+        using var context = CriarContexto();
+        context.Livros.Add(CriarLivro("Clean Code"));
+        context.SaveChanges();
+        var controller = CriarController(context);
+        Assert.Single(ObterIndexViewModel(controller.Index()).Livros);
+        Assert.Empty(ObterIndexViewModel(controller.Index(busca: "sem-busca")).Livros);
+    }
+
+    [Fact]
+    public void Index_DifferentCaseSensitiveSearches_MustKeepTheirOwnResults()
+    {
+        using var context = CriarContexto();
+        context.Livros.Add(CriarLivro("Clean Code"));
+        context.SaveChanges();
+        var controller = CriarController(context);
+        Assert.Empty(ObterIndexViewModel(controller.Index(busca: "clean")).Livros);
+        Assert.Single(ObterIndexViewModel(controller.Index(busca: "Clean")).Livros);
+    }
+
+
+    [Fact]
+    public void Index_LogValuesCannotForgeLinesAndDoNotChangeSearchOrCacheSemantics()
+    {
+        using var context = CriarContexto();
+        using var cache = new MemoryCache(new MemoryCacheOptions());
+        var logger = new SearchLogRecorder();
+        var controller = new CatalogoController(context, logger, cache, new CatalogoCacheVersionService());
+        const string search = "Clean\r\nFORGED_EVENT_MARKER";
+
+        var cold = ObterIndexViewModel(controller.Index(busca: search));
+        var warm = ObterIndexViewModel(controller.Index(busca: search));
+
+        Assert.Equal(search, cold.Busca);
+        Assert.Equal(search, warm.Busca);
+        Assert.Equal(new[] { "Clean\\r\\nFORGED_EVENT_MARKER", "Clean\\r\\nFORGED_EVENT_MARKER" }, logger.SearchValues);
+    }
+
+    private sealed class SearchLogRecorder : ILogger<CatalogoController>
+    {
+        public List<string> SearchValues { get; } = [];
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel level) => true;
+        public void Log<TState>(LogLevel level, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            if (state is IEnumerable<KeyValuePair<string, object?>> properties)
+                SearchValues.AddRange(properties.Where(p => p.Key == "Busca").Select(p => p.Value?.ToString() ?? ""));
+        }
     }
 }

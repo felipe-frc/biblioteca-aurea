@@ -17,8 +17,8 @@ namespace Biblioteca.Web.Services
                 logger.LogError(
                     exceptionFeature.Error,
                     "Excecao nao tratada em {Method} {Path} (CorrelationId: {CorrelationId})",
-                    context.Request.Method,
-                    exceptionFeature.Path,
+                    LogText.SingleLine(context.Request.Method),
+                    LogText.SingleLine(exceptionFeature.Path),
                     context.TraceIdentifier);
             }
 

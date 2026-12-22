@@ -39,7 +39,7 @@ namespace Biblioteca.Web.Controllers
         /// <summary>
         /// Exibe o catálogo público de livros com busca, filtro por disponibilidade e paginação.
         /// </summary>
-        public IActionResult Index(string? busca = null, string disponibilidade = "todos", int page = 1)
+        public IActionResult Index(string? busca = null, string disponibilidade = "todos", int page = 1, int? categoriaId = null)
         {
             busca = busca?.Trim() ?? string.Empty;
 
@@ -54,14 +54,15 @@ namespace Biblioteca.Web.Controllers
                 busca,
                 disponibilidade,
                 page,
-                _cacheVersionService.GetCurrentVersion());
+                _cacheVersionService.GetCurrentVersion(),
+                categoriaId);
 
             if (_cache.TryGetValue(cacheKey, out CatalogoIndexViewModel? modelCache) && modelCache is not null)
             {
                 _logger.LogInformation(
                     "Catálogo público carregado do cache. Busca: {Busca}, Disponibilidade: {Disponibilidade}, Página: {Pagina}",
-                    busca,
-                    disponibilidade,
+                    LogText.SingleLine(busca),
+                    LogText.SingleLine(disponibilidade),
                     page);
 
                 return View(modelCache);
@@ -70,6 +71,9 @@ namespace Biblioteca.Web.Controllers
             var query = _context.Livros
                 .AsNoTracking()
                 .AsQueryable();
+
+            if (categoriaId.HasValue)
+                query = query.Where(l => l.LivroCategorias.Any(lc => lc.CategoriaId == categoriaId.Value));
 
             if (!string.IsNullOrWhiteSpace(busca))
             {
@@ -109,6 +113,10 @@ namespace Biblioteca.Web.Controllers
                 Livros = livros,
                 Busca = busca,
                 Disponibilidade = disponibilidade,
+                CategoriaId = categoriaId,
+                CategoriaNome = categoriaId.HasValue
+                    ? _context.Categorias.AsNoTracking().Where(c => c.Id == categoriaId.Value).Select(c => c.Nome).FirstOrDefault()
+                    : null,
                 CurrentPage = page,
                 TotalPages = totalPages,
                 TotalLivros = totalLivros,
@@ -125,24 +133,22 @@ namespace Biblioteca.Web.Controllers
 
             _logger.LogInformation(
                 "Catálogo público armazenado em cache. Busca: {Busca}, Disponibilidade: {Disponibilidade}, Página: {Pagina}",
-                busca,
-                disponibilidade,
+                LogText.SingleLine(busca),
+                LogText.SingleLine(disponibilidade),
                 page);
 
             return View(model);
         }
 
-        private static string CriarChaveCache(
+        private static object CriarChaveCache(
             string? busca,
             string disponibilidade,
             int page,
-            long version)
+            long version,
+            int? categoriaId)
         {
-            var buscaNormalizada = string.IsNullOrWhiteSpace(busca)
-                ? "sem-busca"
-                : busca.Trim().ToLowerInvariant();
-
-            return $"catalogo-publico:v={version}:busca={buscaNormalizada}:disponibilidade={disponibilidade}:page={page}";
+            // Keep each query component distinct and preserve the provider's search semantics.
+            return ("catalogo-publico", version, busca?.Trim() ?? string.Empty, disponibilidade, page, categoriaId);
         }
     }
 }

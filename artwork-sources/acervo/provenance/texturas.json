@@ -1,0 +1,1577 @@
+[
+  {
+    "id": 1,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-01/front.webp",
+    "bytes_base": 343164,
+    "bytes_nova": 576740,
+    "pixels": [
+      1737,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "2c2d266a554c43bf7a8994151b106ec29225738f90d630b0088089cb6c8de78a",
+    "sha256_base": "ba56c9d889a2b5f4283a4930c87e3913299ea8571956fb8aceaa03314c26f740"
+  },
+  {
+    "id": 1,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-01/spine.webp",
+    "bytes_base": 51900,
+    "bytes_nova": 17124,
+    "pixels": [
+      196,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "879dd87d5991329de921aef3ddc0d755bf0bbaa0dfc405798f5a6f5b7aa25abd",
+    "sha256_base": "9530da87d2b3a7e3d092027b710dbed93e50eb964899a935232d6befda4ada71"
+  },
+  {
+    "id": 1,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788584395712/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-01/back.webp",
+    "bytes_base": 70456,
+    "bytes_nova": 40216,
+    "pixels": [
+      1390,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "4dd661ad4ca553f7b5400e34190508b784469d92758a19bd26cd653355e50930",
+    "sha256_base": "13ba2ce3f5be795728ad0074817ef8c7dd1ed1f469db1f8f942472e01eb0b814"
+  },
+  {
+    "id": 2,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-02/front.webp",
+    "bytes_base": 220950,
+    "bytes_nova": 717946,
+    "pixels": [
+      1932,
+      2787
+    ],
+    "modo": "RGB",
+    "sha256": "a75ddc317639b751017743620d628c68da4e30d19b1613e95a93f927656bd47e",
+    "sha256_base": "d86927115ef55a9c3d8f2149a888f31716f8ed12701015d586478302ce785345"
+  },
+  {
+    "id": 2,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-02/spine.webp",
+    "bytes_base": 51838,
+    "bytes_nova": 15006,
+    "pixels": [
+      240,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "e8e04d85790d8e6e603cc1ef4902208055feed9e7a5bda4b10d9f6a05ad58508",
+    "sha256_base": "77cc9d514eb0642b4e0fa4029a64190a13da2b200bb083e27fd53b2ff1fd2cd4"
+  },
+  {
+    "id": 2,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786555656862/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-02/back.webp",
+    "bytes_base": 48298,
+    "bytes_nova": 41594,
+    "pixels": [
+      1420,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "cc3dda45acd94ac6d1191b9025a7678283cfcd632a55c7eaa456378ea5603b07",
+    "sha256_base": "daa803c624725e9b616a87d46e42d9e97bceb2d5b091185c40d61483044663ff"
+  },
+  {
+    "id": 3,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-03/front.webp",
+    "bytes_base": 1039182,
+    "bytes_nova": 805074,
+    "pixels": [
+      1929,
+      2896
+    ],
+    "modo": "RGB",
+    "sha256": "61d0e85603758cee6acd78946ae7a0be82bf7319c824967559c7e057a70696c2",
+    "sha256_base": "9d091c47d6fc040540de1775c2c5e402413537466d0fa3cf05c45cac3b9a8aaa"
+  },
+  {
+    "id": 3,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-03/spine.webp",
+    "bytes_base": 51558,
+    "bytes_nova": 16300,
+    "pixels": [
+      156,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "0c7ca40cd2ca103d9855b82fe9d37c5d1dc918194bdbd79c4bc29d94dbb6a458",
+    "sha256_base": "5f089b795df825547a435878ed0530fbe3e69e261fe3d7407f2f3fdc1a85865e"
+  },
+  {
+    "id": 3,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9788551004449/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-03/back.webp",
+    "bytes_base": 62656,
+    "bytes_nova": 40230,
+    "pixels": [
+      1364,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "b6826f25fd87746560bd993b9f44bb1b2be58885e8a34ad03a8bf500a544cc9e",
+    "sha256_base": "ebcb57b04cc4374e900bee810874b9592507db18bfbebda1c1d1c087a1427941"
+  },
+  {
+    "id": 4,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-04/front.webp",
+    "bytes_base": 211694,
+    "bytes_nova": 128382,
+    "pixels": [
+      988,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "3f68671636d6781e75490b305893d4dec66825929277128e2c6a493cbaa8e27c",
+    "sha256_base": "91afe82392625145909ca1b990f64713ebe33d803cd5960d34a8ac9d7c6a2901"
+  },
+  {
+    "id": 4,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-04/spine.webp",
+    "bytes_base": 56054,
+    "bytes_nova": 13596,
+    "pixels": [
+      196,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "ad1474c37ffd3dfc11e2a87816717dcd886191ca1792773a39877ed3a305e6e5",
+    "sha256_base": "b2eaa11afc43dd7c731fcc8e0af929bb184f3d205ebf7e9205573672bd213401"
+  },
+  {
+    "id": 4,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786559812738/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-04/back.webp",
+    "bytes_base": 47222,
+    "bytes_nova": 24028,
+    "pixels": [
+      988,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "ad38127e02434d9d1c07e6394931f8e056c91bceea724468250644d587281e2d",
+    "sha256_base": "930ec6af9565e204b664a5a58a995fe631f5b763f14876e94f584272ac920116"
+  },
+  {
+    "id": 5,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-05/front.webp",
+    "bytes_base": 760730,
+    "bytes_nova": 543752,
+    "pixels": [
+      1937,
+      2787
+    ],
+    "modo": "RGB",
+    "sha256": "dfca5de1055d4421fc1f1465fe1258bb05171725327f0667aec7b88dc0160682",
+    "sha256_base": "988e8c1f2a31f95ebf48d5d26ad459fa4c12221590ae4048c211a04c807b6144"
+  },
+  {
+    "id": 5,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-05/spine.webp",
+    "bytes_base": 40654,
+    "bytes_nova": 12044,
+    "pixels": [
+      190,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "df4d8bc32d82cb5e5ca0f367937dca732bf86ef058391c5a2a00c6e9433281eb",
+    "sha256_base": "778ae3b1d524be197623b50c66223731bf1e24dfc5ef0747fcd03fb3683e0ad6"
+  },
+  {
+    "id": 5,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/9786584952065/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/romance/edicao-05/back.webp",
+    "bytes_base": 43170,
+    "bytes_nova": 38976,
+    "pixels": [
+      1423,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "94b5859a01cfef52527adf5ec9e52c618a125c28f716a11b07309023c6848b1d",
+    "sha256_base": "2dcc1d18d19e02ccea6a8f96509a8144d30ae5ecba90dd28b60c6f84a882f38b"
+  },
+  {
+    "id": 6,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-06/front.webp",
+    "bytes_base": 734594,
+    "bytes_nova": 785532,
+    "pixels": [
+      1618,
+      2479
+    ],
+    "modo": "RGB",
+    "sha256": "9d0b72cc767e734c7853211be73e260d3390f4a137ca744286516c70b8c77ea5",
+    "sha256_base": "0fa29f4eaf461245ac8c724d2b9af35e5e19a240bdea50b4a37838390f72fc5d"
+  },
+  {
+    "id": 6,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-06/spine.webp",
+    "bytes_base": 47008,
+    "bytes_nova": 12628,
+    "pixels": [
+      156,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "9844500f1b57d5558dd785117eb2fedbd66e18c1a99813aecced99256e89601b",
+    "sha256_base": "5d2bd33f34216bae1d4fd908a06131fae7c65806f1de55b49470165dc31767a8"
+  },
+  {
+    "id": 6,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555327557/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-06/back.webp",
+    "bytes_base": 64740,
+    "bytes_nova": 37600,
+    "pixels": [
+      1337,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "ceb1524bcc9e57651e769f589be0761c277d157a459925756ac1a25035207ece",
+    "sha256_base": "29d47746b651f61206222b9c593fadc3197b1077c677ff5ce78fd757846d9dcd"
+  },
+  {
+    "id": 7,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-07/front.webp",
+    "bytes_base": 784168,
+    "bytes_nova": 1068052,
+    "pixels": [
+      1665,
+      2528
+    ],
+    "modo": "RGB",
+    "sha256": "8d00d004cc0d690e72e738012dd08434f8e9433c514be3c4cf4cfb1c2583cc8b",
+    "sha256_base": "b4e2b91b27711890544c085ba52056b769993db4e56d680f0c858844bff0989a"
+  },
+  {
+    "id": 7,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-07/spine.webp",
+    "bytes_base": 71992,
+    "bytes_nova": 17438,
+    "pixels": [
+      312,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "ad2ad8c6605be683d5c4a8a2fdde50282fb28ac1888d4b6b06ec00866e6980ac",
+    "sha256_base": "fab3dec87afb9202c9fa5db7b881396bc8d38fbc836548fed3151fbba675e7ea"
+  },
+  {
+    "id": 7,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786555113631/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-07/back.webp",
+    "bytes_base": 80262,
+    "bytes_nova": 36174,
+    "pixels": [
+      1349,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "b603d8ceb4b641f264b37056d990edd30809bcc16d1e90d8b053e18e7df9b6fd",
+    "sha256_base": "7e1cbef4490fdbd3a59658882aaf0de9fc75813dcfc83db750ab30ecb062092f"
+  },
+  {
+    "id": 8,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-08/front.webp",
+    "bytes_base": 666522,
+    "bytes_nova": 685462,
+    "pixels": [
+      1752,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "79a6b905f7b21329b945405667f8cf19a139b5ca76ad492f521ecb4e689f9bf1",
+    "sha256_base": "825fe42d94a0f84c506bee44ff3d1cc9a279fdc80c7999792239aeac62c959fe"
+  },
+  {
+    "id": 8,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-08/spine.webp",
+    "bytes_base": 76456,
+    "bytes_nova": 20622,
+    "pixels": [
+      285,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "473dde0ad366d7d15cdfdfde7ff6d23e170715536329c607f6a4935b35b40675",
+    "sha256_base": "89b381bc69054df19b38342c6ea6a506a65b05d0e3022cb7300d0cd260047da2"
+  },
+  {
+    "id": 8,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788542243109/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-08/back.webp",
+    "bytes_base": 73208,
+    "bytes_nova": 42734,
+    "pixels": [
+      1402,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "d9dd4fbf3a753f111d12cf941d04565669df58af78a382526f3dcb0cec930cfb",
+    "sha256_base": "44a8614330193bc57ec799a10883435081e705013cb9359f79ec2f083e08a781"
+  },
+  {
+    "id": 9,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-09/front.webp",
+    "bytes_base": 787876,
+    "bytes_nova": 750422,
+    "pixels": [
+      1788,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "7b1b663f4bb3cf23ed261ba0105e5f27aa104a92734b8bcbee76b65237e140d2",
+    "sha256_base": "bfac2201a0e56f14c1c98bb987b644791ab3340430824ac0d9ecb58837305d19"
+  },
+  {
+    "id": 9,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-09/spine.webp",
+    "bytes_base": 57032,
+    "bytes_nova": 19490,
+    "pixels": [
+      285,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "10f99fb21a8941958586b19b14e2456a6ea0b63fc7b6697fb26e18e9dfb8f1a0",
+    "sha256_base": "533cf55943acaefbf65395ce06ce18e64bba1013eb6e097c1a7d3d34b46dc009"
+  },
+  {
+    "id": 9,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9786559810727/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-09/back.webp",
+    "bytes_base": 43062,
+    "bytes_nova": 41584,
+    "pixels": [
+      1430,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "6cff6b1b96afd590da3cd51c7bb3b94c08aef8bc3b5dfd52ceaebcc36363bfed",
+    "sha256_base": "b20515d1347da64ead6852402b603f60f9be15bc2a920d87817fdffac43fc654"
+  },
+  {
+    "id": 10,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-10/front.webp",
+    "bytes_base": 1593338,
+    "bytes_nova": 803546,
+    "pixels": [
+      1646,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "8e864dff0222c645bc4c0fd4c2070fd3d2e76ffb9f71f1f36be58e5d4247f5f5",
+    "sha256_base": "51947cb18b8b21cec4baef19b9b06d3dae301428840a0cf974ac3685b980c270"
+  },
+  {
+    "id": 10,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-10/spine.webp",
+    "bytes_base": 49788,
+    "bytes_nova": 14170,
+    "pixels": [
+      189,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "8dd7c1df5d62f73c73d33476cb108c60a0810f60f7a3177a0e42d2824d209db9",
+    "sha256_base": "65d478c1c42fce494d603e53a91ddc29dc792ef47d8c83db99180a879a030593"
+  },
+  {
+    "id": 10,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/9788595084742/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/fantasia/edicao-10/back.webp",
+    "bytes_base": 65736,
+    "bytes_nova": 37578,
+    "pixels": [
+      1317,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "bf8551167540ab603564f7d120de4430fb140a56f46d14ea98ca0c6255c7347c",
+    "sha256_base": "31a1adc871933d328587f08135509a46c3174dcb9b1f52ecdaa4cdf57e1fcbc8"
+  },
+  {
+    "id": 11,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-11/front.webp",
+    "bytes_base": 209454,
+    "bytes_nova": 285806,
+    "pixels": [
+      1024,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "44894cf34ac73482937e93332937c72216922d45bd0e60dc145ab4bccb0be033",
+    "sha256_base": "18b6132fb3e4fbd6d4aea63a767cb95113e09379adc69411285355fdaa748bc8"
+  },
+  {
+    "id": 11,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-11/spine.webp",
+    "bytes_base": 45096,
+    "bytes_nova": 22668,
+    "pixels": [
+      356,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "603a8d84f0e512635ac87aacd08861ada8519586bf5efc8a968e8614fb91d8ea",
+    "sha256_base": "be9acc5e4974745c901a6be85f7857d94188705a8db188709f89f391f55326d5"
+  },
+  {
+    "id": 11,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576578970/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-11/back.webp",
+    "bytes_base": 22456,
+    "bytes_nova": 31446,
+    "pixels": [
+      1024,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "d66c0882058478027ee5127f81dcd89e8815e2a8cd9938680de827dfca80de8c",
+    "sha256_base": "518acb09357e6c072d23bda16f8ab01fdf9ea58ec88def36f675ceffabb6bc79"
+  },
+  {
+    "id": 12,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-12/front.webp",
+    "bytes_base": 88752,
+    "bytes_nova": 907376,
+    "pixels": [
+      1671,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "11be01553ad317e1cbda2faa1edbe5930f3c6a55a3ee980c3cbc1fed65aac260",
+    "sha256_base": "590b1d0b118f8d7d1da2c30828b32e045885844a55ce0d39e7a19e4fa682cbb3"
+  },
+  {
+    "id": 12,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-12/spine.webp",
+    "bytes_base": 26976,
+    "bytes_nova": 18474,
+    "pixels": [
+      228,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "0c56a107ccbabfe08880dc594e481463713756076c0a97ae1585e12bb059e55e",
+    "sha256_base": "6e45891ad0a13d35f925d81699d23e1f4588bafc6087f460de54bce8bb34a3f1"
+  },
+  {
+    "id": 12,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788535932966/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-12/back.webp",
+    "bytes_base": 30626,
+    "bytes_nova": 38878,
+    "pixels": [
+      1337,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "747f36436914bfe64605b1aaad66560eb931debf284478489a0482d4c9e85481",
+    "sha256_base": "036dbe3bab45d2ea2cdcce0fff57c2617d8fea3341d04ad573fd27aa2fbeb4cd"
+  },
+  {
+    "id": 13,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-13/front.webp",
+    "bytes_base": 670714,
+    "bytes_nova": 837062,
+    "pixels": [
+      1500,
+      2157
+    ],
+    "modo": "RGB",
+    "sha256": "8d8492c81866e260ade29fefb4e7427f8620fdde792490ede929a70fbd23e4aa",
+    "sha256_base": "6f55d94022fa48bee897688c3f3566c0c0e830b2cd09a3269b46dc7228a3c4e8"
+  },
+  {
+    "id": 13,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-13/spine.webp",
+    "bytes_base": 101120,
+    "bytes_nova": 21254,
+    "pixels": [
+      420,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "77e189bd5d8bf615dd3eeea52fd89848de69501b1ef0f8bf0a02e67cb95feb5f",
+    "sha256_base": "5d7231ce49d25470afb79cb1f65a7e6402514264c5032826a851d1106a52832f"
+  },
+  {
+    "id": 13,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556510204/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-13/back.webp",
+    "bytes_base": 94086,
+    "bytes_nova": 44398,
+    "pixels": [
+      1424,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "4ab5f20b9c9896147519e05e03faaab08484a48d43ad591eaa50d8dcf6d04b5d",
+    "sha256_base": "d53ba5d3cfb05a8ae31f074b582f736aa7e9667bd259f0a2c951b73fb61c6fe4"
+  },
+  {
+    "id": 14,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-14/front.webp",
+    "bytes_base": 324970,
+    "bytes_nova": 380370,
+    "pixels": [
+      1008,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "1d337291dd4c8ebab8c65a9ed931c4396b49f320cc75d028176ad173d083e99e",
+    "sha256_base": "845c934b3303fd1c1eebe0b71365925ca9c2ad32ac0044268779ee8e6449787f"
+  },
+  {
+    "id": 14,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-14/spine.webp",
+    "bytes_base": 67052,
+    "bytes_nova": 16062,
+    "pixels": [
+      223,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "a9caa031fa472cc2c61117bc38d261fe8da47078fef5e90e38440c2f51917edc",
+    "sha256_base": "9b262428bf7f9a9cfb43d761a08087b2a46094e2d85a08c74ca6f42850ea8954"
+  },
+  {
+    "id": 14,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788556511218/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-14/back.webp",
+    "bytes_base": 47552,
+    "bytes_nova": 28164,
+    "pixels": [
+      1008,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "accc3172864e221f0b1120add53ae20b68499c4beea9743494a41717675fd99b",
+    "sha256_base": "6e4ca7ccb3fad5c09f4a0597aac77fc050f2f4d998e914a24c1f28200ad4ec6b"
+  },
+  {
+    "id": 15,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-15/front.webp",
+    "bytes_base": 219110,
+    "bytes_nova": 178242,
+    "pixels": [
+      667,
+      1000
+    ],
+    "modo": "RGB",
+    "sha256": "af0ff92351fe0a080ca9358d46f1cfb8bf4765e2634be7dcc6fa567b7f612f23",
+    "sha256_base": "d12be1d9fa596fab4b4f4da8dd6f478e45c48cb2d25a5c10f3116d040669a6bc"
+  },
+  {
+    "id": 15,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-15/spine.webp",
+    "bytes_base": 43366,
+    "bytes_nova": 18902,
+    "pixels": [
+      169,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "f03d239a5e59aec6ea4509eceb6e7406cc70fae38f866f8ff553beed3d52ec0b",
+    "sha256_base": "2bd4e0d242e2ddd683f841b52a1779fc607df2bf33ee10efe7bdef72f1ac5c04"
+  },
+  {
+    "id": 15,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/9788576574835/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/ficcao/edicao-15/back.webp",
+    "bytes_base": 136842,
+    "bytes_nova": 50714,
+    "pixels": [
+      1333,
+      1995
+    ],
+    "modo": "RGB",
+    "sha256": "b29f18cf900a997fca8a35d6171cfe9e0b8f05439aa9b1bc74f2e0bf0da8f9fd",
+    "sha256_base": "b9e3256d308eea2dbd8e5aba1bbca3fb145ac52b7691e71811fcbb7571269c20"
+  },
+  {
+    "id": 16,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-16/front.webp",
+    "bytes_base": 524978,
+    "bytes_nova": 280630,
+    "pixels": [
+      886,
+      1406
+    ],
+    "modo": "RGB",
+    "sha256": "491e4a12d0d20862233cd63158290dfac59b159109e7de12ce90f6ef1759cedc",
+    "sha256_base": "19ad39b29fb86f82f5d4ad26c879e84f0f18254490fdf8b71d50e65ebc9ff526"
+  },
+  {
+    "id": 16,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-16/spine.webp",
+    "bytes_base": 61216,
+    "bytes_nova": 15034,
+    "pixels": [
+      178,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "9123f18d8a83f600fabf5bff628d893d7ad3a702cd06a90a6804dc28d0665736",
+    "sha256_base": "42d2ec121465ed43135f9de3e55d1cacfc22021b914608492f534c929c15b969"
+  },
+  {
+    "id": 16,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788543113258/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-16/back.webp",
+    "bytes_base": 33458,
+    "bytes_nova": 26808,
+    "pixels": [
+      945,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "a49397de87f2b55eee533181760797e7c6028fb5413b09f1e4ac8798d332d3fe",
+    "sha256_base": "e06b99c165d101d02ec21f1734fdde283804a3a83c85316f1f3cefe6ab57105a"
+  },
+  {
+    "id": 17,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-17/front.webp",
+    "bytes_base": 294064,
+    "bytes_nova": 846310,
+    "pixels": [
+      1653,
+      2448
+    ],
+    "modo": "RGB",
+    "sha256": "87410a1f0e9943fa1fccf0c10b091b63b4049371fbdbe30eba32ccf5a45360ee",
+    "sha256_base": "dff168adf172ebe64d88fc59dad620517a068e6f6f12629599cb8e0f338a6c19"
+  },
+  {
+    "id": 17,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-17/spine.webp",
+    "bytes_base": 49356,
+    "bytes_nova": 16770,
+    "pixels": [
+      163,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "e2ba5699abd7223891422f442bdc09bac67483393c0973ee8c8d04c9217c5f85",
+    "sha256_base": "93937a61acf03722150ad763d832e5e69340d51243ad3620a5c0dac9fc55c762"
+  },
+  {
+    "id": 17,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786555326192/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-17/back.webp",
+    "bytes_base": 66632,
+    "bytes_nova": 43634,
+    "pixels": [
+      1383,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "d180700f2f1e58df8e215eadf63ef932d767a157cf2b241a7604988a148f3b23",
+    "sha256_base": "ddd3adcea67608a42ac73b7cc1155429d79faabd74b5d72cb97606b0832290bc"
+  },
+  {
+    "id": 18,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-18/front.webp",
+    "bytes_base": 139570,
+    "bytes_nova": 328984,
+    "pixels": [
+      1066,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "2139515899c516910bb05c62a79e20f3b243eec60aaa7bee295dfab4b28d4e41",
+    "sha256_base": "ccd23961bddf395c628188db012adf930c6143da3f18d852d24c0ba674496fa8"
+  },
+  {
+    "id": 18,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-18/spine.webp",
+    "bytes_base": 52408,
+    "bytes_nova": 18190,
+    "pixels": [
+      178,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "3a8674ba4b34c67af9125d28e71275f663a1e4b6741529e0a7537d2689e45820",
+    "sha256_base": "1b147753d1ee7681c5cf0645c025b406c8f6287b8a2bf498be17b71f6c5f78bc"
+  },
+  {
+    "id": 18,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788576832478/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-18/back.webp",
+    "bytes_base": 32950,
+    "bytes_nova": 32366,
+    "pixels": [
+      1066,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "a8bb99926eda1868c6e9b0eb6fd787c039b95a36ba56df2e07fb2ca64e8535c9",
+    "sha256_base": "dd8dc89c18e3c4ef1c806ada46f80bf58a62f932c622c2b6d92da660995e7526"
+  },
+  {
+    "id": 19,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-19/front.webp",
+    "bytes_base": 592734,
+    "bytes_nova": 1067374,
+    "pixels": [
+      1488,
+      2079
+    ],
+    "modo": "RGB",
+    "sha256": "b1f113a4ae2befc35334fd40accb2740111d34a1be51235dc7faad0ecef4de37",
+    "sha256_base": "830bfc026a007a2b2f1d24529bac844e484f2ea036d0155c501940bf3c1a1c3e"
+  },
+  {
+    "id": 19,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-19/spine.webp",
+    "bytes_base": 50562,
+    "bytes_nova": 17714,
+    "pixels": [
+      242,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "3d2e3a890762f9a28e50e420d1acbe5b9b16ac2625cbca6aa9e768da1d7d7d48",
+    "sha256_base": "5cc1b22f1c6f7a3bf8f5f8a5ec93afd7c3786d94d9e704e669c427e540ad10d8"
+  },
+  {
+    "id": 19,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9786584952621/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-19/back.webp",
+    "bytes_base": 44404,
+    "bytes_nova": 40232,
+    "pixels": [
+      1466,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "223fd30752772c1664373a259111341be1773aa3d096eaeb597bbfc1902b3b6b",
+    "sha256_base": "0c0a4b9a18f55467110a81b518f14fef3d552cc73b13e7d6f617a758970115fe"
+  },
+  {
+    "id": 20,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-20/front.webp",
+    "bytes_base": 2053364,
+    "bytes_nova": 354510,
+    "pixels": [
+      1934,
+      2790
+    ],
+    "modo": "RGB",
+    "sha256": "b6b18d3a1ef86d95157109d4247a12fba95b508d6c67ed92d5c863453d34928d",
+    "sha256_base": "4dfa3aebda958e4acd73ae844d7c0038580c177574fb68bb2f1efff3b1a41b89"
+  },
+  {
+    "id": 20,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-20/spine.webp",
+    "bytes_base": 50996,
+    "bytes_nova": 12658,
+    "pixels": [
+      156,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "2680d2a98a4657f2f1026503d2c29ea2c748e599bfa40a78683fc20c21c9f027",
+    "sha256_base": "28c7fe39bb6c0c970f599347667148af5b37567e6deaf3bec44334182f1cad64"
+  },
+  {
+    "id": 20,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/9788537815519/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/aventura/edicao-20/back.webp",
+    "bytes_base": 66736,
+    "bytes_nova": 41996,
+    "pixels": [
+      1420,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "98e09441e676c707503c75654798ab631f4ad36a73f8e8ce84169831b83e98df",
+    "sha256_base": "c549d4dac30a14ee9c9b7d8eee7a8fc8e8859e7f3248031423e2346a0d126cbd"
+  },
+  {
+    "id": 21,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-21/front.webp",
+    "bytes_base": 137442,
+    "bytes_nova": 1276170,
+    "pixels": [
+      1923,
+      3000
+    ],
+    "modo": "RGB",
+    "sha256": "aecbf3afb549b1af2f49cb3e0440552c8827da077d81013e71c8c8aaff275a5d",
+    "sha256_base": "ceeaebed14c688e7eac8454af56b9d0e7663fc95f6ef184c6f37c258d5667f8b"
+  },
+  {
+    "id": 21,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-21/spine.webp",
+    "bytes_base": 42782,
+    "bytes_nova": 19686,
+    "pixels": [
+      208,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "dc2811393c686556970e4ae319a9243c940e6d6ab89b4e5914bd9a08c7e9eb8a",
+    "sha256_base": "5c247087a78fccdc9d279756bef8339dd561cb1e1ade36263b777dc198510b8a"
+  },
+  {
+    "id": 21,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786556926247/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-21/back.webp",
+    "bytes_base": 34248,
+    "bytes_nova": 50900,
+    "pixels": [
+      1313,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "36176e09ef8fcf91f64050349a374f0a7ffed00fe436e2294443dfd49b834902",
+    "sha256_base": "601bb3fbd22f2fb901567531daf5a9219b4fe698a6231126c43ad6edde8128b9"
+  },
+  {
+    "id": 22,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-22/front.webp",
+    "bytes_base": 112164,
+    "bytes_nova": 298124,
+    "pixels": [
+      1250,
+      1873
+    ],
+    "modo": "RGB",
+    "sha256": "fd44734f1bcb96b0472e5bd72c043adc053d2d3e68f15863714c0c607bb66aa2",
+    "sha256_base": "66b722dc4a7e167fb0dbe52c0b8c3523cff836298c71dd342032f2564c7f5fa3"
+  },
+  {
+    "id": 22,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-22/spine.webp",
+    "bytes_base": 76034,
+    "bytes_nova": 18990,
+    "pixels": [
+      224,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "4bf812f58e3cea363a204b879b025f755132207518835c94b9f4accc189b6ec1",
+    "sha256_base": "beaf151542f56a16ba90287109c4cc9d04ca17e436fd5b25c2e4625876bf583e"
+  },
+  {
+    "id": 22,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788526819023/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-22/back.webp",
+    "bytes_base": 60490,
+    "bytes_nova": 39204,
+    "pixels": [
+      1250,
+      1873
+    ],
+    "modo": "RGB",
+    "sha256": "a4ff620333feb1922cd2a7a7821ce8f6092cae4d258205e14af988677c09e858",
+    "sha256_base": "2a0f0d93e716ce99ede366ae3468b2b5dd1a403a71faa1e35876570e4ea792d5"
+  },
+  {
+    "id": 23,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-23/front.webp",
+    "bytes_base": 262230,
+    "bytes_nova": 619248,
+    "pixels": [
+      1654,
+      2480
+    ],
+    "modo": "RGB",
+    "sha256": "290b824f45c22f9f14aa6d89a85a24132a807369fff102886b1f8ea7f1aa2570",
+    "sha256_base": "5e2effde56c2260e9d5c3dc32b529df98919bfbb1ccae27ac07750f44ad92932"
+  },
+  {
+    "id": 23,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-23/spine.webp",
+    "bytes_base": 30122,
+    "bytes_nova": 10980,
+    "pixels": [
+      156,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "e749bed6e275d2e1c94c1a79918e6f3324583d5dcdbafd6d34f24ce769e86c89",
+    "sha256_base": "2a0d7bfe8432b9737a04ce78eb4b99f23dfce1514e8f03ae5ecf3359b24b5f39"
+  },
+  {
+    "id": 23,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9786555326741/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-23/back.webp",
+    "bytes_base": 42236,
+    "bytes_nova": 41304,
+    "pixels": [
+      1366,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "4c2ea844579e9437cacfce834280f7cf06c7785202b972d51a7c20e100983d4f",
+    "sha256_base": "8e89b4ef025d6edace0767e9fd49f9504d436febb258f07e9029dbfa0f707413"
+  },
+  {
+    "id": 24,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-24/front.webp",
+    "bytes_base": 706566,
+    "bytes_nova": 2098264,
+    "pixels": [
+      1738,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "6ce7951198d8f3539a3c9a6aae1cb07fdc87d2802e42c7602be91fa71c478383",
+    "sha256_base": "f1af8a8a33ee0e902ec455e5aae60a997883c21bf5614cc605b04efcad358960"
+  },
+  {
+    "id": 24,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-24/spine.webp",
+    "bytes_base": 59714,
+    "bytes_nova": 12816,
+    "pixels": [
+      178,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "0f5ddf3c9d424114527649875dee4620da54697606e790d1e23f5cd327416a75",
+    "sha256_base": "57723b1c05734c747b921f1f7f13d1d050c97be4a22997ef6b844908441fd369"
+  },
+  {
+    "id": 24,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788542822168/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-24/back.webp",
+    "bytes_base": 65880,
+    "bytes_nova": 43840,
+    "pixels": [
+      1390,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "8603b667d317f3175d9e95a2716aad5a103c0d4a1c9fb05e25479c52f2580770",
+    "sha256_base": "13eadc9bd5cb495bb3b285f3bea0616797d38bfd9053e29e0f35020fd15fbc33"
+  },
+  {
+    "id": 25,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-25/front.webp",
+    "bytes_base": 604402,
+    "bytes_nova": 335746,
+    "pixels": [
+      1902,
+      2717
+    ],
+    "modo": "RGB",
+    "sha256": "6e38934697ad2d8212dedfb870a1962e5bf2dcf937b1c9440a7a13c72fa4310b",
+    "sha256_base": "2db5c5a819c368df9cf621b70dde2762304a9bec94844fd0b6d241f9de19901e"
+  },
+  {
+    "id": 25,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-25/spine.webp",
+    "bytes_base": 48360,
+    "bytes_nova": 14840,
+    "pixels": [
+      169,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "c8b70c67686b1862e709fd03c3c8b2852048a61ca2630828c6f4f7ead6958504",
+    "sha256_base": "b0af4a2bd9b2d4a53d4d96da24f8b8cc8fd53e2f3a935e189b4d361acad9552e"
+  },
+  {
+    "id": 25,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/9788573266467/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/classicos/edicao-25/back.webp",
+    "bytes_base": 53638,
+    "bytes_nova": 49858,
+    "pixels": [
+      1434,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "800d80f6c2eef523da97694550bc06b2d0928fc9f5e6dd2b3bada97bdd0ecb50",
+    "sha256_base": "7d541d967d83ab98d25b025bd737799931fdfc80a797af342fa75d3358162ee5"
+  },
+  {
+    "id": 26,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-26/front.webp",
+    "bytes_base": 122634,
+    "bytes_nova": 581592,
+    "pixels": [
+      1000,
+      1499
+    ],
+    "modo": "RGB",
+    "sha256": "d853ca9a908d3db736d9e99413f9d3025ec4dc50fef0cedb7d4655827b79934c",
+    "sha256_base": "5621648b49e5338f058ab9dc212a5ae04202947990942f860fd76cf18f93d7c5"
+  },
+  {
+    "id": 26,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-26/spine.webp",
+    "bytes_base": 35334,
+    "bytes_nova": 16826,
+    "pixels": [
+      156,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "f5bec7a4ebecbf0aabd083f4de551f4c41d853870f356686c0ce3569db5789fc",
+    "sha256_base": "0323f22188c00c75b008131feef1afc8f2d74db1618d2a9f58ec5922e8a649d9"
+  },
+  {
+    "id": 26,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788524306600/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-26/back.webp",
+    "bytes_base": 24770,
+    "bytes_nova": 30500,
+    "pixels": [
+      1001,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "0d8ba44ab5e57ce3a3ad624005a49d2b419b5ebd79472134250d5656bf1faca7",
+    "sha256_base": "06e2094bce60cc0d6b52689560b4be9ffcaa04b272934f1a39e2c0a269a77049"
+  },
+  {
+    "id": 27,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-27/front.webp",
+    "bytes_base": 1650844,
+    "bytes_nova": 371944,
+    "pixels": [
+      1663,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "90318f7e49caeac5648ef6dc6741dfb959e36ae4a915ce2fe9d13eece7071dfe",
+    "sha256_base": "9d0bce5327729a75749733f674b18fd5243784854ba98f26163c221591c365a1"
+  },
+  {
+    "id": 27,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-27/spine.webp",
+    "bytes_base": 72414,
+    "bytes_nova": 17734,
+    "pixels": [
+      234,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "96d7685656265a28e7f24baa0720329850034a342729aec433d70a78923dd8e1",
+    "sha256_base": "e445f33b4eb507894bf891b8dc43464340d148579a21c30c23c0f1a0fc9d8175"
+  },
+  {
+    "id": 27,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580575392/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-27/back.webp",
+    "bytes_base": 64396,
+    "bytes_nova": 43700,
+    "pixels": [
+      1330,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "5058bf2b3d1c19d44488f36beb39d91669cd724fe91e106226236dea9af738e7",
+    "sha256_base": "75a157eebba1d0868da91a7e5dc532c18fc2fe783a79a54f8e7a52eab711eed4"
+  },
+  {
+    "id": 28,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-28/front.webp",
+    "bytes_base": 312184,
+    "bytes_nova": 516992,
+    "pixels": [
+      1000,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "4752700b74338cd5b5a177ee4ff00053324a8706edc99a45aa4c6de93cd16be6",
+    "sha256_base": "04fb59a8d48973d3307a2edf15b8594677c87bbde2849e8b4111dead49997b4c"
+  },
+  {
+    "id": 28,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-28/spine.webp",
+    "bytes_base": 39300,
+    "bytes_nova": 19358,
+    "pixels": [
+      178,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "78e03a3d90fe0404746f41374d1d4e6cc661c1b127301561f31d6312428615c6",
+    "sha256_base": "07e9a6359eff22415309ec6314a5a223caf691e978f68432b349b566888ccc40"
+  },
+  {
+    "id": 28,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786559803002/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-28/back.webp",
+    "bytes_base": 23924,
+    "bytes_nova": 33750,
+    "pixels": [
+      1000,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "591be29d6a1dcc81522cc96bb104982a0180a9756eb8d12457abd2efdc5285e4",
+    "sha256_base": "12f927134e462f1383755c17d1e7a12ed8c3ebb1431c73ce41176015b029f00e"
+  },
+  {
+    "id": 29,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-29/front.webp",
+    "bytes_base": 96914,
+    "bytes_nova": 180860,
+    "pixels": [
+      696,
+      1000
+    ],
+    "modo": "RGB",
+    "sha256": "e16d19576edebb00949dde55e5dc7fa67577365e863b17cbf2131235c0b9b929",
+    "sha256_base": "19b73947f5bda01784b69edc1ca8091674ed18015bbf547540de5f1132cea380"
+  },
+  {
+    "id": 29,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-29/spine.webp",
+    "bytes_base": 43426,
+    "bytes_nova": 12052,
+    "pixels": [
+      167,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "ec8db8fab17b954413a0abbb8392f209a63f31e7e917784d4bb4be2da157b4ee",
+    "sha256_base": "c1e1a0cadb9408a9e67fb3e3d7e8943c4ee5b2545a84ab4c7fd57d51c11f9890"
+  },
+  {
+    "id": 29,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9788580573015/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-29/back.webp",
+    "bytes_base": 31016,
+    "bytes_nova": 27726,
+    "pixels": [
+      1044,
+      1500
+    ],
+    "modo": "RGB",
+    "sha256": "ff272a0480f3945b5a791138e985e72929a275cd0085ac9ee7a77a15d436874f",
+    "sha256_base": "8c26af26530147d0851ea31a654994eef0f156c8d127a8f9cbb77c6809050d6d"
+  },
+  {
+    "id": 30,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-30/front.webp",
+    "bytes_base": 1968718,
+    "bytes_nova": 789172,
+    "pixels": [
+      1976,
+      3000
+    ],
+    "modo": "RGB",
+    "sha256": "701f6b709b158cdbc80d35d4641652af5efa8d9d18a1c283213e3ffab605c607",
+    "sha256_base": "d85781a547d1e7aa2dfc88c9d7337a7a857e2a8f7dbe62955392756df4b1e0e9"
+  },
+  {
+    "id": 30,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-30/spine.webp",
+    "bytes_base": 39354,
+    "bytes_nova": 13828,
+    "pixels": [
+      177,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "e5c0bccdbc5653db6f7be0cc9b1676308b543b7bd7d548326a4a90b72c20bfeb",
+    "sha256_base": "8c8af7bb2881363fa73f94f342a509b40e645f6a9401451c5b90e7430b401ac8"
+  },
+  {
+    "id": 30,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/9786555114744/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/infantojuvenil/edicao-30/back.webp",
+    "bytes_base": 44884,
+    "bytes_nova": 39996,
+    "pixels": [
+      1349,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "7012fcae35bc6ad682dc8bca7180e58decda6eb4a957afe7645165fd99155d0d",
+    "sha256_base": "eb2ce9b76aab920aa7581800703daba0e748f09ddd5a346d18fd82b1b9feb86b"
+  },
+  {
+    "id": 31,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-31/front.webp",
+    "bytes_base": 443442,
+    "bytes_nova": 187232,
+    "pixels": [
+      1779,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "a5ebc7bc368d1f5d3c01ab417e27cdd298d5135356be7e0a9356f526e61888fa",
+    "sha256_base": "0eafbe2c8d61548d7931e917c670d6ea4f2d6de30a40dfa1e61bfd9c2cfa8cc9"
+  },
+  {
+    "id": 31,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-31/spine.webp",
+    "bytes_base": 53816,
+    "bytes_nova": 10526,
+    "pixels": [
+      169,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "386440065681c3cea2c113720bc52bad656309498320fa58b8531be6aa80c9ed",
+    "sha256_base": "b10823b257d042224767f46aaa9e3977c42eb247218b89803f5ac0541d7f4162"
+  },
+  {
+    "id": 31,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9786555655063/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-31/back.webp",
+    "bytes_base": 64998,
+    "bytes_nova": 42818,
+    "pixels": [
+      1423,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "7cef87530402f2d092c2c130f151f3b1a03ecee1b19a1d52801781694c85dfdb",
+    "sha256_base": "58a847394a95d6cb1d9b800463c512e6015f93185373579aada73bd8665a74e8"
+  },
+  {
+    "id": 32,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-32/front.webp",
+    "bytes_base": 782374,
+    "bytes_nova": 598984,
+    "pixels": [
+      1729,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "6149ff0076e4d1364cdc8db5906b37014e8992ae718d1d347bd48778dec73004",
+    "sha256_base": "313e4a3b0fd761ef7caed7c2910b33757c56464339b42ade2f4d11b2c60560e9"
+  },
+  {
+    "id": 32,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-32/spine.webp",
+    "bytes_base": 74532,
+    "bytes_nova": 18190,
+    "pixels": [
+      267,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "9551265a6d6e98fca9922627c51ee3ed7e60201337d04c7e9759c1fedbc12774",
+    "sha256_base": "5ac36ef09ac10f22e03b97e94039ed091dce1328cc73fdf7b8956562a978b283"
+  },
+  {
+    "id": 32,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788556510464/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-32/back.webp",
+    "bytes_base": 89378,
+    "bytes_nova": 42322,
+    "pixels": [
+      1383,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "9ab88d49ec18eb4cda183918d974d6fc8489124257f4d6938a647a4bfa8ea4d7",
+    "sha256_base": "809ca39f80b4e75dbaa7e718fa50595f6856f00e39f28bb967c1179075200069"
+  },
+  {
+    "id": 33,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-33/front.webp",
+    "bytes_base": 1457286,
+    "bytes_nova": 308306,
+    "pixels": [
+      1739,
+      2560
+    ],
+    "modo": "RGB",
+    "sha256": "92ccef83a4830d5053a061c742940e74a31e4dc8a8f2cfea005f0a9914ad5d0a",
+    "sha256_base": "464ad9b9625da15f4320d51e3b4646b1fb63bae95d2e25439f87e039353ebf93"
+  },
+  {
+    "id": 33,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-33/spine.webp",
+    "bytes_base": 64646,
+    "bytes_nova": 20172,
+    "pixels": [
+      196,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "4c9f4b111c84b3e0f9d1a45df14f6a6b401458e373206870c92811a97e2f2fa2",
+    "sha256_base": "cc1475ced8909eab1eae431aba3927fb575ab53832ff9bc703467d5c9130e434"
+  },
+  {
+    "id": 33,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788501116437/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-33/back.webp",
+    "bytes_base": 107794,
+    "bytes_nova": 53086,
+    "pixels": [
+      1391,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "638a6e6986889c08018e81b9318d075b133a196dd3d09a9e4be4829f222732df",
+    "sha256_base": "655d97f68ed7e34b210e94b1dce49f62022865aab6cc8c181749e562c02e0d76"
+  },
+  {
+    "id": 34,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-34/front.webp",
+    "bytes_base": 389266,
+    "bytes_nova": 396676,
+    "pixels": [
+      2144,
+      3000
+    ],
+    "modo": "RGB",
+    "sha256": "8aef2ab2696ba58b83c65652016ff99c3e3b035ab62ccbc4b4656af7b902255f",
+    "sha256_base": "2efddc78bbfc4f47583b91ea3507cf5d0ddedf02c382b216fb24f10a58aac633"
+  },
+  {
+    "id": 34,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-34/spine.webp",
+    "bytes_base": 31286,
+    "bytes_nova": 20832,
+    "pixels": [
+      232,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "84a1d54cf7a1e95d495ed84cf82d8dae6dc3dec148eb144550d53bbc4dd46d12",
+    "sha256_base": "446dad5a6491b95df40e2e1500ed5e65fa8c3344b3264ae45e5dc8f3a34ca707"
+  },
+  {
+    "id": 34,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537816196/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-34/back.webp",
+    "bytes_base": 47100,
+    "bytes_nova": 51168,
+    "pixels": [
+      1464,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "9554c287e153fec19285c0efeecd201d925ac3c54004234495e7718650b2731d",
+    "sha256_base": "aee1fef0e0f75bdf1c938dd535c095d168ef78f051c04990b0a98ef9461db107"
+  },
+  {
+    "id": 35,
+    "face": "front_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/front.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-35/front.webp",
+    "bytes_base": 1018252,
+    "bytes_nova": 597488,
+    "pixels": [
+      2147,
+      3000
+    ],
+    "modo": "RGB",
+    "sha256": "c42f033885523c13ef3e3a6642dd4271b58b19a1f79b2bed72f916f743147af6",
+    "sha256_base": "effd2577e1de1eee9f290d5c83b40102e926b9e7a387783e02d21e820b7c3ce6"
+  },
+  {
+    "id": 35,
+    "face": "spine_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/spine.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-35/spine.webp",
+    "bytes_base": 32756,
+    "bytes_nova": 19776,
+    "pixels": [
+      222,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "c666ab26b047eb52cc48a69cb1c475529af4843d63a6353428e12bd45e27b629",
+    "sha256_base": "c5941c452c1451e36d054356b7dd83ef17ac6a901570492bc0544ee25859439f"
+  },
+  {
+    "id": 35,
+    "face": "back_webp",
+    "antes": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/9788537818589/back.webp",
+    "depois": "Biblioteca.Web/wwwroot/assets/home/acervo/terror-suspense/edicao-35/back.webp",
+    "bytes_base": 39222,
+    "bytes_nova": 49038,
+    "pixels": [
+      1466,
+      2048
+    ],
+    "modo": "RGB",
+    "sha256": "034324ddd6bdbfc3b6cec635ab4fcf7c278d3b394b2aeb1ad8cf2996d47f6c90",
+    "sha256_base": "fd0958bc45eb69d35cf8c62514e5f79ea17a73942c5d00efeda1c4812a624609"
+  }
+]

@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
@@ -18,7 +19,7 @@ using Serilog;
 using Serilog.Events;
 
 Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
+    .WriteTo.Console(new Serilog.Formatting.Compact.CompactJsonFormatter())
     .CreateLogger();
 
 try
@@ -33,6 +34,7 @@ try
     });
 
     builder.Host.UseSerilog((context, services, loggerConfiguration) => loggerConfiguration
+        .Enrich.WithProperty("EnvironmentName", context.HostingEnvironment.EnvironmentName)
         .ReadFrom.Configuration(context.Configuration)
         .ReadFrom.Services(services)
         .Enrich.FromLogContext());
@@ -41,6 +43,17 @@ try
     {
         options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
     });
+    // Compression is applied only to public static paths below.
+    builder.Services.AddResponseCompression(options =>
+    {
+        options.EnableForHttps = true;
+        options.Providers.Add<BrotliCompressionProvider>();
+        options.Providers.Add<GzipCompressionProvider>();
+        options.MimeTypes = ["text/css", "text/javascript", "application/javascript",
+            "application/json", "image/svg+xml", "font/ttf", "application/x-font-ttf"];
+    });
+
+    builder.Services.AddSingleton(new PublicSiteUrls(builder.Configuration["PublicSiteUrl"]));
     builder.Services.AddHttpContextAccessor();
     builder.Services.AddProblemDetails();
 
@@ -397,7 +410,34 @@ try
 
     app.UseMiddleware<SecurityHeadersMiddleware>();
 
-    app.UseStaticFiles();
+    // Keep token-bearing HTML and authenticated API responses outside compression.
+    app.UseWhen(
+        context => context.Request.Path.StartsWithSegments("/css", StringComparison.OrdinalIgnoreCase) ||
+                   context.Request.Path.StartsWithSegments("/js", StringComparison.OrdinalIgnoreCase) ||
+                   context.Request.Path.StartsWithSegments("/assets", StringComparison.OrdinalIgnoreCase) ||
+                   context.Request.Path.StartsWithSegments("/fonts", StringComparison.OrdinalIgnoreCase) ||
+                   context.Request.Path.StartsWithSegments("/lib", StringComparison.OrdinalIgnoreCase),
+        staticAssets => staticAssets.UseResponseCompression());
+
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        OnPrepareResponse = ctx =>
+        {
+            if (ctx.Context.Response.Headers.ContainsKey("Cache-Control"))
+                return;
+
+            var path = ctx.Context.Request.Path.Value ?? string.Empty;
+            var hasVersion = ctx.Context.Request.Query.ContainsKey("v") ||
+                             path.StartsWith("/js/home/chunk-", StringComparison.OrdinalIgnoreCase) ||
+                             path.StartsWith("/js/home/scene-", StringComparison.OrdinalIgnoreCase) ||
+                             path.StartsWith("/js/home/categories-", StringComparison.OrdinalIgnoreCase) ||
+                             path.StartsWith("/js/home/collection-", StringComparison.OrdinalIgnoreCase);
+
+            ctx.Context.Response.Headers["Cache-Control"] = hasVersion
+                ? "public, max-age=31536000, immutable"
+                : "public, max-age=604800, stale-while-revalidate=86400";
+        }
+    });
 
     app.UseRouting();
 

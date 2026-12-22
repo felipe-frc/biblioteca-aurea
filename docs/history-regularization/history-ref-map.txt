@@ -1,0 +1,5 @@
+old                                      new                                      ref
+febcb9ae2788d6b5dbb2d458b3fd6c61167ecc37 5d9d7d3965023f7be493798e88ff884f849114d8 refs/heads/archive/graphics-before-integration-20261220
+774aebfc78139fd9eaba915bf3b6000f064760cd 05d6877162897665b04d59c857b0bc9ba8bb8973 refs/heads/feat/graphics-engine-reconstruction
+774aebfc78139fd9eaba915bf3b6000f064760cd 05d6877162897665b04d59c857b0bc9ba8bb8973 refs/heads/validation-integrated
+31a0e7704e353f4e0e12ebd6113c8bc8795b4e35 41d9ff430c335052f2cfc90e0933c6b22bd488bf refs/remotes/origin/feat/graphics-engine-reconstruction

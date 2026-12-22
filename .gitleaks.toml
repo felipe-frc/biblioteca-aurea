@@ -1,0 +1,32 @@
+title = "Biblioteca Aurea - Secret Scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+# SHA-256 checksums in historical integrity manifests.
+[[rules.allowlists]]
+description = "Documented SHA-256 integrity checksums"
+condition = "AND"
+regexTarget = "line"
+paths = [
+    '''^docs/consolidation-integrity\.json$''',
+    '''^docs/acervo-acceptance/baseline\.json$'''
+]
+regexes = [
+    '''^\s*"[^"]+\.(?:cs|csproj|json|js|css|yml|yaml|md|py|png|webp|svg|html|bin|woff2?|txt|ico|ps1|sh|xml|lock)"\s*:\s*"[a-f0-9]{64}"\s*,?\s*$'''
+]
+
+# Public Wikimedia CAPTCHA site keys in provenance snapshots.
+[[rules.allowlists]]
+description = "Public Wikimedia hCaptcha site identifiers"
+condition = "AND"
+regexTarget = "line"
+paths = [
+    '''^artwork-sources/acervo/provenance/(?:[0-9]+/(?:alt/)?(?:autor|artist)|file[0-9]+)\.html$'''
+]
+regexes = [
+    '''"wgConfirmEditHCaptchaSiteKey"\s*:\s*"[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}"'''
+]

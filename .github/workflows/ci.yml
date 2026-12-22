@@ -198,3 +198,43 @@ jobs:
           done
           docker logs biblioteca-ci-test
           exit 1
+
+  home-browser:
+    name: Home 3D — Browser & assets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-build.txt
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Verify committed browser assets
+        run: git diff --exit-code -- Biblioteca.Web/wwwroot/js/home
+      - run: npm run test:motion
+      - name: Validate browsers with Mesa software rendering
+        run: xvfb-run -a -s "-screen 0 2560x1440x24" npm test
+        env:
+          AUREA_TEST_RENDERER: mesa
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          GALLIUM_DRIVER: llvmpipe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-v4-browser
+          path: |
+            TestResults/home-v4/*.png
+            TestResults/home-v4/browser-results.json
+            TestResults/home-v4/browser/

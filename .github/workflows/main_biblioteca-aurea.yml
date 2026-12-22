@@ -6,9 +6,6 @@
 name: Build, test and deploy ASP.NET Core app to Azure Web App - biblioteca-aurea
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 concurrency:
@@ -33,6 +30,14 @@ jobs:
 
       - name: Restore dependencies
         run: dotnet restore Biblioteca.sln
+
+      - name: Set up Node for graphical package verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Verify graphical build and public resources
+        run: node scripts/audit-assets.mjs
 
       - name: Build
         run: dotnet build Biblioteca.sln --configuration Release --no-restore

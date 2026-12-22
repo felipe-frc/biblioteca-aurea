@@ -1,34 +1,11 @@
-using Microsoft.Extensions.Caching.Memory;
-
 namespace Biblioteca.Web.Services
 {
     public class CatalogoCacheVersionService : ICatalogoCacheVersionService
     {
-        private const string CacheVersionKey = "catalogo-publico:version";
+        private long _version = 1;
 
-        private readonly IMemoryCache _cache;
+        public long GetCurrentVersion() => Interlocked.Read(ref _version);
 
-        public CatalogoCacheVersionService(IMemoryCache cache)
-        {
-            _cache = cache;
-        }
-
-        public long GetCurrentVersion()
-        {
-            return _cache.GetOrCreate(CacheVersionKey, entry =>
-            {
-                entry.Priority = CacheItemPriority.NeverRemove;
-                return 1L;
-            });
-        }
-
-        public void Invalidate()
-        {
-            var nextVersion = GetCurrentVersion() + 1;
-            _cache.Set(CacheVersionKey, nextVersion, new MemoryCacheEntryOptions
-            {
-                Priority = CacheItemPriority.NeverRemove
-            });
-        }
+        public void Invalidate() => Interlocked.Increment(ref _version);
     }
 }

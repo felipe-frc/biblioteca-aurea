@@ -1,0 +1,1153 @@
+{
+  "conditions": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "backend": {
+      "api": "WebGL2",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Intel)"
+    },
+    "viewport": "1440x900, DPR 1; additional mobile emulation",
+    "protocol": "Serial runs with separate temporary profiles, cold then warm, same normalized story positions and seven focus interactions. OS/GPU shader caches not purged. One startup sample per version. Historical version has no current 35-book collection. Samples below 30 frames are insufficient for stable tail percentiles."
+  },
+  "versions": {
+    "historical": {
+      "coldReadyMs": 2702.399999976158,
+      "warmReadyMs": 2137.6999999284744,
+      "transferBytes": 87150440,
+      "samples": [
+        {
+          "name": "hero",
+          "count": 29,
+          "median": 16.699999999999818,
+          "p95": 16.90000000000009,
+          "p99": 17,
+          "fps": 57.98840231953605
+        },
+        {
+          "name": "opening",
+          "count": 73,
+          "median": 16.699999999999818,
+          "p95": 16.90000000000009,
+          "p99": 16.900000000000546,
+          "fps": 59.99835620941891
+        },
+        {
+          "name": "page-turn",
+          "count": 74,
+          "median": 16.699999999999818,
+          "p95": 16.899999999999636,
+          "p99": 16.899999999999636,
+          "fps": 59.99675693205774
+        },
+        {
+          "name": "universe-0",
+          "count": 37,
+          "median": 16.699999999999818,
+          "p95": 166.69999999999982,
+          "p99": 166.70000000000073,
+          "fps": 31.705227077977696
+        },
+        {
+          "name": "universe-1",
+          "count": 57,
+          "median": 16.700000000000728,
+          "p95": 33.100000000000364,
+          "p99": 100,
+          "fps": 46.21371817739583
+        },
+        {
+          "name": "universe-2",
+          "count": 103,
+          "median": 16.700000000000728,
+          "p95": 33.399999999999636,
+          "p99": 66.60000000000036,
+          "fps": 41.4737265955305
+        },
+        {
+          "name": "universe-3",
+          "count": 98,
+          "median": 16.69999999999891,
+          "p95": 233.20000000000073,
+          "p99": 233.3000000000011,
+          "fps": 25.90605091332047
+        },
+        {
+          "name": "universe-4",
+          "count": 54,
+          "median": 16.69999999999891,
+          "p95": 50,
+          "p99": 83.39999999999964,
+          "fps": 44.992501249791744
+        },
+        {
+          "name": "universe-5",
+          "count": 9,
+          "median": 83.29999999999927,
+          "p95": 216.70000000000073,
+          "p99": 216.70000000000073,
+          "fps": 9.311950336264873
+        },
+        {
+          "name": "universe-6",
+          "count": 58,
+          "median": 16.700000000000728,
+          "p95": 33.20000000000073,
+          "p99": 83.20000000000073,
+          "fps": 47.66209220149555
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 11102409,
+          "renderers": [
+            {
+              "textures": 27,
+              "geometries": 18,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 9165529,
+            "renderers": [
+              {
+                "textures": 27,
+                "geometries": 18,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 9316539,
+            "renderers": [
+              {
+                "textures": 27,
+                "geometries": 18,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          },
+          {
+            "heap": 9332653,
+            "renderers": [
+              {
+                "textures": 27,
+                "geometries": 18,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 11747185,
+          "renderers": [
+            {
+              "textures": 27,
+              "geometries": 18,
+              "calls": 37,
+              "triangles": 103146,
+              "programs": 12
+            }
+          ]
+        }
+      },
+      "longTasks": {
+        "count": 8,
+        "durationMs": 977
+      },
+      "uploadCalls": 0,
+      "uploadCallLatencyTotalMs": 0,
+      "compileAsyncLatencyMs": [
+        553.2999999523163
+      ],
+      "legacyRequestCount": 26,
+      "errors": [],
+      "failedRequests": []
+    },
+    "before": {
+      "coldReadyMs": 2991.2000000476837,
+      "warmReadyMs": 2753,
+      "transferBytes": 44218050,
+      "samples": [
+        {
+          "name": "hero",
+          "count": 73,
+          "median": 16.699999999999818,
+          "p95": 16.90000000000009,
+          "p99": 16.90000000000009,
+          "fps": 60.003287851389096
+        },
+        {
+          "name": "opening",
+          "count": 145,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.899999999999636,
+          "fps": 59.99420745583186
+        },
+        {
+          "name": "page-turn",
+          "count": 67,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 50,
+          "fps": 55.066984466179015
+        },
+        {
+          "name": "universe-0",
+          "count": 2,
+          "median": 16.599999999999454,
+          "p95": 16.599999999999454,
+          "p99": 16.599999999999454,
+          "fps": 2.7909572983533337
+        },
+        {
+          "name": "universe-1",
+          "count": 51,
+          "median": 16.69999999999891,
+          "p95": 50.100000000000364,
+          "p99": 83.39999999999964,
+          "fps": 41.90977072890132
+        },
+        {
+          "name": "universe-2",
+          "count": 105,
+          "median": 16.69999999999891,
+          "p95": 33.19999999999891,
+          "p99": 99.89999999999964,
+          "fps": 42.282446744251615
+        },
+        {
+          "name": "universe-3",
+          "count": 143,
+          "median": 16.700000000000728,
+          "p95": 83.39999999999964,
+          "p99": 183.39999999999964,
+          "fps": 38.304939462123656
+        },
+        {
+          "name": "universe-4",
+          "count": 61,
+          "median": 16.69999999999891,
+          "p95": 33.5,
+          "p99": 50,
+          "fps": 50.82486252291282
+        },
+        {
+          "name": "universe-5",
+          "count": 127,
+          "median": 16.69999999999891,
+          "p95": 33.30000000000109,
+          "p99": 33.600000000000364,
+          "fps": 50.46491297782729
+        },
+        {
+          "name": "universe-6",
+          "count": 69,
+          "median": 16.700000000000728,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 56.70145451557229
+        },
+        {
+          "name": "collection",
+          "count": 76,
+          "median": 16.700000000000728,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 60.017373450209305
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 17740353,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            },
+            {
+              "textures": 38,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 2
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 16150499,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 14
+              },
+              {
+                "textures": 45,
+                "geometries": 1,
+                "calls": 306,
+                "triangles": 612,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 16874959,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 14
+              },
+              {
+                "textures": 45,
+                "geometries": 1,
+                "calls": 306,
+                "triangles": 612,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 17719305,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 14
+              },
+              {
+                "textures": 45,
+                "geometries": 1,
+                "calls": 306,
+                "triangles": 612,
+                "programs": 2
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 16641072,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 29,
+              "triangles": 13988,
+              "programs": 14
+            },
+            {
+              "textures": 45,
+              "geometries": 1,
+              "calls": 144,
+              "triangles": 288,
+              "programs": 2
+            }
+          ]
+        }
+      },
+      "longTasks": {
+        "count": 7,
+        "durationMs": 1943
+      },
+      "uploadCalls": 59,
+      "uploadCallLatencyTotalMs": 273.80000030994415,
+      "compileAsyncLatencyMs": [
+        72,
+        48.10000002384186,
+        130.20000004768372
+      ],
+      "legacyRequestCount": 10,
+      "errors": [],
+      "failedRequests": []
+    },
+    "candidate": {
+      "coldReadyMs": 2072.6999999284744,
+      "warmReadyMs": 1848.3999999761581,
+      "transferBytes": 44070444,
+      "samples": [
+        {
+          "name": "hero",
+          "count": 72,
+          "median": 16.699999999999818,
+          "p95": 16.90000000000009,
+          "p99": 16.90000000000009,
+          "fps": 60.005000416701385
+        },
+        {
+          "name": "opening",
+          "count": 249,
+          "median": 16.699999999999818,
+          "p95": 33.19999999999982,
+          "p99": 33.399999999999636,
+          "fps": 55.53449160291725
+        },
+        {
+          "name": "page-turn",
+          "count": 67,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.900000000000546,
+          "fps": 56.62609871534822
+        },
+        {
+          "name": "universe-0",
+          "count": 7,
+          "median": 16.699999999999818,
+          "p95": 550,
+          "p99": 550,
+          "fps": 4.883493790986467
+        },
+        {
+          "name": "universe-1",
+          "count": 63,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 33.29999999999927,
+          "fps": 49.73160719924221
+        },
+        {
+          "name": "universe-2",
+          "count": 97,
+          "median": 16.69999999999891,
+          "p95": 50.100000000000364,
+          "p99": 316.5,
+          "fps": 39.056208729263965
+        },
+        {
+          "name": "universe-3",
+          "count": 161,
+          "median": 16.69999999999891,
+          "p95": 83.40000000000146,
+          "p99": 116.69999999999891,
+          "fps": 42.556565870162814
+        },
+        {
+          "name": "universe-4",
+          "count": 64,
+          "median": 16.69999999999891,
+          "p95": 16.899999999999636,
+          "p99": 33.20000000000073,
+          "fps": 51.88067444876782
+        },
+        {
+          "name": "universe-5",
+          "count": 117,
+          "median": 16.700000000000728,
+          "p95": 33.600000000000364,
+          "p99": 83.40000000000146,
+          "fps": 46.49129778272278
+        },
+        {
+          "name": "universe-6",
+          "count": 61,
+          "median": 16.69999999999709,
+          "p95": 16.80000000000291,
+          "p99": 16.900000000001455,
+          "fps": 50.1479776389345
+        },
+        {
+          "name": "collection",
+          "count": 74,
+          "median": 16.700000000000728,
+          "p95": 16.900000000001455,
+          "p99": 16.900000000001455,
+          "fps": 59.195264378849586
+        }
+      ],
+      "memory": {
+        "before": {
+          "heap": 17651807,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 12
+            },
+            {
+              "textures": 38,
+              "geometries": 0,
+              "calls": 0,
+              "triangles": 0,
+              "programs": 2
+            }
+          ]
+        },
+        "cycles": [
+          {
+            "heap": 15720378,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 45,
+                "geometries": 1,
+                "calls": 306,
+                "triangles": 612,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 15307813,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 45,
+                "geometries": 1,
+                "calls": 306,
+                "triangles": 612,
+                "programs": 2
+              }
+            ]
+          },
+          {
+            "heap": 15872747,
+            "renderers": [
+              {
+                "textures": 28,
+                "geometries": 35,
+                "calls": 0,
+                "triangles": 0,
+                "programs": 12
+              },
+              {
+                "textures": 45,
+                "geometries": 1,
+                "calls": 306,
+                "triangles": 612,
+                "programs": 2
+              }
+            ]
+          }
+        ],
+        "after": {
+          "heap": 14797577,
+          "renderers": [
+            {
+              "textures": 28,
+              "geometries": 35,
+              "calls": 29,
+              "triangles": 13988,
+              "programs": 12
+            },
+            {
+              "textures": 45,
+              "geometries": 1,
+              "calls": 144,
+              "triangles": 288,
+              "programs": 2
+            }
+          ]
+        }
+      },
+      "longTasks": {
+        "count": 8,
+        "durationMs": 1316
+      },
+      "uploadCalls": 59,
+      "uploadCallLatencyTotalMs": 207.10000014305115,
+      "compileAsyncLatencyMs": [
+        47.200000047683716,
+        40,
+        133.89999997615814
+      ],
+      "legacyRequestCount": 0,
+      "errors": [],
+      "failedRequests": []
+    }
+  },
+  "slowNetwork": {
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 400000,
+    "navigationBefore3D": true,
+    "previewBefore3D": true,
+    "readyMs": 34946,
+    "errors": []
+  },
+  "cssComparison": [
+    {
+      "route": "/Catalogo",
+      "width": 320,
+      "elements": 49,
+      "differences": []
+    },
+    {
+      "route": "/Catalogo",
+      "width": 390,
+      "elements": 49,
+      "differences": []
+    },
+    {
+      "route": "/Catalogo",
+      "width": 820,
+      "elements": 49,
+      "differences": []
+    },
+    {
+      "route": "/Catalogo",
+      "width": 1440,
+      "elements": 49,
+      "differences": []
+    },
+    {
+      "route": "/admin/login",
+      "width": 320,
+      "elements": 48,
+      "differences": []
+    },
+    {
+      "route": "/admin/login",
+      "width": 390,
+      "elements": 48,
+      "differences": []
+    },
+    {
+      "route": "/admin/login",
+      "width": 820,
+      "elements": 48,
+      "differences": []
+    },
+    {
+      "route": "/admin/login",
+      "width": 1440,
+      "elements": 48,
+      "differences": []
+    }
+  ],
+  "decodeDiagnostic": {
+    "scope": "Additional instrumented decode diagnostic; excluded from comparative frame-time samples.",
+    "count": 69,
+    "totalMs": 4154.60000026226,
+    "median": 44.90000009536743,
+    "p95": 158.39999997615814,
+    "maximum": 178.39999997615814,
+    "decodes": [
+      {
+        "ms": 18,
+        "width": 815,
+        "height": 148,
+        "type": "image/webp",
+        "encodedBytes": 24610
+      },
+      {
+        "ms": 34.90000009536743,
+        "width": 131,
+        "height": 1242,
+        "type": "image/webp",
+        "encodedBytes": 74540
+      },
+      {
+        "ms": 75.09999990463257,
+        "width": 895,
+        "height": 385,
+        "type": "image/webp",
+        "encodedBytes": 136208
+      },
+      {
+        "ms": 72.10000002384186,
+        "width": 68,
+        "height": 948,
+        "type": "image/webp",
+        "encodedBytes": 10506
+      },
+      {
+        "ms": 109.5,
+        "width": 550,
+        "height": 1310,
+        "type": "image/webp",
+        "encodedBytes": 131038
+      },
+      {
+        "ms": 149.5,
+        "width": 974,
+        "height": 1471,
+        "type": "image/webp",
+        "encodedBytes": 672716
+      },
+      {
+        "ms": 158.5,
+        "width": 1080,
+        "height": 938,
+        "type": "image/webp",
+        "encodedBytes": 477340
+      },
+      {
+        "ms": 169.39999997615814,
+        "width": 962,
+        "height": 1463,
+        "type": "image/webp",
+        "encodedBytes": 621116
+      },
+      {
+        "ms": 14.299999952316284,
+        "width": 642,
+        "height": 960,
+        "type": "image/webp",
+        "encodedBytes": 79834
+      },
+      {
+        "ms": 16.899999976158142,
+        "width": 642,
+        "height": 960,
+        "type": "image/webp",
+        "encodedBytes": 79916
+      },
+      {
+        "ms": 82,
+        "width": 1536,
+        "height": 2304,
+        "type": "image/webp",
+        "encodedBytes": 1447888
+      },
+      {
+        "ms": 85.5,
+        "width": 1536,
+        "height": 2304,
+        "type": "image/webp",
+        "encodedBytes": 1556080
+      },
+      {
+        "ms": 91.70000004768372,
+        "width": 1536,
+        "height": 2304,
+        "type": "image/webp",
+        "encodedBytes": 1637870
+      },
+      {
+        "ms": 107.89999997615814,
+        "width": 1536,
+        "height": 2304,
+        "type": "image/webp",
+        "encodedBytes": 2079656
+      },
+      {
+        "ms": 31.299999952316284,
+        "width": 1671,
+        "height": 941,
+        "type": "image/webp",
+        "encodedBytes": 218728
+      },
+      {
+        "ms": 33.299999952316284,
+        "width": 1672,
+        "height": 941,
+        "type": "image/webp",
+        "encodedBytes": 224248
+      },
+      {
+        "ms": 24.800000071525574,
+        "width": 1671,
+        "height": 941,
+        "type": "image/webp",
+        "encodedBytes": 143054
+      },
+      {
+        "ms": 29.300000071525574,
+        "width": 1671,
+        "height": 941,
+        "type": "image/webp",
+        "encodedBytes": 188560
+      },
+      {
+        "ms": 21.100000023841858,
+        "width": 1670,
+        "height": 941,
+        "type": "image/webp",
+        "encodedBytes": 121660
+      },
+      {
+        "ms": 37.89999997615814,
+        "width": 1671,
+        "height": 941,
+        "type": "image/webp",
+        "encodedBytes": 354016
+      },
+      {
+        "ms": 20.5,
+        "width": 1670,
+        "height": 941,
+        "type": "image/webp",
+        "encodedBytes": 125354
+      },
+      {
+        "ms": 79.70000004768372,
+        "width": 975,
+        "height": 1448,
+        "type": "image/webp",
+        "encodedBytes": 658246
+      },
+      {
+        "ms": 82.5,
+        "width": 1086,
+        "height": 1448,
+        "type": "image/webp",
+        "encodedBytes": 656860
+      },
+      {
+        "ms": 46.10000002384186,
+        "width": 1072,
+        "height": 1536,
+        "type": "image/webp",
+        "encodedBytes": 343948
+      },
+      {
+        "ms": 56.799999952316284,
+        "width": 1024,
+        "height": 1535,
+        "type": "image/webp",
+        "encodedBytes": 479248
+      },
+      {
+        "ms": 86.09999990463257,
+        "width": 896,
+        "height": 1284,
+        "type": "image/webp",
+        "encodedBytes": 533196
+      },
+      {
+        "ms": 83.89999997615814,
+        "width": 1024,
+        "height": 1536,
+        "type": "image/webp",
+        "encodedBytes": 565512
+      },
+      {
+        "ms": 119.70000004768372,
+        "width": 1024,
+        "height": 1536,
+        "type": "image/webp",
+        "encodedBytes": 648636
+      },
+      {
+        "ms": 26.799999952316284,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 29944
+      },
+      {
+        "ms": 31.800000071525574,
+        "width": 74,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 51900
+      },
+      {
+        "ms": 44.90000009536743,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 339862
+      },
+      {
+        "ms": 10.100000023841858,
+        "width": 71,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 49788
+      },
+      {
+        "ms": 13.900000095367432,
+        "width": 107,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 76456
+      },
+      {
+        "ms": 80,
+        "width": 522,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 343164
+      },
+      {
+        "ms": 8.399999976158142,
+        "width": 59,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 47008
+      },
+      {
+        "ms": 9.399999976158142,
+        "width": 74,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 56054
+      },
+      {
+        "ms": 91,
+        "width": 526,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 666522
+      },
+      {
+        "ms": 43.5,
+        "width": 506,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 211694
+      },
+      {
+        "ms": 99.19999992847443,
+        "width": 502,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 734594
+      },
+      {
+        "ms": 178.39999997615814,
+        "width": 494,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 1593338
+      },
+      {
+        "ms": 10,
+        "width": 90,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 51838
+      },
+      {
+        "ms": 53.10000002384186,
+        "width": 533,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 220950
+      },
+      {
+        "ms": 17.399999976158142,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 15164
+      },
+      {
+        "ms": 25.600000023841858,
+        "width": 107,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 57032
+      },
+      {
+        "ms": 34.89999997615814,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 277322
+      },
+      {
+        "ms": 12.399999976158142,
+        "width": 117,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 71992
+      },
+      {
+        "ms": 14.199999928474426,
+        "width": 72,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 40654
+      },
+      {
+        "ms": 7.800000071525574,
+        "width": 59,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 51558
+      },
+      {
+        "ms": 106.5,
+        "width": 537,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 787876
+      },
+      {
+        "ms": 12.5,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 8116
+      },
+      {
+        "ms": 108.70000004768372,
+        "width": 506,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 784168
+      },
+      {
+        "ms": 106.80000007152557,
+        "width": 534,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 760730
+      },
+      {
+        "ms": 14.200000047683716,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 3544
+      },
+      {
+        "ms": 23.59999990463257,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 2032
+      },
+      {
+        "ms": 158.39999997615814,
+        "width": 512,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 1039182
+      },
+      {
+        "ms": 87,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 253000
+      },
+      {
+        "ms": 33.60000002384186,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 3296
+      },
+      {
+        "ms": 69.20000004768372,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 32460
+      },
+      {
+        "ms": 91,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 308192
+      },
+      {
+        "ms": 121.5,
+        "width": 768,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 408858
+      },
+      {
+        "ms": 10.299999952316284,
+        "width": 87,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 31286
+      },
+      {
+        "ms": 16.800000071525574,
+        "width": 134,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 45096
+      },
+      {
+        "ms": 50.200000047683716,
+        "width": 525,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 209454
+      },
+      {
+        "ms": 40.5,
+        "width": 86,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 26976
+      },
+      {
+        "ms": 67.80000007152557,
+        "width": 502,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 88752
+      },
+      {
+        "ms": 126.10000002384186,
+        "width": 549,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 389266
+      },
+      {
+        "ms": 93.89999997615814,
+        "width": 519,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 782374
+      },
+      {
+        "ms": 27,
+        "width": 101,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 74532
+      },
+      {
+        "ms": 37.89999997615814,
+        "width": 158,
+        "height": 768,
+        "type": "image/webp",
+        "encodedBytes": 101120
+      }
+    ]
+  },
+  "publication": {
+    "published": "C:\\Users\\mfeli\\OneDrive\\Documentos\\Projetos\\C#\\Sistema Biblioteca\\Checkpoint-20261219-saneamento\\publish-verified",
+    "fileCount": 476,
+    "bytes": 191124819,
+    "publicFiles": 285,
+    "compressedVariants": 92,
+    "publicBytes": 70000073,
+    "issues": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "graphicsProtectedFiles": 92,
+  "protectedBaselineFiles": 420,
+  "documentationUpdated": [
+    "README.md",
+    "docs/graphics-sanitation.md",
+    "docs/landing-architecture.md",
+    "docs/resource-sanitation-inventory.json"
+  ],
+  "removedFiles": 144,
+  "removedBytes": 57646676,
+  "auxiliaryGeneratedBytesRecovered": 554014217.0,
+  "textureBytes": 23469680,
+  "securityReviewed": {
+    "publicCaptchaSiteKeys": 37,
+    "recordedSha256": 42
+  },
+  "dotnet": 407,
+  "browserInitialPassed": 29,
+  "browserInitialFailed": 1,
+  "browserTargetedRecheckPassed": 1,
+  "motion": 2,
+  "packageGate": 1,
+  "docker": "daemon unavailable",
+  "codeql": "not executed locally"
+}

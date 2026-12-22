@@ -1,0 +1,37 @@
+{
+  "browser": {
+    "startTime": "2026-12-20T17:20:23.721Z",
+    "duration": 336445.274,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "docker": {
+    "home": 200,
+    "health": 200,
+    "containsSilver": true,
+    "catalog": 200
+  },
+  "crossBrowser": [
+    {
+      "name": "Firefox installed",
+      "nonBundledVersion": true,
+      "errors": [],
+      "version": "153.0",
+      "error": "browser.newPage: Protocol error (Browser.setDownloadOptions): ERROR: failed to call method 'Browser.setDownloadOptions' with parameters {\n  \"browserContextId\": \"b5ae7309-5938-4f2a-b555-3778721c0abc\",\n  \"downloadOptions\": {\n    \"behavior\": \"saveToDisk\",\n    \"downloadsDir\": \"C:\\\\Users\\\\mfeli\\\\AppData\\\\Local\\\\Temp\\\\playwright-artifacts-ZBB645\",\n    \"legacyInterceptor\": false\n  }\n}\nFound property \"<root>.downloadOptions.legacyInterceptor\" - false which is not described in this scheme"
+    },
+    {
+      "name": "WebKit installed",
+      "nonBundledVersion": true,
+      "errors": [],
+      "version": "27.2",
+      "presentation": "aurea-home webgl-ready",
+      "selected": "true",
+      "overflow": false
+    }
+  ],
+  "secretFindings": 0,
+  "physicalDevices": false,
+  "publication": "NOT_APPROVED"
+}

@@ -1,109 +1,99 @@
-﻿@{
-    ViewData["Title"] = "Home";
+@model Biblioteca.Web.ViewModels.HomeIndexViewModel
+@{
     Layout = "~/Views/Shared/_LayoutHome.cshtml";
 }
-
-<section class="hero-section">
-    <div class="container">
-        <div class="hero-content">
-            <span class="section-line"></span>
-            <h1 class="hero-title">Bem-vindo à Biblioteca Áurea</h1>
-            <p class="hero-text">
-                Descubra um espaço elegante para gerenciar sua coleção de livros, usuários e empréstimos com
-                sofisticação e eficiência.
-                Uma solução completa para bibliotecas modernas.
-            </p>
-
-            <div class="hero-actions">
-                <a asp-controller="Catalogo" asp-action="Index" class="btn-hero-primary">Explorar Livros</a>
-                <a href="#colecao" class="btn-hero-secondary">Saiba Mais</a>
-            </div>
+<div class="book-experience" data-book-experience>
+    <div class="institutional-scene" aria-hidden="true"><div class="institutional-sticky">
+        <div class="visual-stage"></div><canvas class="books-canvas"></canvas><div class="reading-signature"><div class="chapter-sign"><span class="chapter-label">CAPÍTULO II</span><span class="editorial-jewel" aria-hidden="true"></span></div><h2>Sobre a biblioteca.</h2></div>
+    </div></div>
+    <section id="inicio" class="story-chapter hero-chapter" data-hero-version="silver" aria-labelledby="hero-title">
+        <div class="chapter-sticky hero-sticky"><div class="hero-fallback" aria-hidden="true"><partial name="_HeroCoverFallback" /></div>
+        <div class="hero-interface">
+            <div class="hero-editorial"><div class="chapter-sign"><span class="chapter-label">CAPÍTULO I</span><span class="editorial-jewel" aria-hidden="true"></span></div><h1 id="hero-title" class="hero-note">Cada página<br /><i>é uma porta.</i></h1><p>Descubra obras e solicite seus empréstimos online.</p><a class="hero-catalog editorial-button" asp-controller="Catalogo" asp-action="Index">Explorar o acervo</a></div>
+            <a class="hero-scroll" href="#sobre"><span>Role para abrir o livro</span></a>
         </div>
-    </div>
-</section>
-
-<section id="funcionalidades" class="features-section">
-    <div class="container">
-        <div class="section-heading-center">
-            <h2 class="section-title-center">Recursos do Sistema</h2>
-            <span class="section-line-center"></span>
         </div>
+        <span class="folio">I</span>
+    </section>
 
-        <div class="row g-4">
-            <div class="col-lg-4 col-md-6">
-                <article class="feature-card">
-                    <div class="feature-icon feature-icon-blue-gold">📚</div>
-                    <h3 class="feature-card-title">Gestão de Livros</h3>
-                    <p class="feature-card-text">
-                        Cadastre, edite e acompanhe a disponibilidade de cada obra com organização e praticidade.
-                    </p>
-                </article>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <article class="feature-card">
-                    <div class="feature-icon feature-icon-blue-gold">👥</div>
-                    <h3 class="feature-card-title">Controle de Usuários</h3>
-                    <p class="feature-card-text">
-                        Gerencie usuários com segurança, mantendo dados essenciais para o funcionamento da biblioteca.
-                    </p>
-                </article>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <article class="feature-card">
-                    <div class="feature-icon feature-icon-gold-red">🔄</div>
-                    <h3 class="feature-card-title">Empréstimos e Devoluções</h3>
-                    <p class="feature-card-text">
-                        Registre movimentações com clareza e acompanhe o histórico completo de empréstimos.
-                    </p>
-                </article>
-            </div>
+    <section id="sobre" class="story-chapter about-chapter" aria-label="Sobre a Biblioteca Áurea">
+        <span class="folio">II</span>
+        <div class="reading-transcript" data-reading-transcript>
+            <article class="reading-page" data-paper="letter" aria-labelledby="letter-title">
+                <h2 id="letter-title">Caro leitor,</h2>
+                <p>Seja bem-vindo à Biblioteca Áurea.</p>
+                <p>Este espaço foi criado para quem encontra na leitura novas formas de descobrir, aprender e imaginar.</p>
+                <p>Aqui, você poderá explorar nosso acervo, conhecer diferentes universos literários e realizar empréstimos online.</p>
+                <p>Que cada página seja o início de uma nova descoberta.</p>
+                <p class="salutation">Boa leitura,</p>
+                <p class="signature">Biblioteca Áurea</p>
+            </article>
+            <article class="reading-page" data-paper="guide" aria-labelledby="guide-title">
+                <h2 id="guide-title">Como funciona</h2>
+                <ol class="reading-steps">
+                    <li><span class="roman">I</span><div><h3>Explore o acervo</h3><p>Descubra obras e diferentes gêneros literários.</p></div></li>
+                    <li><span class="roman">II</span><div><h3>Escolha sua leitura</h3><p>Encontre a obra que desperta sua curiosidade.</p></div></li>
+                    <li><span class="roman">III</span><div><h3>Realize o empréstimo</h3><p>Solicite seu livro pela plataforma.</p></div></li>
+                    <li><span class="roman">IV</span><div><h3>Minha biblioteca</h3><p>Acompanhe e gerencie seus empréstimos.</p></div></li>
+                </ol>
+            </article>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="colecao" class="collection-section">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-                <div class="collection-image-wrap">
-                    <img src="~/images/colecao-livros.png" asp-append-version="true"
-                         alt="Coleção de livros da Biblioteca Áurea" class="collection-image" />
+    <section id="categorias" class="story-chapter categories-chapter" aria-labelledby="categories-title">
+        <div class="categories-inner">
+            <header class="categories-header" data-genre-intro="true">
+                <div>
+                    <div class="chapter-sign"><span class="chapter-label">CAPÍTULO III</span><span class="editorial-jewel" aria-hidden="true"></span></div>
+                    <h2 id="categories-title">Universos literários.</h2>
                 </div>
+                <p class="categories-intro">Cada gênero, uma nova descoberta. Explore o acervo e encontre histórias que despertam a sua curiosidade.</p>
+            </header>
+
+            <partial name="_GenreShelf" />
+            <div class="category-caption" aria-live="polite" aria-atomic="true">
+                <a class="category-explore editorial-button" asp-controller="Catalogo" asp-action="Index">Explorar o acervo</a>
             </div>
-
-            <div class="col-lg-6">
-                <h2 class="collection-title">Nossa Coleção Especial</h2>
-                <p class="collection-text">
-                    A Biblioteca Áurea oferece uma coleção cuidadosamente selecionada de livros em diversas categorias.
-                    Cada obra é catalogada com precisão para facilitar a busca e o gerenciamento.
-                </p>
-
-                <ul class="collection-list">
-                    <li>Catálogo completo e organizado</li>
-                    <li>Informações detalhadas de cada livro</li>
-                    <li>Controle de disponibilidade em tempo real</li>
-                    <li>Histórico de empréstimos e devoluções</li>
-                    <li>Busca por título, autor ou editora</li>
-                </ul>
-
-                <a asp-controller="Catalogo" asp-action="Index" class="btn-hero-primary mt-4">
-                    Explorar Coleção Completa
-                </a>
-            </div>
+            <span class="folio">III</span>
+            <noscript>
+                <div class="category-static" aria-label="Sete categorias literárias">
+                    <img src="~/assets/home/categories/books/romance/spine.webp" alt="Romance" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/fantasia/spine.webp" alt="Fantasia" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/ficcao/spine.webp" alt="Ficção Científica" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/aventura/spine-neutral.webp" alt="Aventura" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/classicos/spine.webp" alt="Clássicos da Literatura" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/infantojuvenil/spine.webp" alt="Infantojuvenil" width="68" height="440" />
+                    <img src="~/assets/home/categories/books/terror-suspense/spine.webp" alt="Terror e Suspense" width="68" height="440" />
+                </div>
+            </noscript>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="cta-section">
-    <div class="container">
-        <div class="cta-content">
-            <h2 class="cta-title">Pronto para começar?</h2>
-            <p class="cta-text">
-                Acesse agora o sistema da Biblioteca Áurea e organize sua coleção com elegância e eficiência.
-            </p>
-            <a asp-controller="Catalogo" asp-action="Index" class="btn-cta">Acessar Sistema</a>
-        </div>
-    </div>
-</section>
+    <section id="acervo" class="collection" aria-labelledby="collection-title">
+        <div class="chapter-sign"><span class="chapter-label">CAPÍTULO IV</span><span class="editorial-jewel" aria-hidden="true"></span></div>
+        <h2 id="collection-title">Próximas leituras.</h2>
+        <p>Uma nova história começa com uma escolha.</p>
+        <div class="exhibition" aria-label="Obras em destaque"><partial name="_CollectionLinks" /></div>
+        <div class="collection-actions"><button class="editorial-button playback" type="button" hidden aria-pressed="false">Pausar movimento</button>
+        <a class="editorial-button" href="/Catalogo">Explorar o catálogo completo</a></div>
+        <span class="folio">IV</span>
+    </section>
+    <footer id="epilogo">
+        <div class="chapter-sign"><span class="chapter-label">EPÍLOGO</span><span class="editorial-jewel" aria-hidden="true"></span></div>
+        <h2>Toda história merece <i>continuar.</i></h2>
+        <p>O fim de uma página é o começo de outra história.</p>
+        <a class="wordmark" href="#inicio">
+            <span class="wordmark-name handwrite">
+                <svg viewBox="0 0 630 120" role="img" aria-label="Biblioteca Áurea">
+                    <defs><mask id="footer-ink"><path stroke="white" stroke-width="11" stroke-linecap="round" fill="none"/></mask></defs>
+                    <text x="10" y="100" fill="currentColor" font-size="100">Biblioteca Áurea</text>
+                </svg>
+                <img src="~/images/quill.webp" alt="" width="360" height="240" />
+            </span>
+            <span class="wordmark-library">Biblioteca virtual</span></a>
+        <nav aria-label="Serviços"><a href="#acervo">Acervo</a><a href="@Url.Action("Login", "Admin")" data-open-access>Minha biblioteca</a>
+        <span aria-disabled="true">Avaliar</span><span aria-disabled="true">Fale conosco</span></nav>
+        <small>© @DateTime.Now.Year Biblioteca Áurea</small><span class="folio">V</span>
+        <partial name="_AcademicNotice" />
+    </footer>
+</div>

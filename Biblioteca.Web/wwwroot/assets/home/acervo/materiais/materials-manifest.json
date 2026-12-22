@@ -1,0 +1,299 @@
+{
+  "versao": "1.0.0",
+  "procedencia": "first_party_procedural_pbr",
+  "licenca": "Autoral interno Biblioteca Áurea (síntese espectral periódica 2D fisicamente calibrada, livre de restrições de terceiros)",
+  "convencao_normal_map": "OpenGL (+Y tangent space)",
+  "resolucao_padrao": "512x512",
+  "total_materiais": 7,
+  "tamanho_total_bytes": 2589048,
+  "memoria_gpu_estimada_mb_rgba8_com_mipmaps": 21.33,
+  "materiais": [
+    {
+      "id": "papel-miolo-marfim",
+      "nome": "Papel de Miolo Marfim (Pólen Soft / Bold)",
+      "aplicacao": "Folhas internas e bloco de páginas de edições literárias brasileiras em papel Pólen/marfim",
+      "tileable": true,
+      "repeticao_recomendada_uv": [
+        6,
+        6
+      ],
+      "parametros_pbr": {
+        "baseColorHex": "#EFE7D6",
+        "roughnessMean": 0.89,
+        "metalness": 0.0,
+        "normalScale": 0.4
+      },
+      "mapas": {
+        "albedo": {
+          "caminho": "/assets/home/acervo/materiais/papel-miolo-marfim/albedo.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 3544,
+          "sha256": "3a989d7fb5cfc17a"
+        },
+        "normal": {
+          "caminho": "/assets/home/acervo/materiais/papel-miolo-marfim/normal.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 253000,
+          "sha256": "61107b7a94b5644b"
+        },
+        "roughness": {
+          "caminho": "/assets/home/acervo/materiais/papel-miolo-marfim/roughness.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 8116,
+          "sha256": "dbe2f500a934903f"
+        }
+      }
+    },
+    {
+      "id": "bordas-folhas",
+      "nome": "Bordas de Folhas Cortadas (Corte Frontal, Superior e Inferior do Miolo)",
+      "aplicacao": "Superfícies laterais do bloco de páginas (evita aparência de bloco plástico maciço)",
+      "tileable": true,
+      "repeticao_recomendada_uv": [
+        2,
+        4
+      ],
+      "parametros_pbr": {
+        "baseColorHex": "#EAE1CE",
+        "roughnessMean": 0.9,
+        "metalness": 0.0,
+        "normalScale": 0.65
+      },
+      "mapas": {
+        "albedo": {
+          "caminho": "/assets/home/acervo/materiais/bordas-folhas/albedo.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 3296,
+          "sha256": "a0d952e5b6bc3293"
+        },
+        "normal": {
+          "caminho": "/assets/home/acervo/materiais/bordas-folhas/normal.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 408858,
+          "sha256": "71b490cc59cbf145"
+        },
+        "roughness": {
+          "caminho": "/assets/home/acervo/materiais/bordas-folhas/roughness.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 2032,
+          "sha256": "c58508f14f1f7ac2"
+        }
+      }
+    },
+    {
+      "id": "capa-papel-fosco",
+      "nome": "Cartão Supremo / Capa em Papel Fosco",
+      "aplicacao": "Brochuras com laminação fosca BOPP ou cartão editorial fosco",
+      "tileable": true,
+      "repeticao_recomendada_uv": [
+        4,
+        6
+      ],
+      "parametros_pbr": {
+        "roughnessMean": 0.68,
+        "metalness": 0.0,
+        "clearcoat": 0.04,
+        "clearcoatRoughness": 0.65,
+        "normalScale": 0.2
+      },
+      "mapas": {
+        "normal": {
+          "caminho": "/assets/home/acervo/materiais/capa-papel-fosco/normal.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 339862,
+          "sha256": "1fd36b659e62388e"
+        },
+        "roughness": {
+          "caminho": "/assets/home/acervo/materiais/capa-papel-fosco/roughness.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 29944,
+          "sha256": "a91ad388f5558d64"
+        }
+      }
+    },
+    {
+      "id": "tecido-encadernacao",
+      "nome": "Tecido Editorial de Encadernação (Bookcloth / Linho)",
+      "aplicacao": "Lombadas enteladas e edições de luxo em capa dura revestida em tecido",
+      "tileable": true,
+      "repeticao_recomendada_uv": [
+        6,
+        9
+      ],
+      "parametros_pbr": {
+        "baseColorHex": "#E4DFD5",
+        "roughnessMean": 0.8,
+        "metalness": 0.0,
+        "normalScale": 0.55
+      },
+      "mapas": {
+        "normal": {
+          "caminho": "/assets/home/acervo/materiais/tecido-encadernacao/normal.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 596982,
+          "sha256": "16953a3dd890865c"
+        },
+        "roughness": {
+          "caminho": "/assets/home/acervo/materiais/tecido-encadernacao/roughness.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 23918,
+          "sha256": "cc2b213b05a3fde8"
+        }
+      }
+    },
+    {
+      "id": "capa-dura-revestida",
+      "nome": "Capa Dura Revestida (Papel Couché Fosco sobre Papelão Paraná)",
+      "aplicacao": "Edições brasileiras em capa dura revestida com laminação fosca ou soft-touch",
+      "tileable": true,
+      "repeticao_recomendada_uv": [
+        4,
+        6
+      ],
+      "parametros_pbr": {
+        "roughnessMean": 0.5,
+        "metalness": 0.0,
+        "clearcoat": 0.12,
+        "clearcoatRoughness": 0.48,
+        "normalScale": 0.24
+      },
+      "mapas": {
+        "normal": {
+          "caminho": "/assets/home/acervo/materiais/capa-dura-revestida/normal.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 277322,
+          "sha256": "4976688cb647d6be"
+        },
+        "roughness": {
+          "caminho": "/assets/home/acervo/materiais/capa-dura-revestida/roughness.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 15164,
+          "sha256": "25199e3970a75a8f"
+        }
+      }
+    },
+    {
+      "id": "superficie-acetinada",
+      "nome": "Superfície Editorial Acetinada",
+      "aplicacao": "Capas e sobrecapas com acabamento acetinado intermediário entre fosco e brilhante",
+      "tileable": true,
+      "repeticao_recomendada_uv": [
+        4,
+        6
+      ],
+      "parametros_pbr": {
+        "roughnessMean": 0.4,
+        "metalness": 0.0,
+        "clearcoat": 0.2,
+        "clearcoatRoughness": 0.35,
+        "normalScale": 0.15
+      },
+      "mapas": {
+        "normal": {
+          "caminho": "/assets/home/acervo/materiais/superficie-acetinada/normal.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 265848,
+          "sha256": "b8b9af1ca97e4302"
+        },
+        "roughness": {
+          "caminho": "/assets/home/acervo/materiais/superficie-acetinada/roughness.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 20510,
+          "sha256": "792cc122ffc58509"
+        }
+      }
+    },
+    {
+      "id": "microtextura-acabamento",
+      "nome": "Microtextura Universal de Acabamento Editorial",
+      "aplicacao": "Detail normal/roughness secundário para eliminar aparência plástica uniforme sob luz especular rasante",
+      "tileable": true,
+      "repeticao_recomendada_uv": [
+        8,
+        12
+      ],
+      "parametros_pbr": {
+        "roughnessDelta": 0.06,
+        "normalScale": 0.12
+      },
+      "mapas": {
+        "normal": {
+          "caminho": "/assets/home/acervo/materiais/microtextura-acabamento/normal.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 308192,
+          "sha256": "7ae862eda0bb31bb"
+        },
+        "roughness": {
+          "caminho": "/assets/home/acervo/materiais/microtextura-acabamento/roughness.webp",
+          "resolucao": {
+            "width": 512,
+            "height": 512
+          },
+          "formato": "webp",
+          "bytes": 32460,
+          "sha256": "1e6dd9328f2ae810"
+        }
+      }
+    }
+  ]
+}

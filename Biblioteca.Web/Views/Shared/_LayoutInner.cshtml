@@ -1,38 +1,47 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <meta name="description" content="Biblioteca Áurea - Sistema de Gerenciamento" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @if (ViewContext.RouteData.Values["controller"]?.ToString() == "Catalogo")
+    {
+        var metadataPath = "/Catalogo";
+        <partial name="_PublicMetadata" model="metadataPath" />
+    }
+    else
+    {
+        <meta name="description" content="Biblioteca Áurea - Sistema de Gerenciamento de biblioteca física" />
+        <meta name="robots" content="noindex,nofollow" />
+    }
     <meta name="theme-color" content="#183d60" />
 
     <title>@ViewData["Title"] - Biblioteca Áurea</title>
 
-    <link rel="icon" type="image/png" href="~/images/logo-biblioteca.png" />
+    <partial name="_Favicon" />
 
+    <link rel="preload" href="~/fonts/CormorantGaramond-Regular.ttf" as="font" crossorigin />
+    <link rel="preload" href="~/fonts/IBMPlexMono-Regular.ttf" as="font" crossorigin />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 </head>
 <body class="inner-body">
+    <a class="inner-skip-link" href="#conteudo">Ir para o conteúdo</a>
     @{
         var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
         var usuarioLogado = User.Identity?.IsAuthenticated == true;
     }
 
     <header>
-        <nav class="navbar navbar-expand-lg inner-navbar fixed-top">
+        <nav class="navbar navbar-expand-lg inner-navbar fixed-top" aria-label="Navegação principal">
             <div class="container-fluid inner-navbar-container">
                 <a class="navbar-brand inner-brand"
                    href="@Url.Action("Index", "Home")"
                    aria-label="Biblioteca Áurea - Voltar para Home">
-                    <img src="~/images/logo-biblioteca-completa.png"
+                    <img src="~/images/logo-biblioteca-completa.webp"
                          alt="Logo Biblioteca Áurea"
                          class="inner-logo"
-                         loading="lazy" />
+                         width="475" height="386" decoding="async" fetchpriority="high" />
                 </a>
 
                 <button class="navbar-toggler inner-navbar-toggler"
@@ -133,7 +142,7 @@
         </nav>
     </header>
 
-    <main class="inner-main">
+    <main class="inner-main" id="conteudo" tabindex="-1">
         <div class="container-fluid">
             @RenderBody()
         </div>
@@ -142,103 +151,13 @@
     <footer class="inner-footer">
         <div class="container-fluid text-center">
             <p class="mb-0">&copy; 2026 Biblioteca Áurea. Todos os direitos reservados.</p>
+            <partial name="_AcademicNotice" />
         </div>
     </footer>
 
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-    <style>
-        .toast-alert-container {
-            position: fixed;
-            top: 100px;
-            right: 24px;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            max-width: 420px;
-            width: calc(100% - 48px);
-            pointer-events: none;
-        }
-
-        .toast-alert-container .crud-alert {
-            margin: 0;
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.14);
-            border-radius: 14px;
-            animation: toastSlideIn 0.35s ease forwards;
-            pointer-events: auto;
-        }
-
-        .toast-alert-container .crud-alert.toast-alert-hide {
-            animation: toastSlideOut 0.35s ease forwards;
-        }
-
-        @@keyframes toastSlideIn {
-            from {
-                opacity: 0;
-                transform: translateX(24px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @@keyframes toastSlideOut {
-            from {
-                opacity: 1;
-                transform: translateX(0);
-            }
-
-            to {
-                opacity: 0;
-                transform: translateX(24px);
-            }
-        }
-
-        @@media (max-width: 576px) {
-            .toast-alert-container {
-                top: 90px;
-                right: 16px;
-                left: 16px;
-                width: auto;
-                max-width: none;
-            }
-        }
-    </style>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const alerts = document.querySelectorAll(".crud-alert:not(.crud-validation-summary)");
-
-            if (!alerts.length) {
-                return;
-            }
-
-            const container = document.createElement("div");
-            container.className = "toast-alert-container";
-            container.setAttribute("aria-live", "polite");
-            container.setAttribute("aria-atomic", "true");
-            document.body.appendChild(container);
-
-            alerts.forEach(function (alert) {
-                container.appendChild(alert);
-
-                setTimeout(function () {
-                    alert.classList.add("toast-alert-hide");
-
-                    setTimeout(function () {
-                        alert.remove();
-
-                        if (!container.children.length) {
-                            container.remove();
-                        }
-                    }, 350);
-                }, 4000);
-            });
-        });
-    </script>
+    <script defer src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
