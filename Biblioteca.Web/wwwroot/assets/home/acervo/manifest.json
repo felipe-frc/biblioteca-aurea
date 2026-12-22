@@ -1,0 +1,2035 @@
+{
+  "total_obras": 35,
+  "obras": [
+    {
+      "id": 1,
+      "titulo": "Orgulho e Preconceito",
+      "autor": "Jane Austen",
+      "genero": "Romance",
+      "genero_slug": "romance",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/romance/edicao-01/front.webp",
+        "spine_webp": "/assets/home/acervo/romance/edicao-01/spine.webp",
+        "back_webp": "/assets/home/acervo/romance/edicao-01/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.6,
+        "altura_cm": 23,
+        "espessura_cm": 2.2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#50483b",
+        "lombada_parametrizada": {
+          "fundo_hex": "#50483b",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "titulo": "Jane Eyre",
+      "autor": "Charlotte Brontë",
+      "genero": "Romance",
+      "genero_slug": "romance",
+      "isbn": null,
+      "encadernacao": "Capa dura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/romance/edicao-02/front.webp",
+        "spine_webp": "/assets/home/acervo/romance/edicao-02/spine.webp",
+        "back_webp": "/assets/home/acervo/romance/edicao-02/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 2.7,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura",
+        "acabamento_superficial": "fosco / capa dura",
+        "relevos": "não informado",
+        "efeitos_metalicos": "não informado",
+        "pintura_bordas": "pintura trilateral (confirmado)",
+        "cor_predominante_capa": "#282823",
+        "lombada_parametrizada": {
+          "fundo_hex": "#282823",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "titulo": "O Morro dos Ventos Uivantes",
+      "autor": "Emily Brontë",
+      "genero": "Romance",
+      "genero_slug": "romance",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/romance/edicao-03/front.webp",
+        "spine_webp": "/assets/home/acervo/romance/edicao-03/spine.webp",
+        "back_webp": "/assets/home/acervo/romance/edicao-03/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21,
+        "espessura_cm": 1.4,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#473d35",
+        "lombada_parametrizada": {
+          "fundo_hex": "#473d35",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "titulo": "Anna Kariênina",
+      "autor": "Liev Tolstói",
+      "genero": "Romance",
+      "genero_slug": "romance",
+      "isbn": null,
+      "encadernacao": "",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/romance/edicao-04/front.webp",
+        "spine_webp": "/assets/home/acervo/romance/edicao-04/spine.webp",
+        "back_webp": "/assets/home/acervo/romance/edicao-04/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 2.2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "capa dura colecionador",
+        "relevos": "não informado",
+        "efeitos_metalicos": "detalhes metálicos (confirmado)",
+        "pintura_bordas": "pintura trilateral (confirmado)",
+        "cor_predominante_capa": "#685e55",
+        "lombada_parametrizada": {
+          "fundo_hex": "#685e55",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "titulo": "Persuasão",
+      "autor": "Jane Austen",
+      "genero": "Romance",
+      "genero_slug": "romance",
+      "isbn": null,
+      "encadernacao": null,
+      "texturas": {
+        "front_webp": "/assets/home/acervo/romance/edicao-05/front.webp",
+        "spine_webp": "/assets/home/acervo/romance/edicao-05/spine.webp",
+        "back_webp": "/assets/home/acervo/romance/edicao-05/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 2.13,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura, alto-relevo",
+        "acabamento_superficial": "capa dura linha Supreme",
+        "relevos": "alto-relevo (confirmado)",
+        "efeitos_metalicos": "hot stamping dourado (confirmado)",
+        "pintura_bordas": "sem pintura",
+        "cor_predominante_capa": "#2c241b",
+        "lombada_parametrizada": {
+          "fundo_hex": "#2c241b",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "titulo": "O Mágico de Oz",
+      "autor": "L. Frank Baum",
+      "genero": "Fantasia",
+      "genero_slug": "fantasia",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/fantasia/edicao-06/front.webp",
+        "spine_webp": "/assets/home/acervo/fantasia/edicao-06/spine.webp",
+        "back_webp": "/assets/home/acervo/fantasia/edicao-06/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21,
+        "espessura_cm": 1,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#4d4741",
+        "lombada_parametrizada": {
+          "fundo_hex": "#4d4741",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "titulo": "Peter Pan",
+      "autor": "J. M. Barrie",
+      "genero": "Fantasia",
+      "genero_slug": "fantasia",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/fantasia/edicao-07/front.webp",
+        "spine_webp": "/assets/home/acervo/fantasia/edicao-07/spine.webp",
+        "back_webp": "/assets/home/acervo/fantasia/edicao-07/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 3.5,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#2b2d24",
+        "lombada_parametrizada": {
+          "fundo_hex": "#2b2d24",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "titulo": "A Princesa e o Goblin",
+      "autor": "George MacDonald",
+      "genero": "Fantasia",
+      "genero_slug": "fantasia",
+      "isbn": null,
+      "encadernacao": "Brochura com orelhas",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/fantasia/edicao-08/front.webp",
+        "spine_webp": "/assets/home/acervo/fantasia/edicao-08/spine.webp",
+        "back_webp": "/assets/home/acervo/fantasia/edicao-08/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 3.2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura com orelhas",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#4c3b21",
+        "lombada_parametrizada": {
+          "fundo_hex": "#4c3b21",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "titulo": "A Filha do Rei de Elfland",
+      "autor": "Lord Dunsany",
+      "genero": "Fantasia",
+      "genero_slug": "fantasia",
+      "isbn": null,
+      "encadernacao": "Capa dura, pintura trilateral",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/fantasia/edicao-09/front.webp",
+        "spine_webp": "/assets/home/acervo/fantasia/edicao-09/spine.webp",
+        "back_webp": "/assets/home/acervo/fantasia/edicao-09/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 3.2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura, pintura trilateral",
+        "acabamento_superficial": "capa dura especial",
+        "relevos": "não informado",
+        "efeitos_metalicos": "detalhes metálicos (confirmado)",
+        "pintura_bordas": "pintura trilateral (confirmado)",
+        "cor_predominante_capa": "#494230",
+        "lombada_parametrizada": {
+          "fundo_hex": "#494230",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "titulo": "Phantastes",
+      "autor": "George MacDonald",
+      "genero": "Fantasia",
+      "genero_slug": "fantasia",
+      "isbn": null,
+      "encadernacao": null,
+      "texturas": {
+        "front_webp": "/assets/home/acervo/fantasia/edicao-10/front.webp",
+        "spine_webp": "/assets/home/acervo/fantasia/edicao-10/spine.webp",
+        "back_webp": "/assets/home/acervo/fantasia/edicao-10/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21.2,
+        "espessura_cm": 1.96,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": null,
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#383a1b",
+        "lombada_parametrizada": {
+          "fundo_hex": "#383a1b",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "titulo": "A Máquina do Tempo",
+      "autor": "H. G. Wells",
+      "genero": "Ficção Científica",
+      "genero_slug": "ficcao",
+      "isbn": null,
+      "encadernacao": "Capa dura, baixo-relevo",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/ficcao/edicao-11/front.webp",
+        "spine_webp": "/assets/home/acervo/ficcao/edicao-11/spine.webp",
+        "back_webp": "/assets/home/acervo/ficcao/edicao-11/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 4,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura, baixo-relevo",
+        "acabamento_superficial": "capa dura colecionador",
+        "relevos": "baixo-relevo (confirmado)",
+        "efeitos_metalicos": "detalhes metálicos (estimado)",
+        "pintura_bordas": "não informado",
+        "cor_predominante_capa": "#4c4940",
+        "lombada_parametrizada": {
+          "fundo_hex": "#4c4940",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "titulo": "A Guerra dos Mundos",
+      "autor": "H. G. Wells",
+      "genero": "Ficção Científica",
+      "genero_slug": "ficcao",
+      "isbn": null,
+      "encadernacao": "Capa dura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/ficcao/edicao-12/front.webp",
+        "spine_webp": "/assets/home/acervo/ficcao/edicao-12/spine.webp",
+        "back_webp": "/assets/home/acervo/ficcao/edicao-12/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21,
+        "espessura_cm": 2.34,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura",
+        "acabamento_superficial": "capa dura luxo",
+        "relevos": "não informado",
+        "efeitos_metalicos": "hot stamping (confirmado)",
+        "pintura_bordas": "pintura lateral artística (confirmado)",
+        "cor_predominante_capa": "#4f3e28",
+        "lombada_parametrizada": {
+          "fundo_hex": "#4f3e28",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "titulo": "Vinte Mil Léguas Submarinas",
+      "autor": "Júlio Verne",
+      "genero": "Ficção Científica",
+      "genero_slug": "ficcao",
+      "isbn": null,
+      "encadernacao": "DIGITAL",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/ficcao/edicao-13/front.webp",
+        "spine_webp": "/assets/home/acervo/ficcao/edicao-13/spine.webp",
+        "back_webp": "/assets/home/acervo/ficcao/edicao-13/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 5.7,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#51402d",
+        "lombada_parametrizada": {
+          "fundo_hex": "#51402d",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "titulo": "O Homem Invisível",
+      "autor": "H. G. Wells",
+      "genero": "Ficção Científica",
+      "genero_slug": "ficcao",
+      "isbn": null,
+      "encadernacao": "",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/ficcao/edicao-14/front.webp",
+        "spine_webp": "/assets/home/acervo/ficcao/edicao-14/spine.webp",
+        "back_webp": "/assets/home/acervo/ficcao/edicao-14/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 2.5,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#5e5950",
+        "lombada_parametrizada": {
+          "fundo_hex": "#5e5950",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "titulo": "O Mundo Perdido",
+      "autor": "Arthur Conan Doyle",
+      "genero": "Ficção Científica",
+      "genero_slug": "ficcao",
+      "isbn": null,
+      "encadernacao": "",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/ficcao/edicao-15/front.webp",
+        "spine_webp": "/assets/home/acervo/ficcao/edicao-15/spine.webp",
+        "back_webp": "/assets/home/acervo/ficcao/edicao-15/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 1.9,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#283938",
+        "lombada_parametrizada": {
+          "fundo_hex": "#283938",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": true,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "titulo": "A Ilha do Tesouro",
+      "autor": "Robert Louis Stevenson",
+      "genero": "Aventura",
+      "genero_slug": "aventura",
+      "isbn": null,
+      "encadernacao": "",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/aventura/edicao-16/front.webp",
+        "spine_webp": "/assets/home/acervo/aventura/edicao-16/spine.webp",
+        "back_webp": "/assets/home/acervo/aventura/edicao-16/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#4d443d",
+        "lombada_parametrizada": {
+          "fundo_hex": "#4d443d",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "titulo": "O Conde de Monte Cristo",
+      "autor": "Alexandre Dumas",
+      "genero": "Aventura",
+      "genero_slug": "aventura",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/aventura/edicao-17/front.webp",
+        "spine_webp": "/assets/home/acervo/aventura/edicao-17/spine.webp",
+        "back_webp": "/assets/home/acervo/aventura/edicao-17/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21,
+        "espessura_cm": 1.67,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#534d41",
+        "lombada_parametrizada": {
+          "fundo_hex": "#534d41",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "titulo": "Os Três Mosqueteiros",
+      "autor": "Alexandre Dumas",
+      "genero": "Aventura",
+      "genero_slug": "aventura",
+      "isbn": null,
+      "encadernacao": "",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/aventura/edicao-18/front.webp",
+        "spine_webp": "/assets/home/acervo/aventura/edicao-18/spine.webp",
+        "back_webp": "/assets/home/acervo/aventura/edicao-18/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#312214",
+        "lombada_parametrizada": {
+          "fundo_hex": "#312214",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "titulo": "A Volta ao Mundo em 80 Dias",
+      "autor": "Júlio Verne",
+      "genero": "Aventura",
+      "genero_slug": "aventura",
+      "isbn": null,
+      "encadernacao": "Capa dura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/aventura/edicao-19/front.webp",
+        "spine_webp": "/assets/home/acervo/aventura/edicao-19/spine.webp",
+        "back_webp": "/assets/home/acervo/aventura/edicao-19/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 12,
+        "altura_cm": 17,
+        "espessura_cm": 2.01,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#57492f",
+        "lombada_parametrizada": {
+          "fundo_hex": "#57492f",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "titulo": "Robinson Crusoé",
+      "autor": "Daniel Defoe",
+      "genero": "Aventura",
+      "genero_slug": "aventura",
+      "isbn": null,
+      "encadernacao": "DIGITAL",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/aventura/edicao-20/front.webp",
+        "spine_webp": "/assets/home/acervo/aventura/edicao-20/spine.webp",
+        "back_webp": "/assets/home/acervo/aventura/edicao-20/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 1,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#474036",
+        "lombada_parametrizada": {
+          "fundo_hex": "#474036",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "titulo": "Crime e Castigo",
+      "autor": "Fiódor Dostoiévski",
+      "genero": "Clássicos da Literatura",
+      "genero_slug": "classicos",
+      "isbn": null,
+      "encadernacao": null,
+      "texturas": {
+        "front_webp": "/assets/home/acervo/classicos/edicao-21/front.webp",
+        "spine_webp": "/assets/home/acervo/classicos/edicao-21/spine.webp",
+        "back_webp": "/assets/home/acervo/classicos/edicao-21/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21,
+        "espessura_cm": 2.13,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#1f232a",
+        "lombada_parametrizada": {
+          "fundo_hex": "#1f232a",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "titulo": "O Retrato de Dorian Gray",
+      "autor": "Oscar Wilde",
+      "genero": "Clássicos da Literatura",
+      "genero_slug": "classicos",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/classicos/edicao-22/front.webp",
+        "spine_webp": "/assets/home/acervo/classicos/edicao-22/spine.webp",
+        "back_webp": "/assets/home/acervo/classicos/edicao-22/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21,
+        "espessura_cm": 2.3,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#52483a",
+        "lombada_parametrizada": {
+          "fundo_hex": "#52483a",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "titulo": "Moby Dick",
+      "autor": "Herman Melville",
+      "genero": "Clássicos da Literatura",
+      "genero_slug": "classicos",
+      "isbn": null,
+      "encadernacao": "Capa dura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/classicos/edicao-23/front.webp",
+        "spine_webp": "/assets/home/acervo/classicos/edicao-23/spine.webp",
+        "back_webp": "/assets/home/acervo/classicos/edicao-23/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21,
+        "espessura_cm": 1.5,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#433d24",
+        "lombada_parametrizada": {
+          "fundo_hex": "#433d24",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "titulo": "Os Miseráveis",
+      "autor": "Victor Hugo",
+      "genero": "Clássicos da Literatura",
+      "genero_slug": "classicos",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/classicos/edicao-24/front.webp",
+        "spine_webp": "/assets/home/acervo/classicos/edicao-24/spine.webp",
+        "back_webp": "/assets/home/acervo/classicos/edicao-24/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#403024",
+        "lombada_parametrizada": {
+          "fundo_hex": "#403024",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "titulo": "O Grande Gatsby",
+      "autor": "F. Scott Fitzgerald",
+      "genero": "Clássicos da Literatura",
+      "genero_slug": "classicos",
+      "isbn": null,
+      "encadernacao": "DIGITAL",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/classicos/edicao-25/front.webp",
+        "spine_webp": "/assets/home/acervo/classicos/edicao-25/spine.webp",
+        "back_webp": "/assets/home/acervo/classicos/edicao-25/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.7,
+        "altura_cm": 24.2,
+        "espessura_cm": 2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura, alto-relevo",
+        "acabamento_superficial": "capa dura linha Supreme",
+        "relevos": "alto-relevo (confirmado)",
+        "efeitos_metalicos": "hot stamping (confirmado)",
+        "pintura_bordas": "sem pintura",
+        "cor_predominante_capa": "#493c32",
+        "lombada_parametrizada": {
+          "fundo_hex": "#493c32",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "titulo": "Alice no País das Maravilhas",
+      "autor": "Lewis Carroll",
+      "genero": "Infantojuvenil",
+      "genero_slug": "infantojuvenil",
+      "isbn": null,
+      "encadernacao": "Capa dura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/infantojuvenil/edicao-26/front.webp",
+        "spine_webp": "/assets/home/acervo/infantojuvenil/edicao-26/spine.webp",
+        "back_webp": "/assets/home/acervo/infantojuvenil/edicao-26/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 1,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#372f25",
+        "lombada_parametrizada": {
+          "fundo_hex": "#372f25",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "titulo": "O Jardim Secreto",
+      "autor": "Frances Hodgson Burnett",
+      "genero": "Infantojuvenil",
+      "genero_slug": "infantojuvenil",
+      "isbn": null,
+      "encadernacao": null,
+      "texturas": {
+        "front_webp": "/assets/home/acervo/infantojuvenil/edicao-27/front.webp",
+        "spine_webp": "/assets/home/acervo/infantojuvenil/edicao-27/spine.webp",
+        "back_webp": "/assets/home/acervo/infantojuvenil/edicao-27/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 14,
+        "altura_cm": 21,
+        "espessura_cm": 2.4,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": null,
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#44422b",
+        "lombada_parametrizada": {
+          "fundo_hex": "#44422b",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "titulo": "Anne de Green Gables",
+      "autor": "L. M. Montgomery",
+      "genero": "Infantojuvenil",
+      "genero_slug": "infantojuvenil",
+      "isbn": null,
+      "encadernacao": "Capa dura, tecido",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/infantojuvenil/edicao-28/front.webp",
+        "spine_webp": "/assets/home/acervo/infantojuvenil/edicao-28/spine.webp",
+        "back_webp": "/assets/home/acervo/infantojuvenil/edicao-28/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura, tecido",
+        "acabamento_superficial": "capa dura revestida em tecido (confirmado)",
+        "relevos": "não informado",
+        "efeitos_metalicos": "não informado",
+        "pintura_bordas": "não informado",
+        "cor_predominante_capa": "#34322b",
+        "lombada_parametrizada": {
+          "fundo_hex": "#34322b",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "titulo": "Mulherzinhas",
+      "autor": "Louisa May Alcott",
+      "genero": "Infantojuvenil",
+      "genero_slug": "infantojuvenil",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/infantojuvenil/edicao-29/front.webp",
+        "spine_webp": "/assets/home/acervo/infantojuvenil/edicao-29/spine.webp",
+        "back_webp": "/assets/home/acervo/infantojuvenil/edicao-29/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 1.88,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#533f2d",
+        "lombada_parametrizada": {
+          "fundo_hex": "#533f2d",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "titulo": "O Livro da Selva",
+      "autor": "Rudyard Kipling",
+      "genero": "Infantojuvenil",
+      "genero_slug": "infantojuvenil",
+      "isbn": null,
+      "encadernacao": "Capa dura, soft touch, pintura trilateral",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/infantojuvenil/edicao-30/front.webp",
+        "spine_webp": "/assets/home/acervo/infantojuvenil/edicao-30/spine.webp",
+        "back_webp": "/assets/home/acervo/infantojuvenil/edicao-30/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 13.5,
+        "altura_cm": 20.8,
+        "espessura_cm": 1.8,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura, soft touch, pintura trilateral",
+        "acabamento_superficial": "capa dura soft touch (confirmado)",
+        "relevos": "não informado",
+        "efeitos_metalicos": "detalhes dourados (confirmado)",
+        "pintura_bordas": "pintura trilateral (confirmado)",
+        "cor_predominante_capa": "#504532",
+        "lombada_parametrizada": {
+          "fundo_hex": "#504532",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "titulo": "Drácula",
+      "autor": "Bram Stoker",
+      "genero": "Terror e Suspense",
+      "genero_slug": "terror-suspense",
+      "isbn": null,
+      "encadernacao": "Brochura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/terror-suspense/edicao-31/front.webp",
+        "spine_webp": "/assets/home/acervo/terror-suspense/edicao-31/spine.webp",
+        "back_webp": "/assets/home/acervo/terror-suspense/edicao-31/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 1.9,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#2d3234",
+        "lombada_parametrizada": {
+          "fundo_hex": "#2d3234",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "titulo": "Frankenstein",
+      "autor": "Mary Shelley",
+      "genero": "Terror e Suspense",
+      "genero_slug": "terror-suspense",
+      "isbn": null,
+      "encadernacao": "",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/terror-suspense/edicao-32/front.webp",
+        "spine_webp": "/assets/home/acervo/terror-suspense/edicao-32/spine.webp",
+        "back_webp": "/assets/home/acervo/terror-suspense/edicao-32/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 3,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#492c22",
+        "lombada_parametrizada": {
+          "fundo_hex": "#492c22",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "titulo": "O Médico e o Monstro",
+      "autor": "Robert Louis Stevenson",
+      "genero": "Terror e Suspense",
+      "genero_slug": "terror-suspense",
+      "isbn": null,
+      "encadernacao": "",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/terror-suspense/edicao-33/front.webp",
+        "spine_webp": "/assets/home/acervo/terror-suspense/edicao-33/spine.webp",
+        "back_webp": "/assets/home/acervo/terror-suspense/edicao-33/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 15.5,
+        "altura_cm": 23,
+        "espessura_cm": 2.2,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Brochura (estimado)",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#352f29",
+        "lombada_parametrizada": {
+          "fundo_hex": "#352f29",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "titulo": "O Cão dos Baskervilles",
+      "autor": "Arthur Conan Doyle",
+      "genero": "Terror e Suspense",
+      "genero_slug": "terror-suspense",
+      "isbn": null,
+      "encadernacao": "Capa dura",
+      "texturas": {
+        "front_webp": "/assets/home/acervo/terror-suspense/edicao-34/front.webp",
+        "spine_webp": "/assets/home/acervo/terror-suspense/edicao-34/spine.webp",
+        "back_webp": "/assets/home/acervo/terror-suspense/edicao-34/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 16,
+        "altura_cm": 23,
+        "espessura_cm": 2.6,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#57504a",
+        "lombada_parametrizada": {
+          "fundo_hex": "#57504a",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-dura-revestida",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.5,
+          "metalness": 0,
+          "clearcoat": 0.12,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "capa_dura",
+          "espessura_placa_cm": 0.25,
+          "projecao_capa_cm": 0.3,
+          "lombada": "arredondada",
+          "curvatura_lombada": 0.35,
+          "rigidez": "alta",
+          "origem": "estimado_por_tipo_encadernacao"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "titulo": "A Volta do Parafuso",
+      "autor": "Henry James",
+      "genero": "Terror e Suspense",
+      "genero_slug": "terror-suspense",
+      "isbn": null,
+      "encadernacao": null,
+      "texturas": {
+        "front_webp": "/assets/home/acervo/terror-suspense/edicao-35/front.webp",
+        "spine_webp": "/assets/home/acervo/terror-suspense/edicao-35/spine.webp",
+        "back_webp": "/assets/home/acervo/terror-suspense/edicao-35/back.webp"
+      },
+      "metadados_renderizacao": {
+        "largura_cm": 12,
+        "altura_cm": 17,
+        "espessura_cm": 1.84,
+        "origem_largura": "modelo físico demonstrativo preservado",
+        "origem_altura": "modelo físico demonstrativo preservado",
+        "origem_espessura": "modelo físico demonstrativo preservado",
+        "tipo_encadernacao": "Capa dura",
+        "acabamento_superficial": "laminação fosca/editorial (estimado)",
+        "relevos": "nenhum confirmado",
+        "efeitos_metalicos": "nenhum confirmado",
+        "pintura_bordas": "sem pintura (estimado)",
+        "cor_predominante_capa": "#2c2b22",
+        "lombada_parametrizada": {
+          "fundo_hex": "#2c2b22",
+          "texto_hex": "#f8efd7",
+          "acento_hex": "#debd80",
+          "origem": "adaptação demonstrativa"
+        },
+        "imagens_oficiais_adicionais": {
+          "contracapa": false,
+          "lombada": false,
+          "referencias_fisicas": false
+        },
+        "material_capa_id": "capa-papel-fosco",
+        "material_miolo_id": "papel-miolo-marfim",
+        "material_bordas_id": "bordas-folhas",
+        "material_detalhe_id": "microtextura-acabamento",
+        "parametros_pbr": {
+          "roughness": 0.68,
+          "metalness": 0,
+          "clearcoat": 0.04,
+          "origem": "estimado_conservador"
+        },
+        "geometria": {
+          "tipo": "brochura",
+          "espessura_capa_cm": 0.03,
+          "projecao_capa_cm": 0,
+          "lombada": "reta_colada",
+          "curvatura_lombada": 0.08,
+          "rigidez": "baixa",
+          "origem": "estimado_sem_encadernacao_confirmada"
+        }
+      }
+    }
+  ]
+}

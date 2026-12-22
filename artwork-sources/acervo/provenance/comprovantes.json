@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1,
+    "titulo": "Orgulho e Preconceito",
+    "evidencias": {
+      "1/cover.svg": "6cfccead84fec658a5f0006aad6fe951408d287107ec359504e6231b9c4c12d9",
+      "1/colophon.xhtml": "a12aab7a502e6b6b4b3758864625e0840274e435aeb02e5b5d6f1513b15fb474",
+      "1/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1993 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 2,
+    "titulo": "Jane Eyre",
+    "evidencias": {
+      "2/cover.svg": "51fd9501da3cb6d46628523a5d8d80ded01c9f13d9bf1f39e7788fc0d00f184e",
+      "2/colophon.xhtml": "47112066e4589e2c6bc662e9a5dd1cef3932d89d665a039e9b1867b36d02df56",
+      "2/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1987 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 3,
+    "titulo": "O Morro dos Ventos Uivantes",
+    "evidencias": {
+      "3/cover.svg": "5a26d9cd9e157f2e7a4b581294cb4517875dd736e24aa28b1b571b8cfd7a4873",
+      "3/colophon.xhtml": "a43eb29845cfa75b0b66ceae02dcf5295d228b8a5136364b036b0abbf0048caa",
+      "3/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1975 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 4,
+    "titulo": "Anna Kariênina",
+    "evidencias": {
+      "4/cover.svg": "54514526aa2f77022b706f833dc740cd40d08ecf1cca3be5c46613a6f7245aa9",
+      "4/colophon.xhtml": "976b7e8c6747153745e19ca938ba56644c3e4e0de855271189c8fcc4cb52728c",
+      "4/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1996 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 5,
+    "titulo": "Persuasão",
+    "evidencias": {
+      "5/cover.svg": "ccc047bebf7acf235ffa36cf2c51f0d3f5ccec530b5b59dc626e3835d2fcee66",
+      "5/colophon.xhtml": "33542f1c806493a1731f98d9c7fec953686f5c67855a53e86d77048337b211e9",
+      "5/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1911 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 6,
+    "titulo": "O Mágico de Oz",
+    "evidencias": {
+      "6/cover.svg": "deeb2c6b7bc277f3b4d55b9b08d661f07f40d54f05f6c35ea816379a528262ef",
+      "6/colophon.xhtml": "a44154d4d650b8276dadfe764a4c2923684fb1fdd377f2b447493decca025ad4",
+      "6/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1910 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 7,
+    "titulo": "Peter Pan",
+    "evidencias": {
+      "7/cover.svg": "1fd77358e341c0188b6d5ad003845e537eef96ec910e5c1de8e5966f85c593b6",
+      "7/colophon.xhtml": "407aeeefde240406d5d84aae5ac7826fd95f5504787948865f2684848286ecbf",
+      "7/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1640 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 8,
+    "titulo": "A Princesa e o Goblin",
+    "evidencias": {
+      "8/cover.svg": "dad09e7e92677defbdb6636fd0bd0594058d15c952a3e4a89a4b0289969bae9f",
+      "8/colophon.xhtml": "a6a25b557bc4dee8c791a3858807688bb0c9f84e339aea1852ffd47b6ba85c59",
+      "8/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1919 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 9,
+    "titulo": "A Filha do Rei de Elfland",
+    "evidencias": {
+      "9/cover.svg": "ed4c9c2aa1268f0f7b2ccfe3bc6dc87150853a3d08922adbf9b15a646a1b2908",
+      "9/colophon.xhtml": "7f660e1a32fd9377e8bbd626fc44af92bd9cef4fd3ac3d5c6a9fa7113ec8ed18",
+      "9/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1893 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 10,
+    "titulo": "Phantastes",
+    "evidencias": {
+      "10/cover.svg": "36bc20adcbee3003acc555ef7a60328227380c24e867bbbfdb26e08bf6b70902",
+      "10/colophon.xhtml": "b55e9dd63f6713434b0372a0b2857698075c37ca8d07f26062c67e2636232de4",
+      "10/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1993 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 11,
+    "titulo": "A Máquina do Tempo",
+    "evidencias": {
+      "11/cover.svg": "89182a6ed1997f931a90e34ea90b866b7a072091bdcdd691543093632865c346",
+      "11/colophon.xhtml": "3b56d2c663733872741e4e631f3a1d9d936620301bf7864a5fd3588dd01347d4",
+      "11/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1977 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 12,
+    "titulo": "A Guerra dos Mundos",
+    "evidencias": {
+      "12/cover.svg": "8f217aa7832587d76f2fb68905bcc07842a015faefe49c7f908d98052988faef",
+      "12/colophon.xhtml": "1c2405a00483a086efd017602aad2de9fb38894db1bea86e9d97fc6d1b125f96",
+      "12/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Pintura anônima do século XVII, art. 45 II · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 13,
+    "titulo": "Vinte Mil Léguas Submarinas",
+    "evidencias": {
+      "c13.img": "f8aef2d751790d8c0445dce169e5af007437d5439c3a3ca69844d4ce5fd4e74e",
+      "file13.html": "2dc1e9a0b22cc27a519a180976b4660954013ed195922fac4b087f9ee864207f"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público por antiguidade da edição anônima. Art. 43, prazo contado da publicação em 1876. · Composição original da encadernação histórica. Sem adição gráfica moderna. Digitalização fiel.",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 14,
+    "titulo": "O Homem Invisível",
+    "evidencias": {
+      "14/cover.svg": "b615025727f04ae3752972ab8502a0e154eb889db9401a1dfd261b6729f04caa",
+      "14/colophon.xhtml": "40f7bf048de7af49e77e39b9fc9dc7a0e4e147a56701bd4b94227bda862cc66f",
+      "14/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1974 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 15,
+    "titulo": "O Mundo Perdido",
+    "evidencias": {
+      "15/cover.svg": "30256b7b13dd47c4163e60306d20f73c9ff07daa6041ccffdae5b71fb8adb2d3",
+      "15/colophon.xhtml": "f76b8f409249ba27befbca4b06d6dcd7685924d8d62d6676374f1efb26135564",
+      "15/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 2024 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 16,
+    "titulo": "A Ilha do Tesouro",
+    "evidencias": {
+      "16/cover.svg": "40d55133c054d5570d81816fc6da0a22992bbc500361d0440a379ee223198552",
+      "16/colophon.xhtml": "dce9f0fc3a1a9cf1fb7ba3103dc85c5964822b57d16bc0ffc9dc235d26858af1",
+      "16/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 2016 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 17,
+    "titulo": "O Conde de Monte Cristo",
+    "evidencias": {
+      "17/alt/cover.svg": "1e9d9270e702a22af543a07f5fe6eebaf4675c83e6aeadb3a6d83936762fd81e",
+      "17/alt/colophon.xhtml": "d3d0d91a8696dfeebc33f206550c9b39bff153249714f52de46fa003c809b5fe",
+      "17/alt/LICENSE.md": "58d41d5df23964678eae98f5dd6d85117b5ab095390f3af5f167526a132287f9",
+      "17/alt/artist.html": "8f2bb4417b92de58ba0821f4f5726389ff4923e7f5f5410bc3f8e5cfe60033a4"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1778 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 18,
+    "titulo": "Os Três Mosqueteiros",
+    "evidencias": {
+      "18/cover.svg": "7deb80707116db152b7be36e10f6d813c940749e3bf963d65b8f839ba078edcc",
+      "18/colophon.xhtml": "0f04d3f344b2f326eee847b37d648fb8d2334d5e74f73982fecc97c185f4a7c1",
+      "18/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1740 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 19,
+    "titulo": "A Volta ao Mundo em 80 Dias",
+    "evidencias": {
+      "c19.img": "c10d77f38a013b437b97449a70a8a6f07c68924db473d96484c9b8c1515dba56",
+      "file19.html": "bdb3657c65101efcb9b3d898f6d42b345f091a866699d0f15db130d666599889"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público por antiguidade da edição anônima. Art. 43, prazo contado da publicação em 1873. · Composição original da encadernação histórica. Sem adição gráfica moderna. Digitalização fiel.",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 20,
+    "titulo": "Robinson Crusoé",
+    "evidencias": {
+      "20/cover.svg": "869011742370f5b64bbaa2d23dfa36ca34231e292ba3df8128d421474c75cb8c",
+      "20/colophon.xhtml": "9247b3a9d3fabe01b208cfabd34e923800c11e40523d41b3674a15e2ea36614e",
+      "20/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 2005 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 21,
+    "titulo": "Crime e Castigo",
+    "evidencias": {
+      "21/cover.svg": "e37d06f8e5b68d84f735fa943233a8545c37543d5d4a14d2093d73223e9ca245",
+      "21/colophon.xhtml": "5ad136243379afdae5e822945fb69990d97547912feaf50386199e0cb2eb6ed2",
+      "21/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 2015 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 22,
+    "titulo": "O Retrato de Dorian Gray",
+    "evidencias": {
+      "22/cover.svg": "5e1a3677013b93df7a8f2bf15fc05819e84ddcdf711c0e03d05e4f9a69fa1f12",
+      "22/colophon.xhtml": "4311251cbcab0aed3916a8708c7daeab280e017a96ef69f7ba937d37244307c8",
+      "22/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 2005 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 23,
+    "titulo": "Moby Dick",
+    "evidencias": {
+      "23/cover.svg": "3a1755a68252a8c0bb923527959911ab632917767b513a10b6927ac558483828",
+      "23/colophon.xhtml": "c7fe43d35a7b7fec46c06fe6919422fa676fd5710b9c2d2e7e72fd8d3e7e5bad",
+      "23/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1988 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 24,
+    "titulo": "Os Miseráveis",
+    "evidencias": {
+      "24/cover.svg": "48ffba2b151102ff07ceaa78f40128fc3ecb8389632888b7429902c68701d5df",
+      "24/colophon.xhtml": "6d840d6af8c61730ed526ea20a5226b3264eb92b041fc5e38833106d5dc4b9b4",
+      "24/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1962 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 25,
+    "titulo": "O Grande Gatsby",
+    "evidencias": {
+      "25/alt/cover.svg": "fdd7d89e029d0524697ca4e37957a94d8bb850799aa768d55306b04513b49f85",
+      "25/alt/colophon.xhtml": "47ec92bceff75af687836231fee0d1b77308f11ac4337594b905856f8e6a7f66",
+      "25/alt/LICENSE.md": "58d41d5df23964678eae98f5dd6d85117b5ab095390f3af5f167526a132287f9",
+      "25/alt/artist.html": "e766eb9f3e703dadc65b64f083aa165d63dc9e87b95569e12feeaa55bf57810e"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1996 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 26,
+    "titulo": "Alice no País das Maravilhas",
+    "evidencias": {
+      "26/cover.svg": "3d6edde5329e6c6a3c4d32e9622a95e000b259cdfda7e2b484a84a1becb1617b",
+      "26/colophon.xhtml": "6953f2ea089000423759fe446f623e0f1017e19d51b28ab6b2e6aa9d47133c38",
+      "26/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1969 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 27,
+    "titulo": "O Jardim Secreto",
+    "evidencias": {
+      "27/cover.svg": "525409cc92eb5d3d6f9124296edf24f276708abfe6495ae39f6e4852d5e19075",
+      "27/colophon.xhtml": "cedc82ed450ec59318c7eb606012a606faf7cf9e5fc9305e91b765c312eb35a7",
+      "27/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1961 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 28,
+    "titulo": "Anne de Green Gables",
+    "evidencias": {
+      "28/cover.svg": "ca695cec71ed04d5e9e98ace0cac58455146349fccd0d9c141a7f0edf3629fb0",
+      "28/colophon.xhtml": "40e100e3eb3c700cc6ec5e05d5a104a641a024a00200933e1548b1588188adbb",
+      "28/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1970 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 29,
+    "titulo": "Mulherzinhas",
+    "evidencias": {
+      "29/cover.svg": "a36152a7d68687c2992388ac9fff56ae9ab6e79a2a7a923dac5089ced4f72aec",
+      "29/colophon.xhtml": "a988581c932bfae472caba6baf3f85213be0f3a283b97397becbbedb860e5a38",
+      "29/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 2006 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 30,
+    "titulo": "O Livro da Selva",
+    "evidencias": {
+      "30/cover.svg": "d3b51b1aef3cff98aebf661a80934d4872d908773c139611cba045c129d95bd6",
+      "30/colophon.xhtml": "01bc090334c903f3f0d4a08befec3bc575b814d902cb18ccb18aa18134b74df7",
+      "30/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 2002 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 31,
+    "titulo": "Drácula",
+    "evidencias": {
+      "31/cover.svg": "ec758027189f7bdd6985a43a684b0582269dbc8a0ac3aa2c5613d7332ddd2a91",
+      "31/colophon.xhtml": "b730f5575b906022cd055ea4d7dbab76402110de47d63ea7f0dc26eabdfb47ad",
+      "31/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1939 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 32,
+    "titulo": "Frankenstein",
+    "evidencias": {
+      "32/cover.svg": "e82be2b6d8f10955cdeb9f64e703997be1c7ef81206eb537f11502d9e14e3fb5",
+      "32/colophon.xhtml": "9655b6a975ced16f3acd4f1b6dc04eca5bf6549bda887c37e1103a8d6ad18570",
+      "32/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1664 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 33,
+    "titulo": "O Médico e o Monstro",
+    "evidencias": {
+      "33/cover.svg": "dd162cabb94a9116221f9c656f0cab3aba57a6db0e0a23ed85e480d47819ac62",
+      "33/colophon.xhtml": "d92bcf11808170680c0f2ce3870700d24fa3fc7ebd0802dbd5efbedbff423428",
+      "33/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1958 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 34,
+    "titulo": "O Cão dos Baskervilles",
+    "evidencias": {
+      "34/cover.svg": "5408410bc128d36f2aa5e0e1e96fc08a9f464c7801a334488c22a4637c150137",
+      "34/colophon.xhtml": "c7cbe33c14bef8e7bd70f5d9299589ec2d4cc25f37a0791da5501317dc4731c6",
+      "34/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1911 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": 35,
+    "titulo": "A Volta do Parafuso",
+    "evidencias": {
+      "35/cover.svg": "e6d361645b141670da2ae8e7964823e4324a6da3b01adfc6115953da85ff4d0f",
+      "35/colophon.xhtml": "6d2ff67bbeda9fbddd8048b0b81889e96b58e949e8ad6c7016d1684e4ab4c2c0",
+      "35/LICENSE.md": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    "adaptacao": "Frente integral com ajuste proporcional e margem conforme necessário. Lombada e verso compostos para demonstração. Sem reprodução do texto.",
+    "fundamento": "Domínio público no Brasil · art. 41 · desde 1964 · Standard Ebooks · CC0 1.0 para as contribuições editoriais",
+    "referencia": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  }
+]
