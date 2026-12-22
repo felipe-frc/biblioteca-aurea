@@ -45,6 +45,7 @@ try {
     $parsed=$null
     if(-not [Net.IPAddress]::TryParse($ip,[ref]$parsed) -or $parsed.AddressFamily -ne [Net.Sockets.AddressFamily]::InterNetwork){throw 'Runner IPv4 could not be determined'}
     # Mark before the request: cleanup also runs after an ambiguous create failure.
+    if($env:GITHUB_OUTPUT){"rule_name=$rule" | Out-File -LiteralPath $env:GITHUB_OUTPUT -Append}
     $attempted=$true
     & az sql server firewall-rule create -g biblioteca-central-rg --server biblioteca-central-server -n $rule --start-ip-address $ip --end-ip-address $ip --output none
     if($LASTEXITCODE -ne 0){Write-Warning 'Temporary firewall rule unavailable; verifying actual SQL access using existing rules.'}

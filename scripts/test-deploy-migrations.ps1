@@ -26,3 +26,6 @@ foreach($scenario in @('success','runtime','azure','create','sql','migration','c
     if($scenario -in @('success','create','sql','migration','cleanup') -and -not $global:aureaDeleted){throw "Cleanup missing: $scenario"}
 }
 Write-Host 'Seven deployment orchestration regression scenarios passed.'
+
+# Expected failure simulations must not become the test process exit code.
+$global:LASTEXITCODE=0
