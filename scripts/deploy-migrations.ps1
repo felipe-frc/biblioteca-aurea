@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Artifact)
+param([Parameter(Mandatory)][string]$Artifact, [switch]$ValidateOnly)
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$false
 function Invoke-Azure([string[]]$Arguments) {
@@ -54,6 +54,7 @@ try {
         & dotnet ./Biblioteca.Web.dll --validate-deployment
         if($LASTEXITCODE -ne 0){throw 'Production configuration or authenticated SQL connectivity failed; migrations were not started'}
     }
+    if($ValidateOnly){Write-Host 'SQL connectivity validated; migrations skipped.'; return}
     $env:ConnectionStrings__DefaultConnection=$connection
     & dotnet ./Biblioteca.Web.dll --migrate-only
     if($LASTEXITCODE -ne 0){throw 'Controlled migrations failed; deployment blocked'}
