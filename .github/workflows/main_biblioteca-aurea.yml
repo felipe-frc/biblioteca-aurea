@@ -7,6 +7,11 @@ name: Build, test and deploy ASP.NET Core app to Azure Web App - biblioteca-aure
 
 on:
   workflow_dispatch:
+    inputs:
+      validate_only:
+        description: 'Validate SQL connectivity without migrations or deployment'
+        type: boolean
+        default: true
 
 concurrency:
   group: deploy-production-biblioteca-aurea
@@ -91,7 +96,8 @@ jobs:
         shell: pwsh
         env:
           AZURE_SQL_MIGRATION_CONNECTION: ${{ secrets.AZURE_SQL_MIGRATION_CONNECTION }}
-        run: ./scripts/deploy-migrations.ps1 -Artifact ./published-app
+          VALIDATE_ONLY: ${{ inputs.validate_only }}
+        run: ./scripts/deploy-migrations.ps1 -Artifact ./published-app -ValidateOnly:($env:VALIDATE_ONLY -eq 'true')
 
       - name: Verify temporary firewall cleanup even after interruption
         if: always() && steps.migration.outputs.rule_name != ''
@@ -109,7 +115,7 @@ jobs:
           }
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.validate_only
     runs-on: windows-latest
     needs:
       - build-test-and-publish
