@@ -321,12 +321,10 @@ try
         }
         using var validationScope = app.Services.CreateScope();
         var database = validationScope.ServiceProvider.GetRequiredService<BibliotecaDbContext>();
-        await database.Database.OpenConnectionAsync();
-        await using var command = database.Database.GetDbConnection().CreateCommand();
-        command.CommandText = "SELECT 1";
-        command.CommandTimeout = 30;
-        if (Convert.ToInt32(await command.ExecuteScalarAsync()) != 1)
-            throw new InvalidOperationException("Deployment SQL connectivity validation failed.");
+        var validationLogger = validationScope.ServiceProvider
+            .GetRequiredService<ILoggerFactory>()
+            .CreateLogger("DeploymentValidation");
+        await DeploymentSqlValidator.ValidateAsync(database, validationLogger);
         Log.Information("Deployment configuration and SQL connectivity validated without migrations.");
         return;
     }
