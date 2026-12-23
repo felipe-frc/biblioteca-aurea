@@ -49,7 +49,28 @@ try {
     $attempted=$true
     & az sql server firewall-rule create -g biblioteca-central-rg --server biblioteca-central-server -n $rule --start-ip-address $ip --end-ip-address $ip --output none
     if($LASTEXITCODE -ne 0){Write-Warning 'Temporary firewall rule unavailable; verifying actual SQL access using existing rules.'}
-    foreach($candidate in @($productionConnection,$connection)) {
+    $dbStatus = (& az sql db show -g biblioteca-central-rg -s biblioteca-central-server -n biblioteca-central-db --query status -o tsv 2>$null)
+    if($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($dbStatus)){
+        Write-Host "Observed Azure SQL database status before validation: $($dbStatus.Trim())"
+    }
+    $dnsWatch = [Diagnostics.Stopwatch]::StartNew()
+    $resolvedIps = [Net.Dns]::GetHostAddresses('biblioteca-central-server.database.windows.net')
+    $dnsWatch.Stop()
+    $tcpWatch = [Diagnostics.Stopwatch]::StartNew()
+    $tcpClient = New-Object Net.Sockets.TcpClient
+    try {
+        $tcpClient.Connect('biblioteca-central-server.database.windows.net', 1433)
+    } finally {
+        $tcpClient.Dispose()
+    }
+    $tcpWatch.Stop()
+    Write-Host "Pre-flight network check: DNS=$($dnsWatch.ElapsedMilliseconds)ms ($($resolvedIps.Count) addr), TCP:1433=$($tcpWatch.ElapsedMilliseconds)ms"
+    $candidates = New-Object System.Collections.Generic.List[string]
+    $candidates.Add($productionConnection)
+    if (-not [string]::Equals($connection, $productionConnection, [StringComparison]::Ordinal)) {
+        $candidates.Add($connection)
+    }
+    foreach($candidate in $candidates) {
         $env:ConnectionStrings__DefaultConnection=$candidate
         & dotnet ./Biblioteca.Web.dll --validate-deployment
         if($LASTEXITCODE -ne 0){throw 'Production configuration or authenticated SQL connectivity failed; migrations were not started'}
